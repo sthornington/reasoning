@@ -84287,7 +84287,7 @@ Both students were trimmed in groups of 256 channels. Start uses the earlier rep
 | paired | hybrid | 877 | 212 | 363 | 43 | 5 |
 | paired | shuffled | 687 | 83 | 279 | 1 | 0 |
 
-**Early generation check.** After Joint, reopening Start reproduced the earlier text and comparisons under both wordings. Shared uses the previous verified run. The remaining controls and final rollback are pending. Gained and Lost measure changes on teacher successes relative to Start.
+The starting comparison, text and rollback matched the earlier student. Gained and Lost count changes on teacher successes relative to Start. Paired requires the same cases correct under both wordings.
 
 Paired cases by task. Teacher counts use the direct budget. Change measures absolute count differences from Start with scenario resampling.
 
@@ -84295,40 +84295,100 @@ Paired cases by task. Teacher counts use the direct budget. Change measures abso
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
 | parcel | answer | start | 152 | 381 | 151 | 230 | 0 | 0 | 0 |
 | parcel | answer | shared | 157 | 381 | 155 | 226 | 5 | -14 | 22 |
+| parcel | answer | match-gates | 174 | 381 | 172 | 209 | 22 | 8 | 36 |
+| parcel | answer | match-values | 153 | 381 | 150 | 231 | 1 | -12 | 15 |
 | parcel | answer | joint | 192 | 381 | 189 | 192 | 40 | 20 | 65 |
+| parcel | answer | two-signals | 170 | 381 | 167 | 214 | 18 | -14 | 47 |
+| parcel | answer | hybrid | 191 | 381 | 189 | 192 | 39 | 12 | 67 |
+| parcel | answer | shuffled | 149 | 381 | 147 | 234 | -3 | -16 | 9 |
 | parcel | both | start | 0 | 90 | 0 | 90 | 0 | 0 | 0 |
 | parcel | both | shared | 0 | 90 | 0 | 90 | 0 | 0 | 0 |
+| parcel | both | match-gates | 0 | 90 | 0 | 90 | 0 | 0 | 0 |
+| parcel | both | match-values | 0 | 90 | 0 | 90 | 0 | 0 | 0 |
 | parcel | both | joint | 0 | 90 | 0 | 90 | 0 | 0 | 0 |
+| parcel | both | two-signals | 0 | 90 | 0 | 90 | 0 | 0 | 0 |
+| parcel | both | hybrid | 0 | 90 | 0 | 90 | 0 | 0 | 0 |
+| parcel | both | shuffled | 0 | 90 | 0 | 90 | 0 | 0 | 0 |
 | parcel | all | start | 0 | 26 | 0 | 26 | 0 | 0 | 0 |
 | parcel | all | shared | 0 | 26 | 0 | 26 | 0 | 0 | 0 |
+| parcel | all | match-gates | 0 | 26 | 0 | 26 | 0 | 0 | 0 |
+| parcel | all | match-values | 0 | 26 | 0 | 26 | 0 | 0 | 0 |
 | parcel | all | joint | 0 | 26 | 0 | 26 | 0 | 0 | 0 |
+| parcel | all | two-signals | 0 | 26 | 0 | 26 | 0 | 0 | 0 |
+| parcel | all | hybrid | 0 | 26 | 0 | 26 | 0 | 0 | 0 |
+| parcel | all | shuffled | 0 | 26 | 0 | 26 | 0 | 0 | 0 |
 | inventory | answer | start | 70 | 188 | 41 | 147 | 0 | 0 | 0 |
 | inventory | answer | shared | 120 | 188 | 60 | 128 | 50 | 17 | 83 |
+| inventory | answer | match-gates | 135 | 188 | 62 | 126 | 65 | 25 | 103 |
+| inventory | answer | match-values | 118 | 188 | 58 | 130 | 48 | 10 | 83 |
 | inventory | answer | joint | 125 | 188 | 73 | 115 | 55 | 14 | 98 |
+| inventory | answer | two-signals | 111 | 188 | 67 | 121 | 41 | 2 | 82 |
+| inventory | answer | hybrid | 130 | 188 | 69 | 119 | 60 | 20 | 99 |
+| inventory | answer | shuffled | 130 | 188 | 61 | 127 | 60 | 21 | 107 |
 | inventory | both | start | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | inventory | both | shared | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | match-gates | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | match-values | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | inventory | both | joint | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | two-signals | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | hybrid | 1 | 0 | 0 | 0 | 1 | 0 | 3 |
+| inventory | both | shuffled | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | inventory | all | start | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | inventory | all | shared | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | match-gates | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | match-values | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | inventory | all | joint | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | two-signals | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | hybrid | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | shuffled | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | order | answer | start | 174 | 376 | 166 | 210 | 0 | 0 | 0 |
 | order | answer | shared | 162 | 376 | 159 | 217 | -12 | -45 | 21 |
+| order | answer | match-gates | 198 | 376 | 192 | 184 | 24 | -31 | 75 |
+| order | answer | match-values | 172 | 376 | 170 | 206 | -2 | -29 | 23 |
 | order | answer | joint | 242 | 376 | 238 | 138 | 68 | 41 | 96 |
+| order | answer | two-signals | 174 | 376 | 171 | 205 | 0 | -24 | 33 |
+| order | answer | hybrid | 230 | 376 | 226 | 150 | 56 | 32 | 82 |
+| order | answer | shuffled | 183 | 376 | 176 | 200 | 9 | -18 | 35 |
 | order | both | start | 1 | 82 | 1 | 81 | 0 | 0 | 0 |
 | order | both | shared | 0 | 82 | 0 | 82 | -1 | -3 | 0 |
+| order | both | match-gates | 4 | 82 | 4 | 78 | 3 | -2 | 10 |
+| order | both | match-values | 1 | 82 | 1 | 81 | 0 | 0 | 0 |
 | order | both | joint | 9 | 82 | 9 | 73 | 8 | 2 | 16 |
+| order | both | two-signals | 0 | 82 | 0 | 82 | -1 | -3 | 0 |
+| order | both | hybrid | 6 | 82 | 5 | 77 | 5 | 1 | 9 |
+| order | both | shuffled | 0 | 82 | 0 | 82 | -1 | -3 | 0 |
 | order | all | start | 0 | 18 | 0 | 18 | 0 | 0 | 0 |
 | order | all | shared | 0 | 18 | 0 | 18 | 0 | 0 | 0 |
+| order | all | match-gates | 0 | 18 | 0 | 18 | 0 | 0 | 0 |
+| order | all | match-values | 0 | 18 | 0 | 18 | 0 | 0 | 0 |
 | order | all | joint | 0 | 18 | 0 | 18 | 0 | 0 | 0 |
+| order | all | two-signals | 0 | 18 | 0 | 18 | 0 | 0 | 0 |
+| order | all | hybrid | 0 | 18 | 0 | 18 | 0 | 0 | 0 |
+| order | all | shuffled | 0 | 18 | 0 | 18 | 0 | 0 | 0 |
 | route | answer | start | 61 | 257 | 45 | 212 | 0 | 0 | 0 |
 | route | answer | shared | 133 | 257 | 90 | 167 | 72 | 50 | 93 |
+| route | answer | match-gates | 145 | 257 | 74 | 183 | 84 | 64 | 108 |
+| route | answer | match-values | 154 | 257 | 99 | 158 | 93 | 72 | 114 |
 | route | answer | joint | 227 | 257 | 154 | 103 | 166 | 110 | 215 |
+| route | answer | two-signals | 143 | 257 | 107 | 150 | 82 | 61 | 102 |
+| route | answer | hybrid | 214 | 257 | 136 | 121 | 153 | 111 | 189 |
+| route | answer | shuffled | 141 | 257 | 77 | 180 | 80 | 60 | 101 |
 | route | both | start | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | route | both | shared | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | match-gates | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | match-values | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | route | both | joint | 12 | 0 | 0 | 0 | 12 | 3 | 22 |
+| route | both | two-signals | 1 | 0 | 0 | 0 | 1 | 0 | 3 |
+| route | both | hybrid | 15 | 0 | 0 | 0 | 15 | 4 | 31 |
+| route | both | shuffled | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | route | all | start | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | route | all | shared | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | all | match-gates | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | all | match-values | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | route | all | joint | 1 | 0 | 0 | 0 | 1 | 0 | 3 |
+| route | all | two-signals | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | all | hybrid | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | all | shuffled | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 **Generated answers for replica**
 
@@ -84336,19 +84396,44 @@ Paired cases by task. Teacher counts use the direct budget. Change measures abso
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | direct | answer | start | 885 | 1233 | 698 | 535 | 0 | 0 |
 | direct | answer | shared | 1057 | 1233 | 868 | 365 | 286 | 116 |
+| direct | answer | match-gates | 1058 | 1233 | 873 | 360 | 294 | 119 |
+| direct | answer | match-values | 1029 | 1233 | 846 | 387 | 305 | 157 |
 | direct | answer | joint | 1024 | 1233 | 843 | 390 | 306 | 161 |
+| direct | answer | two-signals | 1026 | 1233 | 859 | 374 | 298 | 137 |
+| direct | answer | hybrid | 1021 | 1233 | 845 | 388 | 303 | 156 |
+| direct | answer | shuffled | 1064 | 1233 | 858 | 375 | 264 | 104 |
 | direct | flip | start | 177 | 494 | 158 | 336 | 0 | 0 |
 | direct | flip | shared | 325 | 494 | 248 | 246 | 157 | 67 |
+| direct | flip | match-gates | 328 | 494 | 252 | 242 | 160 | 66 |
+| direct | flip | match-values | 297 | 494 | 210 | 284 | 141 | 89 |
 | direct | flip | joint | 293 | 494 | 208 | 286 | 137 | 87 |
+| direct | flip | two-signals | 299 | 494 | 230 | 264 | 144 | 72 |
+| direct | flip | hybrid | 294 | 494 | 207 | 287 | 126 | 77 |
+| direct | flip | shuffled | 329 | 494 | 236 | 258 | 142 | 64 |
 | direct | stable | start | 372 | 604 | 278 | 326 | 0 | 0 |
 | direct | stable | shared | 464 | 604 | 374 | 230 | 166 | 70 |
+| direct | stable | match-gates | 464 | 604 | 374 | 230 | 171 | 75 |
+| direct | stable | match-values | 443 | 604 | 359 | 245 | 166 | 85 |
 | direct | stable | joint | 440 | 604 | 355 | 249 | 166 | 89 |
+| direct | stable | two-signals | 438 | 604 | 360 | 244 | 168 | 86 |
+| direct | stable | hybrid | 434 | 604 | 350 | 254 | 162 | 90 |
+| direct | stable | shuffled | 471 | 604 | 371 | 233 | 146 | 53 |
 | direct | both | start | 14 | 185 | 12 | 173 | 0 | 0 |
 | direct | both | shared | 67 | 185 | 23 | 162 | 21 | 10 |
+| direct | both | match-gates | 76 | 185 | 34 | 151 | 31 | 9 |
+| direct | both | match-values | 51 | 185 | 14 | 171 | 13 | 11 |
 | direct | both | joint | 54 | 185 | 19 | 166 | 18 | 11 |
+| direct | both | two-signals | 51 | 185 | 23 | 162 | 20 | 9 |
+| direct | both | hybrid | 55 | 185 | 15 | 170 | 14 | 11 |
+| direct | both | shuffled | 65 | 185 | 23 | 162 | 14 | 3 |
 | direct | all | start | 0 | 57 | 0 | 57 | 0 | 0 |
 | direct | all | shared | 9 | 57 | 2 | 55 | 2 | 0 |
+| direct | all | match-gates | 10 | 57 | 3 | 54 | 3 | 0 |
+| direct | all | match-values | 3 | 57 | 0 | 57 | 0 | 0 |
 | direct | all | joint | 5 | 57 | 0 | 57 | 0 | 0 |
+| direct | all | two-signals | 7 | 57 | 1 | 56 | 1 | 0 |
+| direct | all | hybrid | 6 | 57 | 0 | 57 | 0 | 0 |
+| direct | all | shuffled | 7 | 57 | 2 | 55 | 2 | 0 |
 
 **Generated answers for reword**
 
@@ -84356,19 +84441,44 @@ Paired cases by task. Teacher counts use the direct budget. Change measures abso
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | direct | answer | start | 785 | 1249 | 684 | 565 | 0 | 0 |
 | direct | answer | shared | 776 | 1249 | 644 | 605 | 115 | 155 |
+| direct | answer | match-gates | 850 | 1249 | 675 | 574 | 266 | 275 |
+| direct | answer | match-values | 810 | 1249 | 664 | 585 | 248 | 268 |
 | direct | answer | joint | 1027 | 1249 | 870 | 379 | 356 | 170 |
+| direct | answer | two-signals | 804 | 1249 | 690 | 559 | 194 | 188 |
+| direct | answer | hybrid | 1026 | 1249 | 862 | 387 | 324 | 146 |
+| direct | answer | shuffled | 752 | 1249 | 589 | 660 | 177 | 272 |
 | direct | flip | start | 127 | 499 | 115 | 384 | 0 | 0 |
 | direct | flip | shared | 122 | 499 | 99 | 400 | 49 | 65 |
+| direct | flip | match-gates | 137 | 499 | 107 | 392 | 71 | 79 |
+| direct | flip | match-values | 196 | 499 | 141 | 358 | 84 | 58 |
 | direct | flip | joint | 319 | 499 | 231 | 268 | 166 | 50 |
+| direct | flip | two-signals | 149 | 499 | 122 | 377 | 59 | 52 |
+| direct | flip | hybrid | 305 | 499 | 222 | 277 | 156 | 49 |
+| direct | flip | shuffled | 84 | 499 | 61 | 438 | 40 | 94 |
 | direct | stable | start | 339 | 608 | 287 | 321 | 0 | 0 |
 | direct | stable | shared | 333 | 608 | 268 | 340 | 52 | 71 |
+| direct | stable | match-gates | 379 | 608 | 289 | 319 | 131 | 129 |
+| direct | stable | match-values | 333 | 608 | 266 | 342 | 116 | 137 |
 | direct | stable | joint | 447 | 608 | 372 | 236 | 176 | 91 |
+| direct | stable | two-signals | 334 | 608 | 283 | 325 | 90 | 94 |
+| direct | stable | hybrid | 451 | 608 | 370 | 238 | 163 | 80 |
+| direct | stable | shuffled | 323 | 608 | 242 | 366 | 86 | 131 |
 | direct | both | start | 4 | 175 | 4 | 171 | 0 | 0 |
 | direct | both | shared | 3 | 175 | 2 | 173 | 2 | 4 |
+| direct | both | match-gates | 15 | 175 | 11 | 164 | 11 | 4 |
+| direct | both | match-values | 10 | 175 | 10 | 165 | 9 | 3 |
 | direct | both | joint | 68 | 175 | 37 | 138 | 36 | 3 |
+| direct | both | two-signals | 1 | 175 | 0 | 175 | 0 | 4 |
+| direct | both | hybrid | 62 | 175 | 40 | 135 | 38 | 2 |
+| direct | both | shuffled | 3 | 175 | 1 | 174 | 1 | 4 |
 | direct | all | start | 0 | 47 | 0 | 47 | 0 | 0 |
 | direct | all | shared | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | all | match-gates | 2 | 47 | 1 | 46 | 1 | 0 |
+| direct | all | match-values | 0 | 47 | 0 | 47 | 0 | 0 |
 | direct | all | joint | 5 | 47 | 1 | 46 | 1 | 0 |
+| direct | all | two-signals | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | all | hybrid | 3 | 47 | 2 | 45 | 2 | 0 |
+| direct | all | shuffled | 0 | 47 | 0 | 47 | 0 | 0 |
 
 **Generated answers for paired**
 
@@ -84376,19 +84486,190 @@ Paired cases by task. Teacher counts use the direct budget. Change measures abso
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | direct | answer | start | 457 | 1202 | 403 | 799 | 0 | 0 |
 | direct | answer | shared | 572 | 1202 | 464 | 738 | 194 | 133 |
+| direct | answer | match-gates | 652 | 1202 | 500 | 702 | 258 | 161 |
+| direct | answer | match-values | 597 | 1202 | 477 | 725 | 237 | 163 |
 | direct | answer | joint | 786 | 1202 | 654 | 548 | 369 | 118 |
+| direct | answer | two-signals | 598 | 1202 | 512 | 690 | 237 | 128 |
+| direct | answer | hybrid | 765 | 1202 | 620 | 582 | 356 | 139 |
+| direct | answer | shuffled | 603 | 1202 | 461 | 741 | 207 | 149 |
 | direct | flip | start | 56 | 478 | 54 | 424 | 0 | 0 |
 | direct | flip | shared | 49 | 478 | 44 | 434 | 32 | 42 |
+| direct | flip | match-gates | 65 | 478 | 51 | 427 | 41 | 44 |
+| direct | flip | match-values | 90 | 478 | 59 | 419 | 43 | 38 |
 | direct | flip | joint | 171 | 478 | 124 | 354 | 104 | 34 |
+| direct | flip | two-signals | 82 | 478 | 75 | 403 | 52 | 31 |
+| direct | flip | hybrid | 159 | 478 | 108 | 370 | 90 | 36 |
+| direct | flip | shuffled | 37 | 478 | 31 | 447 | 22 | 45 |
 | direct | stable | start | 158 | 585 | 132 | 453 | 0 | 0 |
 | direct | stable | shared | 217 | 585 | 168 | 417 | 92 | 56 |
+| direct | stable | match-gates | 259 | 585 | 190 | 395 | 120 | 62 |
+| direct | stable | match-values | 226 | 585 | 178 | 407 | 104 | 58 |
 | direct | stable | joint | 310 | 585 | 255 | 330 | 169 | 46 |
+| direct | stable | two-signals | 226 | 585 | 189 | 396 | 105 | 48 |
+| direct | stable | hybrid | 300 | 585 | 235 | 350 | 161 | 58 |
+| direct | stable | shuffled | 243 | 585 | 178 | 407 | 97 | 51 |
 | direct | both | start | 1 | 172 | 1 | 171 | 0 | 0 |
 | direct | both | shared | 0 | 172 | 0 | 172 | 0 | 1 |
+| direct | both | match-gates | 4 | 172 | 4 | 168 | 4 | 1 |
+| direct | both | match-values | 1 | 172 | 1 | 171 | 0 | 0 |
 | direct | both | joint | 21 | 172 | 9 | 163 | 8 | 0 |
+| direct | both | two-signals | 1 | 172 | 0 | 172 | 0 | 1 |
+| direct | both | hybrid | 22 | 172 | 5 | 167 | 5 | 1 |
+| direct | both | shuffled | 0 | 172 | 0 | 172 | 0 | 1 |
 | direct | all | start | 0 | 44 | 0 | 44 | 0 | 0 |
 | direct | all | shared | 0 | 44 | 0 | 44 | 0 | 0 |
+| direct | all | match-gates | 0 | 44 | 0 | 44 | 0 | 0 |
+| direct | all | match-values | 0 | 44 | 0 | 44 | 0 | 0 |
 | direct | all | joint | 1 | 44 | 0 | 44 | 0 | 0 |
+| direct | all | two-signals | 0 | 44 | 0 | 44 | 0 | 0 |
+| direct | all | hybrid | 0 | 44 | 0 | 44 | 0 | 0 |
+| direct | all | shuffled | 0 | 44 | 0 | 44 | 0 | 0 |
+
+Memory in MiB. Milliseconds per input include repeats and tracing.
+
+| Panel | Edit | KV | Device | Buffers | RSS | ms |
+|---|---|---:|---:|---:|---:|---:|
+| replica | start | 15.00 | 807.35 | 987.12 | 866.9 | 15.60 |
+| replica | shared | 15.00 | 807.35 | 987.12 | 867.0 | 15.45 |
+| replica | match-gates | 15.00 | 807.35 | 987.12 | 866.7 | 15.45 |
+| replica | match-values | 15.00 | 807.35 | 987.12 | 866.7 | 15.56 |
+| replica | joint | 15.00 | 807.35 | 987.12 | 867.0 | 15.60 |
+| replica | two-signals | 15.00 | 807.35 | 987.12 | 866.9 | 15.52 |
+| replica | hybrid | 15.00 | 807.35 | 987.12 | 866.9 | 15.54 |
+| replica | shuffled | 15.00 | 807.35 | 987.12 | 866.7 | 15.66 |
+| reword | start | 15.00 | 807.35 | 987.12 | 866.9 | 15.90 |
+| reword | shared | 15.00 | 807.35 | 987.12 | 866.9 | 16.14 |
+| reword | match-gates | 15.00 | 807.35 | 987.12 | 866.8 | 15.85 |
+| reword | match-values | 15.00 | 807.35 | 987.12 | 866.8 | 15.81 |
+| reword | joint | 15.00 | 807.35 | 987.12 | 867.0 | 15.54 |
+| reword | two-signals | 15.00 | 807.35 | 987.12 | 867.0 | 15.84 |
+| reword | hybrid | 15.00 | 807.35 | 987.12 | 867.0 | 15.66 |
+| reword | shuffled | 15.00 | 807.35 | 987.12 | 866.7 | 15.64 |
+
+**Conservation relative to the wider student.** Require the same teacher success under both descriptions. Wider counts successes also solved by the intact 589.68 MB student. Edited counts those solved by this version. Common counts the overlap. Gained and Lost use Wider as the reference. Missed counts all teacher successes absent from Edited.
+
+| Budget | Task | Unit | Edit | Teacher | Wider | Edited | Common | Gained | Lost | Missed |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | total | answer | start | 1202 | 445 | 403 | 236 | 167 | 209 | 799 |
+| direct | total | answer | shared | 1202 | 445 | 464 | 199 | 265 | 246 | 738 |
+| direct | total | answer | match-gates | 1202 | 445 | 500 | 214 | 286 | 231 | 702 |
+| direct | total | answer | match-values | 1202 | 445 | 477 | 224 | 253 | 221 | 725 |
+| direct | total | answer | joint | 1202 | 445 | 654 | 293 | 361 | 152 | 548 |
+| direct | total | answer | two-signals | 1202 | 445 | 512 | 221 | 291 | 224 | 690 |
+| direct | total | answer | hybrid | 1202 | 445 | 620 | 261 | 359 | 184 | 582 |
+| direct | total | answer | shuffled | 1202 | 445 | 461 | 199 | 262 | 246 | 741 |
+| direct | total | both | start | 172 | 1 | 1 | 0 | 1 | 1 | 171 |
+| direct | total | both | shared | 172 | 1 | 0 | 0 | 0 | 1 | 172 |
+| direct | total | both | match-gates | 172 | 1 | 4 | 0 | 4 | 1 | 168 |
+| direct | total | both | match-values | 172 | 1 | 1 | 0 | 1 | 1 | 171 |
+| direct | total | both | joint | 172 | 1 | 9 | 0 | 9 | 1 | 163 |
+| direct | total | both | two-signals | 172 | 1 | 0 | 0 | 0 | 1 | 172 |
+| direct | total | both | hybrid | 172 | 1 | 5 | 0 | 5 | 1 | 167 |
+| direct | total | both | shuffled | 172 | 1 | 0 | 0 | 0 | 1 | 172 |
+| direct | total | all | start | 44 | 0 | 0 | 0 | 0 | 0 | 44 |
+| direct | total | all | shared | 44 | 0 | 0 | 0 | 0 | 0 | 44 |
+| direct | total | all | match-gates | 44 | 0 | 0 | 0 | 0 | 0 | 44 |
+| direct | total | all | match-values | 44 | 0 | 0 | 0 | 0 | 0 | 44 |
+| direct | total | all | joint | 44 | 0 | 0 | 0 | 0 | 0 | 44 |
+| direct | total | all | two-signals | 44 | 0 | 0 | 0 | 0 | 0 | 44 |
+| direct | total | all | hybrid | 44 | 0 | 0 | 0 | 0 | 0 | 44 |
+| direct | total | all | shuffled | 44 | 0 | 0 | 0 | 0 | 0 | 44 |
+| direct | parcel | answer | start | 381 | 205 | 151 | 118 | 33 | 87 | 230 |
+| direct | parcel | answer | shared | 381 | 205 | 155 | 99 | 56 | 106 | 226 |
+| direct | parcel | answer | match-gates | 381 | 205 | 172 | 110 | 62 | 95 | 209 |
+| direct | parcel | answer | match-values | 381 | 205 | 150 | 107 | 43 | 98 | 231 |
+| direct | parcel | answer | joint | 381 | 205 | 189 | 134 | 55 | 71 | 192 |
+| direct | parcel | answer | two-signals | 381 | 205 | 167 | 109 | 58 | 96 | 214 |
+| direct | parcel | answer | hybrid | 381 | 205 | 189 | 123 | 66 | 82 | 192 |
+| direct | parcel | answer | shuffled | 381 | 205 | 147 | 94 | 53 | 111 | 234 |
+| direct | parcel | both | start | 90 | 0 | 0 | 0 | 0 | 0 | 90 |
+| direct | parcel | both | shared | 90 | 0 | 0 | 0 | 0 | 0 | 90 |
+| direct | parcel | both | match-gates | 90 | 0 | 0 | 0 | 0 | 0 | 90 |
+| direct | parcel | both | match-values | 90 | 0 | 0 | 0 | 0 | 0 | 90 |
+| direct | parcel | both | joint | 90 | 0 | 0 | 0 | 0 | 0 | 90 |
+| direct | parcel | both | two-signals | 90 | 0 | 0 | 0 | 0 | 0 | 90 |
+| direct | parcel | both | hybrid | 90 | 0 | 0 | 0 | 0 | 0 | 90 |
+| direct | parcel | both | shuffled | 90 | 0 | 0 | 0 | 0 | 0 | 90 |
+| direct | parcel | all | start | 26 | 0 | 0 | 0 | 0 | 0 | 26 |
+| direct | parcel | all | shared | 26 | 0 | 0 | 0 | 0 | 0 | 26 |
+| direct | parcel | all | match-gates | 26 | 0 | 0 | 0 | 0 | 0 | 26 |
+| direct | parcel | all | match-values | 26 | 0 | 0 | 0 | 0 | 0 | 26 |
+| direct | parcel | all | joint | 26 | 0 | 0 | 0 | 0 | 0 | 26 |
+| direct | parcel | all | two-signals | 26 | 0 | 0 | 0 | 0 | 0 | 26 |
+| direct | parcel | all | hybrid | 26 | 0 | 0 | 0 | 0 | 0 | 26 |
+| direct | parcel | all | shuffled | 26 | 0 | 0 | 0 | 0 | 0 | 26 |
+| direct | inventory | answer | start | 188 | 18 | 41 | 9 | 32 | 9 | 147 |
+| direct | inventory | answer | shared | 188 | 18 | 60 | 12 | 48 | 6 | 128 |
+| direct | inventory | answer | match-gates | 188 | 18 | 62 | 11 | 51 | 7 | 126 |
+| direct | inventory | answer | match-values | 188 | 18 | 58 | 10 | 48 | 8 | 130 |
+| direct | inventory | answer | joint | 188 | 18 | 73 | 11 | 62 | 7 | 115 |
+| direct | inventory | answer | two-signals | 188 | 18 | 67 | 11 | 56 | 7 | 121 |
+| direct | inventory | answer | hybrid | 188 | 18 | 69 | 10 | 59 | 8 | 119 |
+| direct | inventory | answer | shuffled | 188 | 18 | 61 | 11 | 50 | 7 | 127 |
+| direct | inventory | both | start | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | inventory | both | shared | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | inventory | both | match-gates | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | inventory | both | match-values | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | inventory | both | joint | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | inventory | both | two-signals | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | inventory | both | hybrid | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | inventory | both | shuffled | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | inventory | all | start | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | inventory | all | shared | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | inventory | all | match-gates | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | inventory | all | match-values | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | inventory | all | joint | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | inventory | all | two-signals | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | inventory | all | hybrid | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | inventory | all | shuffled | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | order | answer | start | 376 | 167 | 166 | 96 | 70 | 71 | 210 |
+| direct | order | answer | shared | 376 | 167 | 159 | 64 | 95 | 103 | 217 |
+| direct | order | answer | match-gates | 376 | 167 | 192 | 78 | 114 | 89 | 184 |
+| direct | order | answer | match-values | 376 | 167 | 170 | 81 | 89 | 86 | 206 |
+| direct | order | answer | joint | 376 | 167 | 238 | 106 | 132 | 61 | 138 |
+| direct | order | answer | two-signals | 376 | 167 | 171 | 74 | 97 | 93 | 205 |
+| direct | order | answer | hybrid | 376 | 167 | 226 | 98 | 128 | 69 | 150 |
+| direct | order | answer | shuffled | 376 | 167 | 176 | 74 | 102 | 93 | 200 |
+| direct | order | both | start | 82 | 1 | 1 | 0 | 1 | 1 | 81 |
+| direct | order | both | shared | 82 | 1 | 0 | 0 | 0 | 1 | 82 |
+| direct | order | both | match-gates | 82 | 1 | 4 | 0 | 4 | 1 | 78 |
+| direct | order | both | match-values | 82 | 1 | 1 | 0 | 1 | 1 | 81 |
+| direct | order | both | joint | 82 | 1 | 9 | 0 | 9 | 1 | 73 |
+| direct | order | both | two-signals | 82 | 1 | 0 | 0 | 0 | 1 | 82 |
+| direct | order | both | hybrid | 82 | 1 | 5 | 0 | 5 | 1 | 77 |
+| direct | order | both | shuffled | 82 | 1 | 0 | 0 | 0 | 1 | 82 |
+| direct | order | all | start | 18 | 0 | 0 | 0 | 0 | 0 | 18 |
+| direct | order | all | shared | 18 | 0 | 0 | 0 | 0 | 0 | 18 |
+| direct | order | all | match-gates | 18 | 0 | 0 | 0 | 0 | 0 | 18 |
+| direct | order | all | match-values | 18 | 0 | 0 | 0 | 0 | 0 | 18 |
+| direct | order | all | joint | 18 | 0 | 0 | 0 | 0 | 0 | 18 |
+| direct | order | all | two-signals | 18 | 0 | 0 | 0 | 0 | 0 | 18 |
+| direct | order | all | hybrid | 18 | 0 | 0 | 0 | 0 | 0 | 18 |
+| direct | order | all | shuffled | 18 | 0 | 0 | 0 | 0 | 0 | 18 |
+| direct | route | answer | start | 257 | 55 | 45 | 13 | 32 | 42 | 212 |
+| direct | route | answer | shared | 257 | 55 | 90 | 24 | 66 | 31 | 167 |
+| direct | route | answer | match-gates | 257 | 55 | 74 | 15 | 59 | 40 | 183 |
+| direct | route | answer | match-values | 257 | 55 | 99 | 26 | 73 | 29 | 158 |
+| direct | route | answer | joint | 257 | 55 | 154 | 42 | 112 | 13 | 103 |
+| direct | route | answer | two-signals | 257 | 55 | 107 | 27 | 80 | 28 | 150 |
+| direct | route | answer | hybrid | 257 | 55 | 136 | 30 | 106 | 25 | 121 |
+| direct | route | answer | shuffled | 257 | 55 | 77 | 20 | 57 | 35 | 180 |
+| direct | route | both | start | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | route | both | shared | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | route | both | match-gates | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | route | both | match-values | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | route | both | joint | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | route | both | two-signals | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | route | both | hybrid | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | route | both | shuffled | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | route | all | start | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | route | all | shared | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | route | all | match-gates | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | route | all | match-values | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | route | all | joint | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | route | all | two-signals | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | route | all | hybrid | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| direct | route | all | shuffled | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 **spared53** has 1,161,256,192 model and adapter parameters. All versions use 540,351,780 bytes including the comparison. Maximum change on protected commands is 1.91e-06. Reproducing the single-description fit gave a maximum discrepancy of 0.00e+00.
 
@@ -84544,7 +84825,7 @@ The comparison multiplies each activated gate by a value. Additive removes only 
 | roads-reach | four | 317 | 126 | 151 | 51 | 9 |
 | roads-reach | scramble | 199 | 20 | 84 | 0 | 0 |
 
-**Actual generation on the earlier two descriptions.** Start and Shared reproduced their earlier responses and comparison traces. The final rollback of the full series is pending. These rows cover all four tasks. Teacher successes are exact intersections under both descriptions with the 24-token limit. Changes use Shared as reference.
+**Actual generation on the earlier two descriptions.** Start and Shared reproduced their earlier responses and comparison traces. The final rollback also matched. These rows cover all four tasks. Teacher successes are exact intersections under both descriptions with the 24-token limit. Changes use Shared as reference.
 
 | Edit | Unit | First | Second | Both | Teacher | Kept | Missed | Gained | Lost |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|

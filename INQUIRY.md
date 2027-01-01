@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Varying how a question is phrased improved consistency at both sizes.](#does-varying-one-phrase-at-a-time-improve-consistency)** With the same training budget, correct internal decisions under both mixed descriptions rose from 121 to 245 at 565 MB and from 136 to 237 at 540 MB. [The gate and value changes worked best together.](#which-part-of-the-repair-should-we-protect)
+**[The 565 MB edit gained 361 teacher successes and lost 152 previously shared by the wider student.](#how-much-of-the-intact-student-survived-the-joint-edit)** It still missed 548 of the 120B teacher’s 1,202 decisions. [Varying question and evidence phrasing separately](#did-one-easy-scenario-account-for-the-improvement) helped on the internal check across all eight graph scenarios at both sizes when training on four combinations.
 
 ## How the student reached 712.7 MB
+
+**[Varying how a question is phrased improved consistency at both sizes.](#does-varying-one-phrase-at-a-time-improve-consistency)** With the same training budget, correct internal decisions under both mixed descriptions rose from 121 to 245 at 565 MB and from 136 to 237 at 540 MB. [The gate and value changes worked best together.](#which-part-of-the-repair-should-we-protect)
 
 **[Learning both wordings raised the 565 MB student from zero to 21 complete sets across both descriptions.](#did-the-student-learn-to-handle-both-wordings-on-its-own)** It retained nine of 172 sets solved by the 120B teacher. The student answered each prompt alone. It had seen both wording patterns in training.
 
@@ -3049,6 +3051,54 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### How much of the intact student survived the joint edit?
+
+**The 565.48 MB joint edit kept 293 of the 445 decisions that both the wider student and the 120B teacher answered correctly under both descriptions.** It lost 152 and picked up 361 teacher successes the wider student had missed. This brought the total from 445 to 654. The 24-token teacher solved 1,202 such decisions. These counts compare generated text on the two earlier descriptions.
+
+| Task | Teacher | Wider student and teacher | Joint edit and teacher | Preserved | Gained | Lost | Still missed |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Parcel | 381 | 205 | 189 | 134 | 55 | 71 | 192 |
+| Inventory | 188 | 18 | 73 | 11 | 62 | 7 | 115 |
+| Ordering | 376 | 167 | 238 | 106 | 132 | 61 | 138 |
+| Routes | 257 | 55 | 154 | 42 | 112 | 13 | 103 |
+| Total | 1,202 | 445 | 654 | 293 | 361 | 152 | 548 |
+
+The intact 589.68 MB student completed one full eight-answer set that the teacher also completed in both wordings. **The smaller edit lost that set.** It completed nine other teacher sets. Parcel accounted for 71 of the 152 lost decisions, including enough losses to outweigh its 55 gains. A useful next protection target is the ability to compare two quantities when their names, units and question forms change.
+
+| Edit at 565.48 MB | Correct in both wordings | Complete sets | Kept of 1,202 teacher answers | Kept of 172 teacher sets |
+|---|---:|---:|---:|---:|
+| Paired gates and values | 786 | 21 | 654 | 9 |
+| Gate alignment followed by fitting teacher votes | 765 | 22 | 620 | 5 |
+| Teacher votes under both descriptions | 598 | 1 | 512 | 0 |
+| Shuffled pairings at matched weight change | 603 | 0 | 461 | 0 |
+
+The 565 MB series passed its final rollback under both descriptions. The original repair and the earlier shared change reproduced their text and internal traces. The joint edit retained the most teacher successes of these variants. We still need [fresh scenarios and new language](reports/cognition.md#does-the-repair-work-when-the-evidence-and-question-change-separately) and independent checks on reasoning and tools.
+
+### Did one easy scenario account for the improvement?
+
+**The gains recurred across scenarios.** With all four combinations in training, both sizes improved on each of the eight route scenarios when we required the same individual decision to be correct under all eight phrasings. Each scenario contains 48 decisions. At 565 MB the new model recovered 140 previously missed decisions and lost 19 previously correct ones. At 540 MB it recovered 127 and lost 34.
+
+The matched-budget change also helped on this measure in eight of eight scenarios at 565 MB and seven of eight at 540 MB. There was a cost on familiar descriptions at 540 MB. Five scenarios got worse, two improved and one tied. This makes the 540 MB rotating fit a poor choice when preserving every prior success matters.
+
+| Size | Required descriptions | Fit | Gained | Lost | Scenarios better | Worse | Net | 95% interval |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| 565 MB | Both familiar | Rotate | 45 | 43 | 4 | 4 | 2 | -26 to 31 |
+| 565 MB | Both familiar | Four | 55 | 33 | 6 | 2 | 22 | -3 to 46 |
+| 565 MB | Both mixed | Rotate | 162 | 38 | 7 | 0 | 124 | 62 to 186 |
+| 565 MB | Both mixed | Four | 180 | 31 | 8 | 0 | 149 | 78 to 217 |
+| 565 MB | All eight | Rotate | 133 | 21 | 8 | 0 | 112 | 75 to 147 |
+| 565 MB | All eight | Four | 140 | 19 | 8 | 0 | 121 | 78 to 162 |
+| 540 MB | Both familiar | Rotate | 31 | 57 | 2 | 5 | -26 | -57 to -2 |
+| 540 MB | Both familiar | Four | 41 | 38 | 4 | 4 | 3 | -29 to 36 |
+| 540 MB | Both mixed | Rotate | 147 | 46 | 8 | 0 | 101 | 58 to 146 |
+| 540 MB | Both mixed | Four | 167 | 30 | 8 | 0 | 137 | 103 to 175 |
+| 540 MB | All eight | Rotate | 88 | 35 | 7 | 1 | 53 | 27 to 78 |
+| 540 MB | All eight | Four | 127 | 34 | 8 | 0 | 93 | 70 to 116 |
+
+Every comparison starts from the earlier two-description joint fit. Rotate keeps the original training budget. Four doubles the number of input histories. Net and its interval measure changes in the number of decisions correct out of 384. We resampled whole scenarios, keeping related questions together. The intervals describe variation within eight graphs used to design the intervention. The two model sizes share those graphs.
+
+These counts concern the sign of an internal comparison with the answer format supplied. A single correct sign across eight phrasings is easier than an [entire set of linked decisions](#does-varying-one-phrase-at-a-time-improve-consistency).
 
 ### Which part of the repair should we protect?
 

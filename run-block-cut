@@ -341,6 +341,10 @@ elif [[ "${1:-}" == "--paired-fit" ]]; then
     script=dense_three_rephrase_fit.py
     ram=2200m
     shift
+elif [[ "${1:-}" == "--mix-variation" ]]; then
+    script=dense_three_mix_variation.py
+    ram=1400m
+    shift
 elif [[ "${1:-}" == "--mix-sign" ]]; then
     script=dense_three_mix_study.py
     ram=1400m

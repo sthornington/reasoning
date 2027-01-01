@@ -73,13 +73,65 @@ def pilot(cut):
     return scores
 
 
+def conservation(cut, refs):
+    """Separate gains from lost decisions previously shared by the intact student and teacher."""
+    records = {}
+    for p in test.words:
+        earlier = words.trial.stage(p)
+        raw = earlier.checked(p, words.trial.BASE)
+        if raw[:2] != earlier.checked(p, words.trial.RESET)[:2]:
+            raise ValueError("Wider student did not reproduce")
+        qs = words.data.questions()[words.data.section(p)]
+        stage = trial.stage(p, cut)
+        runs = {trial.BASE: raw, **{a: stage.checked(p, a) for a in fit.ORDER[:-1]}}
+        records[p] = {
+            a: words.measure(qs, bridge.decode(qs, data[0]))[0]
+            for a, data in runs.items()
+        }
+    paired = combine(records, test.words)
+    rows = []
+    for budget, target in refs.items():
+        for k in ("total", *fit.data.panel.FAMILIES):
+            for unit in ("answer", "both", "all"):
+                right = {
+                    x for x in target[words.JOINT][unit] if k == "total" or x[0] == k
+                }
+                base = paired[trial.BASE][unit] & right
+                for a in fit.ORDER[:-1]:
+                    hits = paired[a][unit] & right
+                    rows.append(
+                        row(
+                            budget,
+                            k,
+                            unit,
+                            a,
+                            len(right),
+                            len(base),
+                            len(hits),
+                            len(base & hits),
+                            len(hits - base),
+                            len(base - hits),
+                            len(right - hits),
+                        )
+                    )
+    return [
+        "**Conservation relative to the wider student.** Require the same teacher success under both descriptions. Wider counts successes also solved by the intact 589.68 MB student. Edited counts those solved by this version. Common counts the overlap. Gained and Lost use Wider as the reference. Missed counts all teacher successes absent from Edited.",
+        "",
+        *table(
+            "Budget/Task/Unit/Edit/Teacher/Wider/Edited/Common/Gained/Lost/Missed",
+            rows,
+            4,
+        ),
+    ]
+
+
 def generation(cut, refs):
     stage = isolated(old)
     stage.fit, stage.trial = fit, trial
     if all(trial.marker(p, cut, fit.RESET).exists() for p in test.words):
         for p in test.words:
             test.verify(p, cut)
-        return stage.generation(cut, refs)
+        return [*stage.generation(cut, refs), *conservation(cut, refs)]
     scores = pilot(cut)
     out = [
         "**Early generation check.** After Joint, reopening Start reproduced the earlier text and comparisons under both wordings. Shared uses the previous verified run. The remaining controls and final rollback are pending. Gained and Lost measure changes on teacher successes relative to Start.",

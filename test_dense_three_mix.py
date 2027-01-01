@@ -5,6 +5,7 @@ from itertools import product
 import numpy as np
 
 import dense_three_mix_report as r
+import dense_three_mix_variation as variation
 
 exam, fit, study, test = r.exam, r.fit, r.study, r.test
 mix = fit.inputs
@@ -110,6 +111,20 @@ class Factorial(unittest.TestCase):
         parts = {k: [{k, 0} for _ in study.SIZES] for k in study.GROUPS["every"]}
         for name in study.GROUPS:
             self.assertEqual(study.combine(parts)[name], [1] * 5)
+
+    def test_scenario_changes(self):
+        first = {(i, 0) for i in range(8)}
+        new = {(i, 1) for i in range(8)}
+        self.assertEqual(variation.contrast(first, first | new), (8, 0, 8, 0, 8, 8, 8))
+        self.assertEqual(variation.contrast(first, new), (8, 8, 0, 0, 0, 0, 0))
+        gains, losses, plus, minus, net, low, high = variation.contrast(
+            first, {(0, i) for i in range(9)}
+        )
+        self.assertEqual((gains, losses, plus, minus, net), (8, 7, 1, 7, 1))
+        self.assertLess(low, 0)
+        self.assertGreater(high, 0)
+        with self.assertRaises(ValueError):
+            variation.contrast(first, {(8, 1)})
 
     def test_generation(self):
         jobs = [
