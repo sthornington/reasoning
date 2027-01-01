@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 515 MB student found all the missing evidence in 12 searches but never supplied the required numbers.](#what-happened-once-the-student-had-both-records)** Its [answer format repair](#what-did-the-answer-format-hide-at-515-mb) kept 712 of the 120B teacher’s 1,202 correct decisions under both phrasings. A [smaller 491 MB student](#did-the-five-row-repair-repeat-at-491-mb) is testing whether the same repairs transfer.
+**[The 491 MB student kept 877 of 1,202 teacher decisions across two phrasings.](#did-the-answer-format-repair-transfer-to-491-mb)** A 45 KB format correction recovered 500 decisions. On a separate single-record test it kept 403 of 848. [A command-label error](#did-the-decoder-know-how-to-write-the-answer) hid serious weaknesses in selecting evidence and comparing values.
 
 ## How the student reached 712.7 MB
+
+**[The 515 MB student found all the missing evidence in 12 searches but never supplied the required numbers.](#what-happened-once-the-student-had-both-records)** Its [answer format repair](#what-did-the-answer-format-hide-at-515-mb) kept 712 of the 120B teacher’s 1,202 correct decisions under both phrasings. A [smaller 491 MB student](#did-the-five-row-repair-repeat-at-491-mb) is testing whether the same repairs transfer.
 
 **[The repaired 515 MB model made 12 correct first requests in 192 searches and completed none.](#did-the-repaired-command-head-complete-a-search)** The [format repair](#what-did-the-answer-format-hide-at-515-mb) retained 712 of 1,202 teacher decisions under both phrasings. [The earlier five-row repair repeated at 491 MB](#did-the-five-row-repair-repeat-at-491-mb), recovering 73 teacher reversals from zero.
 
@@ -3080,6 +3082,44 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### Did the answer format repair transfer to 491 MB?
+
+**Yes on two-record decisions. The smaller model still struggled on a different task.** The 491 MB student with five refitted rows kept 377 of the 1,202 decisions the short-budget 120B teacher got right under both phrasings. Two additional projections recovered 500 of the remaining decisions without losing any of those 377. They changed the output alphabet and left the internal comparisons unchanged. Each original response and comparison trace repeated after rollback.
+
+| Shared with the teacher | Two records / 1,202 | Reversals / 478 | Eight decisions / 172 | All codes / 44 | Single record / 848 | Single-record reversals / 280 |
+|---|---:|---:|---:|---:|---:|---:|
+| 515 MB before format repair | 428 | 89 | 8 | 0 | 317 | 17 |
+| 515 MB after format repair | 712 | 179 | 22 | 0 | 413 | 27 |
+| 491 MB before format repair | 377 | 64 | 2 | 0 | 257 | 11 |
+| 491 MB after format repair | 877 | 217 | 32 | 4 | 403 | 21 |
+
+The repaired files shared 590 teacher decisions on the two-record test. Moving from 515 to 491 MB gained 287 and lost 122. Only 108 reversals were common to both files. Changes in which decisions survive matter even when the total improves. On the 1,152 single-record problems, the smaller student gave 552 correct replies versus the teacher's 848, with 403 in common. It missed 445 teacher successes, including 85 of 158 route decisions. The independent test gives us no evidence of a general advantage from the smaller cut.
+
+| Local deployment with the format correction | Body and adapter parameters | Total bytes | Peak process RSS, MiB | Milliseconds per input |
+|---|---:|---:|---:|---:|
+| 515 MB | 1,102,855,424 | 515,256,100 | 818.4 | 14.94 |
+| 491 MB | 1,046,616,320 | 491,076,388 | 795.2 | 13.84 |
+
+The file totals include 1,036,324 bytes of comparison and output weights. Process memory and time use the first two-record phrasing on the GB10, with traces and repeats enabled. Process RSS does not measure all device allocations. See the [full comparisons](reports/cognition.md#can-the-smaller-student-learn-which-alphabet-to-use).
+
+### Did the decoder know how to write the answer?
+
+**We found an error in our command labels.** A previous decoder had separate positions for spaces in the answer. The current one uses those same positions for extra name tokens. The original fit and our first timing probe still followed the earlier convention. That mislabeled 96 training and 48 held-out continuation steps. In the 515 MB model, the original fit matched 371 of 372 old labels and 323 of 372 operations the deployed decoder actually needed.
+
+We supplied the complete evidence history and the sequence of answer operations. The model still chose the verdict, card digits and measurement. We then changed just the two separator operations. The [matched intervention](reports/cognition.md#can-three-rows-repair-the-command-layout) used the same weights, reproduced every observed turn before editing and restored the original generation after the test.
+
+| Assisted 515 MB test | Cases | Correct first verdict | Both numbers | Valid answer | Fully correct |
+|---|---:|---:|---:|---:|---:|
+| Old schedule, complete search histories | 192 | 92 | 60 | 0 | 0 |
+| Corrected schedule, same histories | 192 | 92 | 58 | 171 | 29 |
+| Corrected schedule, reverse comparison | 192 | 99 | 60 | 173 | 33 |
+| Corrected schedule, histories reached independently | 12 | 7 | 6 | 10 | 4 |
+| Corrected schedule, reading controls | 48 | 24 | 6 | 40 | 3 |
+
+The 12 histories are a subset of the 192. **None of these assisted replies counts as a completed search.** The corrected format exposed another failure. Reversing the comparison did at least as well on this sample, so a well-formed answer still gives little confidence in the verdict.
+
+We pooled the three separator projections into one and checked them against a fresh ridge fit on the corrected targets. The largest absolute difference in any coefficient was below 0.00000012. The edit recovered 371 of 372 correct operations on the held synthetic histories. The independent test starts with no provided calls or operations. It also checks a variant that restores the previous projections for multi-token names.
+
 ### What happened once the student had both records?
 
 **It never returned either required number as a separate field.** In 12 of 192 searches, the 515 MB student with both command edits made exactly the necessary requests in order. On the very next reply, seven began with a recognizable verdict. Five agreed with the evidence. All 12 replies ended before the token limit. Two asked for another record. None completed the task.
@@ -3131,9 +3171,9 @@ The unchanged model and the final rollback reproduced all original histories. Se
 
 ### Can the student learn the command sequence again?
 
-**The 515 MB student selected the right internal command position in 355 of 384 synthetic openings and 371 of 372 continuations after refitting 24 existing rows.** Each continuation received the correct preceding history. A model producing its own requests can make errors at earlier steps, copy the wrong argument or stop too soon.
+**After refitting 24 rows, the 515 MB student selected the right command in 355 of 384 synthetic openings.** For continuations, 371 of 372 agreed with the original labels but only 323 agreed with the deployed decoder. [We traced the discrepancy to obsolete separator labels.](#did-the-decoder-know-how-to-write-the-answer) Each continuation received the correct preceding history. A model producing its own requests can make errors at earlier steps, copy the wrong argument or stop too soon.
 
-| Changed rows | Detector passes on openings | Right opening selected | Right continuation selected |
+| Changed rows | Detector passes on openings | Right opening selected | Original continuation label matched |
 |---|---:|---:|---:|
 | None | 0 | 0 | 0 |
 | Detector only | 384 | 192 | 0 |
@@ -3141,7 +3181,7 @@ The unchanged model and the final rollback reproduced all original histories. Se
 | Detector and coordinates | 384 | 355 | 371 |
 | Both, with source choice exchanged | 384 | 189 | 371 |
 
-Each file is 515,256,100 bytes. The detector alone accepted all openings. The original coordinates then selected the right first action only half the time and never selected the correct continuation. Swapping just the two source rows in the combined fit removed 166 correct openings. This separates detecting a command from choosing how to begin it.
+Each file is 515,256,100 bytes. The detector alone accepted all openings. The original coordinates then selected the right first action only half the time and never matched an original continuation label. Swapping just the two source rows in the combined fit removed 166 correct openings. This separates detecting a command from choosing how to begin it.
 
 These counts are from held-out synthetic histories. The [independent session results](reports/cognition.md#can-a-fixed-size-command-refit-restore-evidence-sessions) require full responses, matched reading controls and a verified rollback. See the [protocol](ACTIVATIONS.md#can-a-fixed-size-command-refit-restore-evidence-sessions).
 

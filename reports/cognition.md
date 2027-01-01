@@ -88331,7 +88331,7 @@ First correct counts exact first-token matches on every input. The three remaini
 | reword | common | 969 | 170 | 57 | 284 |
 | reword | opposite | 0 | 0 | 0 | 1536 |
 
-The two wider model references are their original five-row files without this intervention. Paired requires both phrasings. Flip needs both answers when evidence changes. Stable needs both answers when only irrelevant evidence changes. Both requires all eight decisions. All requires all three response codes. Before and After count teacher successes retained. Gained and Lost count changes on those successes. Low and High give exploratory 95% intervals from 4,000 within-task scenario resamples.
+The 565 MB and 540 MB references use their original five-row files without this intervention. The 515 MB repaired reference includes its own learned format correction. Paired requires both phrasings. Flip needs both answers when evidence changes. Stable needs both answers when only irrelevant evidence changes. Both requires all eight decisions. All requires all three response codes. Before and After count teacher successes retained. Gained and Lost count changes on those successes. Low and High give exploratory 95% intervals from 4,000 within-task scenario resamples.
 
 Teacher budget direct
 
@@ -88503,6 +88503,198 @@ First actions across both panels. A valid call can still request the wrong evide
 
 **plain106** has 1,046,616,320 body and adapter parameters. Including the 1,036,324-byte comparison and residual, deployment takes 491,076,388 bytes. Each treatment adds 11,264 coefficients in 45,056 bytes. With whole scenarios held out, format predictions agreed with the request under all four training descriptions for 512 of 512 word requests and 1024 of 1,024 letter requests. The largest absolute projected value on the 96 protected command histories was 2.86e-08.
 
+Zero reproduced the earlier aligned reader on each reported panel. Every comparison trace matched across all five conditions and rollback reproduced all replies. Format counts completed single answers ignoring case and surrounding whitespace. Invalid and Right use the original scorer. Sign supplies the expected alphabet for diagnosis only. The final four columns partition short-budget teacher successes.
+
+| Panel | Write | Requested | Other alphabet | Other | Invalid | Sign | Right | Shared | Sign miss | Invalid after sign | Wrong after sign |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| replica | zero | 828 | 547 | 161 | 708 | 1206 | 667 | 554 | 214 | 465 | 0 |
+| replica | requested | 1535 | 0 | 1 | 1 | 1206 | 1205 | 1019 | 213 | 0 | 1 |
+| replica | common | 891 | 598 | 47 | 645 | 1206 | 711 | 589 | 214 | 430 | 0 |
+| replica | opposite | 0 | 1529 | 7 | 1536 | 1206 | 0 | 0 | 214 | 1019 | 0 |
+| reword | zero | 908 | 336 | 292 | 628 | 1163 | 720 | 609 | 274 | 366 | 0 |
+| reword | requested | 1480 | 0 | 56 | 56 | 1163 | 1129 | 954 | 271 | 21 | 3 |
+| reword | common | 1007 | 374 | 155 | 529 | 1163 | 776 | 656 | 274 | 318 | 1 |
+| reword | opposite | 0 | 1406 | 130 | 1536 | 1163 | 0 | 0 | 274 | 975 | 0 |
+
+First correct counts exact first-token matches on every input. The three remaining columns divide malformed or incomplete replies by their opening token. A correct start earns no credit on its own.
+
+| Panel | Write | First correct | Correct then invalid | Wrong then invalid | Other opening |
+|---|---|---:|---:|---:|---:|
+| replica | zero | 667 | 0 | 0 | 708 |
+| replica | requested | 1205 | 0 | 0 | 1 |
+| replica | common | 711 | 0 | 0 | 645 |
+| replica | opposite | 0 | 0 | 0 | 1536 |
+| reword | zero | 732 | 12 | 6 | 610 |
+| reword | requested | 1156 | 27 | 16 | 13 |
+| reword | common | 790 | 14 | 7 | 508 |
+| reword | opposite | 0 | 0 | 0 | 1536 |
+
+The 565 MB and 540 MB references use their original five-row files without this intervention. The 515 MB repaired reference includes its own learned format correction. Paired requires both phrasings. Flip needs both answers when evidence changes. Stable needs both answers when only irrelevant evidence changes. Both requires all eight decisions. All requires all three response codes. Before and After count teacher successes retained. Gained and Lost count changes on those successes. Low and High give exploratory 95% intervals from 4,000 within-task scenario resamples.
+
+Teacher budget direct
+
+| Panel | Task | Unit | From | To | Right | Teacher | Before | After | Missed | Gained | Lost | Net | Low | High | Up | Down |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| replica | total | answer | zero | requested | 1205 | 1233 | 554 | 1019 | 214 | 465 | 0 | 465 | 431 | 498 | 32 | 0 |
+| replica | total | flip | zero | requested | 437 | 494 | 137 | 295 | 199 | 158 | 0 | 158 | 129 | 186 | 26 | 0 |
+| replica | total | stable | zero | requested | 563 | 604 | 252 | 471 | 133 | 219 | 0 | 219 | 199 | 240 | 32 | 0 |
+| replica | total | both | zero | requested | 145 | 185 | 20 | 55 | 130 | 35 | 0 | 35 | 25 | 46 | 14 | 0 |
+| replica | total | all | zero | requested | 32 | 57 | 0 | 8 | 49 | 8 | 0 | 8 | 4 | 12 | 8 | 0 |
+| replica | total | answer | common | requested | 1205 | 1233 | 589 | 1019 | 214 | 430 | 0 | 430 | 400 | 459 | 32 | 0 |
+| replica | total | flip | common | requested | 437 | 494 | 161 | 295 | 199 | 134 | 0 | 134 | 109 | 159 | 26 | 0 |
+| replica | total | stable | common | requested | 563 | 604 | 268 | 471 | 133 | 203 | 0 | 203 | 187 | 219 | 32 | 0 |
+| replica | total | both | common | requested | 145 | 185 | 26 | 55 | 130 | 29 | 0 | 29 | 21 | 37 | 14 | 0 |
+| replica | total | all | common | requested | 32 | 57 | 0 | 8 | 49 | 8 | 0 | 8 | 4 | 12 | 8 | 0 |
+| replica | total | answer | opposite | requested | 1205 | 1233 | 0 | 1019 | 214 | 1019 | 0 | 1019 | 961 | 1073 | 32 | 0 |
+| replica | total | flip | opposite | requested | 437 | 494 | 0 | 295 | 199 | 295 | 0 | 295 | 243 | 346 | 26 | 0 |
+| replica | total | stable | opposite | requested | 563 | 604 | 0 | 471 | 133 | 471 | 0 | 471 | 438 | 501 | 32 | 0 |
+| replica | total | both | opposite | requested | 145 | 185 | 0 | 55 | 130 | 55 | 0 | 55 | 37 | 73 | 14 | 0 |
+| replica | total | all | opposite | requested | 32 | 57 | 0 | 8 | 49 | 8 | 0 | 8 | 4 | 12 | 8 | 0 |
+| replica | total | answer | 565 MB | requested | 1205 | 1233 | 985 | 1019 | 214 | 175 | 141 | 34 | -53 | 121 | 14 | 14 |
+| replica | total | flip | 565 MB | requested | 437 | 494 | 304 | 295 | 199 | 108 | 117 | -9 | -84 | 64 | 12 | 16 |
+| replica | total | stable | 565 MB | requested | 563 | 604 | 445 | 471 | 133 | 97 | 71 | 26 | -24 | 76 | 12 | 13 |
+| replica | total | both | 565 MB | requested | 145 | 185 | 71 | 55 | 130 | 31 | 47 | -16 | -51 | 16 | 5 | 8 |
+| replica | total | all | 565 MB | requested | 32 | 57 | 17 | 8 | 49 | 4 | 13 | -9 | -21 | 1 | 3 | 4 |
+| replica | total | answer | 540 MB | requested | 1205 | 1233 | 963 | 1019 | 214 | 169 | 113 | 56 | -7 | 118 | 18 | 12 |
+| replica | total | flip | 540 MB | requested | 437 | 494 | 305 | 295 | 199 | 72 | 82 | -10 | -63 | 39 | 14 | 13 |
+| replica | total | stable | 540 MB | requested | 563 | 604 | 436 | 471 | 133 | 100 | 65 | 35 | -2 | 71 | 16 | 13 |
+| replica | total | both | 540 MB | requested | 145 | 185 | 62 | 55 | 130 | 26 | 33 | -7 | -31 | 15 | 7 | 9 |
+| replica | total | all | 540 MB | requested | 32 | 57 | 10 | 8 | 49 | 5 | 7 | -2 | -10 | 6 | 5 | 5 |
+| replica | total | answer | 515 MB repaired | requested | 1205 | 1233 | 1038 | 1019 | 214 | 110 | 129 | -19 | -91 | 51 | 11 | 16 |
+| replica | total | flip | 515 MB repaired | requested | 437 | 494 | 329 | 295 | 199 | 63 | 97 | -34 | -95 | 24 | 8 | 16 |
+| replica | total | stable | 515 MB repaired | requested | 563 | 604 | 476 | 471 | 133 | 67 | 72 | -5 | -46 | 35 | 10 | 13 |
+| replica | total | both | 515 MB repaired | requested | 145 | 185 | 67 | 55 | 130 | 20 | 32 | -12 | -40 | 11 | 7 | 5 |
+| replica | total | all | 515 MB repaired | requested | 32 | 57 | 13 | 8 | 49 | 3 | 8 | -5 | -14 | 3 | 3 | 3 |
+| reword | total | answer | zero | requested | 1129 | 1249 | 609 | 954 | 295 | 345 | 0 | 345 | 314 | 376 | 32 | 0 |
+| reword | total | flip | zero | requested | 387 | 499 | 141 | 266 | 233 | 125 | 0 | 125 | 100 | 152 | 25 | 0 |
+| reword | total | stable | zero | requested | 514 | 608 | 261 | 430 | 178 | 169 | 0 | 169 | 149 | 190 | 32 | 0 |
+| reword | total | both | zero | requested | 115 | 175 | 20 | 51 | 124 | 31 | 0 | 31 | 12 | 52 | 10 | 0 |
+| reword | total | all | zero | requested | 22 | 47 | 0 | 8 | 39 | 8 | 0 | 8 | 3 | 14 | 6 | 0 |
+| reword | total | answer | common | requested | 1129 | 1249 | 656 | 954 | 295 | 298 | 0 | 298 | 269 | 326 | 32 | 0 |
+| reword | total | flip | common | requested | 387 | 499 | 175 | 266 | 233 | 91 | 0 | 91 | 74 | 108 | 25 | 0 |
+| reword | total | stable | common | requested | 514 | 608 | 290 | 430 | 178 | 140 | 0 | 140 | 124 | 155 | 32 | 0 |
+| reword | total | both | common | requested | 115 | 175 | 36 | 51 | 124 | 15 | 0 | 15 | 7 | 24 | 9 | 0 |
+| reword | total | all | common | requested | 22 | 47 | 0 | 8 | 39 | 8 | 0 | 8 | 3 | 14 | 6 | 0 |
+| reword | total | answer | opposite | requested | 1129 | 1249 | 0 | 954 | 295 | 954 | 0 | 954 | 892 | 1016 | 32 | 0 |
+| reword | total | flip | opposite | requested | 387 | 499 | 0 | 266 | 233 | 266 | 0 | 266 | 214 | 320 | 25 | 0 |
+| reword | total | stable | opposite | requested | 514 | 608 | 0 | 430 | 178 | 430 | 0 | 430 | 394 | 466 | 32 | 0 |
+| reword | total | both | opposite | requested | 115 | 175 | 0 | 51 | 124 | 51 | 0 | 51 | 27 | 77 | 12 | 0 |
+| reword | total | all | opposite | requested | 22 | 47 | 0 | 8 | 39 | 8 | 0 | 8 | 3 | 14 | 6 | 0 |
+| reword | total | answer | 565 MB | requested | 1129 | 1249 | 1002 | 954 | 295 | 159 | 207 | -48 | -139 | 45 | 12 | 19 |
+| reword | total | flip | 565 MB | requested | 387 | 499 | 332 | 266 | 233 | 83 | 149 | -66 | -136 | 8 | 8 | 21 |
+| reword | total | stable | 565 MB | requested | 514 | 608 | 445 | 430 | 178 | 91 | 106 | -15 | -67 | 38 | 12 | 19 |
+| reword | total | both | 565 MB | requested | 115 | 175 | 72 | 51 | 124 | 26 | 47 | -21 | -56 | 15 | 4 | 10 |
+| reword | total | all | 565 MB | requested | 22 | 47 | 10 | 8 | 39 | 4 | 6 | -2 | -9 | 5 | 3 | 5 |
+| reword | total | answer | 540 MB | requested | 1129 | 1249 | 873 | 954 | 295 | 222 | 141 | 81 | -4 | 168 | 16 | 13 |
+| reword | total | flip | 540 MB | requested | 387 | 499 | 248 | 266 | 233 | 116 | 98 | 18 | -46 | 83 | 12 | 14 |
+| reword | total | stable | 540 MB | requested | 514 | 608 | 375 | 430 | 178 | 122 | 67 | 55 | 11 | 100 | 16 | 10 |
+| reword | total | both | 540 MB | requested | 115 | 175 | 42 | 51 | 124 | 35 | 26 | 9 | -14 | 34 | 7 | 7 |
+| reword | total | all | 540 MB | requested | 22 | 47 | 2 | 8 | 39 | 8 | 2 | 6 | 0 | 12 | 5 | 1 |
+| reword | total | answer | 515 MB repaired | requested | 1129 | 1249 | 820 | 954 | 295 | 245 | 111 | 134 | 85 | 189 | 26 | 5 |
+| reword | total | flip | 515 MB repaired | requested | 387 | 499 | 234 | 266 | 233 | 112 | 80 | 32 | -7 | 74 | 13 | 11 |
+| reword | total | stable | 515 MB repaired | requested | 514 | 608 | 360 | 430 | 178 | 126 | 56 | 70 | 37 | 104 | 23 | 7 |
+| reword | total | both | 515 MB repaired | requested | 115 | 175 | 47 | 51 | 124 | 32 | 28 | 4 | -22 | 29 | 6 | 4 |
+| reword | total | all | 515 MB repaired | requested | 22 | 47 | 2 | 8 | 39 | 8 | 2 | 6 | 0 | 13 | 6 | 2 |
+| paired | total | answer | zero | requested | 1039 | 1202 | 377 | 877 | 325 | 500 | 0 | 500 | 450 | 553 | 32 | 0 |
+| paired | parcel | answer | zero | requested | 251 | 381 | 147 | 250 | 131 | 103 | 0 | 103 | 82 | 129 | 8 | 0 |
+| paired | inventory | answer | zero | requested | 177 | 188 | 79 | 133 | 55 | 54 | 0 | 54 | 47 | 63 | 8 | 0 |
+| paired | order | answer | zero | requested | 279 | 376 | 26 | 271 | 105 | 245 | 0 | 245 | 205 | 290 | 8 | 0 |
+| paired | route | answer | zero | requested | 332 | 257 | 125 | 223 | 34 | 98 | 0 | 98 | 80 | 113 | 8 | 0 |
+| paired | total | flip | zero | requested | 302 | 478 | 64 | 217 | 261 | 153 | 0 | 153 | 114 | 194 | 24 | 0 |
+| paired | total | stable | zero | requested | 469 | 585 | 157 | 393 | 192 | 236 | 0 | 236 | 206 | 267 | 32 | 0 |
+| paired | total | both | zero | requested | 84 | 172 | 2 | 32 | 140 | 30 | 0 | 30 | 14 | 49 | 10 | 0 |
+| paired | parcel | both | zero | requested | 13 | 90 | 2 | 13 | 77 | 11 | 0 | 11 | 2 | 25 | 4 | 0 |
+| paired | inventory | both | zero | requested | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | order | both | zero | requested | 27 | 82 | 0 | 19 | 63 | 19 | 0 | 19 | 7 | 33 | 6 | 0 |
+| paired | route | both | zero | requested | 44 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | total | all | zero | requested | 13 | 44 | 0 | 4 | 40 | 4 | 0 | 4 | 1 | 8 | 4 | 0 |
+| paired | total | answer | common | requested | 1039 | 1202 | 422 | 877 | 325 | 455 | 0 | 455 | 408 | 505 | 32 | 0 |
+| paired | total | flip | common | requested | 302 | 478 | 89 | 217 | 261 | 128 | 0 | 128 | 93 | 165 | 23 | 0 |
+| paired | total | stable | common | requested | 469 | 585 | 183 | 393 | 192 | 210 | 0 | 210 | 186 | 236 | 32 | 0 |
+| paired | total | both | common | requested | 84 | 172 | 7 | 32 | 140 | 25 | 0 | 25 | 11 | 40 | 9 | 0 |
+| paired | total | all | common | requested | 13 | 44 | 0 | 4 | 40 | 4 | 0 | 4 | 1 | 8 | 4 | 0 |
+| paired | total | answer | opposite | requested | 1039 | 1202 | 0 | 877 | 325 | 877 | 0 | 877 | 816 | 934 | 32 | 0 |
+| paired | total | flip | opposite | requested | 302 | 478 | 0 | 217 | 261 | 217 | 0 | 217 | 167 | 267 | 24 | 0 |
+| paired | total | stable | opposite | requested | 469 | 585 | 0 | 393 | 192 | 393 | 0 | 393 | 360 | 425 | 32 | 0 |
+| paired | total | both | opposite | requested | 84 | 172 | 0 | 32 | 140 | 32 | 0 | 32 | 15 | 51 | 10 | 0 |
+| paired | total | all | opposite | requested | 13 | 44 | 0 | 4 | 40 | 4 | 0 | 4 | 1 | 8 | 4 | 0 |
+| paired | total | answer | 565 MB | requested | 1039 | 1202 | 834 | 877 | 325 | 227 | 184 | 43 | -54 | 146 | 15 | 15 |
+| paired | total | flip | 565 MB | requested | 302 | 478 | 236 | 217 | 261 | 104 | 123 | -19 | -93 | 57 | 11 | 15 |
+| paired | total | stable | 565 MB | requested | 469 | 585 | 356 | 393 | 192 | 119 | 82 | 37 | -13 | 89 | 16 | 14 |
+| paired | total | both | 565 MB | requested | 84 | 172 | 46 | 32 | 140 | 22 | 36 | -14 | -46 | 16 | 5 | 8 |
+| paired | total | all | 565 MB | requested | 13 | 44 | 6 | 4 | 40 | 3 | 5 | -2 | -9 | 4 | 3 | 3 |
+| paired | total | answer | 540 MB | requested | 1039 | 1202 | 707 | 877 | 325 | 296 | 126 | 170 | 87 | 253 | 23 | 7 |
+| paired | total | flip | 540 MB | requested | 302 | 478 | 160 | 217 | 261 | 132 | 75 | 57 | -2 | 117 | 15 | 10 |
+| paired | total | stable | 540 MB | requested | 469 | 585 | 285 | 393 | 192 | 167 | 59 | 108 | 64 | 152 | 22 | 5 |
+| paired | total | both | 540 MB | requested | 84 | 172 | 19 | 32 | 140 | 29 | 16 | 13 | -10 | 37 | 8 | 6 |
+| paired | total | all | 540 MB | requested | 13 | 44 | 1 | 4 | 40 | 4 | 1 | 3 | -1 | 7 | 4 | 1 |
+| paired | total | answer | 515 MB repaired | requested | 1039 | 1202 | 712 | 877 | 325 | 287 | 122 | 165 | 98 | 237 | 25 | 4 |
+| paired | total | flip | 515 MB repaired | requested | 302 | 478 | 179 | 217 | 261 | 109 | 71 | 38 | -12 | 87 | 15 | 8 |
+| paired | total | stable | 515 MB repaired | requested | 469 | 585 | 296 | 393 | 192 | 155 | 58 | 97 | 56 | 140 | 22 | 4 |
+| paired | total | both | 515 MB repaired | requested | 84 | 172 | 22 | 32 | 140 | 24 | 14 | 10 | -8 | 28 | 8 | 4 |
+| paired | total | all | 515 MB repaired | requested | 13 | 44 | 0 | 4 | 40 | 4 | 0 | 4 | 1 | 8 | 4 | 0 |
+
+**Single-record transfer.** These 1,152 prompts differ from the two-record training design. The same projections and controls ran without refitting. Every comparison trace and rollback passed. Reversal requires both states. Both also requires both directions. Complete includes all response codes. Gains and losses are relative to Zero on direct teacher successes.
+
+| Write | Requested | Other alphabet | Other | Sign |
+|---|---:|---:|---:|---:|
+| zero | 662 | 243 | 247 | 565 |
+| requested | 1123 | 0 | 29 | 565 |
+| common | 773 | 282 | 97 | 565 |
+| opposite | 2 | 1079 | 71 | 565 |
+
+| Task | Unit | Write | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| total | answer | zero | 337 | 848 | 257 | 591 | 0 | 0 |
+| total | reversal | zero | 18 | 280 | 11 | 269 | 0 | 0 |
+| total | both | zero | 0 | 113 | 0 | 113 | 0 | 0 |
+| total | complete | zero | 0 | 29 | 0 | 29 | 0 | 0 |
+| total | answer | requested | 552 | 848 | 403 | 445 | 146 | 0 |
+| total | reversal | requested | 43 | 280 | 21 | 259 | 10 | 0 |
+| total | both | requested | 6 | 113 | 2 | 111 | 2 | 0 |
+| total | complete | requested | 1 | 29 | 0 | 29 | 0 | 0 |
+| total | answer | common | 383 | 848 | 288 | 560 | 31 | 0 |
+| total | reversal | common | 27 | 280 | 14 | 266 | 3 | 0 |
+| total | both | common | 3 | 113 | 1 | 112 | 1 | 0 |
+| total | complete | common | 0 | 29 | 0 | 29 | 0 | 0 |
+| total | answer | opposite | 2 | 848 | 1 | 847 | 0 | 256 |
+| total | reversal | opposite | 0 | 280 | 0 | 280 | 0 | 11 |
+| total | both | opposite | 0 | 113 | 0 | 113 | 0 | 0 |
+| total | complete | opposite | 0 | 29 | 0 | 29 | 0 | 0 |
+| parcel | answer | zero | 76 | 288 | 76 | 212 | 0 | 0 |
+| parcel | answer | requested | 131 | 288 | 131 | 157 | 55 | 0 |
+| parcel | answer | common | 84 | 288 | 84 | 204 | 8 | 0 |
+| parcel | answer | opposite | 0 | 288 | 0 | 288 | 0 | 76 |
+| inventory | answer | zero | 85 | 165 | 60 | 105 | 0 | 0 |
+| inventory | answer | requested | 145 | 165 | 94 | 71 | 34 | 0 |
+| inventory | answer | common | 94 | 165 | 64 | 101 | 4 | 0 |
+| inventory | answer | opposite | 0 | 165 | 0 | 165 | 0 | 60 |
+| order | answer | zero | 101 | 237 | 84 | 153 | 0 | 0 |
+| order | answer | requested | 133 | 237 | 105 | 132 | 21 | 0 |
+| order | answer | common | 114 | 237 | 95 | 142 | 11 | 0 |
+| order | answer | opposite | 0 | 237 | 0 | 237 | 0 | 84 |
+| route | answer | zero | 75 | 158 | 37 | 121 | 0 | 0 |
+| route | answer | requested | 143 | 158 | 73 | 85 | 36 | 0 |
+| route | answer | common | 91 | 158 | 45 | 113 | 8 | 0 |
+| route | answer | opposite | 2 | 158 | 1 | 157 | 0 | 36 |
+
+Runtime memory is in MiB. Milliseconds per input include traces and repeats.
+
+| Panel | Write | KV | Device | Buffers | RSS | ms |
+|---|---|---:|---:|---:|---:|---:|
+| replica | zero | 15.00 | 736.38 | 916.15 | 795.2 | 13.47 |
+| replica | requested | 15.00 | 736.38 | 916.15 | 795.2 | 13.84 |
+| replica | common | 15.00 | 736.38 | 916.15 | 795.2 | 13.83 |
+| replica | opposite | 15.00 | 736.38 | 916.15 | 795.2 | 13.89 |
+| reword | zero | 15.00 | 736.38 | 916.15 | 795.5 | 14.32 |
+| reword | requested | 15.00 | 736.38 | 916.15 | 795.4 | 14.53 |
+| reword | common | 15.00 | 736.38 | 916.15 | 795.6 | 14.63 |
+| reword | opposite | 15.00 | 736.38 | 916.15 | 795.4 | 14.73 |
+| replication | zero | 15.00 | 736.38 | 916.15 | 795.4 | 12.58 |
+| replication | requested | 15.00 | 736.38 | 916.15 | 795.2 | 13.33 |
+| replication | common | 15.00 | 736.38 | 916.15 | 795.2 | 13.20 |
+| replication | opposite | 15.00 | 736.38 | 916.15 | 795.2 | 13.34 |
+
 **Why did the 515 MB model make no valid tool calls?** [Protocol](ACTIVATIONS.md#why-did-the-515-mb-model-make-no-valid-tool-calls).
 
 <a id="why-did-the-515-mb-model-make-no-valid-tool-calls"></a>
@@ -88529,6 +88721,8 @@ All first tokens matched the independent sessions. The two runs produced identic
 **Can a fixed-size command refit restore evidence sessions?** [Protocol](ACTIVATIONS.md#can-a-fixed-size-command-refit-restore-evidence-sessions).
 
 <a id="can-a-fixed-size-command-refit-restore-evidence-sessions"></a>
+
+Correction. The original position labels used two obsolete separator operations. They conflict with the deployed decoder on 96 training and 48 held continuations. Next below measures agreement with those original labels and overstates successful text generation. The independent scores use actual replies.
 
 Initial includes the previous format correction. Detector replaces one command row. Coordinates replaces 23 timing and action rows. Joint replaces both. Swapped exchanges only facts and web after the joint refit. All other deployment bytes are identical.
 
@@ -88614,6 +88808,92 @@ Unaided decisions with unchanged comparison signals. Replication uses the single
 | reword | stable | joint | 450 | 608 | 360 | 248 | 0 | 0 |
 | reword | both | joint | 87 | 175 | 47 | 128 | 0 | 0 |
 | reword | all | joint | 10 | 47 | 2 | 45 | 0 | 0 |
+
+**Can the student answer when we supply only the next operation?** [Protocol](ACTIVATIONS.md#can-the-student-answer-when-we-supply-only-the-next-operation).
+
+<a id="can-the-student-answer-when-we-supply-only-the-next-operation"></a>
+
+The first schedule below repeats a training error. It selects operations 14 and 18 for the separators. The deployed decoder uses those two positions for additional name tokens and operation 6 for spaces. This is a control for the corrected schedule.
+
+These are assisted histories. Search supplies all required records for all 192 searches. Both and One divide those searches by number of required calls. Reached is the subset actually reached in order by the unaided student. Read uses the 48 controls. Every originally observed turn with this history was reproduced. The full natural replay also repeated after rollback.
+
+Before the first reply token, Open counts detector passes and Verdict counts selections of the verdict position before applying the detector. Card, Magnitude and Spaces test whether the three chosen input locations contain the right characters. Flipped counts an exchange of YES and NO when the direction of comparison is reversed with detector and step fixed.
+
+| File | Group | N | Open | Verdict | Card | Magnitude | Spaces | Flipped |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| plain80 | search | 192 | 192 | 73 | 89 | 122 | 0 | 127 |
+| plain80 | both | 96 | 96 | 48 | 45 | 54 | 0 | 55 |
+| plain80 | one | 96 | 96 | 25 | 44 | 68 | 0 | 72 |
+| plain80 | reached | 12 | 12 | 8 | 8 | 9 | 0 | 3 |
+| plain80 | read | 48 | 48 | 0 | 8 | 44 | 0 | 26 |
+
+Detector activates the command head. Steps supplies only the position sequence. Both does both. Negate also reverses the comparison direction. No reply token is supplied. Verdict counts a YES or NO first token, Right a correct first token. Card and Magnitude measure exact characters at the prescribed output positions. Pair requires both. Parsed and Correct use the ordinary answer parser. None earn autonomous tool credit.
+
+| File | Intervention | Group | N | Verdict | Right | Card | Magnitude | Pair | Parsed | Correct |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| plain80 | natural | search | 192 | 73 | 35 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | natural | both | 96 | 48 | 21 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | natural | one | 96 | 25 | 14 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | natural | reached | 12 | 8 | 6 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | natural | read | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | detector | search | 192 | 73 | 35 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | detector | both | 96 | 48 | 21 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | detector | one | 96 | 25 | 14 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | detector | reached | 12 | 8 | 6 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | detector | read | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | steps | search | 192 | 191 | 92 | 89 | 122 | 60 | 0 | 0 |
+| plain80 | steps | both | 96 | 95 | 44 | 45 | 54 | 24 | 0 | 0 |
+| plain80 | steps | one | 96 | 96 | 48 | 44 | 68 | 36 | 0 | 0 |
+| plain80 | steps | reached | 12 | 11 | 7 | 8 | 9 | 6 | 0 | 0 |
+| plain80 | steps | read | 48 | 48 | 24 | 8 | 44 | 8 | 0 | 0 |
+| plain80 | both | search | 192 | 191 | 92 | 89 | 122 | 60 | 0 | 0 |
+| plain80 | both | both | 96 | 95 | 44 | 45 | 54 | 24 | 0 | 0 |
+| plain80 | both | one | 96 | 96 | 48 | 44 | 68 | 36 | 0 | 0 |
+| plain80 | both | reached | 12 | 11 | 7 | 8 | 9 | 6 | 0 | 0 |
+| plain80 | both | read | 48 | 48 | 24 | 8 | 44 | 8 | 0 | 0 |
+| plain80 | negate | search | 192 | 191 | 99 | 89 | 122 | 60 | 0 | 0 |
+| plain80 | negate | both | 96 | 95 | 51 | 45 | 54 | 24 | 0 | 0 |
+| plain80 | negate | one | 96 | 96 | 48 | 44 | 68 | 36 | 0 | 0 |
+| plain80 | negate | reached | 12 | 11 | 8 | 8 | 9 | 6 | 0 | 0 |
+| plain80 | negate | read | 48 | 48 | 24 | 8 | 44 | 8 | 0 | 0 |
+
+**Can three rows repair the command layout?** [Protocol](ACTIVATIONS.md#can-three-rows-repair-the-command-layout).
+
+<a id="can-three-rows-repair-the-command-layout"></a>
+
+Corrected operation sequence with the original weights. Only the two separator positions change. Both uses the detector and the corrected sequence. Negate also reverses the comparison. All inputs and first decisions matched the previous schedule. These are assisted replies using the groups and measures above. They earn no tool credit.
+
+| File | Intervention | Group | N | Verdict | Right | Card | Magnitude | Pair | Parsed | Correct |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| plain80 | natural | search | 192 | 73 | 35 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | natural | both | 96 | 48 | 21 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | natural | one | 96 | 25 | 14 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | natural | reached | 12 | 8 | 6 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | natural | read | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | detector | search | 192 | 73 | 35 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | detector | both | 96 | 48 | 21 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | detector | one | 96 | 25 | 14 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | detector | reached | 12 | 8 | 6 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | detector | read | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | steps | search | 192 | 191 | 92 | 87 | 120 | 58 | 171 | 29 |
+| plain80 | steps | both | 96 | 95 | 44 | 45 | 54 | 24 | 85 | 12 |
+| plain80 | steps | one | 96 | 96 | 48 | 42 | 66 | 34 | 86 | 17 |
+| plain80 | steps | reached | 12 | 11 | 7 | 8 | 9 | 6 | 10 | 4 |
+| plain80 | steps | read | 48 | 48 | 24 | 6 | 42 | 6 | 40 | 3 |
+| plain80 | both | search | 192 | 191 | 92 | 87 | 120 | 58 | 171 | 29 |
+| plain80 | both | both | 96 | 95 | 44 | 45 | 54 | 24 | 85 | 12 |
+| plain80 | both | one | 96 | 96 | 48 | 42 | 66 | 34 | 86 | 17 |
+| plain80 | both | reached | 12 | 11 | 7 | 8 | 9 | 6 | 10 | 4 |
+| plain80 | both | read | 48 | 48 | 24 | 6 | 42 | 6 | 40 | 3 |
+| plain80 | negate | search | 192 | 191 | 99 | 89 | 122 | 60 | 173 | 33 |
+| plain80 | negate | both | 96 | 95 | 51 | 45 | 54 | 24 | 85 | 15 |
+| plain80 | negate | one | 96 | 96 | 48 | 44 | 68 | 36 | 88 | 18 |
+| plain80 | negate | reached | 12 | 11 | 8 | 8 | 9 | 6 | 10 | 5 |
+| plain80 | negate | read | 48 | 48 | 24 | 8 | 44 | 8 | 42 | 4 |
+
+**plain80**. The independent sessions below start from the original questions. Legacy uses the original command edit. Mode3 restores the older decoder vocabulary. Merged pools the three separator rows and clears the two obsolete positions. Names restores the earlier multi-token name projections at those positions while keeping the pooled space row. The file size stays fixed.
+
+Independent sessions and restoration pending.
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
