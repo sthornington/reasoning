@@ -29,6 +29,7 @@ import dense_three_donor_report as donor
 import dense_three_drift_gate_report as drift_gate
 import dense_three_drift_report as drift
 import dense_three_drift_transfer_report as drift_transfer
+import dense_three_early_report as early_width
 import dense_three_factorial_report as factorial_study
 import dense_three_fifth_report as fifth
 import dense_three_finish_report as finish
@@ -178,6 +179,7 @@ def milestones():
     yield from sketch.milestones()
     yield from group_screen.milestones()
     yield from narrow_width.milestones()
+    yield from early_width.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -503,4 +505,5 @@ def report():
         *sketch.report(),
         *group_screen.report(),
         *narrow_width.report(),
+        *early_width.report(),
     ]

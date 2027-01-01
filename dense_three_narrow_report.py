@@ -61,6 +61,28 @@ def hits(qs, replies):
     }
 
 
+def outcomes(qs, replies, parent, target):
+    right = hits(qs, replies)
+    decoded = [
+        response(q, text) if done else 0
+        for q, (text, done) in zip(qs, replies, strict=True)
+    ]
+    invalid = {i for i, value in enumerate(decoded) if not value}
+    for kind in sorted({q.kind for q in qs}):
+        subset = {i for i, q in enumerate(qs) if q.kind == kind}
+        lost = (parent - right) & subset
+        yield (
+            kind,
+            len(right & subset),
+            len(target & subset),
+            len(right & target & subset),
+            sum(decoded[i] > 0 for i in subset),
+            len(invalid & subset),
+            len(lost & invalid),
+            len(lost - invalid),
+        )
+
+
 def cpu():
     if not pilot.READY.exists():
         return []
@@ -69,12 +91,14 @@ def cpu():
     teacher = pilot.data.reference().checked()["rows"]
     target = hits(qs, [(teacher[i][1], teacher[i][3]) for i in pilot.selection()])
     base, donor, *_ = pilot.results(fit.BASE)
-    records = []
+    records, tasks = [], []
     for a in fit.ORDER[:-1]:
         raw, h, sec, rss = pilot.results(a)
-        right = hits(qs, [(s, t[-1] == 2) for t, s in raw])
+        replies = [(s, t[-1] == 2) for t, s in raw]
+        right = hits(qs, replies)
         if a == fit.BASE:
             parent = right
+        tasks.extend(row(a, *line) for line in outcomes(qs, replies, parent, target))
         n = len(qs) + len(pilot.bridge.d.source.repeats(len(qs)))
         records.append(
             row(
@@ -97,6 +121,13 @@ def cpu():
             "File/Right/Teacher/Kept/Missed/Gained/Lost/Error/Sign/Same/RSS/ms",
             records,
             1,
+        ),
+        "Each task has 16 questions. Invalid includes unfinished replies and replies outside the answer code. The final two columns partition all original successes lost, regardless of teacher agreement.",
+        "",
+        *table(
+            "File/Task/Right/Teacher/Kept/Yes/Invalid/Lost invalid/Lost opposite",
+            tasks,
+            2,
         ),
     ]
 

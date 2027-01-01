@@ -80796,6 +80796,51 @@ Parameters count the GGUF model and its adapter. Total bytes also include the co
 | shuffle128 | 3072 | 1259336960 | 582663936 | 1025060 | 583688996 | 5992448 | 0.0292% |
 | paired32 | 3072 | 1258771712 | 581533440 | 1025060 | 582558500 | 7122944 | 0.0288% |
 
+CPU pilot on 64 questions. One scenario per task, both choices of relevant evidence, both rules and a single answer code. The same prompts recur in the full test. Restoring the original reproduced every generated token and recorded comparison. Gains and losses count teacher successes relative to the original. Error, matching signs and identical replies compare with that original. RSS is peak host memory in MiB. Time includes tracing and repeats.
+
+| File | Right | Teacher | Kept | Missed | Gained | Lost | Error | Sign | Same | RSS | ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 45 | 54 | 35 | 19 | 0 | 0 | 0.00000 | 64 | 64 | 818.0 | 1408.30 |
+| bare | 46 | 54 | 36 | 18 | 1 | 0 | 0.00000 | 64 | 63 | 810.3 | 1361.51 |
+| padded | 46 | 54 | 36 | 18 | 1 | 0 | 0.00000 | 64 | 63 | 811.4 | 1365.21 |
+| plain128 | 45 | 54 | 35 | 19 | 0 | 0 | 0.00000 | 64 | 64 | 811.2 | 1361.01 |
+| paired128 | 46 | 54 | 36 | 18 | 1 | 0 | 0.00000 | 64 | 63 | 810.1 | 1348.35 |
+| shuffle128 | 31 | 54 | 25 | 29 | 0 | 10 | 0.00000 | 64 | 42 | 812.1 | 1387.14 |
+| paired32 | 46 | 54 | 36 | 18 | 1 | 0 | 0.00000 | 64 | 63 | 810.9 | 1368.05 |
+
+Each task has 16 questions. Invalid includes unfinished replies and replies outside the answer code. The final two columns partition all original successes lost, regardless of teacher agreement.
+
+| File | Task | Right | Teacher | Kept | Yes | Invalid | Lost invalid | Lost opposite |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| original | inventory | 8 | 10 | 2 | 16 | 0 | 0 | 0 |
+| original | order | 16 | 16 | 16 | 8 | 0 | 0 | 0 |
+| original | parcel | 12 | 16 | 12 | 6 | 0 | 0 | 0 |
+| original | route | 9 | 12 | 5 | 15 | 0 | 0 | 0 |
+| bare | inventory | 8 | 10 | 2 | 16 | 0 | 0 | 0 |
+| bare | order | 16 | 16 | 16 | 8 | 0 | 0 | 0 |
+| bare | parcel | 12 | 16 | 12 | 6 | 0 | 0 | 0 |
+| bare | route | 10 | 12 | 6 | 14 | 0 | 0 | 0 |
+| padded | inventory | 8 | 10 | 2 | 16 | 0 | 0 | 0 |
+| padded | order | 16 | 16 | 16 | 8 | 0 | 0 | 0 |
+| padded | parcel | 12 | 16 | 12 | 6 | 0 | 0 | 0 |
+| padded | route | 10 | 12 | 6 | 14 | 0 | 0 | 0 |
+| plain128 | inventory | 8 | 10 | 2 | 16 | 0 | 0 | 0 |
+| plain128 | order | 16 | 16 | 16 | 8 | 0 | 0 | 0 |
+| plain128 | parcel | 12 | 16 | 12 | 6 | 0 | 0 | 0 |
+| plain128 | route | 9 | 12 | 5 | 15 | 0 | 0 | 0 |
+| paired128 | inventory | 8 | 10 | 2 | 16 | 0 | 0 | 0 |
+| paired128 | order | 16 | 16 | 16 | 8 | 0 | 0 | 0 |
+| paired128 | parcel | 12 | 16 | 12 | 6 | 0 | 0 | 0 |
+| paired128 | route | 10 | 12 | 6 | 14 | 0 | 0 | 0 |
+| shuffle128 | inventory | 8 | 10 | 2 | 16 | 0 | 0 | 0 |
+| shuffle128 | order | 16 | 16 | 16 | 8 | 0 | 0 | 0 |
+| shuffle128 | parcel | 7 | 16 | 7 | 3 | 6 | 5 | 0 |
+| shuffle128 | route | 0 | 12 | 0 | 1 | 15 | 8 | 1 |
+| paired32 | inventory | 8 | 10 | 2 | 16 | 0 | 0 | 0 |
+| paired32 | order | 16 | 16 | 16 | 8 | 0 | 0 | 0 |
+| paired32 | parcel | 12 | 16 | 12 | 6 | 0 | 0 | 0 |
+| paired32 | route | 10 | 12 | 6 | 14 | 0 | 0 | 0 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

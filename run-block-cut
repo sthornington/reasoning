@@ -284,6 +284,10 @@ elif [[ "${1:-}" == "--stock-cases" ]]; then
     script=dense_three_stock_cases.py
     ram=5g
     shift
+elif [[ "${1:-}" == "--early-products-rank" ]]; then
+    script=dense_three_early_rank.py
+    ram=1600m
+    shift
 elif [[ "${1:-}" == "--narrow-export" ]]; then
     script=dense_three_narrow.py
     ram=2250m

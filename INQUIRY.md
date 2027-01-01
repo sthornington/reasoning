@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The narrower student now runs at 582.18 MB.](#how-did-the-narrower-block-behave-after-export)** Cutting 40% of one block saved 1.27% of the full deployment. Keeping a learned correction uses another 0.38 to 1.51 MB. The wider student kept 776 of 1,240 direct teacher successes and 43 of 191 complete sets on the [full relevance test](#did-the-two-groups-of-weights-still-need-each-other).
+**[A 7.50 MB cut kept all 45 original successes in a 64-question pilot.](#what-survived-the-first-physical-cut)** It added one correct route decision. The narrower student kept 36 of 54 teacher successes, and every version still gave the same answer to every inventory question. The full relevance, search and reading tests remain open.
 
 ## How the student reached 712.7 MB
+
+**[The narrower student now runs at 582.18 MB.](#how-did-the-narrower-block-behave-after-export)** Cutting 40% of one block saved 1.27% of the full deployment. Keeping a learned correction uses another 0.38 to 1.51 MB. The wider student kept 776 of 1,240 direct teacher successes and 43 of 191 complete sets on the [full relevance test](#did-the-two-groups-of-weights-still-need-each-other).
 
 **[The student can closely reproduce a layer’s output and still miss how it should change.](#can-we-remove-whole-groups-from-block-13)** After a simulated 40% cut in one layer and a learned repair, ordinary output error was 4% and error on matched changes was 46%. Training directly on the changes reduced the latter to 40%. The [best completed single-pass comparison](#did-the-two-groups-of-weights-still-need-each-other) kept 776 of 1,240 correct teacher answers and 43 of 191 complete sets.
 
@@ -3015,6 +3017,26 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### What survived the first physical cut?
+
+**The bare cut saved 7.50 MB and kept all 45 of the original student’s correct answers in a 64-question CPU pilot.** It fixed one route answer. This was a small check of four scenarios with one answer code. The teacher solved 54 of the questions. The narrower student kept only 36 of those successes, so it still missed 18. Ten of its correct answers were on questions the teacher missed.
+
+| Version | Correct of 64 | Kept of 54 teacher successes | Same replies as original | Peak CPU memory in MiB |
+|---|---:|---:|---:|---:|
+| Original Joint | 45 | 35 | 64 | 818.0 |
+| Bare cut | 46 | 36 | 63 | 810.3 |
+| Cut with empty correction slots | 46 | 36 | 63 | 811.4 |
+| Ordinary correction, rank 128 | 45 | 35 | 64 | 811.2 |
+| Paired correction, rank 128 | 46 | 36 | 63 | 810.1 |
+| Paired correction, rank 32 | 46 | 36 | 63 | 810.9 |
+| Shuffled correction, rank 128 | 31 | 25 | 42 | 812.1 |
+
+The internal comparison value matched the original exactly on every prompt for every version. The shuffled control still lost 14 correct answers. Five parcel answers and eight route answers stopped following the required format. One route answer reversed incorrectly. Preserving a local comparison alone cannot guarantee a usable reply.
+
+The strongest result was ordering, with 16 of 16 correct even after shuffling. Every version answered yes to every inventory question, which earned eight correct answers and kept only two of the teacher’s successes there. The paired repairs matched the bare cut, so this pilot gives us no reason to pay for the extra directions. Restoring the original file reproduced every token and comparison value. CPU timing is a single pass on a shared machine.
+
+The [measurements](reports/cognition.md#how-did-the-narrower-block-behave-after-export) separate valid mistakes from broken answer formats. The [next experiment](ACTIVATIONS.md#which-earlier-channels-should-we-test-together) ranks groups across thirteen earlier blocks. The full relevance panel includes these pilot examples, and the search and reading tests are separate.
 
 ### How did the narrower block behave after export?
 

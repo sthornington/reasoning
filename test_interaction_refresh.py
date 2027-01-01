@@ -91,6 +91,7 @@ class RefreshTests(TestCase):
             sketch=SimpleNamespace(milestones=list, report=list),
             group_screen=SimpleNamespace(milestones=list, report=list),
             narrow_width=SimpleNamespace(milestones=list, report=list),
+            early_width=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],
