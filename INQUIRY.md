@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 540.35 MB repair reached 767 correct replies.](#where-does-the-540-mb-student-lose-a-correct-comparison)** In 209 cases the internal comparison indicated the right answer but the student returned a different format, a blank or an immediate stop. [The 120B teacher](#what-did-the-teacher-solve-under-both-wordings) completed 172 of 384 sets in both versions of the new test.
+**[On new problems, eight changed rows raised the 565.48 MB score from 676 to 885.](#how-much-of-the-repair-repeated-on-new-problems)** The student kept just 12 of 185 complete sets solved by the short-budget 120B teacher. [Teaching it about both records](#can-we-teach-the-student-which-record-to-use) reduced the accuracy of its internal comparison at both sizes.
 
 ## How the student reached 712.7 MB
+
+**[The 540.35 MB repair reached 767 correct replies.](#where-does-the-540-mb-student-lose-a-correct-comparison)** In 209 cases the internal comparison indicated the right answer but the student returned a different format, a blank or an immediate stop. [The 120B teacher](#what-did-the-teacher-solve-under-both-wordings) completed 172 of 384 sets in both versions of the new test.
 
 **[A second choice of removed weights raised the 565.48 MB score from 738 to 903 after repair.](#does-the-eight-row-repair-survive-a-different-choice-of-weights)** The gain repeated on the same questions. Inventory showed no net improvement. [A new test](#will-the-repair-work-on-new-problems-and-wording) now checks the same decisions in two wordings.
 
@@ -3035,6 +3037,38 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### How much of the repair repeated on new problems?
+
+**Changing eight rows rescued individual answers at both sizes. The 565.48 MB final-position repair still missed 173 of the teacher’s 185 complete sets.** The intact student itself kept only 16. A large part of the reasoning gap was already present before the cut.
+
+We froze the repairs and generated 32 new scenarios with familiar instructions. Each scenario gives rise to 48 linked decisions. A complete set requires eight correct replies as we vary which fact changes, which record the question asks about and how the rule is phrased. The 120B teacher used a 24-token answer budget. Both the student and teacher received the same questions without outside help.
+
+| Student | Correct of 1,536 | Kept of 1,233 teacher answers | Complete sets of 384 | Kept of 185 teacher sets |
+|---|---:|---:|---:|---:|
+| 589.68 MB intact | 968 | 742 | 19 | 16 |
+| 565.48 MB final position | 676 | 605 | 0 | 0 |
+| Same file with eight rows changed | 885 | 698 | 14 | 12 |
+| 565.48 MB whole prompt | 716 | 596 | 0 | 0 |
+| Same file with eight rows changed | 899 | 685 | 16 | 14 |
+| 540.35 MB final position | 465 | 346 | 0 | 0 |
+| Same file with eight rows changed | 711 | 580 | 6 | 4 |
+
+The first repair gained 297 teacher successes and lost 204 relative to its own cut. It recovered eight of the sixteen complete sets the intact student shared with the teacher, then found four others. It preserved zero of the teacher’s 57 groups that require all three answer codes. The restored intact file reproduced every reply and signal. This result concerns the familiar instructions only.
+
+**Deployment.** The 540.35 MB student saves 8.4% of the original file. The measured device allocation fell from 830.43 to 783.38 MiB. Traced generation took 15.86 versus 16.41 milliseconds per input in one run. The timing difference needs replication.
+
+[Full tables and alternative edits](reports/cognition.md#does-the-repaired-comparison-survive-a-change-of-wording) · [How the questions were paired](#will-the-repair-work-on-new-problems-and-wording)
+
+### Can we teach the student which record to use?
+
+Ask the teacher a second question about the record it ignored. Its two answers tell us what the student should say if the question switches while all facts stay fixed. We tried storing the average and difference between these answers in the same eight rows, using two gates to choose the record.
+
+**The first internal check went backward.** On the earlier 1,536 questions we held whole scenarios out of each fit and inspected the comparison before generating text. Supplying the answer alphabet makes this easier than independent generation. The two-record edit reduced correct signs from 1,008 to 933 at 565.48 MB and from 977 to 890 at 540.35 MB. On the larger file the gates switched both answers correctly in only six of 79 eligible pairs. Changing the unused fact as a control gave seven of 113. This offers little evidence that the gates learned the intended operation.
+
+Teaching only the requested answer made the comparison more sensitive to relevant changes at both sizes. At 565.48 MB it solved 292 relevant pairs, up from 257, but only 408 irrelevant pairs, down from 441. We need both properties to consistently reason about evidence. The next check uses independently generated replies, followed by search and reading.
+
+[Fit and gate exchanges](reports/cognition.md#can-learning-both-records-transfer-the-choice-of-evidence) · [Method](ACTIVATIONS.md#can-learning-both-records-transfer-the-choice-of-evidence)
 
 ### Where does the 540 MB student lose a correct comparison?
 

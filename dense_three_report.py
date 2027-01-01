@@ -89,6 +89,7 @@ import dense_three_transfer_report as transfer
 import dense_three_translate_report as translate
 import dense_three_transport_report as transport_study
 import dense_three_trial as t
+import dense_three_twin_report as twin_study
 import dense_three_weather_report as weather_study
 import dense_three_wind_alias_report as wind_alias
 import dense_three_word_report as wording_transfer
@@ -194,6 +195,7 @@ def milestones():
     yield from relearn.milestones()
     yield from wording_check.milestones()
     yield from plane_study.milestones()
+    yield from twin_study.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -527,4 +529,5 @@ def report():
         *relearn.report(),
         *wording_check.report(),
         *plane_study.report(),
+        *twin_study.report(),
     ]

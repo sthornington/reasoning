@@ -82532,6 +82532,84 @@ Teacher counts with a direct 24-token answer or an extended reasoning allowance 
 | direct | reword | 1249 | 499 | 608 | 175 | 47 |
 | direct | paired | 1202 | 478 | 585 | 172 | 44 |
 
+**Results for replica**
+
+Right counts all correct cases. Kept and Missed refer to teacher successes. Gained and Lost compare with the corresponding untouched cut. For the intact student this comparison uses the 565.48 MB final-position cut. Damage counts teacher successes that the intact student solved and the cut lost. Recovered counts those cases won back. New counts successes missed by both intact and untouched students. Last counts teacher successes preserved by the intact student but missed here.
+
+| Budget | Unit | Model | Right | Teacher | Kept | Missed | Gained | Lost | Damage | Recovered | New | Last |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | answer | original | 968 | 1233 | 742 | 491 | 386 | 249 | 386 | 386 | 0 | 0 |
+| direct | answer | spared26-untouched | 676 | 1233 | 605 | 628 | 0 | 0 | 386 | 0 | 0 | 386 |
+| direct | answer | spared26-state | 890 | 1233 | 696 | 537 | 309 | 218 | 386 | 284 | 25 | 138 |
+| direct | answer | spared26-signal | 885 | 1233 | 698 | 535 | 297 | 204 | 386 | 271 | 26 | 149 |
+| direct | answer | spared26-output | 885 | 1233 | 691 | 542 | 309 | 223 | 386 | 280 | 29 | 151 |
+| direct | answer | spared26-cause | 882 | 1233 | 690 | 543 | 308 | 223 | 386 | 279 | 29 | 152 |
+| direct | answer | spared26-reversed | 805 | 1233 | 620 | 613 | 280 | 265 | 386 | 227 | 53 | 248 |
+| direct | answer | history26-untouched | 716 | 1233 | 596 | 637 | 0 | 0 | 357 | 0 | 0 | 357 |
+| direct | answer | history26-signal | 899 | 1233 | 685 | 548 | 333 | 244 | 357 | 276 | 57 | 164 |
+| direct | answer | spared53-untouched | 465 | 1233 | 346 | 887 | 0 | 0 | 499 | 0 | 0 | 499 |
+| direct | answer | spared53-signal | 711 | 1233 | 580 | 653 | 396 | 162 | 499 | 317 | 79 | 262 |
+| direct | flip | original | 224 | 494 | 201 | 293 | 193 | 9 | 193 | 193 | 0 | 0 |
+| direct | flip | spared26-untouched | 18 | 494 | 17 | 477 | 0 | 0 | 193 | 0 | 0 | 193 |
+| direct | flip | spared26-state | 181 | 494 | 165 | 329 | 158 | 10 | 193 | 115 | 43 | 80 |
+| direct | flip | spared26-signal | 177 | 494 | 158 | 336 | 152 | 11 | 193 | 111 | 41 | 84 |
+| direct | flip | spared26-output | 185 | 494 | 166 | 328 | 159 | 10 | 193 | 110 | 49 | 85 |
+| direct | flip | spared26-cause | 183 | 494 | 164 | 330 | 157 | 10 | 193 | 109 | 48 | 86 |
+| direct | flip | spared26-reversed | 113 | 494 | 92 | 402 | 88 | 13 | 193 | 64 | 24 | 134 |
+| direct | flip | history26-untouched | 15 | 494 | 13 | 481 | 0 | 0 | 191 | 0 | 0 | 191 |
+| direct | flip | history26-signal | 193 | 494 | 178 | 316 | 170 | 5 | 191 | 113 | 57 | 80 |
+| direct | flip | spared53-untouched | 13 | 494 | 13 | 481 | 0 | 0 | 194 | 0 | 0 | 194 |
+| direct | flip | spared53-signal | 119 | 494 | 111 | 383 | 103 | 5 | 194 | 76 | 27 | 118 |
+| direct | stable | original | 399 | 604 | 282 | 322 | 154 | 147 | 154 | 154 | 0 | 0 |
+| direct | stable | spared26-untouched | 310 | 604 | 275 | 329 | 0 | 0 | 154 | 0 | 0 | 154 |
+| direct | stable | spared26-state | 372 | 604 | 274 | 330 | 120 | 121 | 154 | 105 | 15 | 61 |
+| direct | stable | spared26-signal | 372 | 604 | 278 | 326 | 119 | 116 | 154 | 103 | 16 | 66 |
+| direct | stable | spared26-output | 367 | 604 | 271 | 333 | 120 | 124 | 154 | 101 | 19 | 70 |
+| direct | stable | spared26-cause | 365 | 604 | 271 | 333 | 121 | 125 | 154 | 102 | 19 | 69 |
+| direct | stable | spared26-reversed | 342 | 604 | 255 | 349 | 116 | 136 | 154 | 82 | 34 | 103 |
+| direct | stable | history26-untouched | 339 | 604 | 278 | 326 | 0 | 0 | 137 | 0 | 0 | 137 |
+| direct | stable | history26-signal | 369 | 604 | 263 | 341 | 134 | 149 | 137 | 96 | 38 | 83 |
+| direct | stable | spared53-untouched | 213 | 604 | 149 | 455 | 0 | 0 | 197 | 0 | 0 | 197 |
+| direct | stable | spared53-signal | 285 | 604 | 223 | 381 | 161 | 87 | 197 | 114 | 47 | 115 |
+| direct | both | original | 19 | 185 | 16 | 169 | 16 | 0 | 16 | 16 | 0 | 0 |
+| direct | both | spared26-untouched | 0 | 185 | 0 | 185 | 0 | 0 | 16 | 0 | 0 | 16 |
+| direct | both | spared26-state | 12 | 185 | 10 | 175 | 10 | 0 | 16 | 7 | 3 | 9 |
+| direct | both | spared26-signal | 14 | 185 | 12 | 173 | 12 | 0 | 16 | 8 | 4 | 8 |
+| direct | both | spared26-output | 11 | 185 | 10 | 175 | 10 | 0 | 16 | 5 | 5 | 11 |
+| direct | both | spared26-cause | 11 | 185 | 10 | 175 | 10 | 0 | 16 | 5 | 5 | 11 |
+| direct | both | spared26-reversed | 3 | 185 | 3 | 182 | 3 | 0 | 16 | 1 | 2 | 15 |
+| direct | both | history26-untouched | 0 | 185 | 0 | 185 | 0 | 0 | 16 | 0 | 0 | 16 |
+| direct | both | history26-signal | 16 | 185 | 14 | 171 | 14 | 0 | 16 | 7 | 7 | 9 |
+| direct | both | spared53-untouched | 0 | 185 | 0 | 185 | 0 | 0 | 16 | 0 | 0 | 16 |
+| direct | both | spared53-signal | 6 | 185 | 4 | 181 | 4 | 0 | 16 | 2 | 2 | 14 |
+| direct | all | original | 3 | 57 | 2 | 55 | 2 | 0 | 2 | 2 | 0 | 0 |
+| direct | all | spared26-untouched | 0 | 57 | 0 | 57 | 0 | 0 | 2 | 0 | 0 | 2 |
+| direct | all | spared26-state | 0 | 57 | 0 | 57 | 0 | 0 | 2 | 0 | 0 | 2 |
+| direct | all | spared26-signal | 0 | 57 | 0 | 57 | 0 | 0 | 2 | 0 | 0 | 2 |
+| direct | all | spared26-output | 0 | 57 | 0 | 57 | 0 | 0 | 2 | 0 | 0 | 2 |
+| direct | all | spared26-cause | 0 | 57 | 0 | 57 | 0 | 0 | 2 | 0 | 0 | 2 |
+| direct | all | spared26-reversed | 0 | 57 | 0 | 57 | 0 | 0 | 2 | 0 | 0 | 2 |
+| direct | all | history26-untouched | 0 | 57 | 0 | 57 | 0 | 0 | 2 | 0 | 0 | 2 |
+| direct | all | history26-signal | 0 | 57 | 0 | 57 | 0 | 0 | 2 | 0 | 0 | 2 |
+| direct | all | spared53-untouched | 0 | 57 | 0 | 57 | 0 | 0 | 2 | 0 | 0 | 2 |
+| direct | all | spared53-signal | 0 | 57 | 0 | 57 | 0 | 0 | 2 | 0 | 0 | 2 |
+
+The original replies and signals reproduced after rollback. Parameters include model and adapter. Bytes include the output file. Memory is in MiB and time includes repeats and tracing. Error, matching signs and exact token records compare against the intact student.
+
+| Panel | Model | Parameters | Bytes | KV | Device | Buffers | RSS | ms | Error | Signs | Exact |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| replica | original | 1275917568 | 589681444 | 15.00 | 830.43 | 1010.20 | 890.2 | 16.41 | 0.00000 | 1536 | 1536 |
+| replica | spared26-untouched | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 867.2 | 17.20 | 1.13523 | 700 | 440 |
+| replica | spared26-state | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 867.0 | 16.28 | 0.52257 | 1255 | 1117 |
+| replica | spared26-signal | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 867.0 | 16.22 | 0.70339 | 1228 | 1088 |
+| replica | spared26-output | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 867.0 | 16.54 | 0.54000 | 1242 | 1084 |
+| replica | spared26-cause | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 867.0 | 16.50 | 0.54086 | 1239 | 1086 |
+| replica | spared26-reversed | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 867.1 | 16.46 | 0.71693 | 1040 | 928 |
+| replica | history26-untouched | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 867.1 | 16.86 | 0.80247 | 745 | 620 |
+| replica | history26-signal | 1219666176 | 565477156 | 15.00 | 807.35 | 987.12 | 866.9 | 16.39 | 0.57534 | 1214 | 1079 |
+| replica | spared53-untouched | 1161256192 | 540351780 | 15.00 | 783.38 | 963.15 | 843.1 | 16.03 | 0.99033 | 827 | 559 |
+| replica | spared53-signal | 1161256192 | 540351780 | 15.00 | 783.38 | 963.15 | 843.0 | 15.86 | 0.82290 | 1115 | 818 |
+
 **Can a final residual edit preserve how the answer is expressed?** [Protocol](ACTIVATIONS.md#can-a-final-residual-edit-preserve-how-the-answer-is-expressed).
 
 <a id="can-a-final-residual-edit-preserve-how-the-answer-is-expressed"></a>
@@ -82577,6 +82655,86 @@ Bytes includes model, adapter and output file. Extra counts stored correction by
 | history26 | both | 565522212 | 45056 | 3.82e-09 | 3.40e-10 | 0.4143 |
 | history26 | reversed | 565522212 | 45056 | 5.53e-09 | 3.40e-10 | 0.7090 |
 | history26 | principal | 565522212 | 45056 | 9.76e-09 | 1.10e-10 | 0.3790 |
+
+**Can learning both records transfer the choice of evidence?** [Protocol](ACTIVATIONS.md#can-learning-both-records-transfer-the-choice-of-evidence).
+
+<a id="can-learning-both-records-transfer-the-choice-of-evidence"></a>
+
+Each removed group contains 256 channels. Start is the existing signed comparison. Single fits the longer-budget teacher’s vote on the requested record. Paired also fits what the teacher would say about the other record. Opposite changes that other record before asking about it. Direct uses brief teacher replies and Self uses the starting student. Only eight stored rows can change.
+
+**Diagnostic only.** On the earlier panel, fit each new edit without the scored scenarios. Supply the correct alphabet when converting the sign into a prediction. Signs counts 1,536 decisions, Flip and Stable each have 768 pairs, Sets requires all eight answers in each of 384 sets and All requires all three alphabets in 128 groups. Rows by task each have one quarter of those denominators.
+
+Switch the requested record while leaving both facts fixed. Differ and Same count pairs initially correct in both directions out of 384 pairs of each kind. Exchange only the middle two gate activations. Follow counts how many differing pairs then gave both exchanged answers. Preserve counts how many agreeing pairs stayed correct. These swaps take place in reconstructed comparisons.
+
+**spared26** has 1,219,666,176 model and adapter parameters. Total storage including the comparison is 565,477,156 bytes in each arm. The maximum discrepancy when reconstructing the old comparison is 8.13e-07. The largest change on protected command inputs is 1.05e-06.
+
+| Task | Edit | Signs | Flip | Stable | Sets | All | Differ | Follow | Same | Preserve |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| total | start | 1008 | 257 | 441 | 46 | 9 | 107 | 0 | 236 | 233 |
+| total | single | 997 | 292 | 408 | 38 | 1 | 123 | 3 | 224 | 204 |
+| total | paired | 933 | 226 | 347 | 11 | 0 | 79 | 6 | 218 | 200 |
+| total | opposite | 912 | 213 | 362 | 21 | 1 | 113 | 7 | 175 | 157 |
+| total | direct | 911 | 204 | 335 | 15 | 0 | 75 | 11 | 199 | 182 |
+| total | self | 885 | 181 | 349 | 10 | 0 | 69 | 5 | 188 | 174 |
+| parcel | start | 245 | 53 | 103 | 3 | 0 | 9 | 0 | 67 | 66 |
+| parcel | single | 242 | 56 | 91 | 3 | 0 | 14 | 2 | 61 | 57 |
+| parcel | paired | 241 | 58 | 88 | 4 | 0 | 15 | 3 | 62 | 56 |
+| parcel | opposite | 231 | 48 | 87 | 3 | 0 | 17 | 7 | 54 | 52 |
+| parcel | direct | 244 | 59 | 88 | 6 | 0 | 16 | 4 | 63 | 60 |
+| parcel | self | 230 | 45 | 91 | 2 | 0 | 14 | 2 | 53 | 53 |
+| inventory | start | 201 | 20 | 89 | 1 | 0 | 8 | 0 | 47 | 47 |
+| inventory | single | 209 | 29 | 86 | 2 | 0 | 14 | 0 | 43 | 36 |
+| inventory | paired | 205 | 29 | 79 | 1 | 0 | 12 | 0 | 46 | 40 |
+| inventory | opposite | 187 | 14 | 78 | 0 | 0 | 9 | 0 | 34 | 28 |
+| inventory | direct | 195 | 17 | 77 | 0 | 0 | 10 | 5 | 39 | 33 |
+| inventory | self | 201 | 19 | 90 | 0 | 0 | 8 | 1 | 43 | 38 |
+| order | start | 308 | 117 | 146 | 36 | 9 | 62 | 0 | 65 | 63 |
+| order | single | 255 | 91 | 105 | 8 | 0 | 47 | 1 | 53 | 48 |
+| order | paired | 215 | 51 | 76 | 4 | 0 | 25 | 1 | 42 | 39 |
+| order | opposite | 238 | 73 | 95 | 8 | 0 | 39 | 0 | 44 | 39 |
+| order | direct | 241 | 77 | 86 | 7 | 0 | 32 | 1 | 47 | 41 |
+| order | self | 231 | 71 | 85 | 7 | 0 | 35 | 2 | 41 | 36 |
+| route | start | 254 | 67 | 103 | 6 | 0 | 28 | 0 | 57 | 57 |
+| route | single | 291 | 116 | 126 | 25 | 1 | 48 | 0 | 67 | 63 |
+| route | paired | 272 | 88 | 104 | 2 | 0 | 27 | 2 | 68 | 65 |
+| route | opposite | 256 | 78 | 102 | 10 | 1 | 48 | 0 | 43 | 38 |
+| route | direct | 231 | 51 | 84 | 2 | 0 | 17 | 1 | 50 | 48 |
+| route | self | 223 | 46 | 83 | 1 | 0 | 12 | 0 | 51 | 47 |
+
+**spared53** has 1,161,256,192 model and adapter parameters. Total storage including the comparison is 540,351,780 bytes in each arm. The maximum discrepancy when reconstructing the old comparison is 1.34e-06. The largest change on protected command inputs is 8.25e-07.
+
+| Task | Edit | Signs | Flip | Stable | Sets | All | Differ | Follow | Same | Preserve |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| total | start | 977 | 232 | 422 | 46 | 6 | 101 | 0 | 218 | 215 |
+| total | single | 956 | 264 | 371 | 23 | 0 | 122 | 3 | 195 | 174 |
+| total | paired | 890 | 201 | 337 | 13 | 0 | 92 | 6 | 175 | 155 |
+| total | opposite | 897 | 199 | 344 | 9 | 0 | 114 | 2 | 164 | 143 |
+| total | direct | 879 | 187 | 341 | 11 | 0 | 92 | 2 | 172 | 150 |
+| total | self | 877 | 198 | 325 | 11 | 0 | 88 | 3 | 167 | 136 |
+| parcel | start | 252 | 60 | 101 | 6 | 0 | 11 | 0 | 68 | 68 |
+| parcel | single | 246 | 62 | 95 | 4 | 0 | 19 | 2 | 60 | 55 |
+| parcel | paired | 239 | 59 | 91 | 7 | 0 | 21 | 2 | 57 | 51 |
+| parcel | opposite | 234 | 49 | 90 | 2 | 0 | 18 | 1 | 50 | 43 |
+| parcel | direct | 245 | 64 | 94 | 7 | 0 | 19 | 1 | 58 | 52 |
+| parcel | self | 250 | 65 | 94 | 5 | 0 | 16 | 1 | 63 | 57 |
+| inventory | start | 197 | 18 | 84 | 0 | 0 | 13 | 0 | 39 | 38 |
+| inventory | single | 234 | 58 | 86 | 6 | 0 | 25 | 0 | 46 | 36 |
+| inventory | paired | 213 | 38 | 85 | 1 | 0 | 21 | 1 | 37 | 27 |
+| inventory | opposite | 197 | 22 | 79 | 0 | 0 | 15 | 1 | 31 | 28 |
+| inventory | direct | 196 | 17 | 84 | 0 | 0 | 14 | 0 | 37 | 31 |
+| inventory | self | 201 | 31 | 75 | 1 | 0 | 16 | 0 | 35 | 23 |
+| order | start | 303 | 114 | 143 | 37 | 6 | 58 | 0 | 67 | 65 |
+| order | single | 224 | 70 | 85 | 8 | 0 | 41 | 1 | 38 | 36 |
+| order | paired | 202 | 47 | 69 | 3 | 0 | 28 | 2 | 31 | 29 |
+| order | opposite | 220 | 66 | 80 | 5 | 0 | 38 | 0 | 40 | 34 |
+| order | direct | 212 | 57 | 76 | 3 | 0 | 33 | 1 | 36 | 29 |
+| order | self | 208 | 58 | 74 | 4 | 0 | 33 | 1 | 33 | 25 |
+| route | start | 225 | 40 | 94 | 3 | 0 | 19 | 0 | 44 | 44 |
+| route | single | 252 | 74 | 105 | 5 | 0 | 37 | 0 | 51 | 47 |
+| route | paired | 236 | 57 | 92 | 2 | 0 | 22 | 1 | 50 | 48 |
+| route | opposite | 246 | 62 | 95 | 2 | 0 | 43 | 0 | 43 | 38 |
+| route | direct | 226 | 49 | 87 | 1 | 0 | 26 | 0 | 41 | 38 |
+| route | self | 218 | 44 | 82 | 1 | 0 | 23 | 1 | 36 | 31 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

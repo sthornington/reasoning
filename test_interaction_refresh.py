@@ -99,6 +99,7 @@ class RefreshTests(TestCase):
             relearn=SimpleNamespace(milestones=list, report=list),
             wording_check=SimpleNamespace(milestones=list, report=list),
             plane_study=SimpleNamespace(milestones=list, report=list),
+            twin_study=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],
