@@ -110,6 +110,7 @@ import dense_scale_response_report as response_results
 import dense_scale_response_year_report as year_results_aim
 import dense_scale_selection as selection
 import dense_scale_sixteen_report as sixteen_report
+import dense_scale_splice_report as splice_results
 import dense_scale_start_report as work_start
 import dense_scale_stop as scale_stop
 import dense_scale_teacher_retention as teacher_retention
@@ -443,5 +444,6 @@ def report():
         *response_positions.report(),
         *year_results_aim.report(),
         *carry_results.report(),
+        *splice_results.report(),
         *premise_exchange.report(),
     ]

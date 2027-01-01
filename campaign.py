@@ -781,6 +781,8 @@ def sequence_jobs():
                             import dense_scale_sixteen_opening as opening_test
                             import dense_scale_sixteen_order_trial as group_order
                             import dense_scale_sixteen_trial as small_groups
+                            import dense_scale_splice_native as splice_native
+                            import dense_scale_splice_trial as splice_trial
                             import dense_scale_start
                             import dense_scale_stop
                             import dense_scale_tail
@@ -1822,10 +1824,13 @@ def sequence_jobs():
                                             yield from carry_native.pack.jobs()
                                             yield from carry_native.jobs()
                                             yield carry_trial.evaluation.job()
+                                            yield from splice_native.jobs()
+                                            yield splice_trial.evaluation.job()
                                             yield from factor_fresh.jobs()
                                             yield from context_broad.jobs()
                                             yield from response_year.jobs()
                                             yield from carry_trial.jobs()
+                                            yield from splice_trial.jobs()
                                             yield from position_tests[3:]
                                     yield from path_boundary.jobs()
                                     yield from combinations_six[2:]

@@ -11,6 +11,7 @@ import dense_scale_factor_fresh_report as fresh
 import dense_scale_response_positions_report as positions
 import dense_scale_response_report as response
 import dense_scale_response_year_report as year
+import dense_scale_splice_report as splice
 import dense_switch_exchange_report as exchange
 import numerical_refresh
 
@@ -29,6 +30,9 @@ def milestones():
     yield year.y.marker(year.y.c.RESET)
     yield carry.d.READY
     yield carry.evaluation.READY
+    yield splice.evaluation.READY
+    for name in splice.trial.MODES:
+        yield splice.trial.stage(name).marker(splice.c.RESET)
     for name in carry.trial.MODES:
         yield carry.trial.stage(name).marker(carry.c.RESET)
     for key in positions.pos.EDITS:
@@ -70,6 +74,7 @@ def update(root):
             + positions.report()
             + year.report()
             + carry.report()
+            + splice.report()
         )
         after = render(text, rows)
         if captures != snapshot():

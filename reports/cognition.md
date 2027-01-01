@@ -72197,6 +72197,75 @@ Carry14 failed the prediction of lower measured mean error than both Block and S
 
 The independent reasoning and tool comparisons are incomplete.
 
+**How much of the later error comes from the first cut?** [Protocol](ACTIVATIONS.md#does-the-first-physical-cut-cause-the-later-loss). Each file takes its first feed-forward weights and adapter from the donor. All remaining bytes match the body. Reversing the exchange recovered the original file fingerprints.
+
+| File | Donor | Body | Parameters | Bytes |
+|---|---|---|---:|---:|
+| restore7 | joint7 | carry7 | 2627129088 | 1247697024 |
+| inject7 | carry7 | joint7 | 2627129088 | 1247697024 |
+| restore14 | joint14 | carry14 | 2278835968 | 1097882240 |
+| inject14 | carry14 | joint14 | 2278835968 | 1097882240 |
+
+The first feed-forward input matched the parent and the second matched the donor for every hybrid. The original prompt recordings matched the previous study for every shared file. Repeated prompts and reloading the uncut parent matched exactly. Each panel contains 24 question pairs and 24 evidence pairs. The replication draws questions from the signed edit comparison and uses new synthetic evidence subjects.
+
+Early measures relative squared error at the second feed-forward input, averaged over six positions. Mean covers four views of the normalized layer 23 input. Lower is better.
+
+| File | Panel | Early | Mean | Question | Premise change | Evidence | Evidence change |
+|---|---|---:|---:|---:|---:|---:|---:|
+| joint7 | original | 0.007470 | 0.507930 | 0.172473 | 0.855225 | 0.155644 | 0.848377 |
+| carry7 | original | 0.036187 | 0.577571 | 0.204707 | 0.893541 | 0.193896 | 1.018142 |
+| restore7 | original | 0.007470 | 0.556405 | 0.184847 | 0.956104 | 0.188395 | 0.896274 |
+| inject7 | original | 0.036187 | 0.543721 | 0.186096 | 0.826433 | 0.189949 | 0.972407 |
+| joint7 | replication | 0.008775 | 0.489052 | 0.162793 | 0.813921 | 0.160598 | 0.818896 |
+| carry7 | replication | 0.038605 | 0.534304 | 0.190905 | 0.857719 | 0.194730 | 0.893862 |
+| restore7 | replication | 0.008775 | 0.502499 | 0.178367 | 0.778692 | 0.196962 | 0.855973 |
+| inject7 | replication | 0.038605 | 0.561994 | 0.195052 | 1.017891 | 0.182869 | 0.852165 |
+| joint14 | original | 0.018851 | 0.765350 | 0.358223 | 1.179270 | 0.358113 | 1.165795 |
+| carry14 | original | 0.065053 | 0.807418 | 0.446029 | 1.192700 | 0.571311 | 1.019632 |
+| restore14 | original | 0.018851 | 0.750400 | 0.380545 | 1.096841 | 0.463087 | 1.061127 |
+| inject14 | original | 0.065053 | 0.817661 | 0.375509 | 1.095582 | 0.398257 | 1.401297 |
+| joint14 | replication | 0.019834 | 0.766124 | 0.341792 | 1.187274 | 0.361541 | 1.173889 |
+| carry14 | replication | 0.063299 | 0.859283 | 0.418414 | 1.444236 | 0.565074 | 1.009408 |
+| restore14 | replication | 0.019834 | 0.755465 | 0.375483 | 1.178298 | 0.460865 | 1.007215 |
+| inject14 | replication | 0.063299 | 0.818461 | 0.369499 | 1.264012 | 0.389486 | 1.250848 |
+
+Repair is Carry minus Restore. Harm is Inject minus Joint. Positive means the first Carry cut increased error in that comparison. Interaction is repair minus harm. Fraction divides repair by the excess of Carry over Joint when positive. Width is the mean number of removed groups per edited layer. The exploratory central 95% ranges resample 24 problems and 12 original or 24 replication evidence subjects as whole units 4,000 times.
+
+| Width | Panel | Effect | Mean | Low | High | Fraction |
+|---|---|---|---:|---:|---:|---:|
+| 7 | original | repair | +0.021166 | -0.005601 | +0.044943 | 30.4% |
+| 7 | original | harm | +0.035792 | -0.003198 | +0.058020 | – |
+| 7 | original | interaction | -0.014625 | -0.049007 | +0.026947 | – |
+| 7 | replication | repair | +0.031805 | +0.009704 | +0.057733 | 70.3% |
+| 7 | replication | harm | +0.072942 | +0.015107 | +0.155206 | – |
+| 7 | replication | interaction | -0.041137 | -0.103336 | +0.009005 | – |
+| 14 | original | repair | +0.057018 | +0.032235 | +0.079976 | 135.5% |
+| 14 | original | harm | +0.052311 | +0.014733 | +0.084509 | – |
+| 14 | original | interaction | +0.004707 | -0.030772 | +0.043519 | – |
+| 14 | replication | repair | +0.103818 | +0.053195 | +0.168233 | 111.4% |
+| 14 | replication | harm | +0.052337 | +0.031494 | +0.075355 | – |
+| 14 | replication | interaction | +0.051481 | -0.001913 | +0.106695 | – |
+
+Width 7 passed the reciprocal direction test and failed the half-recovery check across both panels.
+
+Width 14 passed the reciprocal direction test and passed the half-recovery check across both panels.
+
+First-token diagnostic on the replication. A pair requires both first choices to be correct. Evidence measures the first token of the next action given the simulated history. No generation or tool-use credit is awarded here.
+
+| File | Answers of 48 | Pairs of 24 | Actions of 48 | Pairs of 24 |
+|---|---:|---:|---:|---:|
+| padded | 16 | 2 | 20 | 3 |
+| joint7 | 18 | 4 | 14 | 1 |
+| carry7 | 17 | 3 | 24 | 1 |
+| restore7 | 14 | 1 | 20 | 4 |
+| inject7 | 15 | 2 | 15 | 1 |
+| joint14 | 17 | 3 | 15 | 1 |
+| carry14 | 15 | 2 | 0 | 0 |
+| restore14 | 16 | 2 | 5 | 0 |
+| inject14 | 17 | 3 | 19 | 1 |
+
+The independent reasoning and tool comparison is incomplete.
+
 **Where do the new premises affect decisions?** [Premise exchange protocol](ACTIVATIONS.md#does-the-changed-premise-reach-the-answer-through-the-same-blocks). A combination passes if the prefix leaves less error at layer 8 and the suffix leaves less at 14. Each combination covers 16 premise pairs in both directions. Prefix includes the last changed token. Tests include exact full replacement, self replacement, reversal, replay and rollback.
 
 | File | Combinations | Passed | Word | AB | BA | Seconds |

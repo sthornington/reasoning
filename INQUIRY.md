@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[Exchanging only the first layer changed the error 22 layers later in the predicted direction at both sizes](#did-the-first-cut-cause-the-later-error).** At 2.28B the repair recovered all of the extra activation error on two panels. It still missed 43 of 48 first action tokens on the new panel. In a [separate equal-budget reasoning test](#did-the-signed-edit-still-help-when-the-student-had-time-to-reason), Copy retained nine more teacher premise reversals but lost eleven complete sets of four.
+
 **[A pruning rule that looked better on held activations made both exported models worse on the same measurement](#did-the-effects-of-weight-cuts-cancel-across-layers).** The estimate predicted 2.5% and 4.0% less error at 2.63B and 2.28B. The reloaded files had 13.7% and 5.5% more. We can already see a discrepancy at the next layer after the first deletion. The independent reasoning and tool comparisons are separate tests.
 
 **[The teacher-guided edit learned the training choices and lost ground on both development draws](#could-the-120b-teacher-choose-a-better-direction-for-the-edit).** Rotating twelve directions toward the 120B replies gave 32 and 42 correct premise reversals shared with the teacher. The same procedure using the student’s own preferences gave 41 and 49. Copy retained 40 and 50.
@@ -2465,7 +2467,31 @@ The extra nine correct answers for Copy relative to Zero came from eleven more p
 
 We resampled whole problems within each family, keeping the twelve prompts of a problem together. On reversals, twelve problems improved, sixteen tied and four worsened. Parcel and inventory problems contributed five extra reversals each. Ordering contributed one. On routes the model exchanged three wins for three losses. The reversal gain held up better under resampling than the changes in individual answers and complete sets. There are only eight problems per family.
 
-This is a narrow restoration of a behavior seen in the larger 2.98B student. That file still retained 48 reversals. Its internal activations supplied the training target. The 120B teacher supplied the comparison scores. The [earlier search loss](#did-more-correct-premise-changes-come-with-better-search) remains a failure on a separate capability. The first two files have now completed the same 768-token allowance as the teacher. The 2.98B parent retained 282 of 381 answers and 101 of 189 reversals. Joint retained 240 answers and 65 reversals. Joint generated 33,480 tokens in total, compared with 28,391 for the parent. These are interim results pending the final control reload and the remaining signed edits.
+This is a narrow restoration of a behavior seen in the larger 2.98B student. That file still retained 48 reversals. Its internal activations supplied the training target. The 120B teacher supplied the comparison scores. The [earlier search loss](#did-more-correct-premise-changes-come-with-better-search) remains a failure on a separate capability. With [the same token budget as the teacher](#did-the-signed-edit-still-help-when-the-student-had-time-to-reason), Copy lost ground on sets of four.
+
+### Did the signed edit still help when the student had time to reason?
+
+**It gained answers but lost consistency when the instruction changed.** With a 768-token allowance for both teacher and student, Copy retained 251 teacher answers, 12 more than Zero, and 73 premise reversals, nine more. Yet it retained only 16 of the 93 sets in which the teacher solved both sides under both instructions. Zero retained 27. Copy missed all 29 problems where the teacher solved all twelve variations.
+
+| File | Answers of 381 | Reversals of 189 | Sets of four of 93 | Complete problems of 29 | Total tokens | Generation seconds | Reported buffers in MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Padded 2.98B | 282 | 101 | 36 | 6 | 28,391 | 106.43 | 3,265.3 |
+| Joint 2.63B | 240 | 65 | 26 | 7 | 33,480 | 120.08 | 3,122.4 |
+| Zero 2.63B | 239 | 64 | 27 | 7 | 33,587 | 120.07 | 3,122.6 |
+| Copy 2.63B | 251 | 73 | 16 | 0 | 71,953 | 365.93 | 3,122.6 |
+
+The first three columns count answers or sets that both teacher and student solved. Copy gained 30 teacher reversals and lost 21 compared with Zero. It gained four complete sets of four but lost 15. Resampling whole problems within each family gave a central 95% range of −3 to +22 for the change in reversals and −16 to −5 for complete sets of four. There are eight independent problems per family. File loading is excluded from generation time. The buffers are runtime reports and do not measure peak system memory.
+
+| Task | Zero answers | Copy answers | Zero reversals | Copy reversals |
+|---|---:|---:|---:|---:|
+| Parcels | 95 | 82 | 47 | 34 |
+| Inventory | 59 | 56 | 14 | 10 |
+| Ordering | 49 | 57 | 3 | 15 |
+| Routes | 36 | 56 | 0 | 14 |
+
+**The losses and extra work occurred in different tasks.** On parcels, Zero retained 23 teacher reversals for “less than” and 24 for “at least.” Copy retained 11 and 23. On inventory, the “less than” count fell from five to one while “at least” stayed at nine. Neither file hit the work limit on these tasks.
+
+The ordering task accounted for 60 of Copy’s 62 work limits and used 48,279 tokens, up from 12,556 for Zero. The files had the same allowance and used very different amounts of computation. Across the 93 four-answer sets solved by the teacher, the count with only one of the two instructions solved rose from 10 to 39. This interim comparison uses four verified runs. The remaining signed controls and final reload will complete the test.
 
 ### Can we keep the edit from disrupting evidence histories?
 
@@ -2592,6 +2618,25 @@ The estimate favored Carry at both sizes. In the actual networks it lost to ever
 **Where did the files diverge?** In a follow-up inspection we compared the raw input to the second feed-forward block with the uncut student. For each of six positions we divided summed squared differences by summed squared parent values over the 96 prompts and averaged the six ratios. At 2.63B the error was about 0.036 for Carry and 0.0075 for Joint. At 2.28B it was 0.065 and 0.019. The files already differ after the first cut. This comparison cannot tell us how much of the later error that cut caused. A direct test can swap just the first layer’s selection between files and keep the remaining 22 fixed.
 
 These measurements concern the student’s internal signals. The independent reasoning, search and reading results determine whether the physical reductions conserve the teacher’s capabilities.
+
+### Did the first cut cause the later error?
+
+**Yes, for part of the loss at 2.63B and all of the excess at 2.28B on these two panels.** We started with the Joint and Carry files from the [cross-layer pruning test](#did-the-effects-of-weight-cuts-cancel-across-layers). We [exchanged just the first feed-forward layer](ACTIVATIONS.md#does-the-first-physical-cut-cause-the-later-loss), including the matching adapter, in both directions. Restore took Joint’s first layer and Carry’s remaining weights. Inject took Carry’s first layer and Joint’s remaining weights. Every other byte remained unchanged. Undoing each exchange recovered the original file fingerprint.
+
+We measured the normalized input to layer 23 after all the physical cuts. The metric gives equal weight to individual questions, changes of premise, evidence histories and changes of evidence. Lower is better. The second panel used different questions and new synthetic evidence subjects from the same task families. Each panel held 24 pairs of each type.
+
+| Size and panel | Joint | Carry | Restore | Inject |
+|---|---:|---:|---:|---:|
+| 2.63B original | 0.5079 | 0.5776 | 0.5564 | 0.5437 |
+| 2.63B replication | 0.4891 | 0.5343 | 0.5025 | 0.5620 |
+| 2.28B original | 0.7654 | 0.8074 | 0.7504 | 0.8177 |
+| 2.28B replication | 0.7661 | 0.8593 | 0.7555 | 0.8185 |
+
+**At 2.28B the early selection mattered in both directions.** On the replication, putting Joint’s first selection into Carry lowered error by 0.1038. Putting Carry’s first selection into Joint raised it by 0.0523. The respective central 95% ranges were 0.0532 to 0.1682 and 0.0315 to 0.0754, resampling whole problems and subjects. On both panels Restore ended slightly below Joint. The claim concerns Carry’s extra error relative to Joint. The remaining distance from the uncut student is substantial.
+
+At 2.63B the directions repeated, though both original-panel ranges included zero. Restore recovered 30% and 70% of the excess. This failed the requirement to recover at least half on each panel. Every hybrid matched the donor’s next feed-forward input exactly. Replaying the original files and reopening the uncut student reproduced their recorded activations.
+
+**Better activations did not guarantee better decisions.** On the replication, 2.28B Restore reached 16 correct first tokens on 48 questions and five on 48 action histories. Joint reached 17 and 15. With the reverse swap, Inject reached 17 and 19 despite its larger activation error. These are first tokens only. We have queued independent generation, searches and supplied readings for the four hybrids and the matching controls.
 
 ### Did the current position carry a decision or just a familiar next word?
 
