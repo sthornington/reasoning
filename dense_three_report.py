@@ -54,6 +54,7 @@ import dense_three_logic_report as logic_signals
 import dense_three_mode_report as mode_order
 import dense_three_mux_report as selector
 import dense_three_name_report as name_study
+import dense_three_narrow_report as narrow_width
 import dense_three_nuisance_report as nuisance
 import dense_three_offset_report as offsets
 import dense_three_opening as opening
@@ -176,6 +177,7 @@ def milestones():
     yield from crossed_reason.milestones()
     yield from sketch.milestones()
     yield from group_screen.milestones()
+    yield from narrow_width.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -500,4 +502,5 @@ def report():
         *crossed_reason.report(),
         *sketch.report(),
         *group_screen.report(),
+        *narrow_width.report(),
     ]

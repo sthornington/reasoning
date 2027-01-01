@@ -988,6 +988,7 @@ def sequence_jobs():
                             import dense_three_mux_trial as record_selector
                             import dense_three_name_effect as name_effect
                             import dense_three_name_teacher as name_teacher
+                            import dense_three_narrow_trial as narrow_trials
                             import dense_three_nuisance_trace as shelf_trace
                             import dense_three_nuisance_trial as distractor_trial
                             import dense_three_offset_teacher as premise_reference
@@ -2266,15 +2267,20 @@ def sequence_jobs():
                                             yield sketches.fit.job()
                                             yield group_repair.screen.job()
                                             yield group_repair.job()
+                                            yield narrow_trials.fit.job()
+                                            yield narrow_trials.runner.job()
+                                            yield narrow_trials.pilot.job()
                                             yield from local_skip.jobs(local_skip.CROSS)
                                             yield crossed_thinking.job()
                                             yield from sketches.jobs(sketches.CROSS)
+                                            yield from narrow_trials.jobs(narrow_trials.CROSS)
                                             yield from reasoning_budget_trial.jobs(reasoning_budget_trial.TOOLS)
                                             yield from delivery_tools.jobs()
                                             yield from late_repair.jobs(late_repair.TOOLS)
                                             yield from modes.jobs(modes.TOOLS)
                                             yield from local_skip.jobs(local_skip.TOOLS)
                                             yield from sketches.jobs(sketches.TOOLS)
+                                            yield from narrow_trials.jobs(narrow_trials.TOOLS)
                                             yield from delivery_gap.jobs(delivery_gap.STOCK)
                                             yield from late_repair.jobs(late_repair.STOCK)
                                             yield from late_transfer.jobs()
@@ -2282,6 +2288,7 @@ def sequence_jobs():
                                             yield from contributions.jobs(contributions.CROSS)
                                             yield from contributions.jobs(contributions.TOOLS)
                                             yield from sketches.jobs(sketches.REPLAY)
+                                            yield from narrow_trials.jobs(narrow_trials.REPLAY)
                                             yield from removal_transfer.jobs(removal_transfer.KNOWN)
                                             yield from removal_transfer.jobs(removal_transfer.CHANGED)
                                             yield from removal_transfer.jobs(removal_transfer.STOCK)

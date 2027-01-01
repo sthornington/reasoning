@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The student can closely reproduce a layer’s output and still miss how it should change.](#can-we-remove-whole-groups-from-block-13)** After a simulated 40% cut in one layer and a learned repair, ordinary output error was 4% and error on matched changes was 46%. Training directly on the changes reduced the latter to 40%. The [best completed single-pass comparison](#did-the-two-groups-of-weights-still-need-each-other) kept 776 of 1,240 correct teacher answers and 43 of 191 complete sets.
+**[The narrower student now runs at 582.18 MB.](#how-did-the-narrower-block-behave-after-export)** Cutting 40% of one block saved 1.27% of the full deployment. Keeping a learned correction uses another 0.38 to 1.51 MB. The wider student kept 776 of 1,240 direct teacher successes and 43 of 191 complete sets on the [full relevance test](#did-the-two-groups-of-weights-still-need-each-other).
 
 ## How the student reached 712.7 MB
+
+**[The student can closely reproduce a layer’s output and still miss how it should change.](#can-we-remove-whole-groups-from-block-13)** After a simulated 40% cut in one layer and a learned repair, ordinary output error was 4% and error on matched changes was 46%. Training directly on the changes reduced the latter to 40%. The [best completed single-pass comparison](#did-the-two-groups-of-weights-still-need-each-other) kept 776 of 1,240 correct teacher answers and 43 of 191 complete sets.
 
 **[Four directions preserved 1,139 of 1,152 internal comparison signs.](#which-part-should-we-compress-at-block-13)** That is a calibration result. In [independent generation with the full edit](#did-the-two-groups-of-weights-still-need-each-other), the student kept 43 of 191 complete teacher successes. Thirty-three required both groups of weights.
 
@@ -3013,6 +3015,21 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### How did the narrower block behave after export?
+
+**The bare model now takes 582.18 MB, down from 589.68 MB.** We removed 40% of the feed-forward channels from one of fifteen blocks. The saving across the deployed student is 1.27%. Three ways of predicting the missing output at rank 128 cost 1.51 MB each when folded into the down projection, leaving a net saving of 5.99 MB.
+
+| Deployed version | Model and adapter parameters | Total bytes including output | Bytes saved |
+|---|---:|---:|---:|
+| Original Joint | 1,275,917,568 | 589,681,444 | 0 |
+| Bare cut | 1,258,583,296 | 582,181,668 | 7,499,776 |
+| Paired correction at rank 32 | 1,258,771,712 | 582,558,500 | 7,122,944 |
+| Each rank 128 version | 1,259,336,960 | 583,688,996 | 5,992,448 |
+
+The [simulation](#can-we-remove-whole-groups-from-block-13) reconstructed one layer on saved inputs. The exported files change the width of the running model at every token. We copied the surviving quantized weights and adjusted the positions of the protected channels. We also packed the corrections inside the adapter, so one inference needs only its own base file, adapter and output file. After saving and reopening, the error from rounding the intended down adapter stayed below 0.03% for all versions.
+
+The [test protocol](ACTIVATIONS.md#how-did-the-narrower-block-behave-after-export) separates a small CPU reload check from the full decision, search and reading tests. The [measurement tables](reports/cognition.md#how-did-the-narrower-block-behave-after-export) add results after each panel passes restoration.
 
 ### Can we remove whole groups from block 13?
 

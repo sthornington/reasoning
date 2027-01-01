@@ -80780,6 +80780,22 @@ Using the joint selection, we predicted the missing output from the retained out
 | 12 | shuffle | 32 | 360448 | 10790912 | 25.21% | 149.65% | 57.89% |
 | 12 | shuffle | 128 | 1441792 | 9709568 | 26.78% | 181.06% | 63.27% |
 
+**How did the narrower block behave after export?** [Protocol](ACTIVATIONS.md#how-did-the-narrower-block-behave-after-export).
+
+<a id="how-did-the-narrower-block-behave-after-export"></a>
+
+Parameters count the GGUF model and its adapter. Total bytes also include the complete output file. The correction is stored inside each adapter. Error measures rounding relative to the intended down adapter after folding in the correction. Padded allocates the same rank as the three 128-direction fits with zero extra weights.
+
+| File | Width | Parameters | Model plus adapter | Output | Total | Saved | Error |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| original | 5120 | 1275917568 | 588656384 | 1025060 | 589681444 | 0 | 0.0000% |
+| bare | 3072 | 1258583296 | 581156608 | 1025060 | 582181668 | 7499776 | 0.0000% |
+| padded | 3072 | 1259336960 | 582663936 | 1025060 | 583688996 | 5992448 | 0.0201% |
+| plain128 | 3072 | 1259336960 | 582663936 | 1025060 | 583688996 | 5992448 | 0.0292% |
+| paired128 | 3072 | 1259336960 | 582663936 | 1025060 | 583688996 | 5992448 | 0.0292% |
+| shuffle128 | 3072 | 1259336960 | 582663936 | 1025060 | 583688996 | 5992448 | 0.0292% |
+| paired32 | 3072 | 1258771712 | 581533440 | 1025060 | 582558500 | 7122944 | 0.0288% |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |
