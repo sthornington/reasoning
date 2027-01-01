@@ -89609,6 +89609,51 @@ Among exact replies added or lost by Projected relative to Original, how many do
 | Lost | Date | 0 | 0 | 0 | 0 | 0 |
 | Lost | Answer | 0 | 0 | 0 | 0 | 0 |
 
+First actions on 240 independent evidence sessions. First and Grounded count correct first requests and correct grounded outcomes on 192 searches. Unneeded counts calls on 48 reading controls. Seconds cover model generation. The unmodified file repeated the earlier sessions and all histories reproduced on rollback.
+
+| Write | Web | Facts | Invalid | Other parsed action | First | Grounded | Unneeded | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 5 | 142 | 78 | 15 | 106 | 12 | 19 | 23.50 |
+| projected | 5 | 178 | 50 | 7 | 120 | 29 | 28 | 23.80 |
+| start | 5 | 144 | 84 | 7 | 104 | 14 | 22 | 22.83 |
+| later | 5 | 171 | 49 | 15 | 122 | 26 | 21 | 23.52 |
+| omit | 5 | 172 | 48 | 15 | 123 | 26 | 21 | 23.37 |
+| omit-projected | 5 | 180 | 48 | 7 | 121 | 30 | 29 | 23.66 |
+
+Complete searches and matched reading outcomes. Gained and Lost are relative to Original on the same direct teacher successes.
+
+| Task | Write | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| search | original | 10 | 188 | 10 | 178 | 0 | 0 |
+| reading | original | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | projected | 24 | 188 | 24 | 164 | 15 | 1 |
+| reading | projected | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | start | 13 | 188 | 13 | 175 | 4 | 1 |
+| reading | start | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | later | 20 | 188 | 20 | 168 | 10 | 0 |
+| reading | later | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | omit | 20 | 188 | 20 | 168 | 10 | 0 |
+| reading | omit | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | omit-projected | 25 | 188 | 25 | 163 | 16 | 1 |
+| reading | omit-projected | 0 | 48 | 0 | 48 | 0 | 0 |
+
+First reply after exactly the required calls in order, or immediately for reading. Ended counts replies that reached the stop token. Extra counts new tool calls. Verdict counts a leading YES or NO with a word boundary. Right counts correct leading verdicts. Card and Magnitude count the required fields anywhere as separate items, allowing equivalent numeric values for magnitude. Each search subset depends on the model's own calls. These partial diagnostics earn no credit.
+
+| Task | Write | Replies | Ended | Extra | Verdict | Right | Card | Magnitude |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| search | original | 63 | 62 | 6 | 56 | 34 | 22 | 42 |
+| reading | original | 48 | 48 | 19 | 20 | 8 | 1 | 16 |
+| search | projected | 85 | 84 | 6 | 79 | 46 | 41 | 66 |
+| reading | projected | 48 | 48 | 28 | 11 | 6 | 0 | 7 |
+| search | start | 64 | 63 | 4 | 58 | 36 | 25 | 45 |
+| reading | start | 48 | 48 | 22 | 11 | 6 | 1 | 8 |
+| search | later | 81 | 80 | 7 | 74 | 42 | 38 | 64 |
+| reading | later | 48 | 48 | 21 | 20 | 8 | 0 | 15 |
+| search | omit | 81 | 81 | 7 | 74 | 42 | 38 | 64 |
+| reading | omit | 48 | 48 | 21 | 20 | 8 | 0 | 15 |
+| search | omit-projected | 86 | 86 | 6 | 80 | 47 | 42 | 67 |
+| reading | omit-projected | 48 | 48 | 29 | 11 | 6 | 0 | 7 |
+
 **Does transferring a change in confidence preserve more decisions?** [Protocol](ACTIVATIONS.md#does-transferring-a-change-in-confidence-preserve-more-decisions).
 
 <a id="does-transferring-a-change-in-confidence-preserve-more-decisions"></a>
@@ -90257,6 +90302,24 @@ Seconds cover generation across both orders and the repeated controls. RSS is pe
 | lag | 32.27 | 818.5 |
 | other | 29.73 | 818.5 |
 | shift | 30.82 | 818.6 |
+
+**Why do evidence decisions start with a different answer alphabet?** [Protocol](ACTIVATIONS.md#why-do-evidence-decisions-start-with-a-different-answer-alphabet).
+
+<a id="why-do-evidence-decisions-start-with-a-different-answer-alphabet"></a>
+
+Every generated token and initial comparison signal matched the original run. All covers 192 questions needing a verdict. Teacher restricts the comparison to 114 the direct teacher answered exactly. Each question enters one column according to the first difference. Catalog and Web indicate a different operation. Position means a required number would run past the context. Logits means a valid token lost after its increment. Wrong is an incorrect yes or no. Card and Value compare the output fields in sequence.
+
+| File | Subset | Catalog | Web | Detector | Position | Logits | Wrong | Space | Card | Value | Stop | Exact |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| plain80 | All | 8 | 0 | 0 | 0 | 90 | 32 | 0 | 30 | 12 | 0 | 20 |
+| plain80 | Teacher | 5 | 0 | 0 | 0 | 52 | 10 | 0 | 26 | 11 | 0 | 10 |
+
+Valid counts valid proposed verdicts. Proposed and Emitted require the correct sign. Suppressed counts correct proposals lost at output. Letters counts actual A or B openings. Same means the two numbers used the same position and Edge means at least one span was incomplete when a verdict was selected.
+
+| File | Subset | Total | Valid | Proposed | Suppressed | Emitted | Letters | Same | Edge |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| plain80 | All | 192 | 184 | 122 | 60 | 62 | 90 | 14 | 0 |
+| plain80 | Teacher | 114 | 109 | 75 | 28 | 47 | 52 | 9 | 0 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

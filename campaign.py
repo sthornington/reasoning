@@ -1140,6 +1140,7 @@ def sequence_jobs():
                             import dense_three_transport as transport_signals
                             import dense_three_trial as three_trial
                             import dense_three_twin_trial as twins
+                            import dense_three_verdict_trace as decision_trace
                             import dense_three_weather_replay as weather_replay
                             import dense_three_width as bridge_width
                             import dense_three_word_fit as word_fit
@@ -2514,6 +2515,8 @@ def sequence_jobs():
                                             missing_checks = list(domain_fit.jobs(new_states.CUTS[0]))
                                             yield from (j for j in missing_checks if not j.key.startswith("domain-guard-"))
                                             yield from timing_checks[8:15]
+                                            yield decision_trace.build()
+                                            yield decision_trace.job(new_states.CUTS[0])
                                             yield from evidence_tests[10:19]
                                             yield from repeat_tests[7:14]
                                             yield from subject_tests[9:18]
@@ -2578,6 +2581,7 @@ def sequence_jobs():
                                             yield subject_apply.job(new_states.CUTS[1])
                                             yield from repeat_trial.jobs(new_states.CUTS[1])
                                             yield from subject_trial.jobs(new_states.CUTS[1])
+                                            yield decision_trace.job(new_states.CUTS[1])
                                             yield from subject_generate.jobs(new_states.CUTS[1])
                                             yield from repeat_month.jobs(new_states.CUTS[1])
                                             yield from subject_month.jobs(new_states.CUTS[1])

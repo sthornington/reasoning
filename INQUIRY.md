@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[A fixed seven-token rule reproduced all 768 replies of the learned date locator, including its errors.](#can-the-student-find-the-date-on-the-right-card)** The 515 MB student kept 14 of 15 correct teacher date requests but only 10 of 114 verdicts. [Moving the date](#was-the-student-just-counting-positions) broke the shortcut. [Reading an earlier activation](#which-activation-identifies-the-date-across-two-layouts) helped locate it across layouts in an offline test.
+**[On 114 decisions the teacher got right, the student proposed 75 correct verdicts but finished only ten answers.](#where-did-the-correct-decisions-go)** The vocabulary overrode 28 correct proposals with letters. Copying the wrong card or value cost another 37 answers. The trace reproduced every output token across 768 histories.
 
 ## How the student reached 712.7 MB
+
+**[A fixed seven-token rule reproduced all 768 replies of the learned date locator, including its errors.](#can-the-student-find-the-date-on-the-right-card)** The 515 MB student kept 14 of 15 correct teacher date requests but only 10 of 114 verdicts. [Moving the date](#was-the-student-just-counting-positions) broke the shortcut. [Reading an earlier activation](#which-activation-identifies-the-date-across-two-layouts) helped locate it across layouts in an offline test.
 
 **[Using the activation before a date found it across both layouts on 176 of 384 histories, up from 25.](#which-activation-identifies-the-date-across-two-layouts)** These are location measurements. In the [complete new-topic comparison](#did-the-two-row-improvement-hold-up-on-new-topics), the best of six earlier variants kept 200 of 814 teacher successes and the direction of the change depended on the topic.
 
@@ -3117,6 +3119,25 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Where did the correct decisions go?
+
+**The 515 MB student proposed the correct yes or no on 75 of the 114 verdicts the teacher got right. It delivered ten complete answers.** A trace inside the running deployment reproduced every token on 768 supplied histories, including all 192 verdict cases. Each underlying problem appears in two record orders. These counts describe the familiar layout.
+
+| First point of failure | All verdicts | Where the teacher succeeded |
+|---|---:|---:|
+| Asked for a catalog entry instead | 8 | 5 |
+| Proposed the wrong sign, then emitted a letter | 30 | 24 |
+| Proposed the right sign, then emitted a letter | 60 | 28 |
+| Emitted the wrong yes or no | 32 | 10 |
+| Emitted the right sign, then missed the card | 30 | 26 |
+| Matched the card, then missed the value | 12 | 11 |
+| Correct through stop | 20 | 10 |
+| Total | 192 | 114 |
+
+Every lost opening with a verdict proposal emitted A or B. The ordinary vocabulary score won despite a 48-point increment for the proposal. In every case the evidence detector had fired and both number spans fit inside the context. The [instrumented comparison](reports/cognition.md#why-do-evidence-decisions-start-with-a-different-answer-alphabet) gives us two distinct tests. Can we isolate the interfering output by changing a single internal write? Once the sign survives, can we reliably copy the two pieces of supporting evidence? Forcing the proposal could also expose the 24 wrong signs on teacher successes.
+
+On [independent sessions](reports/cognition.md#which-generation-step-accounts-for-the-catalog-gains), an earlier edit to the operation scores retained 25 of 188 successful teacher searches, up from ten. Sixteen teacher successes were gained and one lost. All six variants missed every one of 48 reading controls where the evidence was already available. These variants predate the learned date locator. The main intelligence gap remains open.
 
 ### Which activation identifies the date across two layouts?
 
