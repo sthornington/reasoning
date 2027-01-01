@@ -790,6 +790,8 @@ def sequence_jobs():
                             import dense_scale_sixteen_opening as opening_test
                             import dense_scale_sixteen_order_trial as group_order
                             import dense_scale_sixteen_trial as small_groups
+                            import dense_scale_source_card as source_card
+                            import dense_scale_source_mechanism as card_map
                             import dense_scale_source_trial as source_swap
                             import dense_scale_splice_native as splice_native
                             import dense_scale_splice_trial as splice_trial
@@ -1875,12 +1877,19 @@ def sequence_jobs():
                                             yield from inherit_fit.jobs()
                                             yield inherit_anatomy.job()
                                             yield from shelter_tools.jobs()
+                                            yield from source_card.jobs()
                                             yield from review_jobs[3:5]
+                                            yield card_map.native.job()
+                                            card_checks = list(card_map.jobs())
+                                            yield from card_checks[:2]
                                             yield from swaps[2:4]
                                             yield from review_jobs[5:7]
+                                            yield from card_checks[4:6]
                                             yield from swaps[4:]
                                             yield from review_jobs[7:]
                                             yield from inherit_trial.jobs()
+                                            yield from card_checks[2:4]
+                                            yield from card_checks[6:]
                                             yield from broad_checks[2:]
                                             yield from operator_checks[1:]
                                             yield from response_year.jobs()

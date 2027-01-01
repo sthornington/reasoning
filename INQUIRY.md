@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[An irrelevant card made the 2.63B student answer before searching](#can-an-extra-card-make-the-student-skip-a-lookup).** With an extra card first, the student answered early on 69 of 72 held prompts and 21 of 72 search replays. An equally long service note produced 9 and 1. The earlier weight edit [did not recover completed searches](#did-protecting-evidence-recover-completed-searches). [See the layer exchanges](#where-does-the-model-decide-to-skip-the-lookup).
+
 **[We cut another 348 million parameters and tested whether the same channels still worked](#does-keeping-the-same-channels-preserve-a-learned-correction).** Copying the surviving rows left 98.86% of the error of making no change. Fitting from the smaller model’s activations brought that down to 40.34%. Keeping the original channel alignment during fitting did slightly worse on both panels. These numbers measure an internal correction.
 
 **[The revised 2.63B student solved 57 of 96 arithmetic sets](#did-evidence-protection-keep-the-arithmetic-gain).** The original solved 51, Guide solved 56 and the teacher solved 96. Evidence lost ground by one answer on the second panel. On a [separate fresh draw](#how-did-the-teacher-perform-on-the-fresh-draw), the 120B teacher solved 379 of 384 questions. All five misses involved routing.
@@ -2544,6 +2546,61 @@ On the first panel Evidence recovered two Guide errors and lost none of its succ
 
 When given identical work, Evidence preferred the right symbol on 310 of 381 eligible prefixes. Guide did so on 312 and Zero on 303. The [89% reduction](#can-we-keep-the-arithmetic-gain-and-protect-searches) measures activity inside the model. We score search and reading separately.
 
+### Can an extra card make the student skip a lookup?
+
+**Yes, on both panels we tested.** Every question here required a lookup. We kept the evidence needed to answer the question unchanged. The original 2.63B student saw two exhibit cards, then we tested the same request with an unrelated third card. A control replaced that extra card with a service note of the same token length, using the same name, date and number.
+
+| Records shown | Held, answered early | Search B, answered early | Held, right source | Search B, right source |
+|---|---:|---:|---:|---:|
+| Two cards | 23 | 4 | 14 | 37 |
+| Extra card first | 69 | 21 | 3 | 30 |
+| Service note first | 9 | 1 | 41 | 44 |
+| Extra card last | 65 | 19 | 6 | 33 |
+| Service note last | 53 | 11 | 12 | 27 |
+
+Every entry is out of 72. Each panel covers 12 subjects with related questions. We replayed individual prompts. An early answer means the winning token was YES or NO. A correct source means the winning token began the required command. The key and final answer were not scored here. The original batched search run recorded five early answers for Search B. The single-prompt replay produced four early opening tokens.
+
+**Putting an unrelated card first instead of an equally long note triggered 60 more premature decisions on Held and 20 more on Search B.** None went the other way. Grouping the six related questions per subject, the card-first comparison increased early answers for all 12 held subjects and 10 of 12 Search B subjects. The other two tied. The effect was smaller with the extra record last. Record content and position both mattered. The two formats also differ in wording. The experiment does not isolate a particular word or show that the model counts cards.
+
+The [protocol](ACTIVATIONS.md#can-an-irrelevant-third-card-make-the-student-answer-early) fixed both positions and both controls before measuring these openings. The [layer experiment](ACTIVATIONS.md#where-does-a-third-card-become-a-premature-decision) tests where the record changes the model’s decision.
+
+### Where does the model decide to skip the lookup?
+
+We replayed each prompt with the extra record first. On Held, 60 cases started with YES or NO for a card and a lookup for an equally long note. On Search B there were 20 such cases. We used exactly those cases to test whether swapping one part of the internal state could switch the decision in either direction.
+
+**At layer 5, changing the states at the record itself started 43 of those 60 lookups on Held and 17 of 20 on Search B.** Changing only the final position started zero and one, respectively. In the reverse direction, restoring the record states brought back 60 and 12 premature verdicts. The final position alone brought back none on either panel.
+
+**At layer 24 the result reversed on both panels.** Transplanting the final position alone started 58 of 60 lookups on Held and 20 of 20 on Search B. Changing just the record started zero and one. Swapping the final position in the reverse direction restored 60 and 17 premature verdicts.
+
+| One region swapped | Started a lookup of 80 | Started the right source of 80 |
+|---|---:|---:|
+| Layer 5, changed record | 60 | 38 |
+| Layer 5, final position | 1 | 1 |
+| Layer 24, changed record | 1 | 1 |
+| Layer 24, final position | 78 | 50 |
+
+**The lookup decision and source choice need separate checks.** At layer 24 the final-position intervention produced 28 lookups aimed at the wrong source. The 80 cases were selected because replacing the whole record changed their opening choice. They cannot tell us how often this happens on arbitrary searches.
+
+The [exchange protocol](ACTIVATIONS.md#where-does-a-third-card-become-a-premature-decision) required reversals in both directions. Restoring the original state restored all vocabulary scores exactly. This is a causal test on two prompts per case. An independently deployable file cannot rely on having the note prompt available. The [aggregate tables](reports/cognition.md) separate placements and layers.
+
+### Did protecting evidence recover completed searches?
+
+**No. The revised file, Evidence, completed 29 searches that the teacher solved. Guide completed 30 and the original 2.63B student completed 31.** The 89% reduction in the edit’s squared effect on held evidence histories did not predict successful searches.
+
+| File | Completed teacher searches of 188 | Teacher readings retained of 48 |
+|---|---:|---:|
+| Zero | 31 | 17 |
+| Guide | 30 | 18 |
+| Evidence | 29 | 18 |
+| Question | 29 | 18 |
+| Mirror | 28 | 18 |
+
+Zero and Guide repeated all earlier records exactly. Of five previously successful searches that Guide lost, Evidence regained two. It kept two of the four new successes Guide had gained. It lost one of the 26 searches both files had solved, and added none that both had missed.
+
+Compared with Guide, Evidence gained two searches by correcting the first source choice. It lost one on the source choice and two at the final verdict. The student had access to the same simulated tools, source records and reading controls throughout. The [aggregate tables](reports/cognition.md) include each comparison.
+
+On the separate 24-token direct-answer draws, Evidence solved 204 and 213 of 384 questions. Guide solved 201 and 213. Requiring all four related answers to be right, Evidence solved three sets on the first draw and two on the second. Guide solved four and two.
+
 ### Did the edit change the choice between lookup sources?
 
 **The students usually answered before looking anything up.** We tested 24 matched triplets describing 12 subjects. Every prompt required a lookup. In each triplet, changing one name made a supplied card relevant, so the next step should change from a catalog lookup to a web lookup. Changing a single month digit instead should leave the catalog request in place.
@@ -2561,6 +2618,19 @@ These interventions moved the relative scores of the two sources. Neither file c
 ### How did the teacher perform on the fresh draw?
 
 The [new comparison](ACTIVATIONS.md#does-reconsideration-transfer-across-three-physical-sizes) uses a different set of 32 problems, including ordering and routing. The 120B teacher got all 96 versions of each arithmetic family and all 96 ordering questions right. It solved 91 of 96 routing questions. Across the four families it solved 379 of 384 questions, 91 of 96 complete sets of four and 27 of 32 problems under every answer code. Student comparisons use the same 768-token allowance. We count any teacher errors the students solve separately from teacher successes they lose. See the [verified measurements](reports/cognition.md).
+
+### Can the 2.98B reference recover by rereading?
+
+The first student run is complete on the fresh 384-question draw. **Hiding the last proposed answer before a second read increased complete twelve-question problems from 8 to 15 of 32.** The teacher solved 27. In all four modes the student solved the five routing questions the teacher missed. This table counts the teacher successes it kept and lost separately.
+
+| 2.98B mode | Independently correct | Teacher answers kept of 379 | Teacher answers lost | Sets of four kept of 91 | Full problems kept of 27 |
+|---|---:|---:|---:|---:|---:|
+| Ordinary generation | 291 | 286 | 93 | 41 | 8 |
+| Reread unchanged | 293 | 288 | 91 | 40 | 8 |
+| Hide neighboring token | 294 | 289 | 90 | 41 | 8 |
+| Hide proposed answer | 298 | 293 | 86 | 47 | 15 |
+
+The last method gained seven parcel answers, one inventory answer and one route answer on balance against ordinary generation. It lost two ordering answers on balance. Under the [prespecified test](ACTIVATIONS.md#does-reconsideration-transfer-across-three-physical-sizes) that trade fails. The smaller deployments and final restoration check are separate parts of the comparison.
 
 ### Can we keep the arithmetic gain and protect searches?
 

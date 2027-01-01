@@ -14,6 +14,8 @@ import dense_scale_response_positions_report as positions
 import dense_scale_response_report as response
 import dense_scale_response_year_report as year
 import dense_scale_shelter_report as shelter
+import dense_scale_source_card_report as source_card
+import dense_scale_source_mechanism_report as card_map
 import dense_scale_source_report as source_effects
 import dense_scale_splice_report as splice
 import dense_scale_verdict_fresh_report as review_fresh
@@ -49,6 +51,8 @@ def milestones():
     yield from proposal_tools.milestones()
     yield from shelter.milestones()
     yield from source_effects.milestones()
+    yield source_card.card.READY
+    yield from card_map.milestones()
     yield from inherit_report.milestones()
     control = operator_report.trial
     for m in control.ORDER:
@@ -107,6 +111,8 @@ def update(root):
             + proposal_tools.report()
             + shelter.report()
             + source_effects.report()
+            + source_card.report()
+            + card_map.report()
             + inherit_report.report()
         )
         after = render(text, rows)

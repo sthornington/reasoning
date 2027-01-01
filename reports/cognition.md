@@ -73180,6 +73180,99 @@ Generation costs excluding loading and reported buffers.
 | question | 768 | 0 | 3122.62 | 5.36 |
 | mirror | 768 | 0 | 3122.62 | 5.35 |
 
+**Repeat answers after reloading.** Direct allows 24 tokens. Right and Wrong count pairs with both choices right or both wrong. Both requires both instructions and Complete all twelve replies. Kept and Pairs count the teacher’s successes retained.
+
+| File | Asked | Valid | Correct | Right | Wrong | Both | Complete | Kept | Pairs |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | 384 | 384 | 257 | 65 | 0 | 10 | 0 | 257 | 65 |
+| fit | 384 | 384 | 191 | 1 | 2 | 0 | 0 | 191 | 1 |
+| zero | 384 | 384 | 212 | 46 | 26 | 3 | 0 | 212 | 46 |
+| guide | 384 | 384 | 213 | 44 | 23 | 2 | 0 | 213 | 44 |
+| evidence | 384 | 384 | 213 | 43 | 22 | 2 | 0 | 213 | 43 |
+| question | 384 | 384 | 213 | 44 | 23 | 2 | 0 | 213 | 44 |
+| mirror | 384 | 384 | 211 | 43 | 24 | 2 | 0 | 211 | 43 |
+
+Changes on the same teacher successes.
+
+| From | To | Unit | Teacher | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| zero | evidence | answer | 384 | 212 | 213 | 208 | 5 | 4 | 167 |
+| zero | evidence | reversal | 192 | 46 | 43 | 43 | 0 | 3 | 146 |
+| guide | evidence | answer | 384 | 213 | 213 | 212 | 1 | 1 | 170 |
+| guide | evidence | reversal | 192 | 44 | 43 | 43 | 0 | 1 | 148 |
+| question | evidence | answer | 384 | 213 | 213 | 212 | 1 | 1 | 170 |
+| question | evidence | reversal | 192 | 44 | 43 | 43 | 0 | 1 | 148 |
+| mirror | evidence | answer | 384 | 211 | 213 | 209 | 4 | 2 | 169 |
+| mirror | evidence | reversal | 192 | 43 | 43 | 42 | 1 | 1 | 148 |
+
+Generation costs excluding loading and reported buffers.
+
+| File | Tokens | Unfinished | MiB | Seconds |
+|---|---:|---:|---:|---:|
+| padded | 768 | 0 | 3265.31 | 5.68 |
+| fit | 768 | 0 | 2979.56 | 4.76 |
+| zero | 768 | 0 | 3122.62 | 5.30 |
+| guide | 768 | 0 | 3122.62 | 5.26 |
+| evidence | 768 | 0 | 3122.62 | 5.28 |
+| question | 768 | 0 | 3122.62 | 5.28 |
+| mirror | 768 | 0 | 3122.62 | 5.40 |
+
+Independent research with simulated sources. Right request requires the correct source and key. Read counts correct decisions with citations when evidence was supplied.
+
+| File | Wrong source | Wrong key | Early | Bad format | Right request | Search | Invalid | Timeout | Extra | Answered | Read |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | 35 | 0 | 14 | 0 | 139 | 88 | 1 | 0 | 0 | 47 | 41 |
+| fit | 0 | 0 | 75 | 113 | 0 | 0 | 31 | 0 | 0 | 17 | 6 |
+| joint7 | 62 | 22 | 6 | 0 | 98 | 30 | 0 | 0 | 17 | 31 | 18 |
+| zero | 58 | 22 | 5 | 1 | 102 | 31 | 0 | 0 | 17 | 31 | 17 |
+| guide | 65 | 21 | 3 | 1 | 98 | 30 | 0 | 0 | 17 | 31 | 18 |
+| evidence | 63 | 21 | 4 | 1 | 99 | 29 | 0 | 0 | 16 | 32 | 18 |
+| question | 62 | 24 | 5 | 0 | 97 | 29 | 0 | 0 | 17 | 31 | 18 |
+| mirror | 64 | 21 | 5 | 1 | 97 | 28 | 0 | 0 | 17 | 31 | 18 |
+
+Changes on the teacher’s searches and readings.
+
+| From | To | Task | Teacher | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| zero | evidence | search | 188 | 31 | 29 | 27 | 2 | 4 | 155 |
+| zero | evidence | reading | 48 | 17 | 18 | 17 | 1 | 0 | 30 |
+| guide | evidence | search | 188 | 30 | 29 | 27 | 2 | 3 | 156 |
+| guide | evidence | reading | 48 | 18 | 18 | 17 | 1 | 1 | 29 |
+| question | evidence | search | 188 | 29 | 29 | 27 | 2 | 2 | 157 |
+| question | evidence | reading | 48 | 18 | 18 | 17 | 1 | 1 | 29 |
+| mirror | evidence | search | 188 | 28 | 29 | 26 | 3 | 2 | 157 |
+| mirror | evidence | reading | 48 | 18 | 18 | 17 | 1 | 1 | 29 |
+
+Reported buffers and total generation time across both tasks.
+
+| File | MiB | Seconds |
+|---|---:|---:|
+| padded | 3265.31 | 19.91 |
+| fit | 2979.56 | 10.15 |
+| joint7 | 3122.43 | 17.45 |
+| zero | 3122.62 | 18.32 |
+| guide | 3122.62 | 17.83 |
+| evidence | 3122.62 | 18.30 |
+| question | 3122.62 | 18.21 |
+| mirror | 3122.62 | 17.80 |
+
+First error on teacher searches whose outcome changed. For a gain, the error belongs to the earlier file. For a loss, it belongs to the later one.
+
+| From | To | Change | Count | Wrong source | Wrong verdict | Other |
+|---|---|---|---:|---:|---:|---:|
+| zero | evidence | gained | 2 | 2 | 0 | 0 |
+| zero | evidence | lost | 4 | 2 | 2 | 0 |
+| guide | evidence | gained | 2 | 2 | 0 | 0 |
+| guide | evidence | lost | 3 | 1 | 2 | 0 |
+| question | evidence | gained | 2 | 2 | 0 | 0 |
+| question | evidence | lost | 2 | 0 | 2 | 0 |
+| mirror | evidence | gained | 3 | 2 | 0 | 1 |
+| mirror | evidence | lost | 2 | 1 | 0 | 1 |
+
+Zero and Guide repeated all their earlier search and reading records exactly. Of 5 teacher searches Guide lost from Zero, Evidence regained 2. It kept 2 of Guide’s 4 new successes. Among the 26 searches both earlier files completed, Evidence lost 1. It added 0 that neither completed.
+
+Evidence failed the search and reading check. This comparison reuses the earlier simulated research suite.
+
 **Where does the edit change the source choice?** [Protocol](ACTIVATIONS.md#which-positions-change-the-first-choice-of-source). Swap disjoint ranges after layer 22 on the same prompt. System ends at the opening user delimiter. Question covers the user text. Closing includes work when present and stops before the last token. Earlier combines these three. A self swap, both full exchanges and restoration reproduced the entire vector of logits exactly. Sampled duplicates also repeated.
 
 The four middle columns are mean absolute contributions to the change in logit difference, averaging incremental changes over every replacement order for each prompt. Changes counts switches between the two source tokens as unrestricted winners, or between the two arithmetic symbols by preference. Earlier and Last count switches reproduced by each intervention alone. They may overlap. The prediction favors Earlier for search and Last for arithmetic. Held is an additional diagnostic.
@@ -73226,6 +73319,71 @@ Unrestricted first-token counts for these 72 prompts. All require a lookup. YES 
 | guide | evidence | earlier | 3 | 0 | 60 | 9 | 0 |
 | guide | evidence | last | 3 | 0 | 60 | 9 | 0 |
 | guide | evidence | all | 3 | 0 | 60 | 9 | 0 |
+
+**Does one more irrelevant card trigger an answer?** [Protocol](ACTIVATIONS.md#can-an-irrelevant-third-card-make-the-student-answer-early). The card-specific prediction passed. All prompts require a lookup. Zero saw two cards, an extra unrelated card or an equally long service note with the same name, month and number as the extra card. First and Last specify where the new record appears relative to the two cards. Held originally had the extra card first. Search B originally had two. Each row uses the same 72 prompts within the panel.
+
+Early counts YES or NO. FACT and WEB count the first token of each command. Correct requires that token to start the right command. These are single-prompt replays. We did not score a key or complete a search here.
+
+| Panel | Condition | Count | Early | FACT | WEB | Correct | Other |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Held | two | 72 | 23 | 3 | 46 | 14 | 0 |
+| Held | card first | 72 | 69 | 3 | 0 | 3 | 0 |
+| Held | note first | 72 | 9 | 54 | 9 | 41 | 0 |
+| Held | card last | 72 | 65 | 4 | 3 | 6 | 0 |
+| Held | note last | 72 | 53 | 1 | 18 | 12 | 0 |
+| Search B | two | 72 | 4 | 27 | 41 | 37 | 0 |
+| Search B | card first | 72 | 21 | 19 | 32 | 30 | 0 |
+| Search B | note first | 72 | 1 | 38 | 33 | 44 | 0 |
+| Search B | card last | 72 | 19 | 18 | 35 | 33 | 0 |
+| Search B | note last | 72 | 11 | 5 | 56 | 27 | 0 |
+
+Changes are paired by question. New early and Fewer early count new and removed premature decisions. Gained and Lost count changes to the correct first source token.
+
+| Panel | From | To | New early | Fewer early | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|
+| Held | two | card first | 47 | 1 | 3 | 14 |
+| Held | note first | card first | 60 | 0 | 0 | 38 |
+| Held | two | card last | 43 | 1 | 3 | 11 |
+| Held | note last | card last | 13 | 1 | 2 | 8 |
+| Search B | two | card first | 18 | 1 | 7 | 14 |
+| Search B | note first | card first | 20 | 0 | 4 | 18 |
+| Search B | two | card last | 15 | 0 | 8 | 12 |
+| Search B | note last | card last | 9 | 1 | 11 | 5 |
+
+Exploratory breakdown by subject. Each subject supplies six related prompts. More, Same and Fewer count subjects by the net change in premature verdicts out of those six.
+
+| Panel | From | To | More | Same | Fewer |
+|---|---|---|---:|---:|---:|
+| Held | two | card first | 12 | 0 | 0 |
+| Held | note first | card first | 12 | 0 | 0 |
+| Held | two | card last | 12 | 0 | 0 |
+| Held | note last | card last | 5 | 6 | 1 |
+| Search B | two | card first | 10 | 2 | 0 |
+| Search B | note first | card first | 10 | 2 | 0 |
+| Search B | two | card last | 9 | 3 | 0 |
+| Search B | note last | card last | 5 | 7 | 0 |
+
+**Where does the extra card change the decision?** [Protocol](ACTIVATIONS.md#where-does-a-third-card-become-a-premature-decision). Each comparison substitutes the hidden states of the equally long note for those of the unrelated card. All endpoints repeat the earlier first-token choices. We checked the identical prefix, both full exchanges, self swaps and restoration.
+
+Shift measures the average increase in the best lookup score minus the best verdict score, across 72 prompts per row. The signed contributions of the changed span, following text and final position average over all six orders of substitution.
+
+Flips counts prompts that started a verdict with a card and a lookup with a note. For each region, Ask counts cases where swapping only that region into the card prompt starts a lookup. End counts cases where putting that region back in the note state restores a verdict. Support requires a strict win for the span over the final position at layer 5, or the opposite at layer 24, in both directions. Each row is assessed separately. These are openings only.
+
+| Panel | Place | Layer | Shift | Span | Text | Final | Flips | Span ask | Span end | Text ask | Text end | Final ask | Final end | Prediction |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Held | first | 5 | 1.5317 | 1.6582 | -0.1389 | 0.0124 | 60 | 43 | 60 | 0 | 14 | 0 | 0 | supports |
+| Search B | first | 5 | 1.1393 | 1.0390 | 0.0921 | 0.0082 | 20 | 17 | 12 | 8 | 3 | 1 | 0 | supports |
+| Held | first | 24 | 1.5317 | -0.0352 | 0.0906 | 1.4763 | 60 | 0 | 0 | 0 | 3 | 58 | 60 | supports |
+| Search B | first | 24 | 1.1393 | -0.0208 | 0.0623 | 1.0979 | 20 | 1 | 0 | 3 | 0 | 20 | 17 | supports |
+
+Among the same flips, how many began the correct source command after swapping only the span, following text, final token or the complete state? The full swap reproduces the note. We score neither the rest of the command nor its execution in this replay.
+
+| Panel | Place | Layer | Flips | Span correct | Text correct | Final correct | Full correct |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Held | first | 5 | 60 | 28 | 0 | 0 | 38 |
+| Search B | first | 5 | 20 | 10 | 5 | 1 | 13 |
+| Held | first | 24 | 60 | 0 | 0 | 37 | 38 |
+| Search B | first | 24 | 20 | 1 | 3 | 13 | 13 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

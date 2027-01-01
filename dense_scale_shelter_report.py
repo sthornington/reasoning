@@ -183,6 +183,28 @@ def failures(exp, arms, pairs):
     ]
 
 
+def repeated():
+    first = tools.t.stage(tools.t.TOOLS).t
+    new = t.stage(t.TOOLS).t
+    goal = mm.entry.dense_report.teacher()[1]["search"]
+    scores = []
+    for m in (fit.ZERO, fit.GUIDE, fit.SAFE):
+        now, doc = new.tool_checked(m)
+        if m != fit.SAFE:
+            original, before = first.tool_checked(m)
+            if original != now or any(
+                doc["data"][part]["rows"] != before["data"][part]["rows"]
+                for part in ("first", "second")
+            ):
+                raise ValueError("Changed serving control")
+        scores.append(now["search"] & goal)
+    zero, guide, evidence = scores
+    return [
+        f"Zero and Guide repeated all their earlier search and reading records exactly. Of {len(zero - guide)} teacher searches Guide lost from Zero, Evidence regained {len((zero - guide) & evidence)}. It kept {len((guide - zero) & evidence)} of Guide’s {len(guide - zero)} new successes. Among the {len(zero & guide)} searches both earlier files completed, Evidence lost {len((zero & guide) - evidence)}. It added {len(evidence - (zero | guide))} that neither completed.",
+        "",
+    ]
+
+
 def actions():
     z = t.parent.isolate(mm)
     z.d = t.d
@@ -207,6 +229,7 @@ def actions():
     lines.extend(results)
     if hits is not None:
         lines.extend(failures(t, t.ARMS, comparisons()))
+        lines.extend(repeated())
         lines.extend(
             [
                 f"Evidence {'passed' if recovered(hits) else 'failed'} the search and reading check. This comparison reuses the earlier simulated research suite.",
