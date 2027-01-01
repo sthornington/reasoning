@@ -77400,6 +77400,35 @@ Only the first step was changed. Enable turns the detector on. Action supplies t
 | both | Reading | 48 | 39 | 13 | 6 | 0 |
 | swap | Reading | 0 | 0 | 0 | 0 | 7 |
 
+Separate argument replay on the same teacher-solved searches. All settings supply the correct source. One, Two and Three refer to the number of tokens in the catalog name. Month uses a seven-token date. Address fixes the copy position. Sequence supplies the output coordinates including the stopping step. Both supplies both. Offset shifts the supplied address by one with Sequence on. Hold uses the student's initial address throughout the reply. Other includes responses of the wrong type. Restoring Source reproduced all first-turn replies under that intervention.
+
+| Setting | Argument | Total | Correct | Gained | Lost | Wrong key | Other |
+|---|---|---:|---:|---:|---:|---:|---:|
+| source | One | 12 | 2 | 0 | 0 | 0 | 10 |
+| address | One | 12 | 7 | 5 | 0 | 0 | 5 |
+| sequence | One | 12 | 6 | 4 | 0 | 0 | 6 |
+| both | One | 12 | 12 | 10 | 0 | 0 | 0 |
+| offset | One | 12 | 0 | 0 | 2 | 0 | 12 |
+| hold | One | 12 | 2 | 0 | 0 | 0 | 10 |
+| source | Two | 122 | 74 | 0 | 0 | 0 | 48 |
+| address | Two | 122 | 74 | 0 | 0 | 0 | 48 |
+| sequence | Two | 122 | 122 | 48 | 0 | 0 | 0 |
+| both | Two | 122 | 122 | 48 | 0 | 0 | 0 |
+| offset | Two | 122 | 0 | 0 | 74 | 0 | 122 |
+| hold | Two | 122 | 74 | 0 | 0 | 0 | 48 |
+| source | Three | 6 | 0 | 0 | 0 | 0 | 6 |
+| address | Three | 6 | 0 | 0 | 0 | 0 | 6 |
+| sequence | Three | 6 | 6 | 6 | 0 | 0 | 0 |
+| both | Three | 6 | 6 | 6 | 0 | 0 | 0 |
+| offset | Three | 6 | 0 | 0 | 0 | 0 | 6 |
+| hold | Three | 6 | 0 | 0 | 0 | 0 | 6 |
+| source | Month | 48 | 24 | 0 | 0 | 22 | 2 |
+| address | Month | 48 | 48 | 24 | 0 | 0 | 0 |
+| sequence | Month | 48 | 24 | 0 | 0 | 22 | 2 |
+| both | Month | 48 | 48 | 24 | 0 | 0 | 0 |
+| offset | Month | 48 | 0 | 0 | 24 | 0 | 48 |
+| hold | Month | 48 | 24 | 0 | 0 | 22 | 2 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

@@ -4,7 +4,7 @@
 
 ## How the student reached 712.7 MB
 
-**[The student can start the command writer and still choose the wrong tool.](#why-do-so-few-searches-start-with-a-measurement-lookup)** It requested the measurement first on just three of 48 occasions when it should have. Supplying the correct type of request raised the number of correct first requests from 70 to 100 across the teacher’s 188 successful searches. The student still had to supply the arguments.
+**[The student can start the command writer and still choose the wrong tool.](#why-do-so-few-searches-start-with-a-measurement-lookup)** It requested the measurement first on just three of 48 occasions when it should have. Supplying the correct type of request raised the number of correct first requests from 70 to 100 across the teacher’s 188 successful searches. A [second intervention](#did-the-model-lose-its-place-in-the-request-or-in-the-evidence) separated copying a month from finishing a name.
 
 **[The student often started with the right answer and then spoiled it.](#was-the-model-still-trying-to-answer-after-it-had-decided)** With the strongest routing edit, silencing one signal after the first token recovered 182 inventory replies and lost 12. The student kept 52 of the teacher’s 88 successful parcel switches, up from 35. It still missed all 40 complete parcel sets the teacher solved. [Independent search remains weak.](#did-stronger-comparisons-help-the-student-use-tools)
 
@@ -2854,6 +2854,23 @@ We replayed the first turn of 240 sessions from the [712.7 MB student](#can-the-
 **The assisted student still lost 88 first requests.** It failed to produce a valid catalog request 64 times. On measurements, it supplied 22 wrong months and produced two invalid requests. Those are separate problems from deciding where to look. Giving it a deliberately wrong action yielded zero correct first replies. This experiment supplied information about the correct action and stopped after the first reply. It cannot demonstrate independent search success.
 
 The [weight experiment](ACTIVATIONS.md#does-the-student-turn-on-the-command-writer-but-choose-the-wrong-tool) compares the 120B teacher's normal choices with the effect of exchanging internal states between paired histories. The student gets changes to three existing rows. Tests of the reloaded files use ordinary generation with no supplied action. [Full measurements and controls](reports/cognition.md#does-the-student-turn-on-the-command-writer-but-choose-the-wrong-tool).
+
+### Did the model lose its place in the request or in the evidence?
+
+**The failure depended on what the tool needed.** When a request needed a month, supplying the location of the date recovered all 24 missing requests. When it needed a two-token name, supplying the field order and stopping step recovered all 48 missing requests. Each of those interventions had no effect on the other group.
+
+We replayed the 192 search prompts, always giving the type of source required. These counts cover the 188 searches solved by the teacher. Each column counts exact, finished first requests. The model still had to generate the argument tokens.
+
+| Argument | Total | Source only | Supply copy location | Supply field order | Supply both | Freeze first location |
+|---|---:|---:|---:|---:|---:|---:|
+| One-token name | 12 | 2 | 7 | 6 | 12 | 2 |
+| Two-token name | 122 | 74 | 74 | 122 | 122 | 74 |
+| Three-token name | 6 | 0 | 0 | 6 | 6 | 0 |
+| Month | 48 | 24 | 48 | 24 | 48 | 24 |
+
+Shifting the supplied location by one token while keeping the field order correct yielded zero correct requests. Restoring the original settings with only the source supplied reproduced every first reply. Freezing the model's own first location gained and lost no correct requests. The evidence points to testing the month selector separately from the choice of when to continue or stop writing a name.
+
+The field order intervention includes the correct argument length. The location intervention uses the known position in the input. The perfect score when supplying both measures what the copier can do with that information. It provides no evidence of independent search ability. [Intervention details](ACTIVATIONS.md#does-the-student-turn-on-the-command-writer-but-choose-the-wrong-tool) and [gains and losses](reports/cognition.md#does-the-student-turn-on-the-command-writer-but-choose-the-wrong-tool).
 
 ### Was the model still trying to answer after it had decided?
 
