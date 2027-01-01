@@ -989,6 +989,9 @@ def sequence_jobs():
                             import dense_three_span_transfer as span_transfer
                             import dense_three_span_trial as span_trial
                             import dense_three_stop as three_stop
+                            import dense_three_tail_export as tail_export
+                            import dense_three_tail_states as tail_states
+                            import dense_three_tail_trial as tail_trial
                             import dense_three_topic as topic_cases
                             import dense_three_topic_fit as topic_fit
                             import dense_three_topic_teacher as topic_teacher
@@ -2151,16 +2154,24 @@ def sequence_jobs():
                                             yield word_trial.fresh.job()
                                             yield from record_selector.jobs(record_selector.CROSS)
                                             yield word_replay.job()
+                                            yield tail_states.job()
                                             yield from record_boundary.jobs(record_boundary.TOOLS)
+                                            yield from tail_trial.jobs()
+                                            yield tail_export.fit.job()
+                                            yield tail_export.fresh.job()
                                             yield from premise_transfer.jobs(premise_transfer.TOOLS)
+                                            yield from tail_export.jobs(tail_export.CROSS)
                                             yield from word_patch.jobs()
                                             yield from word_trial.jobs(word_trial.NEW)
                                             yield word_trial.fresh.reference_job()
+                                            yield from tail_export.jobs(tail_export.NEW)
+                                            yield tail_export.fresh.reference_job()
                                             yield from record_roles.jobs()
                                             yield from word_trial.jobs(word_trial.FRESH)
                                             yield from record_selector.jobs(record_selector.FRESH)
                                             yield from premise_transfer.jobs(premise_transfer.CROSS)
                                             yield from record_selector.jobs(record_selector.TOOLS)
+                                            yield from tail_export.jobs(tail_export.TOOLS)
                                             yield from word_trial.jobs(word_trial.TOOLS)
                                             yield from key_trial.jobs(key_trial.DIRECT)
                                             yield from general_tests[2:]

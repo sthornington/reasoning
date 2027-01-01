@@ -76498,6 +76498,19 @@ Model and adapter parameters. File bytes include the command head and output vec
 | cross | strong | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.1 | 17.85 |
 | cross | rescaled | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.1 | 17.90 |
 
+Independent tools and reading. Restoring Matched reproduced all 240 sessions. Kept is limited to teacher successes.
+
+| File | Task | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|
+| matched | search | 188 | 2 | 186 | 0 | 0 |
+| matched | reading | 48 | 7 | 41 | 0 | 0 |
+| centered | search | 188 | 3 | 185 | 1 | 0 |
+| centered | reading | 48 | 6 | 42 | 0 | 1 |
+| strong | search | 188 | 2 | 186 | 0 | 0 |
+| strong | reading | 48 | 7 | 41 | 0 | 0 |
+| rescaled | search | 188 | 3 | 185 | 1 | 0 |
+| rescaled | reading | 48 | 6 | 42 | 0 | 1 |
+
 **Can the teacher’s response to an internal swap guide four student rows?** [Protocol](ACTIVATIONS.md#can-the-teachers-response-to-an-internal-swap-guide-four-student-rows). Calibration only. Compare YES against NO on the first token of 384 prompts from 32 problems. The original and replay had 18 and 16 exact ties. There were 0 strict reversals and 12 transitions between a tie and a strict preference on replay.
 
 <a id="can-the-teachers-response-to-an-internal-swap-guide-four-student-rows"></a>
@@ -77001,6 +77014,64 @@ On the earlier draw the four gates and their inputs were identical in both files
 | structure | inventory | 96 | 96 | 54 | 45 | 45 | 0 | 6 | 6 |
 | structure | order | 96 | 96 | 49 | 50 | 50 | 0 | 3 | 3 |
 | structure | route | 96 | 96 | 39 | 48 | 48 | 0 | 4 | 3 |
+
+**Does the comparison signal keep steering the reply after a decision?** [Protocol](ACTIVATIONS.md#does-the-comparison-signal-keep-steering-the-reply-after-a-decision). All fits use a separate calibration sample. Each of the 576 questions was followed by each possible answer token, including the wrong one. The fit uses no correctness labels.
+
+<a id="does-the-comparison-signal-keep-steering-the-reply-after-a-decision"></a>
+
+After protecting parcel and command inputs, the first four singular directions captured 89.9% of the remaining squared activation norm. The mean squared overlap of their sample subspace with four normalized token indicators was 80.2%, versus 25.2% after a seeded shuffle. A common mean contributes to both. Token identities were used only to measure overlap.
+
+Reconstruction from stored weights, before testing generation. Quiet removes those four components of the Route update. Shuffle permutes its correction inside the same free subspace. Boost repairs Wide. Balance allows some movement on parcels to reduce changes on inventory and prior tasks. Change gives the norm of the correction from Route or from Wide for Boost and Wide. After is the root mean square comparison signal following the answer. Command RMS and Max measure input drift in eight projections from Matched. Parcel and Inventory measure signal deviations from the routed and original files respectively. Agree counts parcel signs matching the routed file out of 1,152.
+
+| File | Change | After | Command RMS | Max | Parcel | Inventory | Agree |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| matched | 1082.15 | 0.000072 | 0.000000 | 0.000000 | 0.480618 | 0.000000 | 736 |
+| route | 0.00 | 0.186467 | 0.001595 | 0.005834 | 0.000000 | 0.518246 | 1152 |
+| wide | 0.00 | 0.345104 | 0.001524 | 0.005834 | 0.000000 | 0.785853 | 1152 |
+| quiet | 239.24 | 0.000776 | 0.001962 | 0.007365 | 0.000360 | 0.504249 | 1151 |
+| shuffle | 239.24 | 0.184223 | 0.002431 | 0.009820 | 0.000513 | 0.511395 | 1150 |
+| boost | 243.51 | 0.000895 | 0.001921 | 0.007365 | 0.000704 | 0.819168 | 1152 |
+| balance | 1070.56 | 0.000081 | 0.002230 | 0.010562 | 0.079928 | 0.191497 | 1099 |
+
+Causal test on the earlier numerical controls. Mute sets the output contribution to zero after the first generated token. Every first token and decision signal matched. Reopening Route with normal delivery reproduced every complete reply. First counts correct literal first tokens out of 1,152. Broken counts those followed by invalid replies. Fixed counts broken replies now correct. Before and After require complete correct answers.
+
+| File | Task | First | Broken | Fixed | Before | After | Gained | Lost | Invalid before | Invalid after |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| matched | parcel | 707 | 0 | 0 | 711 | 707 | 0 | 4 | 22 | 32 |
+| matched | inventory | 555 | 0 | 0 | 555 | 555 | 0 | 0 | 24 | 24 |
+| route | parcel | 794 | 53 | 53 | 752 | 794 | 53 | 11 | 123 | 79 |
+| route | inventory | 531 | 133 | 133 | 412 | 531 | 133 | 14 | 305 | 60 |
+| swap | parcel | 740 | 9 | 9 | 736 | 740 | 9 | 5 | 54 | 59 |
+| swap | inventory | 516 | 12 | 12 | 514 | 516 | 12 | 10 | 84 | 89 |
+| wide | parcel | 730 | 121 | 121 | 616 | 730 | 121 | 7 | 218 | 51 |
+| wide | inventory | 552 | 182 | 182 | 382 | 552 | 182 | 12 | 385 | 58 |
+| other | parcel | 629 | 6 | 6 | 625 | 629 | 6 | 2 | 34 | 32 |
+| other | inventory | 535 | 30 | 30 | 512 | 535 | 30 | 7 | 77 | 26 |
+
+Only successes shared with the 120B teacher. Switches require both answers when changing the requested name changes the correct choice. Eight requires all eight answers across the two names and four value combinations at the middle threshold.
+
+| File | Task | Teacher | Before | After | Gained | Lost | Switches | Before | After | Eight after |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| matched | parcel | 1143 | 702 | 698 | 0 | 4 | 88 | 19 | 19 | 0 |
+| matched | inventory | 608 | 160 | 160 | 0 | 0 | 19 | 0 | 0 | 0 |
+| route | parcel | 1143 | 746 | 788 | 53 | 11 | 88 | 31 | 31 | 1 |
+| route | inventory | 608 | 174 | 194 | 31 | 11 | 19 | 1 | 2 | 0 |
+| swap | parcel | 1143 | 730 | 734 | 9 | 5 | 88 | 3 | 3 | 0 |
+| swap | inventory | 608 | 300 | 296 | 2 | 6 | 19 | 6 | 5 | 0 |
+| wide | parcel | 1143 | 613 | 724 | 118 | 7 | 88 | 35 | 52 | 0 |
+| wide | inventory | 608 | 157 | 177 | 31 | 11 | 19 | 0 | 2 | 0 |
+| other | parcel | 1143 | 619 | 623 | 6 | 2 | 88 | 6 | 6 | 0 |
+| other | inventory | 608 | 369 | 376 | 12 | 5 | 19 | 3 | 3 | 0 |
+
+Change in the count of parcel switches shared with the teacher. Plus and Minus count scenarios with gains and losses. Low and High are the 2.5th and 97.5th percentiles over all draws of eight whole scenarios with replacement. These exploratory intervals cover scenario variation within this template. Comparisons share cases.
+
+| Comparison | Gained | Lost | Plus | Minus | Net | Low | High |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| matched muted vs normal | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route muted vs normal | 3 | 3 | 1 | 1 | 0 | -3 | 3 |
+| swap muted vs normal | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| wide muted vs normal | 17 | 0 | 8 | 0 | 17 | 11 | 25 |
+| other muted vs normal | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

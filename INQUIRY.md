@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Separating the two record values improved switching between parcels.](#did-routing-the-two-parcel-values-separately-change-the-answers)** The student kept 31 of the teacher’s 88 successful switches, up from 19. Reversing the paths kept three. Every edit hurt inventory. A [separate replay of the teacher transfer](#what-went-wrong-inside-the-student-after-a-change-of-wording) traced 82 of 94 lost reworded answers to cases where the internal signal changed sign.
+**[The student often started with the right answer and then spoiled it.](#was-the-model-still-trying-to-answer-after-it-had-decided)** With the strongest routing edit, silencing one signal after the first token recovered 182 inventory replies and lost 12. The student kept 52 of the teacher’s 88 successful parcel switches, up from 35. It still missed all 40 complete parcel sets the teacher solved. [Independent search remains weak.](#did-stronger-comparisons-help-the-student-use-tools)
 
 ## How the student reached 712.7 MB
+
+**[Separating the two record values improved switching between parcels.](#did-routing-the-two-parcel-values-separately-change-the-answers)** The student kept 31 of the teacher’s 88 successful switches, up from 19. Reversing the paths kept three. Every edit hurt inventory. A [separate replay of the teacher transfer](#what-went-wrong-inside-the-student-after-a-change-of-wording) traced 82 of 94 lost reworded answers to cases where the internal signal changed sign.
 
 **[Teacher training raised the student from 11 to 57 complete sets on new questions.](#did-the-teacher-transfer-survive-new-wording-and-names)** [Of the teacher’s 101 complete sets](#which-teacher-successes-did-the-student-retain), it kept 47, up from seven. Ordinary output training kept 46. The gains concentrated in parcel comparisons and ordering. A [separate activation study](#does-the-model-know-which-name-we-asked-about) found that the student could identify the requested position even when it failed to use the right value.
 
@@ -2802,6 +2804,28 @@ This is a 20.8% smaller deployment than the 2.28B parent. Average request time f
 
 The fitted and double-strength files each lost 21 of the parent's complete sets and gained one. The first tokens were unchanged in both cases. The corrected model used 869.6 MB including the direct connection. Its 321 allowed first tokens included 127 of 128 when A meant yes and all 128 when B meant yes. When the prompt requested YES or NO, it opened with an allowed word only 66 times. On 56 of those 128 prompts it began with A or B. The [format test](ACTIVATIONS.md#does-the-shorter-student-know-the-answer-in-the-wrong-format) measures how many decisions can be recovered by raising the two word scores equally.
 
+### Was the model still trying to answer after it had decided?
+
+**The same signal that helps choose an answer can spoil the rest of the reply.** We let the student choose its first token normally. Then we set the contribution of four comparison channels to zero for the rest of generation. The model had to finish its answer on its own within 24 tokens. Every first token and its upstream comparison signal stayed the same. Returning to the usual settings reproduced all 2,304 replies.
+
+We tested the same 712.7 MB files on the [earlier parcel and inventory questions](#did-routing-the-two-parcel-values-separately-change-the-answers). Each cell shows ordinary generation followed by the result with the contribution muted. The final column asks whether the student solved both halves of a name switch that the 120B teacher solved.
+
+| File | Parcel answers of 1,152 | Inventory answers of 1,152 | Teacher parcel switches kept of 88 |
+|---|---:|---:|---:|
+| Original | 711 → 707 | 555 → 555 | 19 → 19 |
+| Separate record paths | 752 → 794 | 412 → 531 | 31 → 31 |
+| Reversed paths | 736 → 740 | 514 → 516 | 3 → 3 |
+| Four times the difference | 616 → 730 | 382 → 552 | 35 → 52 |
+| Four times, reversed | 625 → 629 | 512 → 535 | 6 → 6 |
+
+Muting the stronger edit **gained 17 teacher switches and lost none**. All eight parcel scenarios improved. The middle 95% of changes from resampling whole scenarios ran from 11 to 25 more switches per eight scenarios. This describes variation within one familiar question template. Reversing the paths eliminated the gain.
+
+With the stronger edit, 182 inventory replies began with the right token and then failed the format or stopping check. Muting the signal recovered all 182 and cost 12 other correct replies. Inventory improved in all eight scenarios. Only 31 recoveries were also teacher successes, and the student lost 11 of the teacher’s successes. It still finished three answers below the original student on inventory. On parcels it kept none of the teacher's 40 complete sets of eight decisions.
+
+**Can the weights make this change on their own?** We used separate training prompts to find four directions in the inputs to the comparison channels after an answer. We changed eight existing rows and reopened the files. In a reconstruction of the training states the root mean square signal fell from 0.1865 to 0.0008. A shuffled correction of the same size left it at 0.1842. These measurements describe the ordinary routing edit on training data. The stronger edit has a separate correction.
+
+The runtime test establishes an effect on these familiar prompts. The [stored-weight tests](reports/cognition.md#does-the-comparison-signal-keep-steering-the-reply-after-a-decision) use ordinary generation throughout, including a [fresh draw of the two task families](ACTIVATIONS.md#does-the-comparison-signal-keep-steering-the-reply-after-a-decision). Only the independent results can tell us whether the saved edits help on new inputs.
+
 ### What went wrong inside the student after a change of wording?
 
 We replayed all 1,152 questions from the [teacher transfer test](#did-the-teacher-transfer-survive-new-wording-and-names) on the original and edited students. At layer 13 the same four gates control how the model turns a comparison into an answer such as YES, A or B. We inspected the sign of their combined response and the average of the four values they act on. The product of these two signs predicted the sign of the edited model’s measured output signal in 1,146 of 1,152 cases. The replayed inputs and gate values matched exactly across files.
@@ -2916,6 +2940,19 @@ The local 120B teacher answered the same 2,304 questions under the same 24-token
 On the parcel test, the edited student missed 81 of the teacher’s 88 successful switches. It got one additional pair right that the teacher missed. The 40 complete parcel comparisons give us a way to tell whether a future repair works across both changes of name and changes of quantity.
 
 On inventory, the student kept 178 more teacher successes while getting 20 fewer questions right overall. The cutoff helps explain that discrepancy. Of 384 questions where both shelves cleared the cutoff, the teacher got 325 right and the combined edit improved the student from 96 to 249. Where neither shelf cleared it, the teacher got only 80 of 384 right and the edit dropped the student from 269 to 108. A shared tendency to put stock above the cutoff can increase the overlap score. Neither model passed a complete eight-way inventory comparison on this budget. We cannot use that measure to establish retention of the teacher’s arithmetic.
+
+#### Did stronger comparisons help the student use tools?
+
+The [same four versions](reports/cognition.md#can-the-student-tell-when-a-change-should-matter) ran 192 independent searches and 48 reading controls with the evidence supplied. Restoring the original reproduced every session. The table counts only the 120B teacher’s successes on each task.
+
+| Version | Searches kept of 188 | Reading answers kept of 48 |
+|---|---:|---:|
+| Original | 2 | 7 |
+| Four rows | 3 | 6 |
+| Amplifier alone | 2 | 7 |
+| Both | 3 | 6 |
+
+The extra parcel accuracy did little for independent searches. The row edit gained one search and lost one reading answer. Amplification added no further teacher successes. The tool gap remains large even when the student receives the evidence directly.
 
 ### Does swapping a teacher activation teach the student something different?
 

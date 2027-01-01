@@ -46,6 +46,7 @@ import dense_three_route_fit_report as route_fit
 import dense_three_route_report as route
 import dense_three_span_report as span
 import dense_three_stop_report as stop
+import dense_three_tail_report as continuation
 import dense_three_threshold_report as threshold
 import dense_three_topic_report as topic
 import dense_three_transfer_report as transfer
@@ -114,6 +115,7 @@ def milestones():
     yield from roles.milestones()
     yield from selector.milestones()
     yield from wording_transfer.milestones()
+    yield from continuation.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -407,4 +409,5 @@ def report():
         *roles.report(),
         *selector.report(),
         *wording_transfer.report(),
+        *continuation.report(),
     ]
