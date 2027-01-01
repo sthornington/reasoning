@@ -60,6 +60,7 @@ import dense_three_inventory_report as inventory
 import dense_three_key_lock_report as key_lock
 import dense_three_key_report as key_transfer
 import dense_three_local_report as local_skip
+import dense_three_locator_report as locations
 import dense_three_logic_profile as logic_profile
 import dense_three_logic_report as logic_signals
 import dense_three_margin_report as weak_comparison
@@ -237,6 +238,7 @@ def milestones():
     yield from answer_steps.milestones()
     yield from answer_layout.milestones()
     yield from rule_direction.milestones()
+    yield from locations.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -592,4 +594,5 @@ def report():
         *answer_steps.report(),
         *answer_layout.report(),
         *rule_direction.report(),
+        *locations.report(),
     ]

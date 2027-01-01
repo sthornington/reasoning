@@ -1009,6 +1009,8 @@ def sequence_jobs():
                             import dense_three_key_trace as key_trace
                             import dense_three_key_trial as key_trial
                             import dense_three_local_trial as local_skip
+                            import dense_three_locator as locator
+                            import dense_three_locator_capture as locator_capture
                             import dense_three_logic_trial as logic_delivery
                             import dense_three_margin_trial as margin_trials
                             import dense_three_mix as mixed_training
@@ -2400,10 +2402,15 @@ def sequence_jobs():
                                             yield from (j for j in layout_checks if not j.key.startswith("layout-guard-"))
                                             direction_checks = list(direction_row.jobs(new_states.CUTS[0]))
                                             yield from (j for j in direction_checks if not j.key.startswith("direction-guard-"))
+                                            yield locator_capture.build_job()
+                                            yield locator_capture.job(new_states.CUTS[0])
+                                            locator_checks = list(locator.jobs(new_states.CUTS[0]))
+                                            yield from (j for j in locator_checks if not j.key.startswith("locator-guard-"))
                                             yield from alphabet.jobs(new_states.CUTS[1])
                                             yield from session_worker.jobs(new_states.CUTS[1])
                                             yield from (j for j in layout_checks if j.key.startswith("layout-guard-"))
                                             yield from (j for j in direction_checks if j.key.startswith("direction-guard-"))
+                                            yield from (j for j in locator_checks if j.key.startswith("locator-guard-"))
                                             yield single_calibration.job(new_states.CUTS[1])
                                             yield command_probe.job(new_states.CUTS[1])
                                             yield command_capture.job(new_states.CUTS[1])
@@ -2411,6 +2418,8 @@ def sequence_jobs():
                                             yield answer_steps.job(new_states.CUTS[1])
                                             yield from answer_layout.jobs(new_states.CUTS[1])
                                             yield from direction_row.jobs(new_states.CUTS[1])
+                                            yield locator_capture.job(new_states.CUTS[1])
+                                            yield from locator.jobs(new_states.CUTS[1])
                                             yield from (j for j in compact_checks if j.key.startswith("absorb-reword-"))
                                             yield from budget_sessions
                                             yield from delivery_tools.jobs()

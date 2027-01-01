@@ -200,6 +200,7 @@ def recent(previous, changed):
         three.answer_steps,
         three.answer_layout,
         three.rule_direction,
+        three.locations,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):
