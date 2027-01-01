@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 565 MB model kept 834 of the teacher’s 1,202 correct decisions across both phrasings, up from 615.](#does-the-five-row-gain-survive-both-phrasings)** Requiring eight decisions right both ways raised the shared count from four to 46 of 172 sets. All four earlier successes were lost. The clearest gains were on parcels, inventory and ordering.
+**[Of 834 teacher successes shared by the 565 MB student under both phrasings, the 540 MB model kept 579.](#where-did-the-540-mb-student-lose-ground)** It added 128 different successes. Rewording exposed the largest losses. Further physical cuts to 515 and 491 MB keep the five-row comparison fixed to isolate what the surviving weights can do.
 
 ## How the student reached 712.7 MB
+
+**[The 565 MB model kept 834 of the teacher’s 1,202 correct decisions across both phrasings, up from 615.](#does-the-five-row-gain-survive-both-phrasings)** Requiring eight decisions right both ways raised the shared count from four to 46 of 172 sets. All four earlier successes were lost. The clearest gains were on parcels, inventory and ordering.
 
 **[At 540 MB the five-row edit kept 963 of the teacher’s 1,233 correct answers, up from 797.](#does-the-record-choice-still-help-at-540-mb)** It still missed 123 of 185 complete sets. The benefit of switching on the learned choice was concentrated in two numerical tasks. A new test reverses a possible shortcut without changing any answer.
 
@@ -3065,6 +3067,25 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Where did the 540 MB student lose ground?
+
+**The five-row comparison helped at both sizes. The smaller student was much less reliable under rewording.** With the earlier repair it shared 527 of the teacher’s 1,202 correct decisions across both phrasings. Five rows alone raised that to 707, gaining 279 and losing 99. Complete sets rose from three to 19 of the teacher’s 172. Requiring all three response codes left one of 44.
+
+What happened to the same teacher successes when we went from 565 to 540 MB with the five-row comparison? Each size had its own fit. Both repeated every starting reply and trace after rollback. These are development scenarios, with a 24-token teacher answer budget.
+
+| Teacher successes | 565 MB | 540 MB | Gained | Lost | Net change | Exploratory 95% interval |
+|---|---:|---:|---:|---:|---:|---:|
+| Familiar wording | 985 | 963 | 122 | 144 | −22 | −79 to +40 |
+| Reworded | 1,002 | 873 | 107 | 236 | −129 | −191 to −67 |
+| Both wordings | 834 | 707 | 128 | 255 | −127 | −186 to −63 |
+| Complete sets under both | 46 | 19 | 11 | 38 | −27 | −50 to −6 |
+
+The intervals resample eight scenarios within each task. Of the original 834 shared decisions, the smaller student kept 579 under both phrasings. It got 154 right only with familiar wording, 61 only when reworded and 40 wrong both ways. Across both phrasings it lost a net 63 parcel, 28 inventory, 17 ordering and 19 route successes. The last two estimates are uncertain.
+
+**Where did the errors appear?** Of 236 losses on reworded questions, 156 had a wrong or zero internal comparison. The other 80 had the correct comparison sign given the intended answer alphabet. Of those, 77 produced an invalid response and three a valid wrong answer. The intervention needed to recover a valid response may differ from the one needed to restore the comparison.
+
+**Testing deeper cuts.** The [physical files and matched controls](reports/cognition.md#can-nearby-channel-groups-compensate-for-a-deeper-physical-cut) use exactly the same five projections as the 540 MB file. They take 515,211,044 and 491,031,332 bytes. The first export check caught a dimension mismatch in the verifier. The packed model has two extra singleton dimensions. The corrected check verifies both layouts, the quantized codes and all rounded scale edits. On reserved inputs, the larger cut’s predicted error on matched changes moved from 43.776% to 43.764% after rescaling the surviving groups. That small change gives little reason to expect a behavioral recovery. Independent generation and rollback are in progress.
 
 ### Does the five-row gain survive both phrasings?
 

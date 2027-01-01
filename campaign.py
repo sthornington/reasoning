@@ -909,6 +909,7 @@ def sequence_jobs():
                             import dense_thought_free
                             import dense_thought_target
                             import dense_thought_trial
+                            import dense_three_absorb_trial as deeper_cuts
                             import dense_three_action_cross as action_cross
                             import dense_three_action_fields as action_fields
                             import dense_three_action_teacher as action_teacher
@@ -2353,10 +2354,13 @@ def sequence_jobs():
                                             yield from selector_trials.native_jobs()
                                             yield from joint_changes.pairs()
                                             yield from selector_trials.words()
+                                            compact_checks = list(deeper_cuts.jobs())
+                                            yield from (j for j in compact_checks if not j.key.startswith("absorb-reword-"))
                                             # Test the fixed selector on independent reasoning and tools before further language variants.
                                             for learner in relearn.fitted.CUTS:
                                                 yield from relearn.jobs(relearn.REPLAY, learner)
                                             yield from selector_transfer(selector_trials, selector_trials.trial.REPLAY)
+                                            yield from (j for j in compact_checks if j.key.startswith("absorb-reword-"))
                                             yield from budget_sessions
                                             yield from delivery_tools.jobs()
                                             yield from late_repair.jobs(late_repair.TOOLS)

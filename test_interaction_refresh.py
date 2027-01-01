@@ -111,6 +111,7 @@ class RefreshTests(TestCase):
             matched_slopes=SimpleNamespace(milestones=list, report=list),
             record_selection=SimpleNamespace(milestones=list, report=list),
             numerical_shift=SimpleNamespace(milestones=list, report=list),
+            deeper_cuts=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

@@ -1,6 +1,7 @@
 """Score independently generated decisions after installing the layer 13 reader."""
 
 import dense_scale_transfer_report as scoring
+import dense_three_absorb_report as deeper_cuts
 import dense_three_action_report as action_transfer
 import dense_three_address_report as address
 import dense_three_after_report as after_study
@@ -217,6 +218,7 @@ def milestones():
     yield from matched_slopes.milestones()
     yield from record_selection.milestones()
     yield from numerical_shift.milestones()
+    yield from deeper_cuts.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -562,4 +564,5 @@ def report():
         *matched_slopes.report(),
         *record_selection.report(),
         *numerical_shift.report(),
+        *deeper_cuts.report(),
     ]
