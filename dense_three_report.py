@@ -72,6 +72,7 @@ import dense_three_prompt_report as prompt_history
 import dense_three_refold_report as refold
 import dense_three_relearn_report as relearn
 import dense_three_repetition_report as repetition
+import dense_three_rephrase_report as learned_wording
 import dense_three_request_report as request_transfer
 import dense_three_roles_report as roles
 import dense_three_route_fit_report as route_fit
@@ -204,6 +205,7 @@ def milestones():
     yield from connections.milestones()
     yield from transfers_between_cuts.milestones()
     yield from wording_factors.milestones()
+    yield from learned_wording.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -542,4 +544,5 @@ def report():
         *connections.report(),
         *transfers_between_cuts.report(),
         *wording_factors.report(),
+        *learned_wording.report(),
     ]

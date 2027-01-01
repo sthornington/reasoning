@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 565 MB student completed 67 sets under familiar wording and three after rewording. It shared zero across both.](#which-part-of-the-route-gain-survived-rewording)** [Swapping two parts of the correction together](#why-test-both-parts-of-the-correction) recovered much of the internal route signal at both sizes. This test still needs a second prompt.
+**[Learning both wordings raised the 565 MB student from zero to 21 complete sets across both descriptions.](#did-the-student-learn-to-handle-both-wordings-on-its-own)** It retained nine of 172 sets solved by the 120B teacher. The student answered each prompt alone. It had seen both wording patterns in training.
 
 ## How the student reached 712.7 MB
+
+**[The 565 MB student completed 67 sets under familiar wording and three after rewording. It shared zero across both.](#which-part-of-the-route-gain-survived-rewording)** [Swapping two parts of the correction together](#why-test-both-parts-of-the-correction) recovered much of the internal route signal at both sizes. This test still needs a second prompt.
 
 **[The 540 MB student improved from 711 to 931 correct answers.](#did-the-shared-change-work-at-540-mb)** Routes accounted for 156 of the 220 extra answers. Ordering added 47. [Matching activations across students](#can-we-reuse-the-change-without-new-teacher-answers) reproduced the direction of a learned change much more often than copying its weights.
 
@@ -3045,6 +3047,25 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Did the student learn to handle both wordings on its own?
+
+**The 565.48 MB student went from 572 to 786 answers correct under both descriptions of the same 1,536 decisions.** Learning to match both parts of the internal comparison recovered 251 answers in aggregate under the second wording and cost 33 under the first. Each generation used only its own prompt. The edit replaced eight rows in the existing file and saved no further bytes.
+
+| Model or edit | Familiar | Reworded | Right in both | Complete sets in both | Shared with teacher out of 172 sets |
+|---|---:|---:|---:|---:|---:|
+| Starting repair | 885 | 785 | 457 | 1 | 1 |
+| Earlier shared value change | 1,057 | 776 | 572 | 0 | 0 |
+| Joint gate and value change | 1,024 | 1,027 | 786 | 21 | 9 |
+| 120B teacher with 24 answer tokens | 1,233 | 1,249 | 1,202 | 172 | 172 |
+
+Each of the 384 sets requires all eight decisions under each description, including reversing the rule and ignoring an irrelevant change. The new student completed nine ordering sets and 12 route sets. Its nine ordering sets also passed for the teacher. The short-budget teacher completed no route sets. These route problems have a shortcut, so success here alone cannot establish that the student follows a path. Neither student edit completed a parcel or inventory set across both wordings.
+
+**The student still missed 548 of the teacher’s 1,202 individual successes under both wordings.** It retained 654, up from 464. That difference includes 295 newly retained decisions and 105 losses. It retained none of the teacher’s 44 groups requiring every answer code.
+
+The [earlier activation swaps](#why-test-both-parts-of-the-correction) needed a second prompt at inference. We paired two descriptions of older training problems and learned to reproduce the four gate and four value activations from each prompt alone. Both templates were available during training. The scenarios differed and the token histories were disjoint. We had already inspected the evaluation format when choosing the repair.
+
+At the first checkpoint, reopening the starting file after the joint edit reproduced the original text and internal comparisons under both wordings. The earlier 540.35 MB shared change also passed rollback but completed zero sets across both descriptions. Check the [generated comparisons and controls](reports/cognition.md#can-one-file-learn-to-make-the-same-decision-in-two-wordings) for the two sizes. The independent checks include changing each half separately, shuffling the pairs, and tracing new paths whose endpoints give away no answer.
 
 ### Which part of the route gain survived rewording?
 

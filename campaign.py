@@ -1018,6 +1018,8 @@ def sequence_jobs():
                             import dense_three_refold_trial as refold_trial
                             import dense_three_relearn_trial as relearn
                             import dense_three_repetition as repeats_command
+                            import dense_three_rephrase as new_training_views
+                            import dense_three_rephrase_trial as joint_changes
                             import dense_three_replication as three_replication
                             import dense_three_request_trace as request_trace
                             import dense_three_request_trial as request_trial
@@ -2318,9 +2320,13 @@ def sequence_jobs():
                                             yield from tangent.jobs(tangent.trial.WORDS[0])
                                             yield from phrasing_states.jobs()
                                             yield from phrasing_probe.jobs()
+                                            yield from new_training_views.jobs()
+                                            yield from joint_changes.calibration()
                                             yield from tangent.jobs(tangent.trial.WORDS[1])
+                                            yield from joint_changes.pairs()
                                             yield from routes_probe.data.jobs()
                                             yield from routes_probe.trials()
+                                            yield from joint_changes.external()
                                             for learner in residual_repair.fitted.CUTS:
                                                 yield from residual_repair.jobs(residual_repair.CROSS, learner)
                                             yield from twins.jobs(twins.WORDS[0])
@@ -2337,6 +2343,7 @@ def sequence_jobs():
                                             for learner in residual_repair.fitted.CUTS:
                                                 yield from residual_repair.jobs(residual_repair.TOOLS, learner)
                                             yield from tangent.jobs(tangent.trial.TOOLS)
+                                            yield from joint_changes.jobs(joint_changes.trial.TOOLS)
                                             yield from twins.jobs(twins.TOOLS)
                                             yield from ported.jobs(ported.trial.TOOLS)
                                             yield wording.long_job()
@@ -2367,6 +2374,7 @@ def sequence_jobs():
                                             for learner in residual_repair.fitted.CUTS:
                                                 yield from residual_repair.jobs(residual_repair.REPLAY, learner)
                                             yield from tangent.jobs(tangent.trial.REPLAY)
+                                            yield from joint_changes.jobs(joint_changes.trial.REPLAY)
                                             yield from twins.jobs(twins.REPLAY)
                                             yield from ported.jobs(ported.trial.REPLAY)
                                             yield from streamed.jobs(streamed.REPLAY)

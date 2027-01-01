@@ -337,6 +337,14 @@ elif [[ "${1:-}" == "--readout-fit" ]]; then
     script=dense_three_plane_fit.py
     ram=1600m
     shift
+elif [[ "${1:-}" == "--paired-fit" ]]; then
+    script=dense_three_rephrase_fit.py
+    ram=2200m
+    shift
+elif [[ "${1:-}" == "--rephrase" ]]; then
+    script=dense_three_rephrase.py
+    ram=5g
+    shift
 elif [[ "${1:-}" == "--syntax-study" ]]; then
     script=dense_three_syntax_study.py
     ram=1900m
@@ -891,7 +899,7 @@ elif [[ "${1:-}" == "--card-union" ]]; then
     shift
 fi
 workers=2
-if [[ "$script" == dense_three_tangent_fit.py || "$script" == dense_three_port_fit.py ]]; then
+if [[ "$script" == dense_three_tangent_fit.py || "$script" == dense_three_port_fit.py || "$script" == dense_three_rephrase_fit.py ]]; then
     workers=1
 fi
 exec docker run --rm --network=none --memory="$ram" --memory-swap="$ram" --cpus=3 \
