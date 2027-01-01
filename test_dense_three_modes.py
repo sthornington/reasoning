@@ -83,8 +83,17 @@ class Modes(TestCase):
         reply = [a[:] for a in gold]
         reply[0][3] = False
         values = [1.0 if q.answer in ("YES", "A") else -1.0 for q in qs]
-        out = {report.prev.TEACHER: gold, m.BASE: gold, m.FULL: gold, m.FIRST: reply}
+        out = {a: gold for a in (report.prev.TEACHER, *m.ORDER[:-1])}
+        out[m.FIRST] = reply
         lines = report.task_results(qs, out, {m.FIRST: values})
         self.assertIn("| first | answer | 1152 | 1152 | 1151 | 1 | 0 | 0 | 1 |", lines)
         self.assertIn("| first | complete | 96 | 96 | 95 | 1 | 0 | 0 | 1 |", lines)
+        self.assertTrue(
+            any(
+                x.startswith(
+                    f"| random | first | both | {qs[0].kind} | 0 | 1 | 0 | 1 | 7 | -1 |"
+                )
+                for x in lines
+            )
+        )
         self.assertFalse(any("Thought" in v for v in lines))

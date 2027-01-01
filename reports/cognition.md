@@ -79736,6 +79736,328 @@ Four training folds hold out two underlying problems per task. Sign measures agr
 | random | 703 | 72 | 7 | 870 | 360.32 | 0.00335 | 0.00023 |
 | null | 667 | 77 | 4 | 810 | 79.89 | 0.00133 | 0.00033 |
 
+All files used the same 589.6 MB deployment size and 24-token allowance. Late reproduced its earlier 1,152 answers and comparison signals, including on restoration. This draw was previously examined, and the fitting problems were separate.
+
+On teacher successes only, Signal decodes the sign of the measured comparison at block 13 and Reply scores independently completed answers. Dropped and Recovered compare these two stages. Gains and losses compare actual replies with the full ridge edit.
+
+| File | Unit | Teacher | Signal | Reply | Dropped | Recovered | Gain vs ridge | Loss vs ridge |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| late | answer | 848 | 447 | 439 | 21 | 13 | 157 | 269 |
+| late | reversal | 280 | 39 | 34 | 12 | 7 | 15 | 118 |
+| late | both | 113 | 5 | 2 | 4 | 1 | 0 | 47 |
+| late | complete | 29 | 0 | 0 | 0 | 0 | 0 | 10 |
+| ridge | answer | 848 | 569 | 551 | 25 | 7 | 0 | 0 |
+| ridge | reversal | 280 | 145 | 137 | 9 | 1 | 0 | 0 |
+| ridge | both | 113 | 52 | 49 | 3 | 0 | 0 | 0 |
+| ridge | complete | 29 | 10 | 10 | 0 | 0 | 0 | 0 |
+| first | answer | 848 | 553 | 536 | 27 | 10 | 38 | 53 |
+| first | reversal | 280 | 139 | 131 | 10 | 2 | 14 | 20 |
+| first | both | 113 | 48 | 45 | 3 | 0 | 5 | 9 |
+| first | complete | 29 | 10 | 10 | 0 | 0 | 2 | 2 |
+| rest | answer | 848 | 538 | 496 | 62 | 20 | 106 | 161 |
+| rest | reversal | 280 | 123 | 103 | 29 | 9 | 33 | 67 |
+| rest | both | 113 | 37 | 25 | 13 | 1 | 7 | 31 |
+| rest | complete | 29 | 5 | 3 | 2 | 0 | 2 | 9 |
+| random | answer | 848 | 535 | 522 | 25 | 12 | 65 | 94 |
+| random | reversal | 280 | 114 | 106 | 11 | 3 | 19 | 50 |
+| random | both | 113 | 40 | 36 | 5 | 1 | 7 | 20 |
+| random | complete | 29 | 6 | 6 | 0 | 0 | 1 | 5 |
+| null | answer | 848 | 585 | 507 | 94 | 16 | 109 | 153 |
+| null | reversal | 280 | 142 | 107 | 43 | 8 | 38 | 68 |
+| null | both | 113 | 37 | 25 | 13 | 1 | 8 | 32 |
+| null | complete | 29 | 3 | 2 | 1 | 0 | 2 | 10 |
+
+Paired changes on teacher successes. Gained and Lost count sets. Improved, Declined and Tied count the eight underlying problems within each task. Low and High are the middle 95% of net changes under resampling those eight problems together with all their variants. A tie can include no teacher successes.
+
+| From | To | Unit | Task | Gained | Lost | Improved | Declined | Tied | Net | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| late | ridge | both | parcel | 33 | 0 | 7 | 0 | 1 | 33 | 19 | 46 |
+| late | ridge | both | inventory | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
+| late | ridge | both | order | 14 | 0 | 7 | 0 | 1 | 14 | 9 | 19 |
+| late | ridge | both | route | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
+| late | ridge | complete | parcel | 9 | 0 | 6 | 0 | 2 | 9 | 5 | 13 |
+| late | ridge | complete | inventory | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
+| late | ridge | complete | order | 1 | 0 | 1 | 0 | 7 | 1 | 0 | 3 |
+| late | ridge | complete | route | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
+| random | first | both | parcel | 13 | 5 | 3 | 1 | 4 | 8 | -2 | 19 |
+| random | first | both | inventory | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
+| random | first | both | order | 5 | 4 | 3 | 2 | 3 | 1 | -6 | 7 |
+| random | first | both | route | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
+| random | first | complete | parcel | 6 | 2 | 4 | 1 | 3 | 4 | -1 | 9 |
+| random | first | complete | inventory | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
+| random | first | complete | order | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
+| random | first | complete | route | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
+| null | first | both | parcel | 29 | 6 | 6 | 1 | 1 | 23 | 8 | 36 |
+| null | first | both | inventory | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
+| null | first | both | order | 4 | 7 | 3 | 3 | 2 | -3 | -11 | 4 |
+| null | first | both | route | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
+| null | first | complete | parcel | 10 | 1 | 6 | 0 | 2 | 9 | 5 | 13 |
+| null | first | complete | inventory | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
+| null | first | complete | order | 0 | 1 | 0 | 1 | 7 | -1 | -3 | 0 |
+| null | first | complete | route | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
+| first | ridge | both | parcel | 5 | 5 | 3 | 2 | 3 | 0 | -8 | 7 |
+| first | ridge | both | inventory | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
+| first | ridge | both | order | 4 | 0 | 3 | 0 | 5 | 4 | 1 | 8 |
+| first | ridge | both | route | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
+| first | ridge | complete | parcel | 1 | 2 | 1 | 2 | 5 | -1 | -4 | 2 |
+| first | ridge | complete | inventory | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
+| first | ridge | complete | order | 1 | 0 | 1 | 0 | 7 | 1 | 0 | 3 |
+| first | ridge | complete | route | 0 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
+
+All 1,152 prompts. Kept, Lost and Gained compare correct answers with the parent. Of the parent’s valid wrong answers, Repeated means the same wrong choice and Invalid means the student returned no valid choice.
+
+| File | Right | Kept | Lost | Gained | Parent wrong | Repeated | Invalid |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| late | 600 | 600 | 0 | 0 | 536 | 536 | 0 |
+| ridge | 722 | 365 | 235 | 357 | 536 | 173 | 19 |
+| first | 702 | 359 | 241 | 343 | 536 | 176 | 27 |
+| rest | 664 | 334 | 266 | 330 | 536 | 171 | 47 |
+| random | 687 | 350 | 250 | 337 | 536 | 179 | 33 |
+| null | 645 | 349 | 251 | 296 | 536 | 180 | 68 |
+
+Across all four tasks, count only direct teacher successes. Lost and Gained compare each file with its parent.
+
+| File | Unit | Teacher | Parent | Kept | Missed | Lost | Gained |
+|---|---|---:|---:|---:|---:|---:|---:|
+| late | answer | 848 | 439 | 439 | 409 | 0 | 0 |
+| late | reversal | 280 | 34 | 34 | 246 | 0 | 0 |
+| late | both | 113 | 2 | 2 | 111 | 0 | 0 |
+| late | complete | 29 | 0 | 0 | 29 | 0 | 0 |
+| ridge | answer | 848 | 439 | 551 | 297 | 157 | 269 |
+| ridge | reversal | 280 | 34 | 137 | 143 | 15 | 118 |
+| ridge | both | 113 | 2 | 49 | 64 | 0 | 47 |
+| ridge | complete | 29 | 0 | 10 | 19 | 0 | 10 |
+| first | answer | 848 | 439 | 536 | 312 | 160 | 257 |
+| first | reversal | 280 | 34 | 131 | 149 | 14 | 111 |
+| first | both | 113 | 2 | 45 | 68 | 0 | 43 |
+| first | complete | 29 | 0 | 10 | 19 | 0 | 10 |
+| rest | answer | 848 | 439 | 496 | 352 | 183 | 240 |
+| rest | reversal | 280 | 34 | 103 | 177 | 20 | 89 |
+| rest | both | 113 | 2 | 25 | 88 | 2 | 25 |
+| rest | complete | 29 | 0 | 3 | 26 | 0 | 3 |
+| random | answer | 848 | 439 | 522 | 326 | 173 | 256 |
+| random | reversal | 280 | 34 | 106 | 174 | 18 | 90 |
+| random | both | 113 | 2 | 36 | 77 | 0 | 34 |
+| random | complete | 29 | 0 | 6 | 23 | 0 | 6 |
+| null | answer | 848 | 439 | 507 | 341 | 158 | 226 |
+| null | reversal | 280 | 34 | 107 | 173 | 22 | 95 |
+| null | both | 113 | 2 | 25 | 88 | 1 | 24 |
+| null | complete | 29 | 0 | 2 | 27 | 0 | 2 |
+
+Previously studied draw of eight underlying problems per task. Each has three presentations with two evidence states, two instructions and three response codes. Reverse needs both states correct. Both requires reversals in both instructions. Complete requires all twelve answers for that presentation.
+
+| Task | File | N | Valid | Right | Reverse | Both | Complete |
+|---|---|---:|---:|---:|---:|---:|---:|
+| parcel | 120B | 288 | 288 | 288 | 144 | 72 | 24 |
+| parcel | late | 288 | 272 | 163 | 21 | 2 | 0 |
+| parcel | ridge | 288 | 287 | 226 | 82 | 35 | 9 |
+| parcel | first | 288 | 284 | 221 | 85 | 35 | 10 |
+| parcel | rest | 288 | 265 | 182 | 44 | 12 | 1 |
+| parcel | random | 288 | 280 | 214 | 70 | 27 | 6 |
+| parcel | null | 288 | 263 | 196 | 56 | 12 | 1 |
+| inventory | 120B | 288 | 288 | 165 | 21 | 5 | 0 |
+| inventory | late | 288 | 288 | 146 | 6 | 1 | 0 |
+| inventory | ridge | 288 | 276 | 131 | 10 | 0 | 0 |
+| inventory | first | 288 | 279 | 134 | 9 | 2 | 0 |
+| inventory | rest | 288 | 272 | 143 | 15 | 2 | 0 |
+| inventory | random | 288 | 273 | 131 | 13 | 0 | 0 |
+| inventory | null | 288 | 256 | 142 | 17 | 4 | 0 |
+| order | 120B | 288 | 288 | 237 | 94 | 36 | 5 |
+| order | late | 288 | 288 | 145 | 16 | 1 | 0 |
+| order | ridge | 288 | 273 | 197 | 55 | 20 | 4 |
+| order | first | 288 | 271 | 178 | 48 | 18 | 4 |
+| order | rest | 288 | 248 | 188 | 60 | 20 | 3 |
+| order | random | 288 | 276 | 183 | 41 | 15 | 4 |
+| order | null | 288 | 233 | 169 | 53 | 18 | 2 |
+| route | 120B | 288 | 288 | 158 | 21 | 0 | 0 |
+| route | late | 288 | 288 | 146 | 10 | 0 | 0 |
+| route | ridge | 288 | 268 | 168 | 35 | 9 | 0 |
+| route | first | 288 | 270 | 169 | 35 | 12 | 2 |
+| route | rest | 288 | 251 | 151 | 23 | 2 | 0 |
+| route | random | 288 | 255 | 159 | 36 | 8 | 1 |
+| route | null | 288 | 236 | 138 | 17 | 4 | 0 |
+
+Changes from the 15-block baseline Late. Low and High are the middle 95% of net changes from resampling eight underlying problems per task. Gains do not cancel lost cases when assessing preservation.
+
+| Task | Unit | File | Parent | Kept | Missed | Gained | Net | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parcel | answer | ridge | 163 | 126 | 37 | 100 | 63 | 32 | 92 |
+| parcel | answer | first | 163 | 126 | 37 | 95 | 58 | 13 | 91 |
+| parcel | answer | rest | 163 | 101 | 62 | 81 | 19 | -5 | 47 |
+| parcel | answer | random | 163 | 119 | 44 | 95 | 51 | 26 | 74 |
+| parcel | answer | null | 163 | 121 | 42 | 75 | 33 | 15 | 51 |
+| parcel | reversal | ridge | 21 | 15 | 6 | 67 | 61 | 31 | 90 |
+| parcel | reversal | first | 21 | 16 | 5 | 69 | 64 | 35 | 88 |
+| parcel | reversal | rest | 21 | 7 | 14 | 37 | 23 | 2 | 49 |
+| parcel | reversal | random | 21 | 13 | 8 | 57 | 49 | 24 | 73 |
+| parcel | reversal | null | 21 | 8 | 13 | 48 | 35 | 17 | 52 |
+| parcel | both | ridge | 2 | 2 | 0 | 33 | 33 | 19 | 46 |
+| parcel | both | first | 2 | 2 | 0 | 33 | 33 | 20 | 44 |
+| parcel | both | rest | 2 | 0 | 2 | 12 | 10 | 3 | 18 |
+| parcel | both | random | 2 | 2 | 0 | 25 | 25 | 13 | 37 |
+| parcel | both | null | 2 | 1 | 1 | 11 | 10 | 5 | 15 |
+| parcel | complete | ridge | 0 | 0 | 0 | 9 | 9 | 5 | 13 |
+| parcel | complete | first | 0 | 0 | 0 | 10 | 10 | 5 | 14 |
+| parcel | complete | rest | 0 | 0 | 0 | 1 | 1 | 0 | 3 |
+| parcel | complete | random | 0 | 0 | 0 | 6 | 6 | 2 | 10 |
+| parcel | complete | null | 0 | 0 | 0 | 1 | 1 | 0 | 3 |
+| inventory | answer | ridge | 146 | 64 | 82 | 67 | -15 | -29 | -4 |
+| inventory | answer | first | 146 | 63 | 83 | 71 | -12 | -30 | 4 |
+| inventory | answer | rest | 146 | 74 | 72 | 69 | -3 | -21 | 15 |
+| inventory | answer | random | 146 | 69 | 77 | 62 | -15 | -22 | -9 |
+| inventory | answer | null | 146 | 76 | 70 | 66 | -4 | -11 | 4 |
+| inventory | reversal | ridge | 6 | 0 | 6 | 10 | 4 | -2 | 11 |
+| inventory | reversal | first | 6 | 1 | 5 | 8 | 3 | -5 | 13 |
+| inventory | reversal | rest | 6 | 3 | 3 | 12 | 9 | 2 | 19 |
+| inventory | reversal | random | 6 | 1 | 5 | 12 | 7 | 2 | 13 |
+| inventory | reversal | null | 6 | 2 | 4 | 15 | 11 | 6 | 16 |
+| inventory | both | ridge | 1 | 0 | 1 | 0 | -1 | -3 | 0 |
+| inventory | both | first | 1 | 0 | 1 | 2 | 1 | -2 | 4 |
+| inventory | both | rest | 1 | 0 | 1 | 2 | 1 | 0 | 3 |
+| inventory | both | random | 1 | 0 | 1 | 0 | -1 | -3 | 0 |
+| inventory | both | null | 1 | 0 | 1 | 4 | 3 | 1 | 6 |
+| inventory | complete | ridge | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | complete | first | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | complete | rest | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | complete | random | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | complete | null | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| order | answer | ridge | 145 | 97 | 48 | 100 | 52 | 36 | 68 |
+| order | answer | first | 145 | 90 | 55 | 88 | 33 | 10 | 59 |
+| order | answer | rest | 145 | 90 | 55 | 98 | 43 | 17 | 69 |
+| order | answer | random | 145 | 90 | 55 | 93 | 38 | 23 | 55 |
+| order | answer | null | 145 | 82 | 63 | 87 | 24 | 4 | 44 |
+| order | reversal | ridge | 16 | 3 | 13 | 52 | 39 | 20 | 58 |
+| order | reversal | first | 16 | 3 | 13 | 45 | 32 | 12 | 56 |
+| order | reversal | rest | 16 | 5 | 11 | 55 | 44 | 29 | 59 |
+| order | reversal | random | 16 | 2 | 14 | 39 | 25 | 9 | 42 |
+| order | reversal | null | 16 | 4 | 12 | 49 | 37 | 25 | 48 |
+| order | both | ridge | 1 | 0 | 1 | 20 | 19 | 11 | 27 |
+| order | both | first | 1 | 0 | 1 | 18 | 17 | 6 | 29 |
+| order | both | rest | 1 | 0 | 1 | 20 | 19 | 9 | 29 |
+| order | both | random | 1 | 0 | 1 | 15 | 14 | 7 | 20 |
+| order | both | null | 1 | 0 | 1 | 18 | 17 | 10 | 24 |
+| order | complete | ridge | 0 | 0 | 0 | 4 | 4 | 1 | 7 |
+| order | complete | first | 0 | 0 | 0 | 4 | 4 | 1 | 8 |
+| order | complete | rest | 0 | 0 | 0 | 3 | 3 | 1 | 6 |
+| order | complete | random | 0 | 0 | 0 | 4 | 4 | 1 | 7 |
+| order | complete | null | 0 | 0 | 0 | 2 | 2 | 0 | 5 |
+| route | answer | ridge | 146 | 78 | 68 | 90 | 22 | 8 | 39 |
+| route | answer | first | 146 | 80 | 66 | 89 | 23 | 4 | 44 |
+| route | answer | rest | 146 | 69 | 77 | 82 | 5 | -15 | 24 |
+| route | answer | random | 146 | 72 | 74 | 87 | 13 | -3 | 30 |
+| route | answer | null | 146 | 70 | 76 | 68 | -8 | -21 | 5 |
+| route | reversal | ridge | 10 | 3 | 7 | 32 | 25 | 7 | 45 |
+| route | reversal | first | 10 | 1 | 9 | 34 | 25 | 6 | 48 |
+| route | reversal | rest | 10 | 2 | 8 | 21 | 13 | 3 | 25 |
+| route | reversal | random | 10 | 1 | 9 | 35 | 26 | 13 | 41 |
+| route | reversal | null | 10 | 0 | 10 | 17 | 7 | -1 | 16 |
+| route | both | ridge | 0 | 0 | 0 | 9 | 9 | 2 | 17 |
+| route | both | first | 0 | 0 | 0 | 12 | 12 | 2 | 23 |
+| route | both | rest | 0 | 0 | 0 | 2 | 2 | 0 | 6 |
+| route | both | random | 0 | 0 | 0 | 8 | 8 | 3 | 14 |
+| route | both | null | 0 | 0 | 0 | 4 | 4 | 1 | 7 |
+| route | complete | ridge | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | complete | first | 0 | 0 | 0 | 2 | 2 | 0 | 5 |
+| route | complete | rest | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | complete | random | 0 | 0 | 0 | 1 | 1 | 0 | 3 |
+| route | complete | null | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Direct 120B successes at the same 24-token limit. Parent counts the cases also solved by Late. Lost and Gained are relative to Late within those teacher successes.
+
+| Task | Unit | File | Teacher | Parent | Kept | Missed | Lost | Gained |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| parcel | answer | ridge | 288 | 163 | 226 | 62 | 37 | 100 |
+| parcel | answer | first | 288 | 163 | 221 | 67 | 37 | 95 |
+| parcel | answer | rest | 288 | 163 | 182 | 106 | 62 | 81 |
+| parcel | answer | random | 288 | 163 | 214 | 74 | 44 | 95 |
+| parcel | answer | null | 288 | 163 | 196 | 92 | 42 | 75 |
+| parcel | reversal | ridge | 144 | 21 | 82 | 62 | 6 | 67 |
+| parcel | reversal | first | 144 | 21 | 85 | 59 | 5 | 69 |
+| parcel | reversal | rest | 144 | 21 | 44 | 100 | 14 | 37 |
+| parcel | reversal | random | 144 | 21 | 70 | 74 | 8 | 57 |
+| parcel | reversal | null | 144 | 21 | 56 | 88 | 13 | 48 |
+| parcel | both | ridge | 72 | 2 | 35 | 37 | 0 | 33 |
+| parcel | both | first | 72 | 2 | 35 | 37 | 0 | 33 |
+| parcel | both | rest | 72 | 2 | 12 | 60 | 2 | 12 |
+| parcel | both | random | 72 | 2 | 27 | 45 | 0 | 25 |
+| parcel | both | null | 72 | 2 | 12 | 60 | 1 | 11 |
+| parcel | complete | ridge | 24 | 0 | 9 | 15 | 0 | 9 |
+| parcel | complete | first | 24 | 0 | 10 | 14 | 0 | 10 |
+| parcel | complete | rest | 24 | 0 | 1 | 23 | 0 | 1 |
+| parcel | complete | random | 24 | 0 | 6 | 18 | 0 | 6 |
+| parcel | complete | null | 24 | 0 | 1 | 23 | 0 | 1 |
+| inventory | answer | ridge | 165 | 85 | 74 | 91 | 48 | 37 |
+| inventory | answer | first | 165 | 85 | 73 | 92 | 50 | 38 |
+| inventory | answer | rest | 165 | 85 | 88 | 77 | 37 | 40 |
+| inventory | answer | random | 165 | 85 | 73 | 92 | 45 | 33 |
+| inventory | answer | null | 165 | 85 | 85 | 80 | 36 | 36 |
+| inventory | reversal | ridge | 21 | 1 | 2 | 19 | 1 | 2 |
+| inventory | reversal | first | 21 | 1 | 2 | 19 | 1 | 2 |
+| inventory | reversal | rest | 21 | 1 | 1 | 20 | 1 | 1 |
+| inventory | reversal | random | 21 | 1 | 1 | 20 | 1 | 1 |
+| inventory | reversal | null | 21 | 1 | 2 | 19 | 1 | 2 |
+| inventory | both | ridge | 5 | 0 | 0 | 5 | 0 | 0 |
+| inventory | both | first | 5 | 0 | 0 | 5 | 0 | 0 |
+| inventory | both | rest | 5 | 0 | 0 | 5 | 0 | 0 |
+| inventory | both | random | 5 | 0 | 0 | 5 | 0 | 0 |
+| inventory | both | null | 5 | 0 | 0 | 5 | 0 | 0 |
+| inventory | complete | ridge | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | complete | first | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | complete | rest | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | complete | random | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | complete | null | 0 | 0 | 0 | 0 | 0 | 0 |
+| order | answer | ridge | 237 | 116 | 162 | 75 | 37 | 83 |
+| order | answer | first | 237 | 116 | 147 | 90 | 41 | 72 |
+| order | answer | rest | 237 | 116 | 155 | 82 | 41 | 80 |
+| order | answer | random | 237 | 116 | 150 | 87 | 46 | 80 |
+| order | answer | null | 237 | 116 | 142 | 95 | 47 | 73 |
+| order | reversal | ridge | 94 | 10 | 45 | 49 | 7 | 42 |
+| order | reversal | first | 94 | 10 | 37 | 57 | 7 | 34 |
+| order | reversal | rest | 94 | 10 | 46 | 48 | 5 | 41 |
+| order | reversal | random | 94 | 10 | 27 | 67 | 8 | 25 |
+| order | reversal | null | 94 | 10 | 44 | 50 | 6 | 40 |
+| order | both | ridge | 36 | 0 | 14 | 22 | 0 | 14 |
+| order | both | first | 36 | 0 | 10 | 26 | 0 | 10 |
+| order | both | rest | 36 | 0 | 13 | 23 | 0 | 13 |
+| order | both | random | 36 | 0 | 9 | 27 | 0 | 9 |
+| order | both | null | 36 | 0 | 13 | 23 | 0 | 13 |
+| order | complete | ridge | 5 | 0 | 1 | 4 | 0 | 1 |
+| order | complete | first | 5 | 0 | 0 | 5 | 0 | 0 |
+| order | complete | rest | 5 | 0 | 2 | 3 | 0 | 2 |
+| order | complete | random | 5 | 0 | 0 | 5 | 0 | 0 |
+| order | complete | null | 5 | 0 | 1 | 4 | 0 | 1 |
+| route | answer | ridge | 158 | 75 | 89 | 69 | 35 | 49 |
+| route | answer | first | 158 | 75 | 95 | 63 | 32 | 52 |
+| route | answer | rest | 158 | 75 | 71 | 87 | 43 | 39 |
+| route | answer | random | 158 | 75 | 85 | 73 | 38 | 48 |
+| route | answer | null | 158 | 75 | 84 | 74 | 33 | 42 |
+| route | reversal | ridge | 21 | 2 | 8 | 13 | 1 | 7 |
+| route | reversal | first | 21 | 2 | 7 | 14 | 1 | 6 |
+| route | reversal | rest | 21 | 2 | 12 | 9 | 0 | 10 |
+| route | reversal | random | 21 | 2 | 8 | 13 | 1 | 7 |
+| route | reversal | null | 21 | 2 | 5 | 16 | 2 | 5 |
+| route | both | ridge | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | first | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | rest | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | random | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | null | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | complete | ridge | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | complete | first | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | complete | rest | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | complete | random | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | complete | null | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Model and adapter parameters. File bytes include the command head and output vector. Buffers and RSS are MiB. Time per request includes repeated measurements and tracing.
+
+| Panel | File | Params | Bytes | KV | Device | Buffers | RSS | ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| replication | late | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.4 | 15.50 |
+| replication | ridge | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.1 | 15.79 |
+| replication | first | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.3 | 15.83 |
+| replication | rest | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.2 | 16.17 |
+| replication | random | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.2 | 15.95 |
+| replication | null | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.3 | 16.39 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

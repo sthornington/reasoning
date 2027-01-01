@@ -55,6 +55,51 @@ def calibration(doc):
     ]
 
 
+def by_problem(scores, teacher):
+    """Keep all instructions, names, presentations and answer codes together."""
+    rows = []
+    for before, after in (
+        (fit.BASE, fit.FULL),
+        (fit.RANDOM, fit.FIRST),
+        (fit.NULL, fit.FIRST),
+        (fit.FIRST, fit.FULL),
+    ):
+        for unit in ("both", "complete"):
+            old = scores[before][unit] & teacher[unit]
+            new = scores[after][unit] & teacher[unit]
+            for family in fresh.panel.FAMILIES:
+                delta = [0] * 8
+                plus = minus = 0
+                for item in old ^ new:
+                    group = item if unit == "complete" else item[0]
+                    _, _, kind, i = group.split("-")
+                    if kind == family:
+                        plus += int(item in new)
+                        minus += int(item in old)
+                        delta[int(i)] += 1 if item in new else -1
+                rows.append(
+                    row(
+                        before,
+                        after,
+                        unit,
+                        family,
+                        plus,
+                        minus,
+                        sum(x > 0 for x in delta),
+                        sum(x < 0 for x in delta),
+                        delta.count(0),
+                        *prev.clustered(delta),
+                    )
+                )
+    return [
+        "Paired changes on teacher successes. Gained and Lost count sets. Improved, Declined and Tied count the eight underlying problems within each task. Low and High are the middle 95% of net changes under resampling those eight problems together with all their variants. A tie can include no teacher successes.",
+        "",
+        *table(
+            "From/To/Unit/Task/Gained/Lost/Improved/Declined/Tied/Net/Low/High", rows, 4
+        ),
+    ]
+
+
 def task_results(qs, answers, signals):
     r = isolated(prev)
     r.fit = fit
@@ -97,6 +142,7 @@ def task_results(qs, answers, signals):
             rows,
             2,
         ),
+        *by_problem({k: score(v) for k, v in answers.items()}, target),
         *[
             line.replace("New draw of eight", "Previously studied draw of eight")
             .replace("19-block parent Thought", "15-block baseline Late")

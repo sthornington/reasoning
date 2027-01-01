@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The leading quarter of the activation directions captured 77.7% of the squared teacher signal in training.](#can-sorting-the-activations-isolate-the-teachers-response-to-evidence)** We saved five edits at 589.6 MB to test whether the ranking improves reasoning. On [new subtraction problems](#did-the-longer-teacher-fit-transfer-to-new-subtraction-problems) none of the earlier students preserved a complete six-answer group that the teacher solved.
+**[The 589.6 MB student kept 49 of the teacher’s 113 four-answer sets, up from two.](#did-the-saved-weights-retain-more-of-the-teachers-reasoning)** On the same 32 problems, [the leading quarter of the directions](#can-sorting-the-activations-isolate-the-teachers-response-to-evidence) kept 45 sets and a random quarter kept 36. The full fit still lost 157 individual answers the previous file and the teacher both got right.
 
 ## How the student reached 712.7 MB
+
+**[The leading quarter of the activation directions captured 77.7% of the squared teacher signal in training.](#can-sorting-the-activations-isolate-the-teachers-response-to-evidence)** We saved five edits at 589.6 MB to test whether the ranking improves reasoning. On [new subtraction problems](#did-the-longer-teacher-fit-transfer-to-new-subtraction-problems) none of the earlier students preserved a complete six-answer group that the teacher solved.
 
 **[The 589.6 MB student kept 98.2% of its parent’s correct answers and 51.8% of the 120B teacher’s.](#did-the-smaller-file-keep-the-same-mistakes)** On 32 new problems, the [four-block cut and repair](#can-we-recover-those-answers-without-putting-the-blocks-back) also preserved most mistakes. The teacher solved 29 of 96 sets consistently across changes in evidence, instructions and answer codes. Neither student solved one.
 
@@ -3001,6 +3003,31 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Did the saved weights retain more of the teacher’s reasoning?
+
+**At the same 589.6 MB, the full fit kept 49 of the teacher’s 113 four-answer sets, up from two for Late.** It kept both of those earlier successes. We used the same 32 problems and 1,152 individual prompts as in the [depth test](#did-the-smaller-file-keep-the-same-mistakes). They were separate from training. We had already examined the earlier model’s errors on these problems.
+
+The 120B teacher and all students had 24 tokens per answer. Each column counts only cases solved by the teacher. A four-answer set requires both evidence states under both instructions. A twelve-answer set repeats that test across three ways of coding the answer.
+
+| Student | Replies of 848 | Evidence reversals of 280 | Four answers of 113 | Twelve answers of 29 |
+|---|---:|---:|---:|---:|
+| Late, previous comparison | 439 | 34 | 2 | 0 |
+| Ridge, all 96 directions | 551 | 137 | 49 | 10 |
+| First, leading 24 | 536 | 131 | 45 | 10 |
+| Rest, remaining 72 | 496 | 103 | 25 | 3 |
+| Random, 24 dimensions | 522 | 106 | 36 | 6 |
+| Null, common offset only | 507 | 107 | 25 | 2 |
+
+**What did sorting add?** First beat Random by nine four-answer sets, gaining 18 and losing nine. First and Ridge each retained ten twelve-answer sets but disagreed on four of them. All five new fits use the same storage. They differ in which directions were allowed to shape four value rows during fitting.
+
+The difference between First and Random is uncertain. Across the 32 underlying problems First improved four-answer retention on six, declined on three and tied on 23. Resampling the eight parcel problems gave a middle 95% range of −2 to +19 teacher sets for the net gain. The range for ordering was −6 to +7. Both ranges include zero. Ridge improved on Late on 14 problems and tied on 18. A tie can include zero successes for the teacher.
+
+The change from Late to Ridge also replaced the gate weights. It gained 269 individual teacher successes and lost 157. Ridge kept 35 of the teacher’s 72 four-answer parcel sets and 14 of 36 ordering sets. It missed all five inventory sets. The teacher solved no four-answer route sets in this mode. These figures leave substantial gaps even on the tasks where the intervention helped.
+
+Ridge generated 722 correct answers overall, including cases missed by the teacher. Valid replies fell from 1,136 to 1,104. The [measured signals and completed answers](reports/cognition.md#do-the-directions-most-sensitive-to-evidence-preserve-teacher-decisions) show where the model changed its choice during generation. Restoring Late reproduced all 1,152 replies and comparison signals.
+
+The [independent test](ACTIVATIONS.md#can-the-student-tell-when-the-same-evidence-change-should-be-ignored) changes one fact and asks about either the affected or the unaffected record. It also compares Ridge with a 712.7 MB parent carrying the same decision weights. This will separate what the new comparison can do from what the depth reduction costs.
 
 ### Can sorting the activations isolate the teacher’s response to evidence?
 

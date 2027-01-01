@@ -17,6 +17,7 @@ import dense_three_compare_report as compare
 import dense_three_compose_report as compose_study
 import dense_three_confirm_report as confirm
 import dense_three_coverage_report as coverage
+import dense_three_crossed_report as crossed_order
 import dense_three_cutoff_report as cutoff_study
 import dense_three_delivery_report as delivery
 import dense_three_depth_report as depth
@@ -162,6 +163,7 @@ def milestones():
     yield from fresh_late.milestones()
     yield from late_transfer.milestones()
     yield from mode_order.milestones()
+    yield from crossed_order.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -479,4 +481,5 @@ def report():
         *fresh_late.report(),
         *late_transfer.report(),
         *mode_order.report(),
+        *crossed_order.report(),
     ]
