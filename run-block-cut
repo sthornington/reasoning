@@ -365,6 +365,10 @@ elif [[ "${1:-}" == "--strong-fit" ]]; then
     script=dense_three_margin_control.py
     ram=2500m
     shift
+elif [[ "${1:-}" == "--evidence-means" ]]; then
+    script=dense_three_evidence_means.py
+    ram=2450m
+    shift
 elif [[ "${1:-}" == "--evidence-axes" ]]; then
     script=dense_three_evidence_axes.py
     ram=2600m

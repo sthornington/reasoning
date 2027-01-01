@@ -89800,6 +89800,42 @@ Omit uses the three original opening rows on the first token only. Floor also re
 | negate-card | 957492 | 515177268 | 19710 | 78832 |
 | negate-date | 957492 | 515177268 | 19710 | 78832 |
 
+**Can the evidence rows ignore a question’s starting score?** [Protocol](ACTIVATIONS.md#can-the-evidence-rows-ignore-a-questions-starting-score).
+
+<a id="can-the-evidence-rows-ignore-a-questions-starting-score"></a>
+
+Labels uses the original individual fits at blocks 11 and 13. Differences learns only from deviations within each training question. Project also removes the 191 directions spanned by the centered training means. Shuffled removes the same number of directions after regrouping the training examples. Teacher uses the same projection as Project and weights the targets by the teacher’s shifts. All deployed versions have the same number of coefficients, read one history at a time and use identical continuation weights.
+
+**plain80**. Right is out of 768 individual signs. Move and Both count correctly ordered changes and pairs with both signs correct out of 384. Centered is an unavailable diagnostic using all eight versions of a test question. Offset is the median absolute group average, Signal the median half difference in the relevant factor and Digit the median absolute shift from the irrelevant digit. Compare scores within each fit because scale can change.
+
+| Fit | Factor | Right | Move | Both | Centered | Offset | Signal | Digit |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| labels | Card | 450 | 346 | 66 | 687 | 0.3083 | 0.1234 | 0.0235 |
+| labels | Date | 409 | 376 | 25 | 540 | 0.1686 | 0.0225 | 0.0102 |
+| project | Card | 488 | 355 | 104 | 711 | 0.1062 | 0.0514 | 0.0123 |
+| project | Date | 470 | 375 | 86 | 613 | 0.0271 | 0.0128 | 0.0062 |
+| shuffled | Card | 468 | 334 | 84 | 665 | 0.0940 | 0.0392 | 0.0126 |
+| shuffled | Date | 480 | 369 | 98 | 611 | 0.0261 | 0.0138 | 0.0077 |
+| differences | Card | 384 | 330 | 0 | 648 | 1.8816 | 0.1298 | 0.0369 |
+| differences | Date | 403 | 372 | 19 | 538 | 0.5634 | 0.0280 | 0.0179 |
+| teacher | Card | 468 | 355 | 84 | 711 | 0.1172 | 0.0512 | 0.0120 |
+| teacher | Date | 440 | 370 | 56 | 592 | 0.0361 | 0.0106 | 0.0053 |
+
+Action type predicted by the two stored rows on a single prompt. This omits the detector and vocabulary competition. Each order contains 384 histories, 288 changed pairs, 288 stable pairs and 48 groups.
+
+| Fit | Order | Catalog | Date | Answer | Right | Change | Stable | Groups |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| labels | Initial | 184 | 25 | 9 | 218 | 31 | 197 | 0 |
+| labels | Reordered | 192 | 5 | 2 | 199 | 9 | 194 | 1 |
+| project | Initial | 192 | 14 | 23 | 229 | 42 | 207 | 2 |
+| project | Reordered | 179 | 10 | 18 | 207 | 23 | 188 | 0 |
+| shuffled | Initial | 150 | 18 | 30 | 198 | 32 | 168 | 0 |
+| shuffled | Reordered | 184 | 8 | 18 | 210 | 22 | 196 | 0 |
+| differences | Initial | 192 | 0 | 0 | 192 | 0 | 192 | 0 |
+| differences | Reordered | 192 | 0 | 0 | 192 | 0 | 192 | 0 |
+| teacher | Initial | 192 | 11 | 16 | 219 | 29 | 202 | 1 |
+| teacher | Reordered | 184 | 8 | 14 | 206 | 19 | 191 | 0 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

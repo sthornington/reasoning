@@ -3104,6 +3104,22 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### Can we reduce the bias between questions?
+
+**Removing 191 directions from each of two learned rows raised correct action choices from 417 to 436 out of 768.** These are choices on previously inspected histories, before the detector, vocabulary or generation. The two rows read blocks 11 and 13. We measured their typical starting scores across versions of each question. On new topics the starting scores varied more between questions than they changed with the evidence.
+
+Subtracting the average over all eight versions of each test question would raise card recognition from 450 to 687 out of 768. That requires access to other questions, so it cannot count as an independent answer. Instead, we used only the training questions to identify directions carrying the average activation and removed them when fitting the rows. A single prompt suffices at inference.
+
+| Fit | Card correct / 768 | Dates correct / 768 | Action correct / 768 | Changed pairs correct / 576 |
+|---|---:|---:|---:|---:|
+| Individual labels | 450 | 409 | 417 | 40 |
+| Differences alone | 384 | 403 | 384 | 0 |
+| Remove training means | 488 | 470 | 436 | 65 |
+| Remove shuffled means | 468 | 480 | 408 | 54 |
+| Remove training means and weight by teacher changes | 468 | 440 | 425 | 48 |
+
+The intended projection scored higher on action choice and lower on date recognition than the matched shuffled control. Correct verdict attempts rose from 11 to 41. Correct attempts to request a date fell from 30 to 24. The projection was chosen after inspecting this panel. It needs a new test. [Read the diagnostic scores and controls](reports/cognition.md#can-the-evidence-rows-ignore-a-questions-starting-score).
+
 ### Did the easier catalog requests help independent search?
 
 **The 515 MB model kept 26 of the teacher's 188 successful searches, up from 10.** The simplest refit of three opening rows added 17 teacher successes and lost one. It still missed 162 searches the teacher solved and all 48 reading controls. The refit left deployment size unchanged.

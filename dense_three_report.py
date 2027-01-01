@@ -42,6 +42,7 @@ import dense_three_drift_gate_report as drift_gate
 import dense_three_drift_report as drift
 import dense_three_drift_transfer_report as drift_transfer
 import dense_three_early_report as early_width
+import dense_three_evidence_means_report as evidence_means
 import dense_three_evidence_report as evidence_axes
 import dense_three_evidence_trial_report as evidence_reader
 import dense_three_factorial_report as factorial_study
@@ -257,6 +258,7 @@ def milestones():
     yield from teacher_changes.milestones()
     yield from evidence_axes.milestones()
     yield from evidence_reader.milestones()
+    yield from evidence_means.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -622,4 +624,5 @@ def report():
         *teacher_changes.report(),
         *evidence_axes.report(),
         *evidence_reader.report(),
+        *evidence_means.report(),
     ]
