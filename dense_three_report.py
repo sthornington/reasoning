@@ -91,6 +91,7 @@ import dense_three_repay_report as paid_repair
 import dense_three_repetition_report as repetition
 import dense_three_rephrase_report as learned_wording
 import dense_three_request_report as request_transfer
+import dense_three_request_rows_report as initial_requests
 import dense_three_roles_report as roles
 import dense_three_route_fit_report as route_fit
 import dense_three_route_report as route
@@ -241,6 +242,7 @@ def milestones():
     yield from rule_direction.milestones()
     yield from locations.milestones()
     yield from card_prefix.milestones()
+    yield from initial_requests.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -598,4 +600,5 @@ def report():
         *rule_direction.report(),
         *locations.report(),
         *card_prefix.report(),
+        *initial_requests.report(),
     ]
