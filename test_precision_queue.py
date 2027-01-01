@@ -12,6 +12,28 @@ from memory_watch import GIB
 
 
 class QueueTests(unittest.TestCase):
+    def test_partial_becomes_final_during_scan(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            partial = root / "request.partial"
+            final = root / "request.json"
+            partial.write_text("complete")
+            os.utime(partial, (100, 100))
+            (root / "queue.json").write_text("ignore")
+            (root / "empty.log").touch()
+
+            def scan(*_args):
+                yield partial
+                partial.replace(final)
+                yield partial
+                yield root / "empty.log"
+                yield root / "queue.json"
+
+            with patch.object(q, "ROOT", root), patch.object(Path, "rglob", scan):
+                self.assertEqual(q.observe(400), 5)
+            self.assertEqual(q.recent_time([partial, final]), 100)
+            self.assertEqual(q.recent_time([partial], default=7), 7)
+
     def test_wait_for_all_weights_then_resume_first_missing(self):
         with TemporaryDirectory() as root:
             directory = Path(root)

@@ -3,6 +3,7 @@
 import argparse
 import fcntl
 import json
+import stat
 import subprocess
 import time
 from datetime import datetime
@@ -12,6 +13,24 @@ ROOT = Path(".local/results/inquiry")
 LAB = Path(".local/core/teacher_transfer")
 STATE = Path(".local/queue-check.json")
 TIMER = "reason-watch.timer"
+
+
+def file_time(path, *, include_empty=False):
+    """Take one snapshot. A worker may rename a partial after enumeration."""
+    try:
+        info = path.stat()
+    except FileNotFoundError:
+        return None
+    if stat.S_ISREG(info.st_mode) and (include_empty or info.st_size):
+        return info.st_mtime
+    return None
+
+
+def recent_time(paths, default=0):
+    return max(
+        (v for p in paths if (v := file_time(p, include_empty=True)) is not None),
+        default=default,
+    )
 
 
 def precision_workers():
@@ -31,13 +50,11 @@ def precision_workers():
         ("cpu-selection", tuple(d.SELECTED), ["--selected"], (d.response.MARKER,)),
         ("cpu-repair", tuple(CORRECTIONS), ["--repair"], (residual.DONE,)),
     ):
-        if not all(p.is_file() and p.stat().st_size for p in prerequisites):
+        if not all(file_time(p) is not None for p in prerequisites):
             continue
         panels = reversed(PARTS) if label == "cpu-repair" else PARTS
         outputs = [path(arm, part) for part in panels for arm in arms]
-        missing = next(
-            (p for p in outputs if not p.is_file() or not p.stat().st_size), None
-        )
+        missing = next((p for p in outputs if file_time(p) is None), None)
         if missing is not None:
             yield (
                 label,
@@ -186,15 +203,14 @@ def gpu_busy():
 
 
 def observe(now):
-    paths = [
-        p
+    times = (
+        stamp
         for p in ROOT.rglob("*")
         if p.suffix in (".log", ".json", ".partial")
         and p.name not in ("queue.json", "failures.json")
-        and p.is_file()
-        and p.stat().st_size
-    ]
-    latest = max((p.stat().st_mtime for p in paths), default=0)
+        and (stamp := file_time(p)) is not None
+    )
+    latest = max(times, default=0)
     return max(0, int((now - latest) / 60))
 
 
@@ -209,38 +225,25 @@ def inspect(now, state):
         if active(job):
             running.append(job)
             if job.startswith("cpu-"):
-                last = max(
-                    (
-                        p.stat().st_mtime
-                        for p in (
-                            marker.with_suffix(".partial"),
-                            marker.with_suffix(".log"),
-                        )
-                        if p.exists()
-                    ),
+                last = recent_time(
+                    (marker.with_suffix(".partial"), marker.with_suffix(".log")),
                     default=now,
                 )
                 if now - last >= 1200:
                     review.append(job + " has no recent responses")
             if job in ("route-tools", "route-smaller") and not marker.exists():
-                latest = max(p.stat().st_mtime for p in marker.parent.rglob("*.json"))
+                latest = recent_time(marker.parent.rglob("*.json"))
                 if now - latest >= 1200:
                     review.append("no recent CPU tool decisions")
             if job == "portable-edits" and not marker.exists():
-                latest = max(
-                    (
-                        p.stat().st_mtime
-                        for p in marker.parent.glob("*/answers.partial")
-                    ),
-                    default=0,
-                )
+                latest = recent_time(marker.parent.glob("*/answers.partial"))
                 if now - latest >= 1200:
                     review.append("no recent CPU evidence responses")
             if job in ("route-bf16", "route-letters") and not marker.exists():
                 pending = marker.with_name("answers.partial")
-                if pending.exists() and now - pending.stat().st_mtime >= 1200:
+                if now - recent_time([pending], default=now) >= 1200:
                     review.append("no recent CPU route responses")
-        elif not (marker.is_file() and marker.stat().st_size):
+        elif file_time(marker) is None:
             if attempts.get(job, 0) >= (2 if job.startswith("replay-") else 1):
                 review.append(job)
             else:
