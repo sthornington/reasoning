@@ -119,6 +119,50 @@ def tally(qs, text, signals):
     )
 
 
+def direction(qs, text):
+    """Compare 'at least' with 'less than' without changing either operand."""
+    index = {q.uid: i for i, q in enumerate(qs)}
+    if len(text) != len(qs) or len(index) != len(qs):
+        raise ValueError("Missing instruction pair")
+    counts = [0] * 5
+    both = {k: set() for k in stock.KINDS}
+    labels = [("YES", "YES"), ("NO", "NO"), ("YES", "NO"), ("NO", "YES")]
+    n = 0
+    for i, q in enumerate(qs):
+        if q.kind != stock.SUBTRACT or q.direction != 1:
+            continue
+        n += 1
+        for k in stock.KINDS:
+            a, b = [index[q._replace(kind=k, direction=d).uid] for d in (1, 0)]
+            if qs[a].answer == qs[b].answer:
+                raise ValueError("Instruction should reverse the answer")
+            pair = text[a], text[b]
+            if k == stock.SUBTRACT:
+                counts[labels.index(pair) if pair in labels else 4] += 1
+            if pair == (qs[a].answer, qs[b].answer):
+                both[k].add(i)
+    if n * 12 != len(qs) or not n:
+        raise ValueError("Expected all six matched forms")
+    return [
+        n,
+        *counts,
+        *(len(both[k]) for k in stock.KINDS),
+        len(both[stock.LESS] & both[stock.MORE]),
+    ]
+
+
+def instructions(qs, texts):
+    return [
+        "Flip only the instruction from at least to less than. Each pair must reverse. YY, NN, YN, NY and Invalid describe the responses in that order on ordinary subtraction. The next six columns count pairs with both answers right in each presentation. Joint requires all four answers across the two instructions and the two changed removal amounts.",
+        "",
+        *table(
+            "File/Pairs/YY/NN/YN/NY/Invalid/Parcel/Shelf/Zero/Subtract/Less/More/Joint",
+            [row(k, *direction(qs, a)) for k, a in texts.items()],
+            1,
+        ),
+    ]
+
+
 def assess(qs, outputs):
     totals, signals, overlap = [], [], []
     correct = {}
@@ -163,6 +207,7 @@ def assess(qs, outputs):
         "Effect of increasing the amount removed. Positive and Cross count shifts in the expected direction and correct signs at both endpoints, over 384 pairs. Mean and Absolute give signed and absolute changes at layer 13.",
         "",
         *table("File/Positive/Cross/Mean/Absolute", signals, 1),
+        *instructions(qs, {name: result[0] for name, result in outputs.items()}),
         *(
             [
                 "Paired teacher successes. Changes are against Quiet. Removal requires both controls.",

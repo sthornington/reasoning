@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Removing four blocks reduced the deployment from 712.7 to 589.6 MB.](#what-happens-if-we-remove-the-blocks-after-the-decision)** We are testing whether the smaller file can still use the comparison computed at block 13. On separate problems the original student [followed a change in the amount removed on 27 of 384 pairs](#does-the-student-use-the-amount-removed).
+**[The smaller deployment preserved all 384 internal comparisons and lost 252 correct replies.](#what-happens-if-we-remove-the-blocks-after-the-decision)** Removing four blocks cut the file from 712.7 to 589.6 MB. A stronger output signal helped the original model and failed to rescue the cut. [The 24-token teacher also struggled when we reversed the instruction.](#does-the-student-use-the-amount-removed)
 
 ## How the student reached 712.7 MB
+
+**[Removing four blocks reduced the deployment from 712.7 to 589.6 MB.](#what-happens-if-we-remove-the-blocks-after-the-decision)** We are testing whether the smaller file can still use the comparison computed at block 13. On separate problems the original student [followed a change in the amount removed on 27 of 384 pairs](#does-the-student-use-the-amount-removed).
 
 **[The student solved 48 more subtraction problems but kept 49 fewer of the direct teacher’s successes.](#does-the-student-learn-more-from-the-longer-teacher-answers)** The four-row edit raised the score from 598 to 646 out of 1,152. The gain came from easier comparisons. On harder middle cutoffs the score fell by 11. The next test checks whether the student follows the quantity removed.
 
@@ -2942,6 +2944,20 @@ The [next test](ACTIVATIONS.md#can-the-student-follow-the-amount-removed-as-well
 
 Each column is out of 384. All six requires a parcel comparison as well as each of the other five answers. All files returned two valid answers for every removal pair. The original changed its answer on just 40 pairs. The combined edit changed it on eight. The failure usually comes from giving the same answer when a reversal is required. A [separate set of edits](ACTIVATIONS.md#can-the-student-follow-the-amount-removed-as-well-as-the-cutoff) teaches the same comparison by changing the amount removed. The [complete table](reports/cognition.md#can-the-student-and-teacher-follow-a-change-in-the-amount-removed) includes the internal signals and reloaded controls.
 
+**How much of the teacher’s success did the student keep?** With the same 24-token answer limit, the 120B teacher changed its answer on 113 removal pairs. All 113 changes were correct. The original student retained 14, missing 99. It solved another 13 that the teacher missed.
+
+| Test | Direct teacher right | Original kept | Quiet kept | Combined edit kept |
+|---|---:|---:|---:|---:|
+| Ordinary subtraction | 191 | 84 | 29 | 20 |
+| Correct reversal when the removal changed | 113 | 14 | 5 | 0 |
+| All six presentations correct | 46 | 1 | 0 | 0 |
+
+The direct teacher and Quiet had almost identical subtraction totals, 191 and 190. They agreed on only 29 correct answers. We will report the teacher’s longer-budget results separately on the 128 middle-cutoff groups. Each of those includes six prompts.
+
+**What accounts for that small overlap?** When the prompt changes from “at least” to “less than”, the same numbers require opposite answers. Across 192 paired subtraction questions, the teacher gave NO twice on 157 and Quiet gave YES twice on 158. The teacher answered both instructions correctly on 17 pairs and Quiet on 15. The original student did so on 73 pairs, even though it performed poorly on the removal changes.
+
+Combining both tests makes the weakness clearer. Across 192 groups, the 24-token teacher answered all four questions correctly in zero groups. The original student did so in one. This extra diagnostic followed our observation about the overlap. It is another reason to measure the larger model with enough time to work through the arithmetic.
+
 ### Do weak decisions get lost on the way to the answer?
 
 **All 111 missed subtraction answers with a correct internal sign went wrong at the first token.** We checked the exported Thought file on the 2,304 diagnostic questions, allowing 24 tokens. We chose the threshold of 1/16 after examining these data. It needs an independent test.
@@ -2965,6 +2981,20 @@ We removed blocks 14 through 17 of the 19-block student. Block 13 computes the s
 | Short | 1,275,917,568 | 589,591,324 |
 
 That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut. The [reloaded tests](reports/cognition.md#can-a-shorter-model-still-turn-its-internal-comparison-into-an-answer) track whether the shorter file keeps the same calculation, correct replies and tool behavior. We require each to be measured separately.
+
+**The decision survived the cut. The replies collapsed.** Both deployments reproduced the same 384 original decision signals. Restoring Thought reproduced every response. The subset came from previously inspected questions, with 192 prompts per task.
+
+| Deployment | Correct first token | Complete answers correct | Teacher answers kept of 295 | Peak process MiB | ms per request |
+|---|---:|---:|---:|---:|---:|
+| Thought | 246 | 253 | 189 | 1,006.6 | 18.54 |
+| Fourfold output weights | 261 | 264 | 196 | 1,006.5 | 18.25 |
+| Quarter output weights | 209 | 221 | 171 | 1,006.5 | 18.71 |
+| Short | 62 | 1 | 1 | 889.3 | 29.21 |
+| Short with fourfold output weights | 79 | 1 | 1 | 889.0 | 31.32 |
+
+Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
+
+**Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
 ### Did the teacher’s internal selection signal beat a shuffled control?
 

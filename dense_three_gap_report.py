@@ -127,6 +127,34 @@ def compare(qs, h, answers, ref):
     ]
 
 
+def completions(qs, rows):
+    data = []
+    for arm, (records, *_) in rows.items():
+        starts = {
+            i
+            for i, (q, (ids, _)) in enumerate(zip(qs, records, strict=True))
+            if ids[0] == LABELS[q.answer]
+        }
+        right = previous.correct(qs, previous.gate.answers(records))
+        data.append(
+            row(
+                arm,
+                len(records),
+                len(starts),
+                len(starts - right),
+                len(right - starts),
+                len(right),
+                sum(ids[-1] == 2 for ids, _ in records),
+                sum(len(ids) for ids, _ in records),
+            )
+        )
+    return [
+        "Start requires the requested answer token immediately. Lost counts correct starts that fail to finish correctly. Recovered includes responses with leading whitespace. Stopped counts end tokens within budget. Tokens exclude repeats.",
+        "",
+        *table("File/N/Start/Lost/Recovered/Right/Stopped/Tokens", data, 1),
+    ]
+
+
 def panels():
     lines, runtime = [], []
     for panel in trial.PANELS:
@@ -148,6 +176,7 @@ def panels():
             ]
         )
         if panel == trial.PILOT:
+            lines.extend(completions(qs, rows))
             answers = {
                 arm: previous.gate.answers(result[0]) for arm, result in rows.items()
             }

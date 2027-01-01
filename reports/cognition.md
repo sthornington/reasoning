@@ -78903,6 +78903,7 @@ Six presentations of each of 384 cases. Parcel, Shelf, Zero and Subtract preserv
 
 | File | Parcel | Shelf | Zero | Subtract | Four | Valid | Changed | Right | Six |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | 383 | 329 | 285 | 191 | 186 | 384 | 113 | 113 | 46 |
 | matched | 207 | 216 | 215 | 188 | 118 | 384 | 40 | 27 | 2 |
 | quiet | 294 | 226 | 199 | 190 | 119 | 384 | 24 | 13 | 0 |
 | boost | 251 | 208 | 180 | 189 | 90 | 384 | 19 | 12 | 1 |
@@ -78922,6 +78923,45 @@ Effect of increasing the amount removed. Positive and Cross count shifts in the 
 | slope | 174 | 17 | -0.0017 | 0.0491 |
 | joint-cut | 200 | 32 | 0.0031 | 0.0302 |
 | reverse-cut | 208 | 36 | 0.0040 | 0.0259 |
+
+Flip only the instruction from at least to less than. Each pair must reverse. YY, NN, YN, NY and Invalid describe the responses in that order on ordinary subtraction. The next six columns count pairs with both answers right in each presentation. Joint requires all four answers across the two instructions and the two changed removal amounts.
+
+| File | Pairs | YY | NN | YN | NY | Invalid | Parcel | Shelf | Zero | Subtract | Less | More | Joint |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | 192 | 0 | 157 | 35 | 0 | 0 | 191 | 149 | 95 | 17 | 114 | 0 | 0 |
+| matched | 192 | 15 | 27 | 1 | 149 | 0 | 98 | 63 | 55 | 73 | 5 | 125 | 1 |
+| quiet | 192 | 158 | 2 | 8 | 24 | 0 | 119 | 72 | 48 | 15 | 16 | 28 | 0 |
+| boost | 192 | 153 | 0 | 9 | 30 | 0 | 99 | 36 | 41 | 18 | 11 | 34 | 0 |
+| midpoint | 192 | 175 | 0 | 2 | 15 | 0 | 116 | 19 | 33 | 7 | 3 | 14 | 0 |
+| slope | 192 | 160 | 2 | 7 | 23 | 0 | 110 | 71 | 47 | 14 | 14 | 29 | 0 |
+| joint-cut | 192 | 175 | 0 | 1 | 16 | 0 | 98 | 10 | 24 | 6 | 1 | 18 | 0 |
+| reverse-cut | 192 | 172 | 0 | 6 | 14 | 0 | 120 | 37 | 38 | 11 | 13 | 14 | 0 |
+
+Paired teacher successes. Changes are against Quiet. Removal requires both controls.
+
+| File | Task | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|
+| matched | subtract | 191 | 84 | 107 | 71 | 16 |
+| quiet | subtract | 191 | 29 | 162 | 0 | 0 |
+| boost | subtract | 191 | 30 | 161 | 6 | 5 |
+| midpoint | subtract | 191 | 22 | 169 | 2 | 9 |
+| slope | subtract | 191 | 28 | 163 | 1 | 2 |
+| joint-cut | subtract | 191 | 20 | 171 | 1 | 10 |
+| reverse-cut | subtract | 191 | 25 | 166 | 4 | 8 |
+| matched | removal | 113 | 14 | 99 | 14 | 5 |
+| quiet | removal | 113 | 5 | 108 | 0 | 0 |
+| boost | removal | 113 | 5 | 108 | 1 | 1 |
+| midpoint | removal | 113 | 0 | 113 | 0 | 5 |
+| slope | removal | 113 | 4 | 109 | 0 | 1 |
+| joint-cut | removal | 113 | 0 | 113 | 0 | 5 |
+| reverse-cut | removal | 113 | 0 | 113 | 0 | 5 |
+| matched | all six | 46 | 1 | 45 | 1 | 0 |
+| quiet | all six | 46 | 0 | 46 | 0 | 0 |
+| boost | all six | 46 | 0 | 46 | 0 | 0 |
+| midpoint | all six | 46 | 0 | 46 | 0 | 0 |
+| slope | all six | 46 | 0 | 46 | 0 | 0 |
+| joint-cut | all six | 46 | 0 | 46 | 0 | 0 |
+| reverse-cut | all six | 46 | 0 | 46 | 0 | 0 |
 
 **Can four rows learn what the teacher gains from deliberation?** [Protocol](ACTIVATIONS.md#can-four-rows-learn-what-the-teacher-gains-from-deliberation).
 
@@ -78944,6 +78984,20 @@ Signal reconstruction from stored files on 2,304 calibration inputs. Guard is th
 | thought | 0.00155 | 0.22857 | 0.19826 | 0.17020 | 0.18866 | 2006 | 1873 |
 | switch-gate | 0.00129 | 0.21099 | 0.20063 | 0.17462 | 0.17505 | 1985 | 1979 |
 | fixed-goal | 0.00107 | 0.23189 | 0.20368 | 0.17835 | 0.18367 | 1943 | 1888 |
+
+Middle cutoffs on the independent stock panel. There are 128 cases per presentation from eight scenarios. Switch and Stable require both requested names after subtraction, 32 pairs each. Removal requires the correct change under a one-digit intervention. Six requires all six answers. Each of these last two tests covers 128 groups.
+
+| File | Parcel | Shelf | Zero | Subtract | Less | More | Switch | Stable | Removal | Six |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | 127 | 110 | 94 | 71 | 103 | 64 | 6 | 15 | 39 | 22 |
+
+Teacher successes and losses. Gains and losses for student files compare with Quiet within each teacher’s successes. The Long row compares the deliberating teacher with the direct teacher.
+
+Flip only the instruction from at least to less than. Each pair must reverse. YY, NN, YN, NY and Invalid describe the responses in that order on ordinary subtraction. The next six columns count pairs with both answers right in each presentation. Joint requires all four answers across the two instructions and the two changed removal amounts.
+
+| File | Pairs | YY | NN | YN | NY | Invalid | Parcel | Shelf | Zero | Subtract | Less | More | Joint |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | 64 | 0 | 55 | 9 | 0 | 0 | 63 | 46 | 31 | 8 | 39 | 0 | 0 |
 
 **Can the student read either record from the same values?** [Protocol](ACTIVATIONS.md#can-the-student-read-either-record-from-the-same-values).
 
@@ -79162,6 +79216,82 @@ Earlier diagnostic panel. We chose the split after examining these results. Weak
 | thought | parcel | strong | 840 | 840 | 685 | 0 | 0 | 0 | 685 |
 
 Fourfold and Quarter scale the stored output weights by four or one quarter at every step. Short and Short-fourfold use the smaller deployment. Strengthen and Opposite are interventions on the first decision only. They replace weak nonzero signals with magnitude 1/16 in the original or opposite direction. Neither uses the answer key.
+
+On pilot, all 384 original signals were reproduced across conditions. Reloading Thought reproduced every response.
+
+Start requires the requested answer token immediately. Lost counts correct starts that fail to finish correctly. Recovered includes responses with leading whitespace. Stopped counts end tokens within budget. Tokens exclude repeats.
+
+| File | N | Start | Lost | Recovered | Right | Stopped | Tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| thought | 384 | 246 | 0 | 7 | 253 | 384 | 789 |
+| fourfold | 384 | 261 | 0 | 3 | 264 | 384 | 775 |
+| short | 384 | 62 | 61 | 0 | 1 | 374 | 1979 |
+| short-fourfold | 384 | 79 | 78 | 0 | 1 | 371 | 2176 |
+| quarter | 384 | 209 | 0 | 12 | 221 | 384 | 810 |
+| strengthen | 384 | 262 | 0 | 0 | 262 | 384 | 769 |
+| opposite | 384 | 243 | 0 | 0 | 243 | 384 | 768 |
+
+Pilot on a fixed subset of the earlier diagnostic prompts. Each file sees one question per request and has 24 tokens. Follow weak and Follow strong compare the generated answer with the original internal sign. Valid requires a completed answer in the requested format. Changes compare with Thought. Low and High resample eight whole scenarios. Better and Worse count scenarios.
+
+| Task | File | N | Weak | Follow weak | Follow strong | Valid | Right | Plus | Minus | Net | Low | High | Better | Worse |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| inventory | thought | 192 | 107 | 79 | 85 | 183 | 112 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | fourfold | 192 | 107 | 100 | 85 | 190 | 118 | 12 | 6 | 6 | 0 | 12 | 5 | 1 |
+| inventory | short | 192 | 107 | 0 | 0 | 0 | 0 | 0 | 112 | -112 | -126 | -97 | 0 | 8 |
+| inventory | short-fourfold | 192 | 107 | 0 | 0 | 0 | 0 | 0 | 112 | -112 | -126 | -97 | 0 | 8 |
+| inventory | quarter | 192 | 107 | 56 | 67 | 162 | 95 | 8 | 25 | -17 | -32 | -2 | 1 | 6 |
+| inventory | strengthen | 192 | 107 | 106 | 85 | 192 | 117 | 14 | 9 | 5 | -1 | 12 | 4 | 1 |
+| inventory | opposite | 192 | 107 | 0 | 85 | 192 | 107 | 39 | 44 | -5 | -22 | 14 | 2 | 5 |
+| parcel | thought | 192 | 50 | 36 | 142 | 187 | 141 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| parcel | fourfold | 192 | 50 | 44 | 142 | 189 | 146 | 6 | 1 | 5 | 1 | 9 | 4 | 0 |
+| parcel | short | 192 | 50 | 0 | 1 | 1 | 1 | 0 | 140 | -140 | -159 | -121 | 0 | 8 |
+| parcel | short-fourfold | 192 | 50 | 0 | 1 | 1 | 1 | 0 | 140 | -140 | -159 | -121 | 0 | 8 |
+| parcel | quarter | 192 | 50 | 27 | 122 | 174 | 126 | 5 | 20 | -15 | -31 | -1 | 2 | 4 |
+| parcel | strengthen | 192 | 50 | 49 | 142 | 192 | 145 | 7 | 3 | 4 | -1 | 9 | 4 | 1 |
+| parcel | opposite | 192 | 50 | 0 | 142 | 192 | 136 | 17 | 22 | -5 | -20 | 11 | 3 | 5 |
+
+Responses retained within the direct 120B teacher’s successes. Gains and losses compare with Thought.
+
+| Task | File | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|
+| inventory | thought | 103 | 48 | 55 | 0 | 0 |
+| inventory | fourfold | 103 | 50 | 53 | 5 | 3 |
+| inventory | short | 103 | 0 | 103 | 0 | 48 |
+| inventory | short-fourfold | 103 | 0 | 103 | 0 | 48 |
+| inventory | quarter | 103 | 45 | 58 | 7 | 10 |
+| inventory | strengthen | 103 | 52 | 51 | 8 | 4 |
+| inventory | opposite | 103 | 56 | 47 | 22 | 14 |
+| parcel | thought | 192 | 141 | 51 | 0 | 0 |
+| parcel | fourfold | 192 | 146 | 46 | 6 | 1 |
+| parcel | short | 192 | 1 | 191 | 0 | 140 |
+| parcel | short-fourfold | 192 | 1 | 191 | 0 | 140 |
+| parcel | quarter | 192 | 126 | 66 | 5 | 20 |
+| parcel | strengthen | 192 | 145 | 47 | 7 | 3 |
+| parcel | opposite | 192 | 136 | 56 | 17 | 22 |
+
+Model and adapter parameters. File bytes include the command head and output vector. Buffers and RSS are MiB. Time per request includes repeated measurements and tracing.
+
+| Panel | File | Params | Bytes | KV | Device | Buffers | RSS | ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| pilot | thought | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1006.6 | 18.54 |
+| pilot | fourfold | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1006.5 | 18.25 |
+| pilot | short | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.3 | 29.21 |
+| pilot | short-fourfold | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.0 | 31.32 |
+| pilot | quarter | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1006.5 | 18.71 |
+
+**Can seven unused ranks recover the missing four blocks?** [Protocol](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks).
+
+<a id="can-seven-unused-ranks-recover-the-missing-four-blocks"></a>
+
+Training diagnostics on 576 decisions, 1,152 continuations and 564 tool prefixes. Each value compares remaining error with the error before fitting. The first three columns measure the final residual. The last three project the same error onto five answer and stop directions. Smaller is better. All edits fill seven previously empty ranks in the short deployment.
+
+| File | Decide | Continue | Tool | Decide projected | Continue projected | Tool projected |
+|---|---:|---:|---:|---:|---:|---:|
+| late | 0.2221 | 0.2990 | 0.4346 | 0.1531 | 0.1626 | 0.3377 |
+| tokens | 0.4543 | 0.4139 | 0.6719 | 0.0357 | 0.0294 | 0.0423 |
+| permuted | 0.4779 | 0.4407 | 0.7285 | 0.5791 | 0.3209 | 0.8990 |
+
+Late uses the seven largest directions of the missing update. Tokens reserves five places for answer and stop directions. Permuted reassigns the Tokens targets within each of the three phases. All use an identical output vector to deliver the comparison.
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

@@ -218,7 +218,7 @@ def examination():
             *stock_report.assess(stock.questions(), outputs),
             *r.cost_table(runtime),
         ]
-    return lines + compare(qs, texts)
+    return lines + compare(qs, texts) + stock_report.instructions(qs, texts)
 
 
 def report():
