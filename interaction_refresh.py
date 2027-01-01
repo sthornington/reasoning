@@ -13,6 +13,9 @@ import dense_scale_response_positions_report as positions
 import dense_scale_response_report as response
 import dense_scale_response_year_report as year
 import dense_scale_splice_report as splice
+import dense_scale_verdict_fresh_report as review_fresh
+import dense_scale_verdict_report as verdict
+import dense_scale_verdict_tools_report as proposal_tools
 import dense_scale_work_suffix_report as suffix
 import dense_scale_work_swap_report as work_swap
 import dense_switch_exchange_report as exchange
@@ -37,6 +40,9 @@ def milestones():
     yield work_swap.w.marker(work_swap.w.READ, work_swap.w.c.RESET)
     yield operator_report.capture.READY
     yield suffix.s.marker(suffix.s.c.RESET)
+    yield from verdict.milestones()
+    yield review_fresh.marker()
+    yield from proposal_tools.milestones()
     control = operator_report.trial
     for m in control.ORDER:
         yield control.writer.marker(control.w.WRITE, m)
@@ -89,6 +95,9 @@ def update(root):
             + work_swap.report()
             + operator_report.report()
             + suffix.report()
+            + verdict.report()
+            + review_fresh.report()
+            + proposal_tools.report()
         )
         after = render(text, rows)
         if captures != snapshot():

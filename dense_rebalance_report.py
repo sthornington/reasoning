@@ -116,6 +116,9 @@ import dense_scale_start_report as work_start
 import dense_scale_stop as scale_stop
 import dense_scale_teacher_retention as teacher_retention
 import dense_scale_transfer_report as scale_transfer
+import dense_scale_verdict_fresh_report as review_fresh
+import dense_scale_verdict_report as verdict
+import dense_scale_verdict_tools_report as proposal_tools
 import dense_scale_work_suffix_report as suffix
 import dense_scale_work_swap_report as work_swap
 import dense_search_check as policy_check
@@ -451,5 +454,8 @@ def report():
         *work_swap.report(),
         *operator_results.report(),
         *suffix.report(),
+        *verdict.report(),
+        *review_fresh.report(),
+        *proposal_tools.report(),
         *premise_exchange.report(),
     ]

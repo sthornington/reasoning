@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**[A teacher-guided change at the point of decision recovered five complete sets of four](#did-the-weight-edit-improve-independent-reasoning).** The 2.63B student solved 56 of the teacher’s 96 sets, up from 51. It generated its own work and kept every proposed answer in place. It missed one comparison with a control and [lost one search on balance](#what-did-teacher-guidance-cost-on-searches). The larger gap remains 40 sets.
+
+**[Removing a proposed answer before rereading the work recovered 46 answers on Copy](#can-the-student-reconsider-its-own-answer).** Copy solved 48 complete groups of four, up from 22. The same procedure on Zero solved 51. The teacher solved all 96. We tested the rule on two previously studied arithmetic panels. A separate experiment [steered the proposed answer directly](#can-we-steer-the-proposal-before-it-appears).
+
 **[The “less than” failure followed the model that wrote the working steps](#did-the-loss-follow-the-work-or-the-reader).** On the second panel, either reader solved 26 teacher reversals from Zero’s work. From Copy’s work they solved 16 and 15. A [new weight edit](#could-we-protect-the-words-less-than) reduced the correction’s effect at those two words by 71%, yet retained only 10 reversals independently.
 
 **[Exchanging only the first layer changed the error 22 layers later in the predicted direction at both sizes](#did-the-first-cut-cause-the-later-error).** At 2.28B the repair recovered all of the extra activation error on two panels. It still missed 43 of 48 first action tokens on the new panel. In a [separate equal-budget reasoning test](#did-the-signed-edit-still-help-when-the-student-had-time-to-reason), Copy retained nine more teacher premise reversals but lost eleven complete sets of four.
@@ -2497,6 +2501,90 @@ The first three columns count answers or sets that both teacher and student solv
 **The losses and extra work occurred in different tasks.** On parcels, Zero retained 23 teacher reversals for “less than” and 24 for “at least.” Copy retained 11 and 23. On inventory, the “less than” count fell from five to one while “at least” stayed at nine. Neither file hit the work limit on these tasks.
 
 The ordering task accounted for 60 of Copy’s 62 work limits and used 48,279 tokens, up from 12,556 for Zero. The files had the same allowance and used very different amounts of computation. Across the 93 four-answer sets solved by the teacher, the count with only one of the two instructions solved rose from 10 to 39. The final reload reproduced Zero’s 384 answers and lengths exactly. Copy failed the prespecified joint comparison at this allowance. We [separated generating the work from reading it](#did-the-loss-follow-the-work-or-the-reader) to locate the problem.
+
+### Did the weight edit improve independent reasoning?
+
+**Guide kept ten more teacher answers and five more complete sets than Zero across the two panels.** Each file generated its own work and final answer from the question alone. Guide used the [120B teacher's training decisions and the student's measured activations](#can-we-steer-the-proposal-before-it-appears). In every Guide and Zero run here the model emitted an end token before closing the work field. The standard controller closed the field and requested a final answer using all the work unchanged. The controller supplied no answer information. These are the same two diagnostic panels that motivated the experiment. A set of four requires the right decision on both sides of a changed premise under both instructions.
+
+| File | Answers of 384 | “Less than” pairs of 96 | “At least” pairs of 96 | Sets of four of 96 | Complete problems of 32 |
+|---|---:|---:|---:|---:|---:|
+| 120B teacher | 384 | 96 | 96 | 96 | 32 |
+| 2.63B Zero | 305 | 56 | 64 | 51 | 15 |
+| 2.63B Guide | 315 | 60 | 72 | 56 | 16 |
+| Aim for a tie | 291 | 34 | 72 | 29 | 3 |
+| Shuffle teacher choices | 207 | 14 | 9 | 1 | 0 |
+| Reverse teacher update | 294 | 47 | 60 | 37 | 5 |
+
+Guide gained 21 answers and lost 11 compared with Zero. It gained seven complete sets and lost two. The gains on sets were +4 on the first panel and +1 on the second. Their central 95% ranges were +1 to +8 and −2 to +4 when resampling whole problems by family. Each panel contains only 16 independent problems.
+
+An exploratory comparison of the generated work helps localize the gain. On 294 questions the two files produced exactly the same work and got the same number right. On 22 their work differed but matched up to the proposed symbol. Guide gained 13 answers and lost seven there. On the remaining 68 it gained eight and lost four. Seven of the ten net gains were on YES or NO questions. These groups were defined after seeing the model outputs, so they cannot establish which internal change caused the improvement.
+
+**The full test failed on one comparison.** Guide kept 36 “at least” pairs on the second panel. The tie control kept 37. Guide beat Zero on both instructions and complete sets in each panel. The unedited file still solved two complete sets that Guide lost. Restoring Zero reproduced every working sequence and answer.
+
+Guide used 17,399 tokens in 39.14 seconds across the two panels. Zero used 17,732 in 41.33 seconds. Both reported 3,122.62 MiB of runtime buffers. These are single timings with file loading excluded. Both files use the same 2,627,227,392 parameters and 1,247,893,632 deployed bytes. The gain saved no storage. [New questions at three sizes](ACTIVATIONS.md#does-reconsideration-transfer-across-three-physical-sizes) and [independent tool use](ACTIVATIONS.md#does-changing-the-proposal-cost-searches) test whether the gain generalizes.
+
+### What did teacher guidance cost on searches?
+
+**Guide lost five searches and recovered four others.** We used the same [simulated sources and supplied-evidence controls](ACTIVATIONS.md#does-changing-the-proposal-cost-searches). The 120B reference completed 188 searches and 48 readings. Numbers below count its successes retained by each student.
+
+| 2.63B file | Correct first request of 188 | Completed searches of 188 | Supplied readings of 48 |
+|---|---:|---:|---:|
+| Zero | 102 | 31 | 17 |
+| Guide | 98 | 30 | 18 |
+
+Zero and Guide completed 26 of the same searches. On first contact, Guide chose the wrong source 65 times, up from 58. It chose the wrong key 21 times, down from 22. The reading gain came from one additional success with no losses. The file failed our requirement to preserve both capabilities. A single net search loss is too small to establish a general effect.
+
+We also checked earlier direct-answer panels without a work period. On 384 questions per panel, Guide retained 201 and 213 teacher answers, compared with 201 and 212 for Zero. Its counts of correct premise reversals moved from 33 to 34 and from 46 to 44. The larger gain with generated work has yet to generalize.
+
+**The edit also affects earlier evidence tokens.** In a separate replay of 384 held-out histories, we measured the change written by the added weights on the original model’s recorded inputs. The root mean square magnitude for Guide was 0.057 at the last token and 0.885 over the full history, weighting histories equally. The corresponding values for Copy were 0.457 and 3.742. Even a much smaller response than Copy’s can coincide with a search loss. This measurement suggests testing earlier positions causally. It does not identify which positions changed a search.
+
+For reproduction, run `python3 -B dense_scale_verdict_check.py` in the project's CPU environment with NumPy and GGUF support. It reads the local measurements and exported weights. On the two arithmetic panels the relative squared error between the predicted change at the proposal and the measured residual change for Guide was 0.00000082 and 0.00000109.
+
+### Can the student reconsider its own answer?
+
+**A single symbol carried much of the damage.** The two [work exchanges](#did-the-loss-follow-the-work-or-the-reader) suggested that the model writing the work determined the answer. A controlled replacement revealed why. In 149 of 190 eligible first-panel histories written by Zero and read by Copy, the reader followed the original symbol and then followed the replacement when that one token was flipped. On the second panel it did so in 128 of 191 cases. Flipping sometimes corrected a mistake. More often it spoiled a correct answer.
+
+We then [tested the idea in live generation](ACTIVATIONS.md#can-the-student-reconsider-its-own-proposed-answer). Each file generated its own work from the question alone. Before requesting its final answer we checked the last two work tokens for one of eight common tokens representing A, B, YES or NO. We removed the last such token. The code never reads the answer key, the question's code, the teacher's output or even the student's final reply. Two controls kept the same work or deleted the token just before the proposed answer. All three rules used a second model call and a total allowance of 768 tokens per question.
+
+| Student and rule | Answers of 384 | First panel sets of four of 48 | Second panel sets of four of 48 | Complete problems of 32 | Seconds |
+|---|---:|---:|---:|---:|---:|
+| 120B teacher | 384 | 48 | 48 | 32 | — |
+| 2.63B Zero, keep | 304 | 27 | 21 | 14 | 52.66 |
+| Zero, remove neighbor | 305 | 27 | 21 | 14 | 53.10 |
+| Zero, remove symbol | 314 | 27 | 24 | 15 | 52.49 |
+| 2.63B Copy, keep | 261 | 12 | 10 | 1 | 62.61 |
+| Copy, remove neighbor | 281 | 17 | 13 | 1 | 63.02 |
+| Copy, remove symbol | 307 | 26 | 22 | 15 | 62.44 |
+
+A set of four requires both instructions under both premises. A complete problem requires all three answer codes as well. Relative to preserving the work, Copy gained 74 individual answers and lost 28. It gained 28 complete sets and lost two. Resampling entire problems within each family gave a central 95% range of +11 to +17 sets on the first panel and +6 to +16 on the second. Against deleting a neighbor the net gains were nine sets on each panel.
+
+Copy met the requirement to gain complete sets over both controls without losing premise reversals for either instruction on either panel. Zero failed on the first panel. Its four-answer count stayed flat and it lost two “at least” reversals. Reopening Zero reproduced every recorded work history and answer. The first pass and final answer calls both count toward generation time, which excludes file loading.
+
+**This recovered much of the earlier edit's damage.** Zero with the same rule still kept seven more teacher answers and three more sets than Copy. The policy changes the decoding procedure and saves no weights. These panels helped select the rule. A [new draw](ACTIVATIONS.md#does-reconsideration-transfer-across-three-physical-sizes) compares these files against the 2.98B reference and a real 2.28B cut, includes ordinary generation and adds ordering and routes.
+
+### Can we steer the proposal before it appears?
+
+We also tested the moment immediately before the model wrote an answer symbol. For each of the two offered tokens, we used the model's own output weights to [calculate a direction to push the residual at layer 22](ACTIVATIONS.md#can-the-student-change-the-proposal-in-its-weights). Changing only the final position moved the score difference in the predicted direction at **381 of 381** eligible positions on the two panels. Reversing the push changed the winning token in **35** cases. Removing the intervention exactly restored every measurement. At five positions the original two-token preference differed from the symbol produced in free generation.
+
+The student was already quite confident. Across these positions the median initial absolute score difference was 4.23 logits. The median swing between interventions was 1.71. Choosing the right direction to push still requires solving the problem.
+
+For a stored edit, the 120B teacher supplied choices on different training questions. The student generated the work leading to each decision. We used the measured response to [fit four directions](ACTIVATIONS.md#how-is-a-measured-response-turned-into-weights) inside the existing adapter while protecting 1,814 directions from earlier tokens, prompts and evidence. Each file has 2,627,227,392 parameters and occupies 1,247,893,632 bytes. We compare the teacher fit with the unchanged file, a fit aiming to tie the two scores, a fit with shuffled labels and the opposite change.
+
+### Did teacher guidance improve the proposed choice?
+
+**Yes on these two panels, with considerable uncertainty.** Give every file the same work written by Zero up to the position before a proposed answer. Measure which of the two offered tokens it prefers. The teacher had solved all the underlying questions. No answer token at that position enters the prefix.
+
+| 2.63B file | First panel correct of 190 | Second panel correct of 191 |
+|---|---:|---:|
+| Zero | 155 | 148 |
+| Teacher guidance | 158 | 154 |
+| Aim for a tie | 142 | 131 |
+| Shuffle teacher choices | 125 | 132 |
+| Reverse teacher update | 151 | 143 |
+
+The teacher fit gained five choices and lost two on the first panel, then gained nine and lost three on the second. The net changes had central 95% ranges of −2 to +8 and 0 to +12 when resampling whole problems. Inventory contributed seven of the nine net gains across the panels. Reopening Zero reproduced every measured input, residual and score.
+
+The stored edit also changed the model's earlier work when we let it generate independently. That separate test counts the final answer even if the model never proposed one in its work. We check the other files, reopen Zero, then [check autonomous searches and readings](ACTIVATIONS.md#does-changing-the-proposal-cost-searches).
 
 ### Did the loss follow the work or the reader?
 

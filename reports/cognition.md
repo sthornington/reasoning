@@ -71587,6 +71587,72 @@ On tools, the two reference files matched the earlier replies exactly as a pair.
 
 Evidence failed the combined test on the development panels. The fresh questions were excluded.
 
+**Does Copy help with unaided reasoning and games?** [Protocol](ACTIVATIONS.md#does-the-small-interaction-edit-help-unaided-reasoning-and-games). Both presentation orders must pass. Extra counts successes outside the teacher’s set. Before and After count successes shared with the teacher.
+
+| From | File | Skill | Teacher | Extra | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | zero | balance | 15 | 0 | 12 | 2 | 2 | 0 | 10 | 3 |
+| padded | zero | order | 16 | 0 | 5 | 1 | 0 | 1 | 5 | 10 |
+| padded | zero | grid | 16 | 0 | 10 | 2 | 2 | 0 | 8 | 6 |
+| padded | zero | evidence | 16 | 0 | 9 | 1 | 0 | 1 | 9 | 6 |
+| padded | zero | logic | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| padded | zero | riddle | 13 | 0 | 1 | 0 | 0 | 0 | 1 | 12 |
+| padded | zero | rule | 3 | 1 | 1 | 0 | 0 | 0 | 1 | 2 |
+| padded | zero | unaided | 79 | 1 | 29 | 5 | 4 | 1 | 25 | 49 |
+| padded | zero | games | 24 | 0 | 3 | 0 | 0 | 0 | 3 | 21 |
+| padded | zero | draw 1 | 39 | 1 | 13 | 4 | 3 | 1 | 10 | 25 |
+| padded | zero | draw 2 | 40 | 0 | 16 | 1 | 1 | 0 | 15 | 24 |
+| fit | zero | balance | 15 | 0 | 0 | 2 | 0 | 2 | 0 | 13 |
+| fit | zero | order | 16 | 0 | 1 | 1 | 0 | 1 | 1 | 14 |
+| fit | zero | grid | 16 | 0 | 0 | 2 | 0 | 2 | 0 | 14 |
+| fit | zero | evidence | 16 | 0 | 0 | 1 | 0 | 1 | 0 | 15 |
+| fit | zero | logic | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 16 |
+| fit | zero | riddle | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 13 |
+| fit | zero | rule | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 3 |
+| fit | zero | unaided | 79 | 1 | 1 | 5 | 0 | 5 | 1 | 73 |
+| fit | zero | games | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 24 |
+| fit | zero | draw 1 | 39 | 1 | 0 | 4 | 0 | 4 | 0 | 35 |
+| fit | zero | draw 2 | 40 | 0 | 1 | 1 | 0 | 1 | 1 | 38 |
+
+Timed calls and reported buffers. Repeat checks agreement between request orders.
+
+| File | Order | MiB | Seconds | Tokens | Repeat |
+|---|---|---:|---:|---:|---:|
+| padded | first | 3,464.30 | 257.44 | 178586 | yes |
+| padded | mixed | 3,464.30 | 266.46 | 178586 | yes |
+| fit | first | 3,178.55 | 165.94 | 90779 | yes |
+| fit | mixed | 3,178.55 | 193.50 | 90779 | yes |
+| zero | first | 3,321.61 | 166.72 | 73927 | yes |
+| zero | mixed | 3,321.61 | 206.09 | 73927 | yes |
+
+**Which moves and answers survive the interaction edit?** Each row follows one order on the teacher’s successful games. Invalid includes a completed reply that failed to choose one available button. Unfinished means no completed reply. Missed and Won both require two valid moves. Missed includes an unfinished final response.
+
+| File | Order | Games | Invalid 1 | Unfinished 1 | Invalid 2 | Unfinished 2 | Missed | Won |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| padded | first | 24 | 0 | 0 | 0 | 0 | 21 | 3 |
+| padded | mixed | 24 | 0 | 0 | 0 | 0 | 21 | 3 |
+| fit | first | 24 | 18 | 6 | 0 | 0 | 0 | 0 |
+| fit | mixed | 24 | 18 | 6 | 0 | 0 | 0 | 0 |
+| zero | first | 24 | 0 | 0 | 0 | 0 | 24 | 0 |
+| zero | mixed | 24 | 0 | 0 | 0 | 0 | 24 | 0 |
+
+On the teacher’s successful question pairs, count individual replies before requiring both sides. Early and Limit mean the harness closed the work field after a premature end or the work budget. Closed means the model closed it. Unfinished and Blank concern the final answer. Pairs requires both answers correct in that order.
+
+| File | Order | Skill | Asked | Early | Limit | Closed | Unfinished | Blank | Correct | Pairs |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | first | unaided | 158 | 0 | 90 | 68 | 0 | 0 | 70 | 29 |
+| padded | first | evidence | 32 | 0 | 32 | 0 | 0 | 0 | 23 | 9 |
+| padded | mixed | unaided | 158 | 0 | 90 | 68 | 0 | 0 | 70 | 29 |
+| padded | mixed | evidence | 32 | 0 | 32 | 0 | 0 | 0 | 23 | 9 |
+| fit | first | unaided | 158 | 96 | 62 | 0 | 27 | 2 | 8 | 1 |
+| fit | first | evidence | 32 | 14 | 18 | 0 | 0 | 0 | 0 | 0 |
+| fit | mixed | unaided | 158 | 96 | 62 | 0 | 27 | 2 | 8 | 1 |
+| fit | mixed | evidence | 32 | 14 | 18 | 0 | 0 | 0 | 0 | 0 |
+| zero | first | unaided | 158 | 29 | 45 | 84 | 0 | 0 | 20 | 5 |
+| zero | first | evidence | 32 | 26 | 1 | 5 | 0 | 0 | 14 | 1 |
+| zero | mixed | unaided | 158 | 29 | 45 | 84 | 0 | 0 | 20 | 5 |
+| zero | mixed | evidence | 32 | 26 | 1 | 5 | 0 | 0 | 14 | 1 |
+
 **Can the larger teacher choose a better orientation for the same twelve directions?** [Protocol](ACTIVATIONS.md#can-the-120b-decisions-aim-a-fixed-correction-through-the-last-three-layers). Aim uses the local 120B model’s 288 reserved training replies. Selfaim uses the two-choice preference of the original Joint model. Shuffle permutes the teacher's votes within each answer code. Opposite negates Aim. All four rotate the Evidence correction within the same output space.
 
 On the Joint model we moved the final state after layer 22 along each axis by 0.185823 in each direction. We used central differences to predict changes in the difference between the two requested scores for three additional combinations. Error is squared prediction error divided by measured squared change. Correct counts strict sign matches. The check on forward and reverse changes for Evidence and random directions passed.
@@ -72599,6 +72665,366 @@ Combined time and reported buffers for the two panels.
 | zero | 41.33 | 3122.62 |
 | copy | 50.51 | 3122.62 |
 | less | 47.83 | 3122.62 |
+
+**Can one answer symbol in the work reverse the decision?** [Protocol](ACTIVATIONS.md#is-the-answer-already-written-in-the-work). From the final two work tokens we took the last single-token symbol offered by the question. Matched counts eligible histories, Follow counts initial agreement with that symbol, and Switched requires following both the original and its replacement. Lost and Gained compare final correctness after flipping the symbol. Original replays and reloading Zero matched exactly.
+
+| Panel | Author | Reader | Matched | Follow | Switched | Lost | Gained |
+|---|---|---|---:|---:|---:|---:|---:|
+| signed | zero | zero | 190 | 190 | 151 | 119 | 32 |
+| signed | copy | zero | 185 | 178 | 131 | 88 | 43 |
+| confirm | zero | zero | 191 | 190 | 138 | 98 | 40 |
+| confirm | copy | zero | 186 | 183 | 126 | 81 | 45 |
+| signed | zero | copy | 190 | 190 | 149 | 117 | 32 |
+| signed | copy | copy | 185 | 176 | 128 | 85 | 43 |
+| confirm | zero | copy | 191 | 189 | 128 | 91 | 37 |
+| confirm | copy | copy | 186 | 178 | 116 | 74 | 42 |
+
+Teacher premise reversals with a matching symbol on both sides. Empty gives the reader no work. Drop removes just the chosen token. Earlier symbols or other cues may remain. None of these supplied histories count as independent reasoning.
+
+| Panel | Author | Reader | Rule | Eligible | Empty | Original | Flip | Drop |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| signed | zero | zero | less | 48 | 3 | 30 | 2 | 33 |
+| signed | zero | zero | at least | 46 | 21 | 33 | 6 | 35 |
+| signed | copy | zero | less | 47 | 3 | 11 | 5 | 29 |
+| signed | copy | zero | at least | 43 | 22 | 28 | 7 | 29 |
+| confirm | zero | zero | less | 48 | 3 | 26 | 8 | 29 |
+| confirm | zero | zero | at least | 47 | 22 | 30 | 7 | 32 |
+| confirm | copy | zero | less | 48 | 3 | 16 | 9 | 28 |
+| confirm | copy | zero | at least | 43 | 21 | 21 | 8 | 28 |
+| signed | zero | copy | less | 48 | 6 | 30 | 2 | 35 |
+| signed | zero | copy | at least | 46 | 27 | 33 | 7 | 34 |
+| signed | copy | copy | less | 47 | 6 | 11 | 6 | 31 |
+| signed | copy | copy | at least | 43 | 27 | 28 | 7 | 29 |
+| confirm | zero | copy | less | 48 | 6 | 26 | 8 | 30 |
+| confirm | zero | copy | at least | 47 | 21 | 30 | 7 | 35 |
+| confirm | copy | copy | less | 48 | 6 | 15 | 13 | 27 |
+| confirm | copy | copy | at least | 43 | 21 | 24 | 8 | 31 |
+
+Combined generation time and reported buffers across both authors, both panels and all three interventions.
+
+| Reader | Seconds | MiB |
+|---|---:|---:|
+| zero | 57.95 | 3122.62 |
+| copy | 57.96 | 3122.62 |
+
+**Can we steer the proposed answer inside the student?** [Protocol](ACTIVATIONS.md#can-the-student-change-the-proposal-in-its-weights). At each prefix just before an offered symbol, steer the residual in layer 22 toward one symbol or its alternative. Match counts agreement of the original two-token preference with the generated symbol. Ordered requires a higher margin for the positive intervention than the original and a lower margin for the negative intervention. Cross requires a different winning symbol under the two changes. The last two columns are median absolute original margin and median change between interventions. Restoring the original activation restored every recorded value.
+
+| Draw | Eligible | Match | Ordered | Cross | Margin | Swing |
+|---|---:|---:|---:|---:|---:|---:|
+| training | 188 | 188 | 188 | 14 | 4.312 | 1.900 |
+| signed | 190 | 188 | 190 | 16 | 4.170 | 1.650 |
+| confirm | 191 | 188 | 191 | 19 | 4.272 | 1.757 |
+| both panels | 381 | 376 | 381 | 35 | 4.227 | 1.706 |
+
+The four stored fits used 2,627,227,392 parameters and 1,247,893,632 bytes each. We kept 1814 independent directions fixed during fitting. The relative squared training error of the teacher correction was 7.70%. The squared response on protected inputs after storage was at most 7.13e-07 times the squared intended response on training prefixes. These are fit checks.
+
+Measured preference on the same prefixes after loading each file. Zero was reopened last and exactly restored all recorded activations and scores. A correct preference between two offered symbols need not be a correct freely generated response.
+
+| Panel | File | Eligible | Correct | Gained | Lost |
+|---|---|---:|---:|---:|---:|
+| signed | guide | 190 | 158 | 5 | 2 |
+| signed | tie | 190 | 142 | 12 | 25 |
+| signed | shuffle | 190 | 125 | 13 | 43 |
+| signed | reverse | 190 | 151 | 2 | 6 |
+| signed | zero | 190 | 155 | 0 | 0 |
+| confirm | guide | 191 | 154 | 9 | 3 |
+| confirm | tie | 191 | 131 | 13 | 30 |
+| confirm | shuffle | 191 | 132 | 22 | 38 |
+| confirm | reverse | 191 | 143 | 1 | 6 |
+| confirm | zero | 191 | 148 | 0 | 0 |
+
+Net gains from each file to Guide, with central 95% ranges resampling whole problems. The last two columns divide the net change by task.
+
+| Panel | From | Net | Low | High | Parcel | Inventory |
+|---|---|---:|---:|---:|---:|---:|
+| signed | zero | 3 | -2 | 8 | 0 | 3 |
+| signed | tie | 16 | 6 | 27 | 14 | 2 |
+| signed | shuffle | 33 | 23 | 43 | 28 | 5 |
+| signed | reverse | 7 | 2 | 13 | 4 | 3 |
+| confirm | zero | 6 | 0 | 12 | 2 | 4 |
+| confirm | tie | 23 | 15 | 32 | 15 | 8 |
+| confirm | shuffle | 22 | 16 | 28 | 18 | 4 |
+| confirm | reverse | 11 | 3 | 19 | 6 | 5 |
+
+**Does removing the proposed answer help the student reconsider?** [Protocol](ACTIVATIONS.md#can-the-student-reconsider-its-own-proposed-answer). Drop failed for zero. Drop passed for copy. Every history was generated afresh by the student from the question alone, followed by a second request with an unchanged history, the last proposed answer removed or its neighbor removed. No answer key enters the rule. The local 120B teacher solved all 192 questions, both sets of 48 premise reversals, all 48 groups of four and 16 complete problems per panel. Zero repeated exactly after reload.
+
+| Panel | File | Rule | Triggers | Answers | Less | At least | Four | Twelve | Tokens | Limits |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| signed | zero | keep | 190 | 156 | 30 | 33 | 27 | 8 | 9092 | 0 |
+| signed | zero | drop | 190 | 158 | 32 | 31 | 27 | 8 | 9092 | 0 |
+| signed | zero | neighbor | 190 | 156 | 30 | 33 | 27 | 8 | 9092 | 0 |
+| confirm | zero | keep | 192 | 148 | 26 | 29 | 21 | 6 | 8482 | 0 |
+| confirm | zero | drop | 192 | 156 | 30 | 32 | 24 | 7 | 8482 | 0 |
+| confirm | zero | neighbor | 192 | 149 | 26 | 30 | 21 | 6 | 8482 | 0 |
+| signed | copy | keep | 187 | 129 | 12 | 27 | 12 | 0 | 9614 | 0 |
+| signed | copy | drop | 187 | 155 | 29 | 33 | 26 | 8 | 9614 | 0 |
+| signed | copy | neighbor | 187 | 143 | 19 | 31 | 17 | 0 | 9614 | 0 |
+| confirm | copy | keep | 187 | 132 | 14 | 28 | 10 | 1 | 8863 | 0 |
+| confirm | copy | drop | 187 | 152 | 26 | 31 | 22 | 7 | 8863 | 0 |
+| confirm | copy | neighbor | 187 | 138 | 16 | 30 | 13 | 1 | 8863 | 0 |
+
+Paired changes from each control on teacher successes. The central 95% ranges resample whole problems within each family. The two panels supplied earlier diagnostic results.
+
+| Panel | File | Control | Skill | Gained | Lost | Net | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| signed | zero | keep | answers | 12 | 10 | 2 | -3 | 7 |
+| signed | zero | keep | less | 4 | 2 | 2 | 0 | 5 |
+| signed | zero | keep | at least | 1 | 3 | -2 | -6 | 2 |
+| signed | zero | keep | four | 2 | 2 | 0 | -3 | 3 |
+| signed | zero | keep | twelve | 0 | 0 | 0 | 0 | 0 |
+| signed | zero | neighbor | answers | 12 | 10 | 2 | -3 | 7 |
+| signed | zero | neighbor | less | 4 | 2 | 2 | 0 | 5 |
+| signed | zero | neighbor | at least | 1 | 3 | -2 | -6 | 2 |
+| signed | zero | neighbor | four | 2 | 2 | 0 | -3 | 3 |
+| signed | zero | neighbor | twelve | 0 | 0 | 0 | 0 | 0 |
+| confirm | zero | keep | answers | 15 | 7 | 8 | 1 | 15 |
+| confirm | zero | keep | less | 5 | 1 | 4 | 1 | 7 |
+| confirm | zero | keep | at least | 5 | 2 | 3 | -2 | 8 |
+| confirm | zero | keep | four | 3 | 0 | 3 | 0 | 6 |
+| confirm | zero | keep | twelve | 1 | 0 | 1 | 0 | 3 |
+| confirm | zero | neighbor | answers | 15 | 8 | 7 | 0 | 14 |
+| confirm | zero | neighbor | less | 5 | 1 | 4 | 1 | 7 |
+| confirm | zero | neighbor | at least | 5 | 3 | 2 | -3 | 7 |
+| confirm | zero | neighbor | four | 3 | 0 | 3 | 0 | 6 |
+| confirm | zero | neighbor | twelve | 1 | 0 | 1 | 0 | 3 |
+| signed | copy | keep | answers | 38 | 12 | 26 | 18 | 33 |
+| signed | copy | keep | less | 17 | 0 | 17 | 13 | 22 |
+| signed | copy | keep | at least | 7 | 1 | 6 | 2 | 11 |
+| signed | copy | keep | four | 15 | 1 | 14 | 11 | 17 |
+| signed | copy | keep | twelve | 8 | 0 | 8 | 8 | 8 |
+| signed | copy | neighbor | answers | 22 | 10 | 12 | 4 | 19 |
+| signed | copy | neighbor | less | 11 | 1 | 10 | 6 | 15 |
+| signed | copy | neighbor | at least | 2 | 0 | 2 | 0 | 5 |
+| signed | copy | neighbor | four | 9 | 0 | 9 | 8 | 11 |
+| signed | copy | neighbor | twelve | 8 | 0 | 8 | 8 | 8 |
+| confirm | copy | keep | answers | 36 | 16 | 20 | 13 | 27 |
+| confirm | copy | keep | less | 14 | 2 | 12 | 6 | 17 |
+| confirm | copy | keep | at least | 9 | 6 | 3 | -1 | 7 |
+| confirm | copy | keep | four | 13 | 1 | 12 | 6 | 16 |
+| confirm | copy | keep | twelve | 6 | 0 | 6 | 3 | 8 |
+| confirm | copy | neighbor | answers | 27 | 13 | 14 | 8 | 20 |
+| confirm | copy | neighbor | less | 11 | 1 | 10 | 5 | 15 |
+| confirm | copy | neighbor | at least | 5 | 4 | 1 | 0 | 3 |
+| confirm | copy | neighbor | four | 10 | 1 | 9 | 5 | 13 |
+| confirm | copy | neighbor | twelve | 6 | 0 | 6 | 3 | 8 |
+
+Generation seconds for both panels. Each rule is charged the same first pass plus its own second request. Tokens include the discarded tail and the inserted boundary. MiB shows reported buffers.
+
+| File | Rule | First | Second | Total | MiB |
+|---|---|---:|---:|---:|---:|
+| zero | keep | 42.98 | 9.68 | 52.66 | 3122.62 |
+| zero | drop | 42.98 | 9.50 | 52.49 | 3122.62 |
+| zero | neighbor | 42.98 | 10.12 | 53.10 | 3122.62 |
+| copy | keep | 52.89 | 9.73 | 62.61 | 3122.62 |
+| copy | drop | 52.89 | 9.56 | 62.44 | 3122.62 |
+| copy | neighbor | 52.89 | 10.13 | 63.02 | 3122.62 |
+
+**Did the teacher fit help during independent generation?** Guide failed the independent comparison. Each file generated its own work and answer from the question with a 768-token allowance. Zero was reloaded and repeated every answer and work sequence. Four requires both instruction directions on both premises. Twelve requires all three answer codes too.
+
+| Panel | File | Answers | Less | At least | Four | Twelve | Tokens | Limits |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| signed | 120B | 192 | 48 | 48 | 48 | 16 | – | – |
+| signed | zero | 156 | 30 | 34 | 28 | 8 | 9239 | 0 |
+| signed | guide | 157 | 32 | 36 | 32 | 9 | 8996 | 0 |
+| signed | tie | 150 | 21 | 35 | 17 | 3 | 9107 | 0 |
+| signed | shuffle | 104 | 6 | 4 | 1 | 0 | 4445 | 2 |
+| signed | reverse | 149 | 25 | 31 | 20 | 3 | 9643 | 0 |
+| confirm | 120B | 192 | 48 | 48 | 48 | 16 | – | – |
+| confirm | zero | 149 | 26 | 30 | 23 | 7 | 8493 | 0 |
+| confirm | guide | 158 | 28 | 36 | 24 | 7 | 8403 | 0 |
+| confirm | tie | 141 | 13 | 37 | 12 | 0 | 8627 | 0 |
+| confirm | shuffle | 103 | 8 | 5 | 0 | 0 | 3265 | 0 |
+| confirm | reverse | 145 | 22 | 29 | 17 | 2 | 8597 | 0 |
+
+Paired changes from each control on teacher successes. The central 95% ranges resample whole problems within each family. The two panels supplied earlier diagnostic results.
+
+| Panel | File | Control | Skill | Gained | Lost | Net | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| signed | guide | zero | answers | 8 | 7 | 1 | -6 | 7 |
+| signed | guide | zero | less | 3 | 1 | 2 | 0 | 6 |
+| signed | guide | zero | at least | 3 | 1 | 2 | -2 | 6 |
+| signed | guide | zero | four | 5 | 1 | 4 | 1 | 8 |
+| signed | guide | zero | twelve | 1 | 0 | 1 | 0 | 3 |
+| signed | guide | tie | answers | 22 | 15 | 7 | -5 | 19 |
+| signed | guide | tie | less | 14 | 3 | 11 | 4 | 19 |
+| signed | guide | tie | at least | 3 | 2 | 1 | -3 | 5 |
+| signed | guide | tie | four | 15 | 0 | 15 | 8 | 22 |
+| signed | guide | tie | twelve | 6 | 0 | 6 | 3 | 9 |
+| signed | guide | shuffle | answers | 71 | 18 | 53 | 37 | 69 |
+| signed | guide | shuffle | less | 28 | 2 | 26 | 22 | 31 |
+| signed | guide | shuffle | at least | 32 | 0 | 32 | 25 | 39 |
+| signed | guide | shuffle | four | 31 | 0 | 31 | 26 | 37 |
+| signed | guide | shuffle | twelve | 9 | 0 | 9 | 8 | 11 |
+| signed | guide | reverse | answers | 17 | 9 | 8 | -1 | 16 |
+| signed | guide | reverse | less | 8 | 1 | 7 | 3 | 12 |
+| signed | guide | reverse | at least | 7 | 2 | 5 | -1 | 11 |
+| signed | guide | reverse | four | 12 | 0 | 12 | 6 | 18 |
+| signed | guide | reverse | twelve | 6 | 0 | 6 | 3 | 9 |
+| confirm | guide | zero | answers | 13 | 4 | 9 | 3 | 15 |
+| confirm | guide | zero | less | 3 | 1 | 2 | -2 | 6 |
+| confirm | guide | zero | at least | 6 | 0 | 6 | 2 | 10 |
+| confirm | guide | zero | four | 2 | 1 | 1 | -2 | 4 |
+| confirm | guide | zero | twelve | 0 | 0 | 0 | 0 | 0 |
+| confirm | guide | tie | answers | 29 | 12 | 17 | 11 | 23 |
+| confirm | guide | tie | less | 17 | 2 | 15 | 9 | 22 |
+| confirm | guide | tie | at least | 3 | 4 | -1 | -6 | 4 |
+| confirm | guide | tie | four | 13 | 1 | 12 | 8 | 16 |
+| confirm | guide | tie | twelve | 7 | 0 | 7 | 5 | 8 |
+| confirm | guide | shuffle | answers | 74 | 19 | 55 | 43 | 66 |
+| confirm | guide | shuffle | less | 25 | 5 | 20 | 11 | 28 |
+| confirm | guide | shuffle | at least | 31 | 0 | 31 | 27 | 35 |
+| confirm | guide | shuffle | four | 24 | 0 | 24 | 19 | 28 |
+| confirm | guide | shuffle | twelve | 7 | 0 | 7 | 5 | 8 |
+| confirm | guide | reverse | answers | 21 | 8 | 13 | 7 | 18 |
+| confirm | guide | reverse | less | 8 | 2 | 6 | 1 | 10 |
+| confirm | guide | reverse | at least | 9 | 2 | 7 | 4 | 10 |
+| confirm | guide | reverse | four | 8 | 1 | 7 | 3 | 11 |
+| confirm | guide | reverse | twelve | 5 | 0 | 5 | 2 | 7 |
+
+Exploratory comparison with Zero. Same requires identical work. Before symbol requires differing work and an exact token match up to the last eligible proposed symbol in both histories. Other includes unmatched proposals. These groups are defined after generation and do not identify a causal pathway.
+
+| Panel | File | Work | Count | Gained | Lost | Net |
+|---|---|---|---:|---:|---:|---:|
+| signed | guide | same | 151 | 0 | 0 | 0 |
+| signed | guide | before symbol | 9 | 5 | 4 | 1 |
+| signed | guide | other | 32 | 3 | 3 | 0 |
+| signed | tie | same | 102 | 0 | 0 | 0 |
+| signed | tie | before symbol | 26 | 10 | 14 | -4 |
+| signed | tie | other | 64 | 6 | 8 | -2 |
+| signed | shuffle | same | 10 | 0 | 0 | 0 |
+| signed | shuffle | before symbol | 5 | 0 | 5 | -5 |
+| signed | shuffle | other | 177 | 18 | 65 | -47 |
+| signed | reverse | same | 135 | 0 | 0 | 0 |
+| signed | reverse | before symbol | 4 | 0 | 4 | -4 |
+| signed | reverse | other | 53 | 3 | 6 | -3 |
+| confirm | guide | same | 143 | 0 | 0 | 0 |
+| confirm | guide | before symbol | 13 | 8 | 3 | 5 |
+| confirm | guide | other | 36 | 5 | 1 | 4 |
+| confirm | tie | same | 114 | 0 | 0 | 0 |
+| confirm | tie | before symbol | 29 | 9 | 18 | -9 |
+| confirm | tie | other | 49 | 9 | 8 | 1 |
+| confirm | shuffle | same | 16 | 0 | 0 | 0 |
+| confirm | shuffle | before symbol | 14 | 3 | 8 | -5 |
+| confirm | shuffle | other | 162 | 19 | 60 | -41 |
+| confirm | reverse | same | 140 | 1 | 0 | 1 |
+| confirm | reverse | before symbol | 7 | 1 | 4 | -3 |
+| confirm | reverse | other | 45 | 3 | 5 | -2 |
+
+Net changes by requested answer code. AB uses A for yes. BA uses B for yes.
+
+| Panel | File | YES or NO | AB | BA |
+|---|---|---:|---:|---:|
+| signed | guide | 0 | 0 | 1 |
+| signed | tie | -2 | 0 | -4 |
+| signed | shuffle | -12 | -19 | -21 |
+| signed | reverse | -4 | -2 | -1 |
+| confirm | guide | 7 | 1 | 1 |
+| confirm | tie | 0 | -6 | -2 |
+| confirm | shuffle | -11 | -15 | -20 |
+| confirm | reverse | -3 | -1 | 0 |
+
+Total generation time on both panels and reported buffers.
+
+| File | Seconds | MiB |
+|---|---:|---:|
+| zero | 41.33 | 3122.62 |
+| guide | 39.14 | 3122.62 |
+| tie | 41.17 | 3122.62 |
+| shuffle | 39.34 | 3122.62 |
+| reverse | 45.89 | 3122.62 |
+
+**Did the teacher correction change searches?** [Protocol](ACTIVATIONS.md#does-changing-the-proposal-cost-searches). Initial and Repeat use earlier question panels with a direct answer and no supplied work. The autonomous research control uses the same simulated sources and reading tasks for each model.
+
+**Initial answers after reloading.** Direct allows 24 tokens. Right and Wrong count pairs with both choices right or both wrong. Both requires both instructions and Complete all twelve replies. Kept and Pairs count the teacher’s successes retained.
+
+| File | Asked | Valid | Correct | Right | Wrong | Both | Complete | Kept | Pairs |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | 384 | 384 | 213 | 42 | 21 | 11 | 0 | 213 | 42 |
+| fit | 384 | 384 | 195 | 11 | 8 | 2 | 0 | 195 | 11 |
+| zero | 384 | 384 | 201 | 33 | 24 | 2 | 0 | 201 | 33 |
+| guide | 384 | 384 | 201 | 34 | 25 | 4 | 0 | 201 | 34 |
+| tie | 384 | 384 | 208 | 35 | 19 | 3 | 0 | 208 | 35 |
+
+Changes on the same teacher successes.
+
+| From | To | Unit | Teacher | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| zero | guide | answer | 384 | 201 | 201 | 198 | 3 | 3 | 180 |
+| zero | guide | reversal | 192 | 33 | 34 | 32 | 2 | 1 | 157 |
+| tie | guide | answer | 384 | 208 | 201 | 197 | 4 | 11 | 172 |
+| tie | guide | reversal | 192 | 35 | 34 | 31 | 3 | 4 | 154 |
+
+Generation costs excluding loading and reported buffers.
+
+| File | Tokens | Unfinished | MiB | Seconds |
+|---|---:|---:|---:|---:|
+| padded | 768 | 0 | 3265.31 | 5.72 |
+| fit | 768 | 0 | 2979.56 | 4.88 |
+| zero | 768 | 0 | 3122.62 | 5.29 |
+| guide | 768 | 0 | 3122.62 | 5.21 |
+| tie | 768 | 0 | 3122.62 | 5.24 |
+
+**Repeat answers after reloading.** Direct allows 24 tokens. Right and Wrong count pairs with both choices right or both wrong. Both requires both instructions and Complete all twelve replies. Kept and Pairs count the teacher’s successes retained.
+
+| File | Asked | Valid | Correct | Right | Wrong | Both | Complete | Kept | Pairs |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | 384 | 384 | 257 | 65 | 0 | 10 | 0 | 257 | 65 |
+| fit | 384 | 384 | 191 | 1 | 2 | 0 | 0 | 191 | 1 |
+| zero | 384 | 384 | 212 | 46 | 26 | 3 | 0 | 212 | 46 |
+| guide | 384 | 384 | 213 | 44 | 23 | 2 | 0 | 213 | 44 |
+| tie | 384 | 384 | 212 | 44 | 24 | 3 | 0 | 212 | 44 |
+
+Changes on the same teacher successes.
+
+| From | To | Unit | Teacher | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| zero | guide | answer | 384 | 212 | 213 | 209 | 4 | 3 | 168 |
+| zero | guide | reversal | 192 | 46 | 44 | 44 | 0 | 2 | 146 |
+| tie | guide | answer | 384 | 212 | 213 | 208 | 5 | 4 | 167 |
+| tie | guide | reversal | 192 | 44 | 44 | 41 | 3 | 3 | 145 |
+
+Generation costs excluding loading and reported buffers.
+
+| File | Tokens | Unfinished | MiB | Seconds |
+|---|---:|---:|---:|---:|
+| padded | 768 | 0 | 3265.31 | 5.68 |
+| fit | 768 | 0 | 2979.56 | 4.76 |
+| zero | 768 | 0 | 3122.62 | 5.07 |
+| guide | 768 | 0 | 3122.62 | 5.19 |
+| tie | 768 | 0 | 3122.62 | 5.17 |
+
+Independent research with simulated sources. Right request requires the correct source and key. Read counts correct decisions with citations when evidence was supplied.
+
+| File | Wrong source | Wrong key | Early | Bad format | Right request | Search | Invalid | Timeout | Extra | Answered | Read |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| padded | 35 | 0 | 14 | 0 | 139 | 88 | 1 | 0 | 0 | 47 | 41 |
+| fit | 0 | 0 | 75 | 113 | 0 | 0 | 31 | 0 | 0 | 17 | 6 |
+| joint7 | 62 | 22 | 6 | 0 | 98 | 30 | 0 | 0 | 17 | 31 | 18 |
+| zero | 58 | 22 | 5 | 1 | 102 | 31 | 0 | 0 | 17 | 31 | 17 |
+| guide | 65 | 21 | 3 | 1 | 98 | 30 | 0 | 0 | 17 | 31 | 18 |
+| tie | 63 | 24 | 5 | 1 | 95 | 26 | 0 | 0 | 15 | 33 | 19 |
+
+Changes on the teacher’s searches and readings.
+
+| From | To | Task | Teacher | Before | After | Shared | Gained | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| zero | guide | search | 188 | 31 | 30 | 26 | 4 | 5 | 153 |
+| zero | guide | reading | 48 | 17 | 18 | 17 | 1 | 0 | 30 |
+| tie | guide | search | 188 | 26 | 30 | 25 | 5 | 1 | 157 |
+| tie | guide | reading | 48 | 19 | 18 | 18 | 0 | 1 | 29 |
+
+Reported buffers and total generation time across both tasks.
+
+| File | MiB | Seconds |
+|---|---:|---:|
+| padded | 3265.31 | 19.91 |
+| fit | 2979.56 | 10.15 |
+| joint7 | 3122.43 | 17.45 |
+| zero | 3122.62 | 17.82 |
+| guide | 3122.62 | 17.38 |
+| tie | 3122.62 | 17.27 |
+
+Guide lost ground against Zero on at least one task.
 
 **Where do the new premises affect decisions?** [Premise exchange protocol](ACTIVATIONS.md#does-the-changed-premise-reach-the-answer-through-the-same-blocks). A combination passes if the prefix leaves less error at layer 8 and the suffix leaves less at 14. Each combination covers 16 premise pairs in both directions. Prefix includes the last changed token. Tests include exact full replacement, self replacement, reversal, replay and rollback.
 

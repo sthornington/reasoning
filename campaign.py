@@ -791,6 +791,14 @@ def sequence_jobs():
                             import dense_scale_train
                             import dense_scale_transfer
                             import dense_scale_trial
+                            import dense_scale_verdict_axes as verdict_axes
+                            import dense_scale_verdict_fit as verdict_fit
+                            import dense_scale_verdict_fresh as verdict_fresh
+                            import dense_scale_verdict_live as verdict_live
+                            import dense_scale_verdict_probe as verdict_probe
+                            import dense_scale_verdict_tools as verdict_tools
+                            import dense_scale_verdict_trial as verdict_trial
+                            import dense_scale_verdict_work as verdict_work
                             import dense_scale_work_suffix as work_suffix
                             import dense_scale_work_swap as work_swap
                             import dense_search_check
@@ -1838,7 +1846,19 @@ def sequence_jobs():
                                             broad_checks = list(context_broad.jobs())
                                             yield broad_checks[0]
                                             yield from work_suffix.jobs()
-                                            yield from broad_checks[1:]
+                                            yield verdict_work.job()
+                                            yield verdict_axes.n.job()
+                                            yield verdict_axes.job()
+                                            yield from verdict_probe.jobs()
+                                            yield verdict_fit.job()
+                                            yield from verdict_live.jobs()
+                                            yield from verdict_trial.jobs()
+                                            review_jobs = list(verdict_fresh.jobs())
+                                            yield from review_jobs[:2]
+                                            yield from verdict_tools.jobs()
+                                            yield broad_checks[1]
+                                            yield from review_jobs[2:]
+                                            yield from broad_checks[2:]
                                             yield from operator_checks[1:]
                                             yield from response_year.jobs()
                                             yield from carry_trial.jobs()
