@@ -1041,6 +1041,8 @@ def sequence_jobs():
                             import dense_three_sum_cases as sum_inputs
                             import dense_three_sum_fit as removal_fit
                             import dense_three_sum_trial as removal_transfer
+                            import dense_three_syntax_capture as phrasing_states
+                            import dense_three_syntax_study as phrasing_probe
                             import dense_three_tail_export as tail_export
                             import dense_three_tail_states as tail_states
                             import dense_three_tail_trial as tail_trial
@@ -2314,6 +2316,8 @@ def sequence_jobs():
                                             yield from wording.data.jobs()
                                             yield from wording.trials()
                                             yield from tangent.jobs(tangent.trial.WORDS[0])
+                                            yield from phrasing_states.jobs()
+                                            yield from phrasing_probe.jobs()
                                             yield from tangent.jobs(tangent.trial.WORDS[1])
                                             yield from routes_probe.data.jobs()
                                             yield from routes_probe.trials()

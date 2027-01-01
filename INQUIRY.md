@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 540 MB student improved from 711 to 931 correct answers.](#did-the-shared-change-work-at-540-mb)** Routes accounted for 156 of the 220 extra answers. Ordering added 47. [Matching activations across students](#can-we-reuse-the-change-without-new-teacher-answers) reproduced the direction of a learned change much more often than copying its weights.
+**[The 565 MB student completed 67 sets under familiar wording and three after rewording. It shared zero across both.](#which-part-of-the-route-gain-survived-rewording)** [Swapping two parts of the correction together](#why-test-both-parts-of-the-correction) recovered much of the internal route signal at both sizes. This test still needs a second prompt.
 
 ## How the student reached 712.7 MB
+
+**[The 540 MB student improved from 711 to 931 correct answers.](#did-the-shared-change-work-at-540-mb)** Routes accounted for 156 of the 220 extra answers. Ordering added 47. [Matching activations across students](#can-we-reuse-the-change-without-new-teacher-answers) reproduced the direction of a learned change much more often than copying its weights.
 
 **[A shared change to four rows raised the 565.48 MB result from 885 to 1,057 correct answers.](#did-the-shared-correction-survive-independent-generation)** The student completed 67 sets of eight, up from 14. Routes accounted for 142 of the 172 extra answers. A new test removes a shortcut in those questions.
 
@@ -3043,6 +3045,49 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Which part of the route gain survived rewording?
+
+**The 565.48 MB edit solved 67 complete sets with familiar instructions and only three under the new wording. None were the same sets.** The 120B teacher with a 24-token limit completed 172 identical sets under both descriptions. The edited student retained zero of them. Both student rollbacks reproduced the original replies and internal comparisons.
+
+| 565.48 MB student | Familiar answers | Reworded answers | Correct under both | Kept of 1,202 teacher answers under both | Kept of 172 teacher sets under both |
+|---|---:|---:|---:|---:|---:|
+| Starting repair | 885 | 785 | 457 | 403 | 1 |
+| Shared change from the longer teacher | 1,057 | 776 | 572 | 464 | 0 |
+| Shared change from the direct teacher | 1,019 | 792 | 562 | 484 | 1 |
+
+The longer teacher’s edit gained 194 individual successes and lost 133 on the cases the direct teacher solved under both wordings. On the reworded questions alone it lost 155 teacher successes and gained 115. Better overlap on individual questions did not carry through to solving every decision about a scenario.
+
+**The failure was already visible in the internal comparison.** On familiar routes, the edited comparison predicted 327 correct answers and the model generated 297 correct replies overall. The reworded comparison predicted 191 correct, with 172 correct replies in total. This test supplies the correct answer alphabet to the sign check.
+
+We reused the same eight graphs and changed one part of the language at a time. The following counts are internal predictions out of 384. The four question forms refer to exactly the same directed paths.
+
+| Facts and question | 565.48 MB | 540.35 MB |
+|---|---:|---:|
+| Flights, travel from start to destination | 327 | 336 |
+| Flights, travel to destination from start | 285 | 291 |
+| Flights, reachability with start first | 197 | 198 |
+| Flights, reachability with destination first | 194 | 192 |
+| Roads, travel from start to destination | 204 | 211 |
+| Roads, reachability with destination first | 191 | 197 |
+
+Changing only the order of the endpoints explains part of the loss. Changing how the question describes reachability caused a much larger loss even when the starting point came first. Changing the flight list and its noun to the road version also hurt the familiar question form.
+
+### Why test both parts of the correction?
+
+Each of the four changed rows affects a value. The existing gates determine how much each value contributes to the decision. Their weights stayed fixed but the gates activated differently as the language changed. We kept the starting comparison from each road question and replaced one or both parts of the added correction with their counterparts from the matched flight question.
+
+| Substitution on the road question | Correct signs at 565 MB | Correct signs at 540 MB |
+|---|---:|---:|
+| None | 191 | 197 |
+| Gate coefficients alone | 211 | 195 |
+| Value increments alone | 191 | 208 |
+| Both from the same requested record | 299 | 282 |
+| Both from the other record | 183 | 198 |
+
+The two parts worked together. Substituting the change for the other record gave no comparable benefit. These swaps require an additional prompt. No independent student achieved the substituted scores. The graph construction also permitted an endpoint shortcut. A separate test changes two internal connections while every airport retains the same number of arrivals and departures.
+
+[Matched activation measurements](reports/cognition.md#which-wording-changes-break-the-route-correction) · [Intervention protocol](ACTIVATIONS.md#which-wording-changes-break-the-route-correction) · [Independent answers and teacher overlap](reports/cognition.md#can-the-teacher-change-a-shared-value-while-keeping-the-gates-fixed)
 
 ### Did the shared change work at 540 MB?
 

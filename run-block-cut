@@ -337,6 +337,14 @@ elif [[ "${1:-}" == "--readout-fit" ]]; then
     script=dense_three_plane_fit.py
     ram=1600m
     shift
+elif [[ "${1:-}" == "--syntax-study" ]]; then
+    script=dense_three_syntax_study.py
+    ram=1900m
+    shift
+elif [[ "${1:-}" == "--syntax" ]]; then
+    script=dense_three_syntax.py
+    ram=5g
+    shift
 elif [[ "${1:-}" == "--detour" ]]; then
     script=dense_three_detour.py
     ram=5g

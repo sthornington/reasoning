@@ -83140,6 +83140,107 @@ All 72 exploratory settings, including the selected one. Long and direct fit the
 
 The starting comparison, text and rollback matched the earlier student. Gained and Lost count changes on teacher successes relative to Start. Paired requires the same cases correct under both wordings.
 
+Paired cases by task. Teacher counts use the direct budget. Change measures absolute count differences from Start with scenario resampling.
+
+| Task | Unit | Edit | Right | Teacher | Kept | Missed | Change | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parcel | answer | start | 152 | 381 | 151 | 230 | 0 | 0 | 0 |
+| parcel | answer | shared | 157 | 381 | 155 | 226 | 5 | -14 | 22 |
+| parcel | answer | all | 106 | 381 | 106 | 275 | -46 | -60 | -34 |
+| parcel | answer | gates | 131 | 381 | 131 | 250 | -21 | -44 | -3 |
+| parcel | answer | values | 142 | 381 | 140 | 241 | -10 | -23 | 2 |
+| parcel | answer | brief | 160 | 381 | 160 | 221 | 8 | -4 | 21 |
+| parcel | answer | student | 139 | 381 | 139 | 242 | -13 | -38 | 12 |
+| parcel | answer | reverse | 118 | 381 | 118 | 263 | -34 | -53 | -15 |
+| parcel | both | start | 0 | 90 | 0 | 90 | 0 | 0 | 0 |
+| parcel | both | shared | 0 | 90 | 0 | 90 | 0 | 0 | 0 |
+| parcel | both | all | 0 | 90 | 0 | 90 | 0 | 0 | 0 |
+| parcel | both | gates | 0 | 90 | 0 | 90 | 0 | 0 | 0 |
+| parcel | both | values | 0 | 90 | 0 | 90 | 0 | 0 | 0 |
+| parcel | both | brief | 0 | 90 | 0 | 90 | 0 | 0 | 0 |
+| parcel | both | student | 0 | 90 | 0 | 90 | 0 | 0 | 0 |
+| parcel | both | reverse | 0 | 90 | 0 | 90 | 0 | 0 | 0 |
+| parcel | all | start | 0 | 26 | 0 | 26 | 0 | 0 | 0 |
+| parcel | all | shared | 0 | 26 | 0 | 26 | 0 | 0 | 0 |
+| parcel | all | all | 0 | 26 | 0 | 26 | 0 | 0 | 0 |
+| parcel | all | gates | 0 | 26 | 0 | 26 | 0 | 0 | 0 |
+| parcel | all | values | 0 | 26 | 0 | 26 | 0 | 0 | 0 |
+| parcel | all | brief | 0 | 26 | 0 | 26 | 0 | 0 | 0 |
+| parcel | all | student | 0 | 26 | 0 | 26 | 0 | 0 | 0 |
+| parcel | all | reverse | 0 | 26 | 0 | 26 | 0 | 0 | 0 |
+| inventory | answer | start | 70 | 188 | 41 | 147 | 0 | 0 | 0 |
+| inventory | answer | shared | 120 | 188 | 60 | 128 | 50 | 17 | 83 |
+| inventory | answer | all | 85 | 188 | 55 | 133 | 15 | -13 | 38 |
+| inventory | answer | gates | 80 | 188 | 40 | 148 | 10 | -28 | 43 |
+| inventory | answer | values | 113 | 188 | 58 | 130 | 43 | 11 | 77 |
+| inventory | answer | brief | 98 | 188 | 55 | 133 | 28 | -3 | 63 |
+| inventory | answer | student | 45 | 188 | 19 | 169 | -25 | -43 | -3 |
+| inventory | answer | reverse | 65 | 188 | 28 | 160 | -5 | -24 | 16 |
+| inventory | both | start | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | shared | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | all | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | gates | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | values | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | brief | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | student | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | reverse | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | start | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | shared | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | all | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | gates | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | values | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | brief | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | student | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | reverse | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| order | answer | start | 174 | 376 | 166 | 210 | 0 | 0 | 0 |
+| order | answer | shared | 162 | 376 | 159 | 217 | -12 | -45 | 21 |
+| order | answer | all | 139 | 376 | 136 | 240 | -35 | -68 | -1 |
+| order | answer | gates | 116 | 376 | 114 | 262 | -58 | -79 | -35 |
+| order | answer | values | 175 | 376 | 172 | 204 | 1 | -22 | 26 |
+| order | answer | brief | 196 | 376 | 194 | 182 | 22 | -3 | 48 |
+| order | answer | student | 190 | 376 | 186 | 190 | 16 | -11 | 46 |
+| order | answer | reverse | 82 | 376 | 77 | 299 | -92 | -128 | -58 |
+| order | both | start | 1 | 82 | 1 | 81 | 0 | 0 | 0 |
+| order | both | shared | 0 | 82 | 0 | 82 | -1 | -3 | 0 |
+| order | both | all | 0 | 82 | 0 | 82 | -1 | -3 | 0 |
+| order | both | gates | 0 | 82 | 0 | 82 | -1 | -3 | 0 |
+| order | both | values | 0 | 82 | 0 | 82 | -1 | -3 | 0 |
+| order | both | brief | 1 | 82 | 1 | 81 | 0 | 0 | 0 |
+| order | both | student | 1 | 82 | 1 | 81 | 0 | -3 | 3 |
+| order | both | reverse | 0 | 82 | 0 | 82 | -1 | -3 | 0 |
+| order | all | start | 0 | 18 | 0 | 18 | 0 | 0 | 0 |
+| order | all | shared | 0 | 18 | 0 | 18 | 0 | 0 | 0 |
+| order | all | all | 0 | 18 | 0 | 18 | 0 | 0 | 0 |
+| order | all | gates | 0 | 18 | 0 | 18 | 0 | 0 | 0 |
+| order | all | values | 0 | 18 | 0 | 18 | 0 | 0 | 0 |
+| order | all | brief | 0 | 18 | 0 | 18 | 0 | 0 | 0 |
+| order | all | student | 0 | 18 | 0 | 18 | 0 | 0 | 0 |
+| order | all | reverse | 0 | 18 | 0 | 18 | 0 | 0 | 0 |
+| route | answer | start | 61 | 257 | 45 | 212 | 0 | 0 | 0 |
+| route | answer | shared | 133 | 257 | 90 | 167 | 72 | 50 | 93 |
+| route | answer | all | 100 | 257 | 89 | 168 | 39 | 16 | 64 |
+| route | answer | gates | 90 | 257 | 53 | 204 | 29 | -7 | 61 |
+| route | answer | values | 133 | 257 | 83 | 174 | 72 | 54 | 94 |
+| route | answer | brief | 108 | 257 | 75 | 182 | 47 | 32 | 60 |
+| route | answer | student | 73 | 257 | 52 | 205 | 12 | -1 | 24 |
+| route | answer | reverse | 18 | 257 | 7 | 250 | -43 | -76 | -12 |
+| route | both | start | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | shared | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | all | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | gates | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | values | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | brief | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | student | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | reverse | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | all | start | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | all | shared | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | all | all | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | all | gates | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | all | values | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | all | brief | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | all | student | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | all | reverse | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
 **Generated answers for replica**
 
 | Budget | Unit | Edit | Right | Teacher | Kept | Missed | Gained | Lost |
@@ -83185,6 +83286,96 @@ The starting comparison, text and rollback matched the earlier student. Gained a
 | direct | all | student | 3 | 57 | 3 | 54 | 3 | 0 |
 | direct | all | reverse | 0 | 57 | 0 | 57 | 0 | 0 |
 
+**Generated answers for reword**
+
+| Budget | Unit | Edit | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| direct | answer | start | 785 | 1249 | 684 | 565 | 0 | 0 |
+| direct | answer | shared | 776 | 1249 | 644 | 605 | 115 | 155 |
+| direct | answer | all | 710 | 1249 | 613 | 636 | 173 | 244 |
+| direct | answer | gates | 716 | 1249 | 611 | 638 | 268 | 341 |
+| direct | answer | values | 773 | 1249 | 638 | 611 | 197 | 243 |
+| direct | answer | brief | 792 | 1249 | 667 | 582 | 143 | 160 |
+| direct | answer | student | 751 | 1249 | 652 | 597 | 120 | 152 |
+| direct | answer | reverse | 706 | 1249 | 608 | 641 | 153 | 229 |
+| direct | flip | start | 127 | 499 | 115 | 384 | 0 | 0 |
+| direct | flip | shared | 122 | 499 | 99 | 400 | 49 | 65 |
+| direct | flip | all | 54 | 499 | 43 | 456 | 16 | 88 |
+| direct | flip | gates | 110 | 499 | 99 | 400 | 66 | 82 |
+| direct | flip | values | 78 | 499 | 61 | 438 | 37 | 91 |
+| direct | flip | brief | 147 | 499 | 123 | 376 | 59 | 51 |
+| direct | flip | student | 107 | 499 | 92 | 407 | 22 | 45 |
+| direct | flip | reverse | 77 | 499 | 58 | 441 | 43 | 100 |
+| direct | stable | start | 339 | 608 | 287 | 321 | 0 | 0 |
+| direct | stable | shared | 333 | 608 | 268 | 340 | 52 | 71 |
+| direct | stable | all | 320 | 608 | 270 | 338 | 92 | 109 |
+| direct | stable | gates | 288 | 608 | 238 | 370 | 115 | 164 |
+| direct | stable | values | 344 | 608 | 281 | 327 | 101 | 107 |
+| direct | stable | brief | 352 | 608 | 295 | 313 | 84 | 76 |
+| direct | stable | student | 339 | 608 | 291 | 317 | 70 | 66 |
+| direct | stable | reverse | 293 | 608 | 247 | 361 | 71 | 111 |
+| direct | both | start | 4 | 175 | 4 | 171 | 0 | 0 |
+| direct | both | shared | 3 | 175 | 2 | 173 | 2 | 4 |
+| direct | both | all | 0 | 175 | 0 | 175 | 0 | 4 |
+| direct | both | gates | 1 | 175 | 1 | 174 | 1 | 4 |
+| direct | both | values | 0 | 175 | 0 | 175 | 0 | 4 |
+| direct | both | brief | 6 | 175 | 5 | 170 | 4 | 3 |
+| direct | both | student | 5 | 175 | 4 | 171 | 2 | 2 |
+| direct | both | reverse | 0 | 175 | 0 | 175 | 0 | 4 |
+| direct | all | start | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | all | shared | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | all | all | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | all | gates | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | all | values | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | all | brief | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | all | student | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | all | reverse | 0 | 47 | 0 | 47 | 0 | 0 |
+
+**Generated answers for paired**
+
+| Budget | Unit | Edit | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| direct | answer | start | 457 | 1202 | 403 | 799 | 0 | 0 |
+| direct | answer | shared | 572 | 1202 | 464 | 738 | 194 | 133 |
+| direct | answer | all | 430 | 1202 | 386 | 816 | 206 | 223 |
+| direct | answer | gates | 417 | 1202 | 338 | 864 | 203 | 268 |
+| direct | answer | values | 563 | 1202 | 453 | 749 | 226 | 176 |
+| direct | answer | brief | 562 | 1202 | 484 | 718 | 195 | 114 |
+| direct | answer | student | 447 | 1202 | 396 | 806 | 126 | 133 |
+| direct | answer | reverse | 283 | 1202 | 230 | 972 | 87 | 260 |
+| direct | flip | start | 56 | 478 | 54 | 424 | 0 | 0 |
+| direct | flip | shared | 49 | 478 | 44 | 434 | 32 | 42 |
+| direct | flip | all | 24 | 478 | 22 | 456 | 13 | 45 |
+| direct | flip | gates | 41 | 478 | 38 | 440 | 29 | 45 |
+| direct | flip | values | 37 | 478 | 27 | 451 | 20 | 47 |
+| direct | flip | brief | 70 | 478 | 64 | 414 | 39 | 29 |
+| direct | flip | student | 60 | 478 | 56 | 422 | 29 | 27 |
+| direct | flip | reverse | 5 | 478 | 5 | 473 | 4 | 53 |
+| direct | stable | start | 158 | 585 | 132 | 453 | 0 | 0 |
+| direct | stable | shared | 217 | 585 | 168 | 417 | 92 | 56 |
+| direct | stable | all | 164 | 585 | 148 | 437 | 95 | 79 |
+| direct | stable | gates | 134 | 585 | 106 | 479 | 70 | 96 |
+| direct | stable | values | 217 | 585 | 173 | 412 | 105 | 64 |
+| direct | stable | brief | 225 | 585 | 191 | 394 | 98 | 39 |
+| direct | stable | student | 171 | 585 | 154 | 431 | 66 | 44 |
+| direct | stable | reverse | 90 | 585 | 67 | 518 | 27 | 92 |
+| direct | both | start | 1 | 172 | 1 | 171 | 0 | 0 |
+| direct | both | shared | 0 | 172 | 0 | 172 | 0 | 1 |
+| direct | both | all | 0 | 172 | 0 | 172 | 0 | 1 |
+| direct | both | gates | 0 | 172 | 0 | 172 | 0 | 1 |
+| direct | both | values | 0 | 172 | 0 | 172 | 0 | 1 |
+| direct | both | brief | 1 | 172 | 1 | 171 | 0 | 0 |
+| direct | both | student | 1 | 172 | 1 | 171 | 1 | 1 |
+| direct | both | reverse | 0 | 172 | 0 | 172 | 0 | 1 |
+| direct | all | start | 0 | 44 | 0 | 44 | 0 | 0 |
+| direct | all | shared | 0 | 44 | 0 | 44 | 0 | 0 |
+| direct | all | all | 0 | 44 | 0 | 44 | 0 | 0 |
+| direct | all | gates | 0 | 44 | 0 | 44 | 0 | 0 |
+| direct | all | values | 0 | 44 | 0 | 44 | 0 | 0 |
+| direct | all | brief | 0 | 44 | 0 | 44 | 0 | 0 |
+| direct | all | student | 0 | 44 | 0 | 44 | 0 | 0 |
+| direct | all | reverse | 0 | 44 | 0 | 44 | 0 | 0 |
+
 Memory in MiB. Milliseconds per input include repeats and tracing.
 
 | Panel | Edit | KV | Device | Buffers | RSS | ms |
@@ -83197,6 +83388,14 @@ Memory in MiB. Milliseconds per input include repeats and tracing.
 | replica | brief | 15.00 | 807.35 | 987.12 | 866.7 | 15.62 |
 | replica | student | 15.00 | 807.35 | 987.12 | 866.7 | 15.68 |
 | replica | reverse | 15.00 | 807.35 | 987.12 | 866.8 | 15.66 |
+| reword | start | 15.00 | 807.35 | 987.12 | 867.0 | 15.93 |
+| reword | shared | 15.00 | 807.35 | 987.12 | 866.9 | 15.80 |
+| reword | all | 15.00 | 807.35 | 987.12 | 866.8 | 15.63 |
+| reword | gates | 15.00 | 807.35 | 987.12 | 866.7 | 16.28 |
+| reword | values | 15.00 | 807.35 | 987.12 | 866.9 | 15.57 |
+| reword | brief | 15.00 | 807.35 | 987.12 | 867.0 | 15.63 |
+| reword | student | 15.00 | 807.35 | 987.12 | 867.0 | 16.11 |
+| reword | reverse | 15.00 | 807.35 | 987.12 | 867.0 | 15.68 |
 
 **spared53** uses 1,161,256,192 model and adapter parameters and 540,351,780 bytes with the comparison. Each removed group has 256 channels. Maximum change on protected command inputs is 1.00e-06.
 
@@ -83426,6 +83625,38 @@ Each task has 384 questions in eight independent scenarios. Flip and Stable coun
 | replica | route | brief | 243 | 75 | 114 | 20 | 0 | 88 | 60 | 114 |
 | replica | route | student | 170 | 18 | 69 | 0 | 0 | 15 | -7 | 35 |
 | replica | route | reverse | 49 | 0 | 19 | 0 | 0 | -106 | -150 | -60 |
+| reword | parcel | start | 222 | 41 | 87 | 1 | 0 | 0 | 0 | 0 |
+| reword | parcel | shared | 208 | 28 | 89 | 0 | 0 | -14 | -28 | 2 |
+| reword | parcel | all | 192 | 1 | 95 | 0 | 0 | -30 | -51 | -10 |
+| reword | parcel | gates | 197 | 29 | 78 | 0 | 0 | -25 | -57 | 7 |
+| reword | parcel | values | 209 | 19 | 97 | 0 | 0 | -13 | -38 | 14 |
+| reword | parcel | brief | 200 | 19 | 92 | 0 | 0 | -22 | -39 | -3 |
+| reword | parcel | student | 190 | 4 | 91 | 0 | 0 | -32 | -54 | -11 |
+| reword | parcel | reverse | 205 | 27 | 82 | 0 | 0 | -17 | -37 | 3 |
+| reword | inventory | start | 163 | 9 | 73 | 0 | 0 | 0 | 0 | 0 |
+| reword | inventory | shared | 172 | 22 | 74 | 0 | 0 | 9 | -5 | 24 |
+| reword | inventory | all | 154 | 6 | 72 | 0 | 0 | -9 | -25 | 6 |
+| reword | inventory | gates | 140 | 9 | 56 | 0 | 0 | -23 | -40 | -4 |
+| reword | inventory | values | 176 | 14 | 77 | 0 | 0 | 13 | 2 | 22 |
+| reword | inventory | brief | 171 | 23 | 70 | 0 | 0 | 8 | -6 | 21 |
+| reword | inventory | student | 167 | 12 | 73 | 0 | 0 | 4 | -4 | 12 |
+| reword | inventory | reverse | 168 | 15 | 72 | 0 | 0 | 5 | -6 | 19 |
+| reword | order | start | 235 | 68 | 103 | 3 | 0 | 0 | 0 | 0 |
+| reword | order | shared | 224 | 58 | 93 | 3 | 0 | -11 | -35 | 10 |
+| reword | order | all | 204 | 38 | 85 | 0 | 0 | -31 | -44 | -19 |
+| reword | order | gates | 206 | 62 | 80 | 1 | 0 | -29 | -43 | -13 |
+| reword | order | values | 218 | 34 | 97 | 0 | 0 | -17 | -32 | 0 |
+| reword | order | brief | 251 | 93 | 113 | 6 | 0 | 16 | 4 | 29 |
+| reword | order | student | 239 | 82 | 107 | 5 | 0 | 4 | -9 | 17 |
+| reword | order | reverse | 184 | 23 | 74 | 0 | 0 | -51 | -69 | -33 |
+| reword | route | start | 165 | 9 | 76 | 0 | 0 | 0 | 0 | 0 |
+| reword | route | shared | 172 | 14 | 77 | 0 | 0 | 7 | -2 | 22 |
+| reword | route | all | 160 | 9 | 68 | 0 | 0 | -5 | -19 | 11 |
+| reword | route | gates | 173 | 10 | 74 | 0 | 0 | 8 | -7 | 23 |
+| reword | route | values | 170 | 11 | 73 | 0 | 0 | 5 | -4 | 14 |
+| reword | route | brief | 170 | 12 | 77 | 0 | 0 | 5 | -2 | 16 |
+| reword | route | student | 155 | 9 | 68 | 0 | 0 | -10 | -25 | 1 |
+| reword | route | reverse | 149 | 12 | 65 | 0 | 0 | -16 | -31 | 0 |
 
 For the same change to a fact, Relevant measures the average signed change in the internal comparison when the question depends on it. Irrelevant measures the average absolute change when the question asks about the other record. Selective counts pairs where the first is larger than the second, out of 192. Increment isolates the weight change using half the difference between Shared and Reverse. Error checks the maximum discrepancy of their sum from twice Start across the entire panel.
 
@@ -83443,6 +83674,18 @@ For the same change to a fact, Relevant measures the average signed change in th
 | replica | inventory | shared | 0.4727 | 0.3604 | 99 | 3.10e-06 |
 | replica | order | shared | 0.7030 | 0.2166 | 150 | 3.10e-06 |
 | replica | route | shared | 0.6085 | 0.1167 | 172 | 3.10e-06 |
+| reword | parcel | start | 0.3690 | 0.5289 | 70 | 2.38e-06 |
+| reword | inventory | start | 0.0907 | 0.1379 | 57 | 2.38e-06 |
+| reword | order | start | 0.1771 | 0.0913 | 107 | 2.38e-06 |
+| reword | route | start | -0.0205 | 0.0347 | 61 | 2.38e-06 |
+| reword | parcel | increment | -0.0157 | 0.3297 | 49 | 2.38e-06 |
+| reword | inventory | increment | 0.1025 | 0.1961 | 66 | 2.38e-06 |
+| reword | order | increment | 0.3253 | 0.3170 | 96 | 2.38e-06 |
+| reword | route | increment | -0.0058 | 0.0427 | 80 | 2.38e-06 |
+| reword | parcel | shared | 0.3533 | 0.4893 | 79 | 2.38e-06 |
+| reword | inventory | shared | 0.1932 | 0.2182 | 84 | 2.38e-06 |
+| reword | order | shared | 0.5024 | 0.3510 | 105 | 2.38e-06 |
+| reword | route | shared | -0.0263 | 0.0665 | 73 | 2.38e-06 |
 
 **Earlier tasks for spared53**
 
@@ -83539,6 +83782,226 @@ Hold out complete scenarios in four folds of 1,152 calibration prompts. Error is
 | value | 0.5183 | 1021 | 0.1987 | 1120 | 14.435 | 1.00e-06 | 5.54e-08 |
 | anchored | 0.5355 | 1032 | 0.0630 | 1113 | 15.026 | 9.62e-07 | 5.95e-08 |
 | shuffled | 1.0904 | 636 | 0.9700 | 686 | 15.026 | 1.29e-06 | 5.83e-08 |
+
+**Which wording changes break the route correction?** [Protocol](ACTIVATIONS.md#which-wording-changes-break-the-route-correction).
+
+<a id="which-wording-changes-break-the-route-correction"></a>
+
+Two cuts in groups of 256 channels. The same eight earlier route scenarios appear under eight changes in language, with 384 decisions in each condition. Flights and roads change the evidence description and its noun in the question. Travel asks whether travel is possible, Back reverses the order of the endpoint phrases, Front asks about reachability with the source first, and Reach asks about it with the destination first.
+
+Start and Edit predict answers from the comparison sign. Gate substitutes the four coefficients from the familiar flight question in the weight change only. Value substitutes the changes in the four values instead. Both substitutes both factors and Other substitutes them from the wrong requested record. The starting signal always comes from the current prompt. These diagnostic substitutions need a second prompt. They supply the correct alphabet and cannot demonstrate unaided reasoning.
+
+**spared26**. Reconstructed starting and edited signals on 384 familiar questions agree with the decoder to within 4.11e-07. Each row scores 384 decisions, 192 relevant and 192 irrelevant changes, 96 complete sets and 32 groups covering all answer codes.
+
+| Evidence | Question | Mode | Signs | Flip | Stable | Sets | All |
+|---|---|---|---:|---:|---:|---:|---:|
+| flights | travel | start | 209 | 25 | 93 | 3 | 0 |
+| flights | travel | edit | 327 | 137 | 155 | 57 | 15 |
+| flights | travel | gate | 327 | 137 | 155 | 57 | 15 |
+| flights | travel | value | 327 | 137 | 155 | 57 | 15 |
+| flights | travel | both | 327 | 137 | 155 | 57 | 15 |
+| flights | travel | other | 190 | 9 | 30 | 0 | 0 |
+| flights | back | start | 190 | 9 | 86 | 0 | 0 |
+| flights | back | edit | 285 | 101 | 132 | 23 | 2 |
+| flights | back | gate | 293 | 108 | 132 | 24 | 2 |
+| flights | back | value | 318 | 128 | 152 | 51 | 13 |
+| flights | back | both | 320 | 130 | 151 | 46 | 10 |
+| flights | back | other | 186 | 7 | 27 | 0 | 0 |
+| flights | front | start | 191 | 11 | 85 | 0 | 0 |
+| flights | front | edit | 197 | 25 | 83 | 0 | 0 |
+| flights | front | gate | 239 | 49 | 106 | 7 | 0 |
+| flights | front | value | 206 | 53 | 91 | 0 | 0 |
+| flights | front | both | 324 | 134 | 151 | 47 | 9 |
+| flights | front | other | 189 | 11 | 29 | 0 | 0 |
+| flights | reach | start | 188 | 7 | 87 | 0 | 0 |
+| flights | reach | edit | 194 | 20 | 86 | 0 | 0 |
+| flights | reach | gate | 260 | 69 | 116 | 10 | 0 |
+| flights | reach | value | 194 | 36 | 89 | 0 | 0 |
+| flights | reach | both | 312 | 120 | 147 | 38 | 5 |
+| flights | reach | other | 193 | 11 | 33 | 0 | 0 |
+| roads | travel | start | 181 | 6 | 86 | 0 | 0 |
+| roads | travel | edit | 204 | 21 | 95 | 1 | 0 |
+| roads | travel | gate | 211 | 27 | 96 | 1 | 0 |
+| roads | travel | value | 271 | 94 | 126 | 21 | 3 |
+| roads | travel | both | 317 | 127 | 145 | 40 | 6 |
+| roads | travel | other | 184 | 9 | 26 | 0 | 0 |
+| roads | back | start | 187 | 6 | 86 | 0 | 0 |
+| roads | back | edit | 200 | 15 | 93 | 0 | 0 |
+| roads | back | gate | 196 | 14 | 90 | 1 | 0 |
+| roads | back | value | 265 | 87 | 122 | 18 | 1 |
+| roads | back | both | 310 | 121 | 142 | 37 | 5 |
+| roads | back | other | 186 | 9 | 30 | 0 | 0 |
+| roads | front | start | 186 | 6 | 89 | 0 | 0 |
+| roads | front | edit | 189 | 15 | 85 | 0 | 0 |
+| roads | front | gate | 188 | 2 | 88 | 0 | 0 |
+| roads | front | value | 204 | 35 | 94 | 0 | 0 |
+| roads | front | both | 317 | 128 | 148 | 42 | 5 |
+| roads | front | other | 190 | 10 | 29 | 0 | 0 |
+| roads | reach | start | 177 | 7 | 85 | 0 | 0 |
+| roads | reach | edit | 191 | 17 | 89 | 0 | 0 |
+| roads | reach | gate | 211 | 26 | 98 | 1 | 0 |
+| roads | reach | value | 191 | 19 | 89 | 0 | 0 |
+| roads | reach | both | 299 | 108 | 140 | 24 | 1 |
+| roads | reach | other | 183 | 6 | 33 | 0 | 0 |
+
+Measured independent generation on the original and changed descriptions after rollback. Route counts use 384 decisions and 96 sets. Total counts use all 1,536 questions. Lost counts correct signs followed by incorrect or unfinished replies and Gained counts the converse.
+
+| Panel | Edit | Route signs | Route answers | Sign sets | Route sets | Total signs | Total answers | Lost | Gained |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| replica | start | 209 | 155 | 3 | 0 | 950 | 885 | 116 | 51 |
+| replica | shared | 327 | 297 | 57 | 42 | 1103 | 1057 | 72 | 26 |
+| reword | start | 177 | 165 | 0 | 0 | 843 | 785 | 111 | 53 |
+| reword | shared | 191 | 172 | 0 | 0 | 858 | 776 | 105 | 23 |
+
+The applied change alone. Relevant gives the average movement toward the newly correct answer. Irrelevant gives the mean absolute movement when the question concerns a different record. Selective counts how often the former exceeds the latter for the same change to the evidence, out of 192.
+
+| Evidence | Question | Mode | Relevant | Irrelevant | Selective |
+|---|---|---|---:|---:|---:|
+| flights | travel | edit | 0.5932 | 0.1121 | 174 |
+| flights | travel | gate | 0.5932 | 0.1121 | 174 |
+| flights | travel | value | 0.5932 | 0.1121 | 174 |
+| flights | travel | both | 0.5932 | 0.1121 | 174 |
+| flights | travel | other | 0.0255 | 0.5955 | 4 |
+| flights | back | edit | 0.4072 | 0.1005 | 161 |
+| flights | back | gate | 0.4449 | 0.1080 | 171 |
+| flights | back | value | 0.5355 | 0.1046 | 168 |
+| flights | back | both | 0.5932 | 0.1121 | 174 |
+| flights | back | other | 0.0255 | 0.5955 | 4 |
+| flights | front | edit | 0.0424 | 0.0442 | 79 |
+| flights | front | gate | 0.3090 | 0.1043 | 156 |
+| flights | front | value | 0.0842 | 0.0495 | 89 |
+| flights | front | both | 0.5932 | 0.1121 | 174 |
+| flights | front | other | 0.0255 | 0.5955 | 4 |
+| flights | reach | edit | 0.0505 | 0.0709 | 77 |
+| flights | reach | gate | 0.3141 | 0.1046 | 158 |
+| flights | reach | value | 0.0749 | 0.0888 | 85 |
+| flights | reach | both | 0.5932 | 0.1121 | 174 |
+| flights | reach | other | 0.0255 | 0.5955 | 4 |
+| roads | travel | edit | 0.1684 | 0.0785 | 130 |
+| roads | travel | gate | 0.2123 | 0.1114 | 139 |
+| roads | travel | value | 0.3759 | 0.0894 | 143 |
+| roads | travel | both | 0.5932 | 0.1121 | 174 |
+| roads | travel | other | 0.0255 | 0.5955 | 4 |
+| roads | back | edit | 0.1573 | 0.0771 | 114 |
+| roads | back | gate | 0.1700 | 0.1159 | 126 |
+| roads | back | value | 0.3405 | 0.0803 | 144 |
+| roads | back | both | 0.5932 | 0.1121 | 174 |
+| roads | back | other | 0.0255 | 0.5955 | 4 |
+| roads | front | edit | -0.0056 | 0.0450 | 56 |
+| roads | front | gate | 0.0918 | 0.1562 | 99 |
+| roads | front | value | 0.0321 | 0.0312 | 90 |
+| roads | front | both | 0.5932 | 0.1121 | 174 |
+| roads | front | other | 0.0255 | 0.5955 | 4 |
+| roads | reach | edit | -0.0058 | 0.0427 | 80 |
+| roads | reach | gate | 0.1595 | 0.1247 | 128 |
+| roads | reach | value | 0.0219 | 0.0500 | 90 |
+| roads | reach | both | 0.5932 | 0.1121 | 174 |
+| roads | reach | other | 0.0255 | 0.5955 | 4 |
+
+**spared53**. Reconstructed starting and edited signals on 384 familiar questions agree with the decoder to within 9.33e-07. Each row scores 384 decisions, 192 relevant and 192 irrelevant changes, 96 complete sets and 32 groups covering all answer codes.
+
+| Evidence | Question | Mode | Signs | Flip | Stable | Sets | All |
+|---|---|---|---:|---:|---:|---:|---:|
+| flights | travel | start | 211 | 30 | 89 | 1 | 0 |
+| flights | travel | edit | 336 | 145 | 155 | 47 | 8 |
+| flights | travel | gate | 336 | 145 | 155 | 47 | 8 |
+| flights | travel | value | 336 | 145 | 155 | 47 | 8 |
+| flights | travel | both | 336 | 145 | 155 | 47 | 8 |
+| flights | travel | other | 206 | 17 | 38 | 0 | 0 |
+| flights | back | start | 181 | 1 | 83 | 0 | 0 |
+| flights | back | edit | 291 | 101 | 125 | 17 | 1 |
+| flights | back | gate | 302 | 113 | 133 | 21 | 3 |
+| flights | back | value | 316 | 127 | 141 | 34 | 4 |
+| flights | back | both | 322 | 133 | 145 | 38 | 8 |
+| flights | back | other | 201 | 15 | 38 | 0 | 0 |
+| flights | front | start | 195 | 13 | 83 | 0 | 0 |
+| flights | front | edit | 198 | 11 | 91 | 0 | 0 |
+| flights | front | gate | 190 | 9 | 88 | 0 | 0 |
+| flights | front | value | 204 | 70 | 88 | 2 | 0 |
+| flights | front | both | 308 | 116 | 145 | 27 | 6 |
+| flights | front | other | 196 | 12 | 41 | 0 | 0 |
+| flights | reach | start | 190 | 13 | 79 | 0 | 0 |
+| flights | reach | edit | 192 | 8 | 86 | 0 | 0 |
+| flights | reach | gate | 194 | 13 | 89 | 0 | 0 |
+| flights | reach | value | 203 | 64 | 92 | 0 | 0 |
+| flights | reach | both | 308 | 117 | 143 | 22 | 4 |
+| flights | reach | other | 198 | 12 | 45 | 0 | 0 |
+| roads | travel | start | 194 | 10 | 87 | 0 | 0 |
+| roads | travel | edit | 211 | 27 | 96 | 0 | 0 |
+| roads | travel | gate | 201 | 18 | 93 | 0 | 0 |
+| roads | travel | value | 287 | 111 | 132 | 23 | 4 |
+| roads | travel | both | 314 | 124 | 146 | 33 | 8 |
+| roads | travel | other | 208 | 18 | 42 | 0 | 0 |
+| roads | back | start | 183 | 9 | 80 | 0 | 0 |
+| roads | back | edit | 198 | 12 | 92 | 0 | 0 |
+| roads | back | gate | 190 | 8 | 89 | 0 | 0 |
+| roads | back | value | 269 | 97 | 122 | 14 | 2 |
+| roads | back | both | 315 | 124 | 148 | 30 | 5 |
+| roads | back | other | 207 | 17 | 40 | 0 | 0 |
+| roads | front | start | 182 | 6 | 83 | 0 | 0 |
+| roads | front | edit | 193 | 10 | 91 | 0 | 0 |
+| roads | front | gate | 186 | 2 | 89 | 0 | 0 |
+| roads | front | value | 230 | 69 | 104 | 4 | 0 |
+| roads | front | both | 301 | 110 | 140 | 24 | 3 |
+| roads | front | other | 195 | 11 | 42 | 0 | 0 |
+| roads | reach | start | 190 | 6 | 89 | 0 | 0 |
+| roads | reach | edit | 197 | 12 | 91 | 0 | 0 |
+| roads | reach | gate | 195 | 10 | 91 | 0 | 0 |
+| roads | reach | value | 208 | 51 | 90 | 0 | 0 |
+| roads | reach | both | 282 | 90 | 131 | 12 | 1 |
+| roads | reach | other | 198 | 13 | 47 | 0 | 0 |
+
+Measured independent generation on the original and changed descriptions after rollback. Route counts use 384 decisions and 96 sets. Total counts use all 1,536 questions. Lost counts correct signs followed by incorrect or unfinished replies and Gained counts the converse.
+
+| Panel | Edit | Route signs | Route answers | Sign sets | Route sets | Total signs | Total answers | Lost | Gained |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| replica | start | 211 | 125 | 1 | 0 | 951 | 711 | 246 | 6 |
+| replica | shared | 336 | 281 | 47 | 20 | 1125 | 931 | 198 | 4 |
+
+The applied change alone. Relevant gives the average movement toward the newly correct answer. Irrelevant gives the mean absolute movement when the question concerns a different record. Selective counts how often the former exceeds the latter for the same change to the evidence, out of 192.
+
+| Evidence | Question | Mode | Relevant | Irrelevant | Selective |
+|---|---|---|---:|---:|---:|
+| flights | travel | edit | 0.3366 | 0.0651 | 174 |
+| flights | travel | gate | 0.3366 | 0.0651 | 174 |
+| flights | travel | value | 0.3366 | 0.0651 | 174 |
+| flights | travel | both | 0.3366 | 0.0651 | 174 |
+| flights | travel | other | 0.0240 | 0.3377 | 5 |
+| flights | back | edit | 0.1705 | 0.0494 | 158 |
+| flights | back | gate | 0.2016 | 0.0613 | 161 |
+| flights | back | value | 0.2815 | 0.0548 | 172 |
+| flights | back | both | 0.3366 | 0.0651 | 174 |
+| flights | back | other | 0.0240 | 0.3377 | 5 |
+| flights | front | edit | 0.0279 | 0.0419 | 80 |
+| flights | front | gate | 0.1104 | 0.0836 | 115 |
+| flights | front | value | 0.0821 | 0.0324 | 102 |
+| flights | front | both | 0.3366 | 0.0651 | 174 |
+| flights | front | other | 0.0240 | 0.3377 | 5 |
+| flights | reach | edit | 0.0097 | 0.0483 | 51 |
+| flights | reach | gate | 0.0682 | 0.0779 | 102 |
+| flights | reach | value | 0.0732 | 0.0361 | 92 |
+| flights | reach | both | 0.3366 | 0.0651 | 174 |
+| flights | reach | other | 0.0240 | 0.3377 | 5 |
+| roads | travel | edit | 0.0983 | 0.0664 | 115 |
+| roads | travel | gate | 0.1060 | 0.1110 | 125 |
+| roads | travel | value | 0.1612 | 0.0457 | 144 |
+| roads | travel | both | 0.3366 | 0.0651 | 174 |
+| roads | travel | other | 0.0240 | 0.3377 | 5 |
+| roads | back | edit | 0.0714 | 0.0565 | 108 |
+| roads | back | gate | 0.0524 | 0.1068 | 104 |
+| roads | back | value | 0.1490 | 0.0421 | 146 |
+| roads | back | both | 0.3366 | 0.0651 | 174 |
+| roads | back | other | 0.0240 | 0.3377 | 5 |
+| roads | front | edit | 0.0083 | 0.0612 | 75 |
+| roads | front | gate | 0.0256 | 0.1393 | 69 |
+| roads | front | value | 0.0727 | 0.0360 | 114 |
+| roads | front | both | 0.3366 | 0.0651 | 174 |
+| roads | front | other | 0.0240 | 0.3377 | 5 |
+| roads | reach | edit | 0.0081 | 0.0647 | 69 |
+| roads | reach | gate | 0.0194 | 0.1240 | 83 |
+| roads | reach | value | 0.0828 | 0.0443 | 101 |
+| roads | reach | both | 0.3366 | 0.0651 | 174 |
+| roads | reach | other | 0.0240 | 0.3377 | 5 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

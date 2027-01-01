@@ -83,6 +83,7 @@ import dense_three_stock_report as stock_study
 import dense_three_stop_report as stop
 import dense_three_stream_report as stream_width
 import dense_three_sum_report as sum_study
+import dense_three_syntax_report as wording_factors
 import dense_three_tail_report as continuation
 import dense_three_tangent_report as derivatives
 import dense_three_terminal_report as terminal_study
@@ -202,6 +203,7 @@ def milestones():
     yield from derivatives.milestones()
     yield from connections.milestones()
     yield from transfers_between_cuts.milestones()
+    yield from wording_factors.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -539,4 +541,5 @@ def report():
         *derivatives.report(),
         *connections.report(),
         *transfers_between_cuts.report(),
+        *wording_factors.report(),
     ]
