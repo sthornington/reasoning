@@ -1,8 +1,12 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 589.6 MB student kept 49 of the teacher’s 113 four-answer sets, up from two.](#did-the-saved-weights-retain-more-of-the-teachers-reasoning)** On the same 32 problems, [the leading quarter of the directions](#can-sorting-the-activations-isolate-the-teachers-response-to-evidence) kept 45 sets and a random quarter kept 36. The full fit still lost 157 individual answers the previous file and the teacher both got right.
+**[One value at block 13 restored 155 of 157 lost answers, at the cost of all 269 gains.](#did-the-first-comparison-explain-the-lost-answers)** Swapping the value the other way kept 573 of the direct 120B teacher’s 848 successes. That requires a second run. The [589.6 MB student on its own](#did-the-saved-weights-retain-more-of-the-teachers-reasoning) still keeps 551.
 
 ## How the student reached 712.7 MB
+
+**[The 120B teacher solved all 768 comparison prompts with deliberation.](#could-the-student-copy-what-the-teacher-learned-by-thinking-longer)** Training on its final answers left the student at 404. In [a separate test of the learned weights](#how-much-does-the-parcel-comparison-affect-other-tasks), we can now measure how much learning one task changes the student’s response to another.
+
+**[The 589.6 MB student kept 49 of the teacher’s 113 four-answer sets, up from two.](#did-the-saved-weights-retain-more-of-the-teachers-reasoning)** On the same 32 problems, [the leading quarter of the directions](#can-sorting-the-activations-isolate-the-teachers-response-to-evidence) kept 45 sets and a random quarter kept 36. The full fit still lost 157 individual answers the previous file and the teacher both got right.
 
 **[The leading quarter of the activation directions captured 77.7% of the squared teacher signal in training.](#can-sorting-the-activations-isolate-the-teachers-response-to-evidence)** We saved five edits at 589.6 MB to test whether the ranking improves reasoning. On [new subtraction problems](#did-the-longer-teacher-fit-transfer-to-new-subtraction-problems) none of the earlier students preserved a complete six-answer group that the teacher solved.
 
@@ -3003,6 +3007,65 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Did the first comparison explain the lost answers?
+
+**One number at block 13 controlled most of the tradeoff.** The [four-row edit](#did-the-saved-weights-retain-more-of-the-teachers-reasoning) gained 269 teacher-correct answers and lost 157. We reran the same 1,152 prompts, substituting the other student’s comparison value at the first step only. Each student finished its own answer. The direct 120B teacher answered 848 of those prompts correctly.
+
+| Student generating the reply | First comparison from | Teacher successes kept of 848 | Earlier losses recovered of 157 | New gains kept of 269 | Shared successes kept of 282 |
+|---|---|---:|---:|---:|---:|
+| Late | Late | 439 | 157 | 0 | 282 |
+| Ridge | Ridge | 551 | 0 | 269 | 282 |
+| Ridge | Late | 433 | 155 | 0 | 278 |
+| Late | Ridge | 573 | 12 | 269 | 282 |
+
+Giving Ridge the earlier comparison restored 155 losses at the cost of all 269 gains. In the other direction, Late kept every Ridge success and recovered 22 more. Twelve of those 22 had been lost in the edit. The other ten were questions both students had previously missed. The [controls](ACTIVATIONS.md#did-the-first-comparison-cause-the-lost-teacher-answers) reproduced every original Ridge reply and signal both when replaying its own comparison and after reopening the file.
+
+**The 573 result requires a second run to supply the comparison.** The independently runnable Ridge file still scores 551. The [measurements](reports/cognition.md#did-the-first-comparison-cause-the-lost-teacher-answers) give us a way to test whether we can improve the first comparison while leaving the rest of the answer intact. These prompts are related variations of 32 problems we have studied before.
+
+### Could the student copy what the teacher learned by thinking longer?
+
+**The 120B teacher went from 569 correct answers to 768 out of 768. The student trained on its longer answers got 404 right.** These are 768 related prompts from eight inventory scenarios. Six presentations ask about quantities, subtraction and a one-digit change in the amount removed. Both teacher runs and the 712.7 MB students had the same evidence. The direct mode and students had 24 tokens per answer. The teacher’s deliberation mode had up to 768 tokens including its final answer and used an average of 72.3. It finished every request.
+
+| File | YES replies | Correct of 768 | Direct successes kept of 569 | Newly solved cases kept of 199 | All six answers correct of 128 |
+|---|---:|---:|---:|---:|---:|
+| Direct 120B | 189 | 569 | 569 | 0 | 22 |
+| Deliberating 120B | 384 | 768 | 569 | 199 | 128 |
+| Rapid, trained on direct answers | 189 | 429 | 399 | 30 | 0 |
+| Thought, trained on deliberated answers | 664 | 404 | 218 | 186 | 0 |
+| Always answer YES | 768 | 384 | 187 | 197 | 0 |
+
+The student fits used separate calibration examples and the teacher’s final answers. Neither received the teacher’s intermediate work. **Why is 186 of 199 misleading?** Only two of the 199 newly solved cases required NO. A fixed YES response would have solved 197 without seeing the question. The full test had 384 correct answers of each polarity.
+
+Thought beat always answering YES by 20 individual answers on the full test. It trailed Rapid by 25, gaining 230 and losing 255. Resampling the eight scenarios gave a middle 95% range from 14 to 37 fewer correct answers than Rapid. Neither student got both changed amounts and both instructions right on a single joint test. The teacher got all 64 right with deliberation.
+
+The [complete comparison](reports/cognition.md#can-four-rows-learn-what-the-teacher-gains-from-deliberation) includes the fixed responses and the [other students](#did-the-longer-teacher-fit-transfer-to-new-subtraction-problems). The direct and deliberating teacher modes also differ in how they start and finish the answer. We cannot isolate token count alone.
+
+### How much does the parcel comparison affect other tasks?
+
+**The parcel examples contributed 80.1% of the teacher signal’s squared magnitude in calibration.** Inventory contributed 0.55%, even though both tasks contributed the same number of prompts. That imbalance persisted inside the student.
+
+We separated the four contributions learned by [Ridge](#did-the-saved-weights-retain-more-of-the-teachers-reasoning). Adding them back to the shared correction reproduced every byte of all four fitted value rows. On withheld training problems, we measured how much each contribution moved the value the student compares. The table gives root mean square magnitudes. Larger values indicate a stronger influence in either direction.
+
+| Student tested on | From parcels | From inventory | From ordering | From routes |
+|---|---:|---:|---:|---:|
+| Parcels | 1.041 | 0.038 | 0.121 | 0.106 |
+| Inventory | 0.559 | 0.054 | 0.145 | 0.109 |
+| Ordering | 0.666 | 0.040 | 0.506 | 0.121 |
+| Routes | 0.505 | 0.040 | 0.136 | 0.203 |
+
+The parcel contribution was more than ten times as large as the inventory contribution on inventory prompts. That could reflect a useful shared skill or interference. To distinguish them we saved five new 589.6 MB files. Each changes only four value rows. The [training procedure](ACTIVATIONS.md#does-separating-the-four-teacher-contributions-preserve-more-decisions) uses no task label at inference.
+
+| Fit | Teacher signs of 1,152 | Correct evidence ordering of 96 | All twelve signs of 96 |
+|---|---:|---:|---:|
+| Original Ridge | 718 | 79 | 13 |
+| Equal weight per task | 754 | 78 | 14 |
+| Restrict influence to the trained task | 761 | 77 | 14 |
+| Restrict influence to mixed groups | 743 | 82 | 13 |
+| Use only the teacher’s preference sign | 764 | 77 | 17 |
+| Remove only the parcel contribution | 698 | 73 | 11 |
+
+These [predictions](reports/cognition.md#does-separating-the-four-teacher-contributions-preserve-more-decisions) hold out whole problems. Estimating the response scale within each training fold changes Ridge’s sign count from 721 in the previous analysis to 718. The final stored reference is identical. The test of [relevant and irrelevant changes](ACTIVATIONS.md#can-the-student-tell-when-the-same-evidence-change-should-be-ignored) will compare independent replies. More correct signs do not establish more reliable decisions.
 
 ### Did the saved weights retain more of the teacher’s reasoning?
 

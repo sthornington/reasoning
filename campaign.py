@@ -928,6 +928,7 @@ def sequence_jobs():
                             import dense_three_compare_tools as compare_actions
                             import dense_three_compare_trace as compare_trace
                             import dense_three_compare_trial as compare_trial
+                            import dense_three_component_trial as contributions
                             import dense_three_compose_trial as compose_trial
                             import dense_three_confirm as confirm_gate
                             import dense_three_coverage as three_coverage
@@ -979,6 +980,7 @@ def sequence_jobs():
                             import dense_three_key_trace as key_trace
                             import dense_three_key_trial as key_trial
                             import dense_three_logic_trial as logic_delivery
+                            import dense_three_mode_cause as handoff
                             import dense_three_mode_trial as modes
                             import dense_three_mux_trial as record_selector
                             import dense_three_name_effect as name_effect
@@ -2243,11 +2245,20 @@ def sequence_jobs():
                                             yield modes.fit.job()
                                             yield from modes.jobs(modes.PANEL)
                                             yield budget_teacher.job(budget_teacher.EXAM)
+                                            yield contributions.fit.job()
+                                            yield from handoff.jobs()
                                             yield from crossed_modes.cases.jobs()
+                                            yield from crossed_modes.jobs()
                                             yield from delivery_gap.jobs(delivery_gap.STOCK)
                                             yield from late_repair.jobs(late_repair.STOCK)
                                             yield from late_transfer.jobs()
-                                            yield from crossed_modes.jobs()
+                                            yield from contributions.jobs(contributions.REPLAY)
+                                            yield from contributions.jobs(contributions.CROSS)
+                                            yield from reasoning_budget_trial.jobs(reasoning_budget_trial.TOOLS)
+                                            yield from delivery_tools.jobs()
+                                            yield from late_repair.jobs(late_repair.TOOLS)
+                                            yield from modes.jobs(modes.TOOLS)
+                                            yield from contributions.jobs(contributions.TOOLS)
                                             yield from removal_transfer.jobs(removal_transfer.KNOWN)
                                             yield from removal_transfer.jobs(removal_transfer.CHANGED)
                                             yield from removal_transfer.jobs(removal_transfer.STOCK)
@@ -2268,10 +2279,6 @@ def sequence_jobs():
                                             yield from preference_trial.jobs(preference_trial.TOOLS)
                                             yield from selection_trial.jobs(selection_trial.TOOLS)
                                             yield from cutoff_trial.jobs(cutoff_trial.TOOLS)
-                                            yield from reasoning_budget_trial.jobs(reasoning_budget_trial.TOOLS)
-                                            yield from delivery_tools.jobs()
-                                            yield from late_repair.jobs(late_repair.TOOLS)
-                                            yield from modes.jobs(modes.TOOLS)
                                             yield from removal_transfer.jobs(removal_transfer.TOOLS)
                                             yield from phase_trial.jobs(phase_trial.TOOLS)
                                             yield from compose_trial.jobs(compose_trial.DIRECT)

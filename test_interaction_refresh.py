@@ -84,6 +84,8 @@ class RefreshTests(TestCase):
             late_transfer=SimpleNamespace(milestones=list, report=list),
             mode_order=SimpleNamespace(milestones=list, report=list),
             crossed_order=SimpleNamespace(milestones=list, report=list),
+            mode_swap=SimpleNamespace(milestones=list, report=list),
+            components=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

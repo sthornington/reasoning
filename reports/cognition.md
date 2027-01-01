@@ -79061,6 +79061,7 @@ Middle cutoffs on the independent stock panel. There are 128 cases per presentat
 | File | Parcel | Shelf | Zero | Subtract | Less | More | Switch | Stable | Removal | Six |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | direct | 127 | 110 | 94 | 71 | 103 | 64 | 6 | 15 | 39 | 22 |
+| long | 128 | 128 | 128 | 128 | 128 | 128 | 32 | 32 | 128 | 128 |
 | matched | 68 | 69 | 63 | 59 | 35 | 99 | 4 | 11 | 9 | 0 |
 | quiet | 91 | 72 | 69 | 63 | 58 | 72 | 0 | 15 | 4 | 0 |
 | rapid | 91 | 73 | 68 | 66 | 70 | 61 | 3 | 13 | 5 | 0 |
@@ -79072,6 +79073,16 @@ Teacher successes and losses. Gains and losses for student files compare with Qu
 
 | Teacher | File | Unit | Solved | Kept | Missed | Gained | Lost |
 |---|---|---|---:|---:|---:|---:|---:|
+| direct | long | parcel | 127 | 127 | 0 | 0 | 0 |
+| direct | long | shelf | 110 | 110 | 0 | 0 | 0 |
+| direct | long | zero | 94 | 94 | 0 | 0 | 0 |
+| direct | long | subtract | 71 | 71 | 0 | 0 | 0 |
+| direct | long | less | 103 | 103 | 0 | 0 | 0 |
+| direct | long | more | 64 | 64 | 0 | 0 | 0 |
+| direct | long | switch | 6 | 6 | 0 | 0 | 0 |
+| direct | long | stable | 15 | 15 | 0 | 0 | 0 |
+| direct | long | removal | 39 | 39 | 0 | 0 | 0 |
+| direct | long | six | 22 | 22 | 0 | 0 | 0 |
 | direct | matched | parcel | 127 | 67 | 60 | 12 | 35 |
 | direct | matched | shelf | 110 | 59 | 51 | 33 | 37 |
 | direct | matched | zero | 94 | 38 | 56 | 15 | 16 |
@@ -79132,18 +79143,177 @@ Teacher successes and losses. Gains and losses for student files compare with Qu
 | direct | fixed-goal | stable | 15 | 0 | 15 | 0 | 0 |
 | direct | fixed-goal | removal | 39 | 1 | 38 | 1 | 1 |
 | direct | fixed-goal | six | 22 | 0 | 22 | 0 | 0 |
+| long | matched | parcel | 128 | 68 | 60 | 12 | 35 |
+| long | matched | shelf | 128 | 69 | 59 | 34 | 37 |
+| long | matched | zero | 128 | 63 | 65 | 16 | 22 |
+| long | matched | subtract | 128 | 59 | 69 | 28 | 32 |
+| long | matched | less | 128 | 35 | 93 | 12 | 35 |
+| long | matched | more | 128 | 99 | 29 | 42 | 15 |
+| long | matched | switch | 32 | 4 | 28 | 4 | 0 |
+| long | matched | stable | 32 | 11 | 21 | 6 | 10 |
+| long | matched | removal | 128 | 9 | 119 | 8 | 3 |
+| long | matched | six | 128 | 0 | 128 | 0 | 0 |
+| long | quiet | parcel | 128 | 91 | 37 | 0 | 0 |
+| long | quiet | shelf | 128 | 72 | 56 | 0 | 0 |
+| long | quiet | zero | 128 | 69 | 59 | 0 | 0 |
+| long | quiet | subtract | 128 | 63 | 65 | 0 | 0 |
+| long | quiet | less | 128 | 58 | 70 | 0 | 0 |
+| long | quiet | more | 128 | 72 | 56 | 0 | 0 |
+| long | quiet | switch | 32 | 0 | 32 | 0 | 0 |
+| long | quiet | stable | 32 | 15 | 17 | 0 | 0 |
+| long | quiet | removal | 128 | 4 | 124 | 0 | 0 |
+| long | quiet | six | 128 | 0 | 128 | 0 | 0 |
+| long | rapid | parcel | 128 | 91 | 37 | 6 | 6 |
+| long | rapid | shelf | 128 | 73 | 55 | 36 | 35 |
+| long | rapid | zero | 128 | 68 | 60 | 36 | 37 |
+| long | rapid | subtract | 128 | 66 | 62 | 51 | 48 |
+| long | rapid | less | 128 | 70 | 58 | 57 | 45 |
+| long | rapid | more | 128 | 61 | 67 | 49 | 60 |
+| long | rapid | switch | 32 | 3 | 29 | 3 | 0 |
+| long | rapid | stable | 32 | 13 | 19 | 12 | 14 |
+| long | rapid | removal | 128 | 5 | 123 | 5 | 4 |
+| long | rapid | six | 128 | 0 | 128 | 0 | 0 |
+| long | thought | parcel | 128 | 90 | 38 | 8 | 9 |
+| long | thought | shelf | 128 | 56 | 72 | 15 | 31 |
+| long | thought | zero | 128 | 69 | 59 | 8 | 8 |
+| long | thought | subtract | 128 | 62 | 66 | 2 | 3 |
+| long | thought | less | 128 | 54 | 74 | 2 | 6 |
+| long | thought | more | 128 | 73 | 55 | 4 | 3 |
+| long | thought | switch | 32 | 0 | 32 | 0 | 0 |
+| long | thought | stable | 32 | 13 | 19 | 0 | 2 |
+| long | thought | removal | 128 | 2 | 126 | 2 | 4 |
+| long | thought | six | 128 | 0 | 128 | 0 | 0 |
+| long | switch-gate | parcel | 128 | 92 | 36 | 8 | 7 |
+| long | switch-gate | shelf | 128 | 61 | 67 | 14 | 25 |
+| long | switch-gate | zero | 128 | 70 | 58 | 8 | 7 |
+| long | switch-gate | subtract | 128 | 62 | 66 | 2 | 3 |
+| long | switch-gate | less | 128 | 55 | 73 | 2 | 5 |
+| long | switch-gate | more | 128 | 73 | 55 | 4 | 3 |
+| long | switch-gate | switch | 32 | 0 | 32 | 0 | 0 |
+| long | switch-gate | stable | 32 | 13 | 19 | 0 | 2 |
+| long | switch-gate | removal | 128 | 3 | 125 | 3 | 4 |
+| long | switch-gate | six | 128 | 1 | 127 | 1 | 0 |
+| long | fixed-goal | parcel | 128 | 88 | 40 | 9 | 12 |
+| long | fixed-goal | shelf | 128 | 64 | 64 | 14 | 22 |
+| long | fixed-goal | zero | 128 | 67 | 61 | 9 | 11 |
+| long | fixed-goal | subtract | 128 | 60 | 68 | 2 | 5 |
+| long | fixed-goal | less | 128 | 53 | 75 | 3 | 8 |
+| long | fixed-goal | more | 128 | 75 | 53 | 6 | 3 |
+| long | fixed-goal | switch | 32 | 0 | 32 | 0 | 0 |
+| long | fixed-goal | stable | 32 | 13 | 19 | 0 | 2 |
+| long | fixed-goal | removal | 128 | 2 | 126 | 2 | 4 |
+| long | fixed-goal | six | 128 | 0 | 128 | 0 | 0 |
+
+Cases solved only with deliberation. Both, Direct only and Long only compare the two teacher modes. Recovered and Missing score each file on Long only. Long provides the upper reference for that subset.
+
+| File | Unit | Both | Direct only | Long only | Recovered | Missing |
+|---|---|---:|---:|---:|---:|---:|
+| long | parcel | 127 | 0 | 1 | 1 | 0 |
+| matched | parcel | 127 | 0 | 1 | 1 | 0 |
+| quiet | parcel | 127 | 0 | 1 | 1 | 0 |
+| rapid | parcel | 127 | 0 | 1 | 1 | 0 |
+| thought | parcel | 127 | 0 | 1 | 1 | 0 |
+| switch-gate | parcel | 127 | 0 | 1 | 1 | 0 |
+| fixed-goal | parcel | 127 | 0 | 1 | 1 | 0 |
+| long | shelf | 110 | 0 | 18 | 18 | 0 |
+| matched | shelf | 110 | 0 | 18 | 10 | 8 |
+| quiet | shelf | 110 | 0 | 18 | 9 | 9 |
+| rapid | shelf | 110 | 0 | 18 | 9 | 9 |
+| thought | shelf | 110 | 0 | 18 | 18 | 0 |
+| switch-gate | shelf | 110 | 0 | 18 | 18 | 0 |
+| fixed-goal | shelf | 110 | 0 | 18 | 18 | 0 |
+| long | zero | 94 | 0 | 34 | 34 | 0 |
+| matched | zero | 94 | 0 | 34 | 25 | 9 |
+| quiet | zero | 94 | 0 | 34 | 30 | 4 |
+| rapid | zero | 94 | 0 | 34 | 8 | 26 |
+| thought | zero | 94 | 0 | 34 | 34 | 0 |
+| switch-gate | zero | 94 | 0 | 34 | 34 | 0 |
+| fixed-goal | zero | 94 | 0 | 34 | 34 | 0 |
+| long | subtract | 71 | 0 | 57 | 57 | 0 |
+| matched | subtract | 71 | 0 | 57 | 29 | 28 |
+| quiet | subtract | 71 | 0 | 57 | 52 | 5 |
+| rapid | subtract | 71 | 0 | 57 | 9 | 48 |
+| thought | subtract | 71 | 0 | 57 | 52 | 5 |
+| switch-gate | subtract | 71 | 0 | 57 | 52 | 5 |
+| fixed-goal | subtract | 71 | 0 | 57 | 50 | 7 |
+| long | less | 103 | 0 | 25 | 25 | 0 |
+| matched | less | 103 | 0 | 25 | 9 | 16 |
+| quiet | less | 103 | 0 | 25 | 17 | 8 |
+| rapid | less | 103 | 0 | 25 | 1 | 24 |
+| thought | less | 103 | 0 | 25 | 18 | 7 |
+| switch-gate | less | 103 | 0 | 25 | 18 | 7 |
+| fixed-goal | less | 103 | 0 | 25 | 18 | 7 |
+| long | more | 64 | 0 | 64 | 64 | 0 |
+| matched | more | 64 | 0 | 64 | 50 | 14 |
+| quiet | more | 64 | 0 | 64 | 62 | 2 |
+| rapid | more | 64 | 0 | 64 | 2 | 62 |
+| thought | more | 64 | 0 | 64 | 63 | 1 |
+| switch-gate | more | 64 | 0 | 64 | 63 | 1 |
+| fixed-goal | more | 64 | 0 | 64 | 63 | 1 |
+| long | switch | 6 | 0 | 26 | 26 | 0 |
+| matched | switch | 6 | 0 | 26 | 4 | 22 |
+| quiet | switch | 6 | 0 | 26 | 0 | 26 |
+| rapid | switch | 6 | 0 | 26 | 2 | 24 |
+| thought | switch | 6 | 0 | 26 | 0 | 26 |
+| switch-gate | switch | 6 | 0 | 26 | 0 | 26 |
+| fixed-goal | switch | 6 | 0 | 26 | 0 | 26 |
+| long | stable | 15 | 0 | 17 | 17 | 0 |
+| matched | stable | 15 | 0 | 17 | 6 | 11 |
+| quiet | stable | 15 | 0 | 17 | 15 | 2 |
+| rapid | stable | 15 | 0 | 17 | 1 | 16 |
+| thought | stable | 15 | 0 | 17 | 13 | 4 |
+| switch-gate | stable | 15 | 0 | 17 | 13 | 4 |
+| fixed-goal | stable | 15 | 0 | 17 | 13 | 4 |
+| long | removal | 39 | 0 | 89 | 89 | 0 |
+| matched | removal | 39 | 0 | 89 | 5 | 84 |
+| quiet | removal | 39 | 0 | 89 | 3 | 86 |
+| rapid | removal | 39 | 0 | 89 | 2 | 87 |
+| thought | removal | 39 | 0 | 89 | 1 | 88 |
+| switch-gate | removal | 39 | 0 | 89 | 1 | 88 |
+| fixed-goal | removal | 39 | 0 | 89 | 1 | 88 |
+| long | six | 22 | 0 | 106 | 106 | 0 |
+| matched | six | 22 | 0 | 106 | 0 | 106 |
+| quiet | six | 22 | 0 | 106 | 0 | 106 |
+| rapid | six | 22 | 0 | 106 | 0 | 106 |
+| thought | six | 22 | 0 | 106 | 0 | 106 |
+| switch-gate | six | 22 | 0 | 106 | 1 | 105 |
+| fixed-goal | six | 22 | 0 | 106 | 0 | 106 |
 
 Flip only the instruction from at least to less than. Each pair must reverse. YY, NN, YN, NY and Invalid describe the responses in that order on ordinary subtraction. The next six columns count pairs with both answers right in each presentation. Joint requires all four answers across the two instructions and the two changed removal amounts.
 
 | File | Pairs | YY | NN | YN | NY | Invalid | Parcel | Shelf | Zero | Subtract | Less | More | Joint |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | direct | 64 | 0 | 55 | 9 | 0 | 0 | 63 | 46 | 31 | 8 | 39 | 0 | 0 |
+| long | 64 | 0 | 0 | 32 | 32 | 0 | 64 | 64 | 64 | 64 | 64 | 64 | 64 |
 | matched | 64 | 8 | 11 | 1 | 44 | 0 | 33 | 20 | 12 | 20 | 3 | 36 | 0 |
 | quiet | 64 | 53 | 0 | 2 | 9 | 0 | 37 | 21 | 19 | 5 | 4 | 10 | 0 |
 | rapid | 64 | 2 | 48 | 12 | 2 | 0 | 37 | 18 | 13 | 8 | 8 | 2 | 0 |
 | thought | 64 | 54 | 0 | 0 | 10 | 0 | 34 | 2 | 11 | 4 | 0 | 9 | 0 |
 | switch-gate | 64 | 54 | 0 | 0 | 10 | 0 | 36 | 1 | 12 | 4 | 0 | 9 | 0 |
 | fixed-goal | 64 | 54 | 0 | 0 | 10 | 0 | 31 | 1 | 8 | 3 | 0 | 11 | 0 |
+
+The 768 middle-cutoff prompts have 384 correct answers of each polarity. Counts of YES and NO describe model outputs. Kept and Missed use the direct teacher as reference. New YES and New NO count correct decisions on cases solved by the deliberating teacher alone. The final column requires all six presentations. Constant choices are scoring controls and never see the input.
+
+| File | YES | NO | Right | Kept | Missed | New YES | New NO | Six |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | 189 | 579 | 569 | 569 | 0 | 0 | 0 | 22 |
+| long | 384 | 384 | 768 | 569 | 0 | 197 | 2 | 128 |
+| matched | 379 | 389 | 393 | 269 | 300 | 122 | 2 | 0 |
+| quiet | 617 | 151 | 425 | 254 | 315 | 169 | 2 | 0 |
+| rapid | 189 | 579 | 429 | 399 | 170 | 28 | 2 | 0 |
+| thought | 664 | 104 | 404 | 218 | 351 | 184 | 2 | 0 |
+| switch-gate | 671 | 97 | 413 | 227 | 342 | 184 | 2 | 1 |
+| fixed-goal | 677 | 91 | 407 | 223 | 346 | 183 | 1 | 0 |
+| always yes | 768 | 0 | 384 | 187 | 382 | 197 | 0 | 0 |
+| always no | 0 | 768 | 384 | 382 | 187 | 0 | 2 | 0 |
+
+Changes on all middle-cutoff answers. Low and High are the middle 95% of net changes when resampling the eight whole scenarios.
+
+| From | To | Gained | Lost | Net | Low | High |
+|---|---|---:|---:|---:|---:|---:|
+| direct | long | 199 | 0 | 199 | 184 | 215 |
+| rapid | thought | 230 | 255 | -25 | -37 | -14 |
+| always yes | thought | 62 | 42 | 20 | 10 | 31 |
 
 **Can the student read either record from the same values?** [Protocol](ACTIVATIONS.md#can-the-student-read-either-record-from-the-same-values).
 
@@ -80057,6 +80227,80 @@ Model and adapter parameters. File bytes include the command head and output vec
 | replication | rest | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.2 | 16.17 |
 | replication | random | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.2 | 15.95 |
 | replication | null | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.3 | 16.39 |
+
+**Did the first comparison cause the lost teacher answers?** [Protocol](ACTIVATIONS.md#did-the-first-comparison-cause-the-lost-teacher-answers).
+
+<a id="did-the-first-comparison-cause-the-lost-teacher-answers"></a>
+
+Individual answers the 120B teacher got right. Compare Late with Ridge. Both, Earlier, New and Neither track which block 13 signals favored the right answer. First counts a canonical answer token at position one for Ridge. Valid and Right score the entire Ridge reply.
+
+| Change | Task | N | Both | Earlier | New | Neither | First | Valid | Right |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| lost | all | 157 | 17 | 135 | 0 | 5 | 0 | 138 | 0 |
+| lost | parcel | 37 | 1 | 35 | 0 | 1 | 0 | 36 | 0 |
+| lost | inventory | 48 | 5 | 42 | 0 | 1 | 0 | 43 | 0 |
+| lost | order | 37 | 7 | 28 | 0 | 2 | 0 | 28 | 0 |
+| lost | route | 35 | 4 | 30 | 0 | 1 | 0 | 31 | 0 |
+| gained | all | 269 | 16 | 0 | 249 | 4 | 269 | 269 | 269 |
+| gained | parcel | 100 | 11 | 0 | 89 | 0 | 100 | 100 | 100 |
+| gained | inventory | 37 | 2 | 0 | 35 | 0 | 37 | 37 | 37 |
+| gained | order | 83 | 1 | 0 | 82 | 0 | 83 | 83 | 83 |
+| gained | route | 49 | 2 | 0 | 43 | 4 | 49 | 49 | 49 |
+
+Back gives Ridge the Late signal. Forward gives Late the Ridge signal. The recipient still computes every prompt token and its own remaining reply. The self swap and reopening Ridge reproduced all 1,152 replies and pre-intervention signals. Gains and losses are relative to Ridge.
+
+| Group | File | N | First | Valid | Right | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| teacher | late | 848 | 432 | 832 | 439 | 157 | 269 |
+| teacher | ridge | 848 | 550 | 816 | 551 | 0 | 0 |
+| teacher | back | 848 | 431 | 823 | 433 | 155 | 273 |
+| teacher | forward | 848 | 549 | 846 | 573 | 22 | 0 |
+| lost | late | 157 | 154 | 157 | 157 | 157 | 0 |
+| lost | ridge | 157 | 0 | 138 | 0 | 0 | 0 |
+| lost | back | 157 | 154 | 156 | 155 | 155 | 0 |
+| lost | forward | 157 | 0 | 156 | 12 | 12 | 0 |
+| gained | late | 269 | 0 | 256 | 0 | 0 | 269 |
+| gained | ridge | 269 | 269 | 269 | 269 | 0 | 0 |
+| gained | back | 269 | 0 | 254 | 0 | 0 | 269 |
+| gained | forward | 269 | 268 | 269 | 269 | 0 | 0 |
+| shared | late | 282 | 278 | 282 | 282 | 0 | 0 |
+| shared | ridge | 282 | 281 | 282 | 282 | 0 | 0 |
+| shared | back | 282 | 277 | 278 | 278 | 0 | 4 |
+| shared | forward | 282 | 281 | 282 | 282 | 0 | 0 |
+
+**Does separating the four teacher contributions preserve more decisions?** [Protocol](ACTIVATIONS.md#does-separating-the-four-teacher-contributions-preserve-more-decisions).
+
+<a id="does-separating-the-four-teacher-contributions-preserve-more-decisions"></a>
+
+Ridge on four held-out training folds. Teacher is the root mean square change in preference from block 65. Share is the fraction of total squared preference. The last four columns measure the root mean square effect each training task contributed to the student’s mean value on the indicated held-out task. These effects exclude the shared correction.
+
+| Test task | Teacher | Share | Parcel | Inventory | Order | Route |
+|---|---:|---:|---:|---:|---:|---:|
+| parcel | 3.6085 | 80.11% | 1.0408 | 0.0377 | 0.1211 | 0.1059 |
+| inventory | 0.2993 | 0.55% | 0.5590 | 0.0544 | 0.1446 | 0.1091 |
+| order | 1.5818 | 15.39% | 0.6658 | 0.0403 | 0.5062 | 0.1207 |
+| route | 0.8003 | 3.94% | 0.5054 | 0.0400 | 0.1358 | 0.2026 |
+
+Four folds with scaling learned inside each fold. Sign is agreement with the teacher on 1,152 inputs. Order compares the two evidence states after averaging across instructions and codes. All requires all twelve signs. The last four columns count individual agreements out of 288 per task.
+
+| Fit | Sign | Order | All | Parcel | Inventory | Order task | Route |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ridge | 718 | 79 | 13 | 212 | 145 | 200 | 161 |
+| equal | 754 | 78 | 14 | 205 | 163 | 203 | 183 |
+| isolate | 761 | 77 | 14 | 210 | 166 | 206 | 179 |
+| mixed | 743 | 82 | 13 | 189 | 153 | 215 | 186 |
+| sign | 764 | 77 | 17 | 204 | 162 | 200 | 198 |
+| no-parcel | 698 | 73 | 11 | 158 | 142 | 216 | 182 |
+
+All five files reproduce Ridge outside four existing value rows. Norm is the length of the shared update. Rounding is the largest relative row error. Drift measures the largest absolute change on 1,128 training command states after storage.
+
+| File | Norm | Rounding | Drift |
+|---|---:|---:|---:|
+| equal | 442.672874 | 0.000227 | 0.005373 |
+| isolate | 503.463662 | 0.000223 | 0.005691 |
+| mixed | 382.673248 | 0.000222 | 0.003596 |
+| sign | 458.426068 | 0.000221 | 0.004620 |
+| no-parcel | 174.538808 | 0.000251 | 0.001856 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

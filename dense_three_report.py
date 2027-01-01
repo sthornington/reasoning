@@ -14,6 +14,7 @@ import dense_three_budget_report as budget_study
 import dense_three_card_report as card
 import dense_three_compare_repeat_report as compare_repeat
 import dense_three_compare_report as compare
+import dense_three_component_report as components
 import dense_three_compose_report as compose_study
 import dense_three_confirm_report as confirm
 import dense_three_coverage_report as coverage
@@ -40,6 +41,7 @@ import dense_three_gap_transplant as late_transfer
 import dense_three_gate_report as gate_study
 import dense_three_gate_trial as gate
 import dense_three_gqa_report as groups
+import dense_three_handoff_report as mode_swap
 import dense_three_identifier_report as identifier
 import dense_three_inventory_report as inventory
 import dense_three_key_lock_report as key_lock
@@ -164,6 +166,8 @@ def milestones():
     yield from late_transfer.milestones()
     yield from mode_order.milestones()
     yield from crossed_order.milestones()
+    yield from mode_swap.milestones()
+    yield from components.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -482,4 +486,6 @@ def report():
         *late_transfer.report(),
         *mode_order.report(),
         *crossed_order.report(),
+        *mode_swap.report(),
+        *components.report(),
     ]

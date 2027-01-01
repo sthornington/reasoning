@@ -7,6 +7,7 @@ import dense_three_stock_report as stock_report
 import dense_three_threshold_report as costs
 from dense_action_parent import isolated
 from dense_channel_report import table
+from dense_three_tail_report import clustered
 from followups import row
 
 fit = trial.fit
@@ -186,6 +187,66 @@ def compare(qs, texts):
     ]
 
 
+def bias(qs, texts):
+    """Compare newly solved cases to constant choices and to paired responses."""
+    if teacher.LONG not in texts:
+        return []
+    if (
+        len(qs) != 768
+        or {q.world for q in qs} != set(range(8))
+        or any(len(v) != len(qs) for v in texts.values())
+        or sum(q.answer == "YES" for q in qs) != 384
+    ):
+        raise ValueError("Incomplete balanced controls")
+    models = {**texts, "always yes": ["YES"] * len(qs), "always no": ["NO"] * len(qs)}
+    success = {
+        name: {i for i, q in enumerate(qs) if q.answer == values[i]}
+        for name, values in models.items()
+    }
+    direct = success[teacher.SHORT]
+    novel = success[teacher.LONG] - direct
+    yes = success["always yes"]
+    rows = []
+    for name, values in models.items():
+        correct = success[name]
+        joint = scores(qs, values)["six"]
+        rows.append(
+            row(
+                name,
+                values.count("YES"),
+                values.count("NO"),
+                len(correct),
+                len(correct & direct),
+                len(direct - correct),
+                len(correct & novel & yes),
+                len((correct & novel) - yes),
+                len(joint),
+            )
+        )
+    changes = []
+    for a, b in (
+        (teacher.SHORT, teacher.LONG),
+        (fit.SHORT, fit.LONG),
+        ("always yes", fit.LONG),
+    ):
+        if a not in success or b not in success:
+            continue
+        gain = success[b] - success[a]
+        loss = success[a] - success[b]
+        delta = [0] * 8
+        for i in gain | loss:
+            delta[qs[i].world] += 1 if i in gain else -1
+        changes.append(row(a, b, len(gain), len(loss), *clustered(delta)))
+    return [
+        "The 768 middle-cutoff prompts have 384 correct answers of each polarity. Counts of YES and NO describe model outputs. Kept and Missed use the direct teacher as reference. New YES and New NO count correct decisions on cases solved by the deliberating teacher alone. The final column requires all six presentations. Constant choices are scoring controls and never see the input.",
+        "",
+        *table("File/YES/NO/Right/Kept/Missed/New YES/New NO/Six", rows, 1),
+        "Changes on all middle-cutoff answers. Low and High are the middle 95% of net changes when resampling the eight whole scenarios.",
+        "",
+        *table("From/To/Gained/Lost/Net/Low/High", changes, 2),
+    ]
+
+
 def examination():
     if not stock.DEST.is_file():
         return []
@@ -218,7 +279,12 @@ def examination():
             *stock_report.assess(stock.questions(), outputs),
             *r.cost_table(runtime),
         ]
-    return lines + compare(qs, texts) + stock_report.instructions(qs, texts)
+    return (
+        lines
+        + compare(qs, texts)
+        + stock_report.instructions(qs, texts)
+        + bias(qs, texts)
+    )
 
 
 def report():

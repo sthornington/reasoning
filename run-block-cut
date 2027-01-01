@@ -284,6 +284,10 @@ elif [[ "${1:-}" == "--stock-cases" ]]; then
     script=dense_three_stock_cases.py
     ram=5g
     shift
+elif [[ "${1:-}" == "--component-fit" ]]; then
+    script=dense_three_component_fit.py
+    ram=1650m
+    shift
 elif [[ "${1:-}" == "--crossed-evidence" ]]; then
     script=dense_three_crossed.py
     ram=5g
