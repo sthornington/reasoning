@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The teacher improved from 1,240 to 1,521 out of 1,536 with more thinking time.](#how-much-does-thinking-time-change-the-target)** The 589.68 MB student scored 995. It completed none of the 170 extra eight-answer sets the teacher solved. [Larger physical cuts](#what-did-spreading-the-cut-across-thirteen-blocks-cost) broke the student’s ability to answer even on a small pilot.
+**[Choosing three directions for the decision signal kept 780 teacher successes. Reconstructing the activation kept 573.](#which-three-directions-matter-to-the-decision)** Both used the same space. The full comparison kept 776. The saving was only 56,480 bytes. [Tracing earlier errors](#why-did-the-student-stop-before-answering) also showed how a cut can disrupt the student as it reads.
 
 ## How the student reached 712.7 MB
+
+**[The teacher improved from 1,240 to 1,521 out of 1,536 with more thinking time.](#how-much-does-thinking-time-change-the-target)** The 589.68 MB student scored 995. It completed none of the 170 extra eight-answer sets the teacher solved. [Larger physical cuts](#what-did-spreading-the-cut-across-thirteen-blocks-cost) broke the student’s ability to answer even on a small pilot.
 
 **[The largest physical cut reduced 589.68 MB to 491.04 MB.](#how-much-signal-did-the-selection-rule-preserve-across-thirteen-blocks)** Evidence-aware selection reduced local error relative to random selection at every budget. The decision and tool tests assess what happens when those errors propagate.
 
@@ -3021,6 +3023,24 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Which three directions matter to the decision?
+
+We compressed one learned comparison from eight dimensions to three or four. **At exactly the same parameter count, choosing three directions to preserve the decision signal beat choosing three to reconstruct the activation.** Both start from the same student and use only training activations. The decision fit uses the original student’s internal comparison as the target.
+
+| Projection | Right of 1,536 | Teacher answers kept of 1,240 | Gained | Lost | Teacher sets kept of 191 | All codes of 62 |
+|---|---:|---:|---:|---:|---:|---:|
+| Original, eight dimensions | 995 | 776 | 0 | 0 | 43 | 11 |
+| Four from weights | 702 | 538 | 210 | 448 | 0 | 0 |
+| Four from resulting activation | 996 | 778 | 2 | 0 | 45 | 11 |
+| Three from resulting activation | 764 | 573 | 122 | 325 | 0 | 0 |
+| Three fitted to the decision signal | 1,002 | 780 | 18 | 14 | 45 | 11 |
+
+Gains and losses count answers that the direct 120B teacher got right. The decision fit also lost seven correct student answers on questions the teacher missed. The four-dimensional activation fit lost two such answers. Neither improved performance across all three answer codes. All rows reuse the same 32 scenarios. The original reproduced exactly on reopening.
+
+The three-dimensional version saves **56,480 bytes** in this runtime, less than 0.01% of the deployment. The finding concerns which parts of a computation need preserving. This edit touches a single comparison at the first generated token. A useful reduction would need to scale to a much larger fraction of the model, survive other tasks and keep the teacher’s successes.
+
+[All projection results and costs](reports/cognition.md#should-the-projection-compress-the-change-or-the-resulting-activation) · [How we fitted the directions](ACTIVATIONS.md#should-the-projection-compress-the-change-or-the-resulting-activation)
 
 ### Why did the student stop before answering?
 

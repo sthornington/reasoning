@@ -80986,6 +80986,93 @@ Training diagnostics from 1,152 prompts. Each fold holds out eight whole scenari
 | change3 | 3 | 8472 | 33896 | 589625220 | 0.58330 | 1.02465 | 626 | 0.58094 | 1.02157 | 622 |
 | weight3 | 3 | 8472 | 33896 | 589625220 | 0.93296 | 1.03070 | 584 | 0.93296 | 1.03070 | 584 |
 
+Relevance test. Separate inference using one saved factorization per run. The full and restored files reproduced Joint exactly. Sign compares with Joint. Same counts exact token records. Error is relative to Joint’s signal norm.
+
+| File | Error | Sign | Same |
+|---|---:|---:|---:|
+| full | 0.00000 | 1536 | 1536 |
+| merged4 | 0.01336 | 1528 | 1530 |
+| fixed4 | 0.01359 | 1527 | 1528 |
+| change4 | 0.65854 | 1004 | 952 |
+| weight4 | 1.00742 | 773 | 657 |
+| readout3 | 0.24442 | 1513 | 1473 |
+| merged3 | 0.94130 | 1014 | 915 |
+| change3 | 0.86529 | 844 | 787 |
+| weight3 | 1.00691 | 765 | 629 |
+
+Right includes all cases. Kept, Missed, Gained and Lost refer to teacher successes. Changes compare with Joint. The final column counts all correct Joint decisions lost, including those the teacher missed.
+
+| Unit | File | Right | Teacher | Kept | Missed | Gained | Lost | All Joint losses |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| answer | full | 995 | 1240 | 776 | 464 | 0 | 0 | 0 |
+| answer | merged4 | 996 | 1240 | 778 | 462 | 2 | 0 | 2 |
+| answer | fixed4 | 993 | 1240 | 777 | 463 | 2 | 1 | 4 |
+| answer | change4 | 840 | 1240 | 683 | 557 | 176 | 269 | 354 |
+| answer | weight4 | 702 | 1240 | 538 | 702 | 210 | 448 | 557 |
+| answer | readout3 | 1002 | 1240 | 780 | 460 | 18 | 14 | 21 |
+| answer | merged3 | 764 | 1240 | 573 | 667 | 122 | 325 | 365 |
+| answer | change3 | 809 | 1240 | 647 | 593 | 227 | 356 | 448 |
+| answer | weight3 | 693 | 1240 | 525 | 715 | 213 | 464 | 571 |
+| flip | full | 246 | 502 | 234 | 268 | 0 | 0 | 0 |
+| flip | merged4 | 247 | 502 | 236 | 266 | 2 | 0 | 1 |
+| flip | fixed4 | 245 | 502 | 235 | 267 | 2 | 1 | 3 |
+| flip | change4 | 154 | 502 | 142 | 360 | 15 | 107 | 119 |
+| flip | weight4 | 13 | 502 | 5 | 497 | 4 | 233 | 244 |
+| flip | readout3 | 252 | 502 | 237 | 265 | 7 | 4 | 7 |
+| flip | merged3 | 49 | 502 | 41 | 461 | 6 | 199 | 207 |
+| flip | change3 | 93 | 502 | 64 | 438 | 14 | 184 | 196 |
+| flip | weight3 | 17 | 502 | 5 | 497 | 4 | 233 | 244 |
+| stable | full | 426 | 612 | 316 | 296 | 0 | 0 | 0 |
+| stable | merged4 | 426 | 612 | 317 | 295 | 1 | 0 | 1 |
+| stable | fixed4 | 425 | 612 | 317 | 295 | 1 | 0 | 2 |
+| stable | change4 | 354 | 612 | 276 | 336 | 77 | 117 | 163 |
+| stable | weight4 | 322 | 612 | 240 | 372 | 117 | 193 | 251 |
+| stable | readout3 | 430 | 612 | 318 | 294 | 10 | 8 | 11 |
+| stable | merged3 | 354 | 612 | 258 | 354 | 77 | 135 | 157 |
+| stable | change3 | 356 | 612 | 277 | 335 | 124 | 163 | 215 |
+| stable | weight3 | 315 | 612 | 235 | 377 | 117 | 198 | 258 |
+| joined | full | 116 | 489 | 113 | 376 | 0 | 0 | 0 |
+| joined | merged4 | 117 | 489 | 115 | 374 | 2 | 0 | 1 |
+| joined | fixed4 | 116 | 489 | 114 | 375 | 2 | 1 | 2 |
+| joined | change4 | 71 | 489 | 66 | 423 | 9 | 56 | 59 |
+| joined | weight4 | 2 | 489 | 2 | 487 | 2 | 113 | 116 |
+| joined | readout3 | 123 | 489 | 116 | 373 | 6 | 3 | 3 |
+| joined | merged3 | 16 | 489 | 12 | 477 | 3 | 104 | 105 |
+| joined | change3 | 36 | 489 | 23 | 466 | 4 | 94 | 96 |
+| joined | weight3 | 6 | 489 | 1 | 488 | 1 | 113 | 116 |
+| both | full | 43 | 191 | 43 | 148 | 0 | 0 | 0 |
+| both | merged4 | 45 | 191 | 45 | 146 | 2 | 0 | 0 |
+| both | fixed4 | 45 | 191 | 45 | 146 | 2 | 0 | 0 |
+| both | change4 | 22 | 191 | 22 | 169 | 0 | 21 | 21 |
+| both | weight4 | 0 | 191 | 0 | 191 | 0 | 43 | 43 |
+| both | readout3 | 47 | 191 | 45 | 146 | 2 | 0 | 0 |
+| both | merged3 | 0 | 191 | 0 | 191 | 0 | 43 | 43 |
+| both | change3 | 1 | 191 | 1 | 190 | 0 | 42 | 42 |
+| both | weight3 | 0 | 191 | 0 | 191 | 0 | 43 | 43 |
+| all | full | 11 | 62 | 11 | 51 | 0 | 0 | 0 |
+| all | merged4 | 11 | 62 | 11 | 51 | 0 | 0 | 0 |
+| all | fixed4 | 11 | 62 | 11 | 51 | 0 | 0 | 0 |
+| all | change4 | 0 | 62 | 0 | 62 | 0 | 11 | 11 |
+| all | weight4 | 0 | 62 | 0 | 62 | 0 | 11 | 11 |
+| all | readout3 | 11 | 62 | 11 | 51 | 0 | 0 | 0 |
+| all | merged3 | 0 | 62 | 0 | 62 | 0 | 11 | 11 |
+| all | change3 | 0 | 62 | 0 | 62 | 0 | 11 | 11 |
+| all | weight3 | 0 | 62 | 0 | 62 | 0 | 11 | 11 |
+
+Model and adapter parameters. File bytes include the command head and output vector. Buffers and RSS are MiB. Time per request includes repeated measurements and tracing.
+
+| Panel | File | Params | Bytes | KV | Device | Buffers | RSS | ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| crossed | full | 1275917568 | 589681700 | 15.00 | 830.43 | 1010.20 | 890.6 | 16.77 |
+| crossed | merged4 | 1275917568 | 589636516 | 15.00 | 830.43 | 1010.20 | 890.5 | 16.57 |
+| crossed | fixed4 | 1275917568 | 589636516 | 15.00 | 830.43 | 1010.20 | 890.5 | 16.37 |
+| crossed | change4 | 1275917568 | 589636516 | 15.00 | 830.43 | 1010.20 | 890.8 | 16.46 |
+| crossed | weight4 | 1275917568 | 589636516 | 15.00 | 830.43 | 1010.20 | 889.9 | 16.42 |
+| crossed | readout3 | 1275917568 | 589625220 | 15.00 | 830.43 | 1010.20 | 890.9 | 16.44 |
+| crossed | merged3 | 1275917568 | 589625220 | 15.00 | 830.43 | 1010.20 | 891.0 | 16.78 |
+| crossed | change3 | 1275917568 | 589625220 | 15.00 | 830.43 | 1010.20 | 891.0 | 16.33 |
+| crossed | weight3 | 1275917568 | 589625220 | 15.00 | 830.43 | 1010.20 | 890.9 | 16.28 |
+
 **Can we remove whole groups from block 13?** [Protocol](ACTIVATIONS.md#can-we-remove-whole-groups-from-block-13).
 
 <a id="can-we-remove-whole-groups-from-block-13"></a>
