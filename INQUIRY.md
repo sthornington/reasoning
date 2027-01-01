@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**[The teacher-guided edit learned the training choices and lost ground on both development draws](#could-the-120b-teacher-choose-a-better-direction-for-the-edit).** Rotating twelve directions toward the 120B replies gave 32 and 42 correct premise reversals shared with the teacher. The same procedure using the student’s own preferences gave 41 and 49. Copy retained 40 and 50.
+
+**[Protecting whole evidence histories recovered nine teacher searches over Copy](#did-protecting-evidence-recover-independent-searches).** At 2.63B, the saved file retained 34 of 188 searches, up from 25 with Copy and 31 with Zero. It gave back one and four of Copy's premise reversals on the two earlier draws. The combined test failed.
+
 **[The 2.63B edit retained eleven more of the teacher's premise reversals on fresh problems](#did-the-signed-edit-repeat-on-new-questions).** Copy retained 44 of 189, the equal-size Zero control 33 and the original Joint file 34. The central 95% range for the gain over Zero was +1 to +21 when resampling whole problems. The student had 24 tokens and the teacher 768. Copy still [lost six searches overall](#did-more-correct-premise-changes-come-with-better-search).
 
 **[A saved layer 22 edit improved independent premise changes on both draws](#did-the-weight-edit-help-when-the-model-saw-only-one-question).** At 2.63B, Copy kept 40 and 50 teacher reversals, up from 33 and 40 with the same-size zero update. That control itself changed nine replies across the two draws. The [four-prompt intervention](#could-the-model-use-a-restored-interaction-inside-layer-22) gave larger gains, but [unrelated donors](#was-the-matching-donor-necessary) matched or beat it on reversals. The teacher solved 185 and 189.
@@ -2478,6 +2482,76 @@ We recorded the layer 22 input at all 222,480 positions across 288 training ques
 The first three columns show squared output relative to Copy on the same inputs. The final column is the unexplained share of the target interaction between premise and instruction. Lowering every direction equally reproduced the drop on training histories and lost much more of that interaction. The selective change also had a cost. On the two earlier transfer draws, unwanted activity at earlier question positions rose from 3.92 and 3.68 times the target energy to 4.43 and 4.41 times. The [measurements and generation tests](reports/cognition.md) are separate. We excluded the fresh questions from this follow-up.
 
 **The evidence fit missed the first behavioral requirement.** On the first development draw, Zero retained 33 of 185 teacher reversals, Copy 40 and Evidence 39. Relative to Copy it gained one and lost two. Both reference files reproduced their earlier replies exactly. The central 95% range for the difference from Copy under problem resampling was −4 to +2. One fewer reversal fails the prespecified threshold, although the evidence is inconclusive about whether the change generally harms reversals. The test of search recovery is separate.
+
+### Did protecting evidence recover independent searches?
+
+**Yes, relative to Copy. Whether it improved on the original baseline remains uncertain.** We repeated the 2.63B tests using the saved files. Zero and Copy reproduced their earlier responses exactly across the four question panels and both tool catalogs. The main search comparison allows the 120B teacher 768 tokens per action and the student 24. We count only the teacher's successes that the student repeats independently. Each model had to choose its own sequence of calls to the local tools and support its decision with the right citations. A separate control supplied the evidence directly.
+
+| File | Reversals on draw 1 | Reversals on draw 2 | Teacher searches | Teacher readings |
+|---|---:|---:|---:|---:|
+| Teacher | 185 | 189 | 188 | 48 |
+| Zero | 33 | 40 | 31 | 17 |
+| Copy | 40 | 50 | 25 | 19 |
+| Evidence | 39 | 46 | 34 | 18 |
+| Opposite displacement | 41 | 49 | 22 | 19 |
+| Reduce all twelve directions equally | 40 | 42 | 26 | 18 |
+| Fit questions instead | 39 | 47 | 27 | 19 |
+
+Evidence gained twelve teacher searches over Copy and lost three. Of the gains, three repaired a wrong first source, one avoided answering prematurely, one fixed a later request, one avoided an unnecessary request and six corrected the final verdict. The three losses came from two wrong sources and one later request. Relative to Zero, Evidence gained eight searches and lost five. It still missed 154 of the teacher’s successful searches. The supplied reading control lost one case overall against Copy.
+
+| Change to Evidence from | Catalog A | Catalog B | Subjects up | Tied | Down | Central 95% range for the net search change |
+|---|---:|---:|---:|---:|---:|---:|
+| Zero | +1 | +2 | 6 | 14 | 4 | −4 to +10 |
+| Copy | +6 | +3 | 8 | 14 | 2 | +2 to +17 |
+| Opposite displacement | +8 | +4 | 11 | 10 | 3 | +4 to +21 |
+| Uniform reduction | +5 | +3 | 8 | 15 | 1 | +2 to +14 |
+| Fit questions | +4 | +3 | 7 | 15 | 2 | 0 to +14 |
+
+We resampled twelve subjects within each catalog, keeping all questions about a subject together. These catalogs informed the design, so the ranges describe sensitivity to these particular subjects. The [separate test on another year](ACTIVATIONS.md#does-the-search-recovery-survive-different-records-and-a-reversed-threshold) requires the verdict to reverse when the threshold changes and the sources stay the same.
+
+With **24 tokens per action for both models**, the 120B reference solved only 47 of the 192 searches. Evidence retained nine of those, Copy seven and Zero eleven. Of 33 successful teacher readings at this budget, Evidence retained thirteen, Copy eleven and Zero twelve. The teacher's success set changes substantially with the budget. Retaining nine of those 47 and 34 of the 188 longer-budget successes describes the same student runs.
+
+The [combined rule](ACTIVATIONS.md#can-we-protect-the-search-history-without-changing-the-fitted-interaction) required retaining at least Copy’s reversals on both draws. Evidence fell short on each. On the second it shared 42 of Copy's 50, gained four and lost eight. The central 95% range for this change was −10 to +2. Only four groups of four were fully correct, compared with five for Copy. Neither the [activation measurements](#can-we-keep-the-edit-from-disrupting-evidence-histories) nor the search gains compensate for these misses.
+
+### Could the 120B teacher choose a better direction for the edit?
+
+**The local calculation worked. The trained edit failed to transfer.** We kept the 2.63B file, the layer 22 correction's output space and the magnitude of its response fixed. The teacher-guided rotation changed which way the model moved within those twelve directions. We used the local 120B model’s 288 decisions on the training questions. All agreed with the answer key, so the teacher provided no information here beyond the correct final choices.
+
+To [measure how the student uses each direction](ACTIVATIONS.md#can-the-120b-decisions-aim-a-fixed-correction-through-the-last-three-layers), we moved the final prompt position a small distance along each axis and back. We measured the change in the scores of the two requested answers after the remaining three layers. Unmodified scores, writing the same value, repeating prompts and reverting the change all matched exactly.
+
+Could we predict what multiple directions do together? For the original Evidence correction, the estimated effect pointed the right way on 268 of 288 training prompts. For a random direction of the same length it was 260. These counts measure the sign of a score change, independently of whether that change improved the answer.
+
+We selected the rotation predicted to reduce the loss on the teacher's two-choice decisions most quickly. Writing the teacher-guided file in half precision changed the correction’s length by at most 0.44% on the training prompts. The first two columns below measure a controlled intervention at the last position alone. The last two measure decisions shared with the 120B teacher after loading the saved file, which applies the change at every position.
+
+| Method | Training first choices out of 288 | Training groups of four out of 72 | Draw 1 reversals out of 185 | Draw 2 reversals out of 189 |
+|---|---:|---:|---:|---:|
+| Copy | 153 | 8 | 40 | 50 |
+| Evidence | 153 | 8 | 39 | 46 |
+| Aim using 120B replies | 161 | 7 | 32 | 42 |
+| Aim using the student's preferred symbols | 158 | 9 | 41 | 49 |
+| Shuffle teacher votes within each answer code | 143 | 0 | 32 | 31 |
+| Opposite of the teacher rotation | 133 | 0 | 35 | 35 |
+
+The teacher rotation increased the model's preference for the correct symbol on training questions. Average binary loss fell from 0.863 before the intervention to 0.805. The rotation estimated 164 correct first choices and achieved 161. On the development draws it lost seven and four teacher reversals overall against Evidence. It lost eight on each draw against Copy. The student still had 24 tokens and the teacher 768. All three comparison files reproduced their earlier replies exactly.
+
+This does not establish an advantage for self-distillation in general. We tested one way of steering a fixed small space with final choices. To distinguish failures to transfer across questions from changes caused by applying the edit throughout the prompt, we [exchanged earlier and final positions](ACTIVATIONS.md#where-does-the-teacher-guided-rotation-change-a-decision) between deployments.
+
+### How much of the loss came from earlier prompt positions?
+
+**Earlier positions contributed to the loss. The last-position change alone also transferred poorly.** We tested Aim on the same 1,056 prompts in both directions. On the edited file we restored the last residual after layer 22 from Zero. On Zero we inserted that residual from the edited file. That isolates changes reaching later layers through earlier positions from the change at the last position.
+
+| Correct first-token reversals shared with the 120B teacher | Training out of 144 | Draw 1 out of 185 | Draw 2 out of 189 |
+|---|---:|---:|---:|
+| Expanded Zero | 29 | 34 | 39 |
+| Edited earlier positions only | 28 | 31 | 35 |
+| Edited last position only | 35 | 34 | 41 |
+| Edited throughout | 32 | 29 | 39 |
+
+On training questions the last position alone gained eight reversals and lost two. On the first development draw it gained seven and lost seven. On the second it gained nine and lost seven. Letting the edit act at earlier positions as well cost five and two further reversals on the two draws.
+
+The last position alone reproduced 31 of the 37 changes to the winning first token on the first draw and 37 of 42 on the second. The earlier positions alone reproduced seven and five. These counts overlap when either change was sufficient. Adding the two isolated changes in answer scores left 1.51% and 1.86% of the full change’s squared magnitude unexplained. A relatively small change in scores can still flip a close decision.
+
+We verified that the input to the edited branch matched across files, that repeated prompts and self writes were exact, and that undoing the intervention restored the original scores. This [diagnostic](ACTIVATIONS.md#where-does-the-teacher-guided-rotation-change-a-decision) measures first tokens. Production generation can reach different decisions. The training control here uses expanded Zero, while the fit used the original Joint model. [Changing the adapter rank alone](#did-expanding-the-adapter-change-the-original-behavior) affects numerical results.
 
 ### Did the current position carry a decision or just a familiar next word?
 

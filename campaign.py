@@ -771,6 +771,11 @@ def sequence_jobs():
                             import dense_scale_reader_trace
                             import dense_scale_recipient
                             import dense_scale_recipient_trial
+                            import dense_scale_response_fit as response_fit
+                            import dense_scale_response_positions as response_positions
+                            import dense_scale_response_probe as response_probe
+                            import dense_scale_response_trial as response_trial
+                            import dense_scale_response_year as response_year
                             import dense_scale_sixteen_opening as opening_test
                             import dense_scale_sixteen_order_trial as group_order
                             import dense_scale_sixteen_trial as small_groups
@@ -1807,8 +1812,15 @@ def sequence_jobs():
                                             yield from context_inputs.jobs()
                                             yield from context_fit.jobs()
                                             yield from context_trial.jobs()
+                                            yield from response_probe.jobs()
+                                            yield from response_fit.jobs()
+                                            position_tests = list(response_positions.jobs())
+                                            yield from position_tests[:3]
+                                            yield from response_trial.jobs()
                                             yield from factor_fresh.jobs()
                                             yield from context_broad.jobs()
+                                            yield from response_year.jobs()
+                                            yield from position_tests[3:]
                                     yield from path_boundary.jobs()
                                     yield from combinations_six[2:]
                                     for suite in six_swaps.EARLY:

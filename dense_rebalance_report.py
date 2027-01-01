@@ -78,6 +78,7 @@ import dense_scale_command_report as command_report
 import dense_scale_context_broad as context_broad
 import dense_scale_context_losses as context_losses
 import dense_scale_context_report as context_results
+import dense_scale_context_subjects as context_subjects
 import dense_scale_curve as scale_curve
 import dense_scale_cut_report as scale_cut
 import dense_scale_entry_report as entry_report
@@ -103,6 +104,9 @@ import dense_scale_play_report as play_report
 import dense_scale_reader as scale_reader
 import dense_scale_reader_sites as scale_reader_sites
 import dense_scale_recipient_trial as scale_recipient
+import dense_scale_response_positions_report as response_positions
+import dense_scale_response_report as response_results
+import dense_scale_response_year_report as year_results_aim
 import dense_scale_selection as selection
 import dense_scale_sixteen_report as sixteen_report
 import dense_scale_start_report as work_start
@@ -431,7 +435,11 @@ def report():
         *factor_null_report.report(),
         *factor_fresh_report.report(),
         *context_losses.report(),
+        *context_subjects.report(),
         *context_results.report(),
         *context_broad.report(),
+        *response_results.report(),
+        *response_positions.report(),
+        *year_results_aim.report(),
         *premise_exchange.report(),
     ]

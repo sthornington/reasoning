@@ -5,7 +5,11 @@ from pathlib import Path
 import dense_scale_context_broad as broad
 import dense_scale_context_losses as losses
 import dense_scale_context_report as context
+import dense_scale_context_subjects as subjects
 import dense_scale_factor_fresh_report as fresh
+import dense_scale_response_positions_report as positions
+import dense_scale_response_report as response
+import dense_scale_response_year_report as year
 import dense_switch_exchange_report as exchange
 import numerical_refresh
 
@@ -18,6 +22,12 @@ def milestones():
     yield fresh.f.study().student().marker(fresh.f.c.RESET, fresh.f.t.LONG)
     for label in broad.ORDER:
         yield broad.marker(label)
+    yield response.d.HELD
+    for name in response.trial.MODES:
+        yield response.trial.stage(name).marker(response.c.RESET)
+    yield year.y.marker(year.y.c.RESET)
+    for key in positions.pos.EDITS:
+        yield positions.pos.marker(key, positions.pos.LATE)
 
 
 def snapshot():
@@ -45,7 +55,16 @@ def update(root):
         if not any(v > initial[path] for v in captures.values()):
             return
         text = path.read_text()
-        rows = fresh.report() + losses.report() + context.report() + broad.report()
+        rows = (
+            fresh.report()
+            + losses.report()
+            + subjects.report()
+            + context.report()
+            + broad.report()
+            + response.report()
+            + positions.report()
+            + year.report()
+        )
         after = render(text, rows)
         if captures != snapshot():
             print("A new interaction result arrived. Retrying on the next check.")
