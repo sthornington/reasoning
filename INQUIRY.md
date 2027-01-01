@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 1.82B file matched the 2.28B parent on 72 of 92 teacher-solved sets](#did-the-182b-file-have-the-right-decision-in-the-wrong-format) with a 20.8% smaller file.** After removing seven blocks we repaired stopping and the requested answer format. The smaller model gained one set and lost another on 32 previously studied problems. The [2.01B file](#did-teaching-the-shorter-model-when-to-stop-recover-complete-answers) needed only the stopping repair. The parent reached [72 sets](#did-the-broader-teacher-fit-work-in-the-deployed-student), up from [18](#did-the-single-connection-work-on-fresh-problems), after broader training of [four layer 13 channels](#does-separating-the-instruction-from-the-answer-code-help). [Inventory reasoning](#does-changing-only-the-irrelevant-number-change-the-answer) and [tool commands](#where-did-the-repaired-201b-file-fail-inside-a-command) remain major gaps. The [new inventory edits](#could-the-182b-student-learn-which-quantity-matters-without-losing-other-skills) all cost prior reasoning successes. The 2.01B student [wrote three of 48 commands correctly](#did-repairing-two-tool-decisions-recover-complete-commands). A separate [test of numerical details](#could-the-shorter-models-recover-the-numbers-in-a-tool-command) recovered 96 of 132 digits from the 2.01B model and 40 from the 1.82B model.
+**[The 1.82B file matched the 2.28B parent on 72 of 92 teacher-solved sets](#did-the-182b-file-have-the-right-decision-in-the-wrong-format) with a 20.8% smaller file.** After removing seven blocks we repaired stopping and the requested answer format. The smaller model gained one set and lost another on 32 previously studied problems. The [2.01B file](#did-teaching-the-shorter-model-when-to-stop-recover-complete-answers) needed only the stopping repair. The parent reached [72 sets](#did-the-broader-teacher-fit-work-in-the-deployed-student), up from [18](#did-the-single-connection-work-on-fresh-problems), after broader training of [four layer 13 channels](#does-separating-the-instruction-from-the-answer-code-help). [Inventory reasoning](#does-changing-only-the-irrelevant-number-change-the-answer) and [tool commands](#where-did-the-repaired-201b-file-fail-inside-a-command) remain major gaps. The [new inventory edits](#could-the-182b-student-learn-which-quantity-matters-without-losing-other-skills) all cost prior reasoning successes. The 2.01B student [wrote three of 48 commands correctly](#did-repairing-two-tool-decisions-recover-complete-commands). [Switching off block 20 or 21](#which-blocks-helped-the-model-copy-the-right-card-number) took four-way digit tests from 26 of 72 to zero on the second panel. A separate [test of numerical details](#could-the-shorter-models-recover-the-numbers-in-a-tool-command) recovered 96 of 132 digits from the 2.01B model and 40 from the 1.82B model.
 
 **[The 2.28B student retained 72 of the teacher’s 92 complete sets](#did-the-broader-teacher-fit-work-in-the-deployed-student), up from [18 on the same problems](#did-the-single-connection-work-on-fresh-problems).** We trained four [layer 13 channels](#does-separating-the-instruction-from-the-answer-code-help) on a wider range of teacher examples. At the same file size, the student retained 159 of 188 correct premise changes. This test reused familiar task templates. [Changing only an irrelevant count](#does-changing-only-the-irrelevant-number-change-the-answer) flipped 104 of 192 inventory answers. [Independent search remains a major gap](#did-the-connection-repair-independent-tool-use).
 
@@ -2771,6 +2771,30 @@ This is a 20.8% smaller deployment than the 2.28B parent. Average request time f
 | Twice the change | 321 | 297 | 115 | 52 | 2 | 19.04 |
 
 The fitted and double-strength files each lost 21 of the parent's complete sets and gained one. The first tokens were unchanged in both cases. The corrected model used 869.6 MB including the direct connection. Its 321 allowed first tokens included 127 of 128 when A meant yes and all 128 when B meant yes. When the prompt requested YES or NO, it opened with an allowed word only 66 times. On 56 of those 128 prompts it began with A or B. The [format test](ACTIVATIONS.md#does-the-shorter-student-know-the-answer-in-the-wrong-format) measures how many decisions can be recovered by raising the two word scores equally.
+
+### Which blocks helped the model copy the right card number?
+
+**On twelve additional subjects the model passed 26 of 72 four-prompt tests. Suppressing block 17 left 27. Suppressing block 20 or block 21 left zero.** This is a causal effect inside one model on a narrow task. It tells us which parts of the model to test when choosing a smaller layout.
+
+We supplied the correct command up to the next digit. We changed that digit on the relevant card and, independently, on an unrelated card. Passing required that the model choose the right next token from its entire vocabulary in all four versions. The [intervention](ACTIVATIONS.md#which-removed-block-makes-card-digits-follow-the-evidence) used the 2.01B file with its stopping correction fixed throughout.
+
+| Active parts of blocks 17, 20 and 21 | Discovery of 144 | Other subjects of 72 | Other subjects among digits only of 72 |
+|---|---:|---:|---:|
+| All three | 54 | 26 | 48 |
+| Leave out 17 | 53 | 27 | 44 |
+| Leave out 20 | 1 | 0 | 11 |
+| Leave out 21 | 9 | 0 | 29 |
+| Leave out all three | 3 | 0 | 0 |
+| Just block 20 | 13 | 5 | 15 |
+| Just the attention in 21 | 4 | 5 | 5 |
+| Attention in all three | 0 | 0 | 0 |
+| Feed-forward updates in all three | 7 | 6 | 13 |
+
+The last column asks which digit scored highest even if another token won. Without block 21 the model still got 29 sets right among digits. Premature stops help explain the difference. On 288 individual prompts it stopped 172 times against 64 with all three blocks. Removing block 20 left only 11 sets correct even among digits.
+
+**Block 20 had a repeatable effect on sensitivity to the right evidence.** Starting with all three missing, restoring block 20 increased the preference for following the relevant digit over the distractor on all twelve discovery subjects and all twelve others. Among single attention paths alone, block 21 led on discovery and improved that preference for eleven of the twelve other subjects. Many prefixes share the same subject, and the subjects appeared in the earlier numerical diagnostic.
+
+We checked the internal features against both physical files for 216 original prefixes. Both matched bit for bit immediately before the last feed-forward output projection. Restoring the original settings also reproduced the scores. The [weight trial](ACTIVATIONS.md#can-block-20-take-the-place-of-block-19-at-the-same-size) tests whether block 20 can replace another block while the 1.82B student independently writes commands at unchanged size.
 
 ### Could the shorter models recover the numbers in a tool command?
 

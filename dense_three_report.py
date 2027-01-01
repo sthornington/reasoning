@@ -4,10 +4,12 @@ import dense_scale_transfer_report as scoring
 import dense_three_balance_report as balance
 import dense_three_boundary_report as boundary
 import dense_three_bridge_report as bridge
+import dense_three_card_report as card
 import dense_three_confirm_report as confirm
 import dense_three_coverage_report as coverage
 import dense_three_delivery_report as delivery
 import dense_three_depth_report as depth
+import dense_three_digit_report as digit
 import dense_three_finish_report as finish
 import dense_three_finish_tools_report as finish_tools
 import dense_three_format_report as format_answers
@@ -50,6 +52,8 @@ def milestones():
     yield from route_fit.milestones()
     yield from format_answers.milestones()
     yield from balance.milestones()
+    yield from digit.milestones()
+    yield from card.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -311,4 +315,6 @@ def report():
         *route_fit.report(),
         *format_answers.report(),
         *balance.report(),
+        *digit.report(),
+        *card.report(),
     ]

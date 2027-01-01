@@ -901,11 +901,14 @@ def sequence_jobs():
                             import dense_three_boundary as three_boundary
                             import dense_three_bridge as three_bridge
                             import dense_three_bridge_tools as bridge_tools
+                            import dense_three_card_tools as card_actions
+                            import dense_three_card_trial as card_surgery
                             import dense_three_confirm as confirm_gate
                             import dense_three_coverage as three_coverage
                             import dense_three_delivery as three_delivery
                             import dense_three_depth_tools as depth_evidence
                             import dense_three_depth_trial as depth_three
+                            import dense_three_digit_path as digit_path
                             import dense_three_finish_tools as stop_evidence
                             import dense_three_finish_trace as finish_trace
                             import dense_three_finish_transfer as finish_transfer
@@ -1977,6 +1980,8 @@ def sequence_jobs():
                                             yield from format_trial.jobs(format_trial.SHORT)
                                             yield from route_trial.jobs("keep4")
                                             yield from balance_trial.jobs(balance_trial.SHORT)
+                                            yield from digit_path.jobs()
+                                            yield from card_surgery.jobs()
                                             yield from depth_evidence.jobs()
                                             general_tests = list(generalization.jobs())
                                             yield from general_tests[:-1]
@@ -1987,6 +1992,7 @@ def sequence_jobs():
                                             yield from balance_trial.jobs(balance_trial.LONG)
                                             yield from route_trial.jobs("keep7")
                                             yield from route_tools.jobs()
+                                            yield from card_actions.jobs()
                                             yield distractors[-1]
                                             yield general_tests[-1]
                                             yield from card_checks[4:6]

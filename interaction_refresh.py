@@ -106,6 +106,8 @@ def recent(previous, changed):
         three.route_fit,
         three.format_answers,
         three.balance,
+        three.digit,
+        three.card,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):

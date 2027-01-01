@@ -74755,6 +74755,58 @@ Original short-answer comparison. Changes relative to Base count gains and losse
 | combined | 382 | 266 | 8 | 93 | 75 | 4 | 88 | 30 | 3 | 45 |
 | reverse | 382 | 277 | 15 | 89 | 89 | 5 | 75 | 32 | 3 | 43 |
 
+**Which removed block makes card digits follow the evidence?** [Protocol](ACTIVATIONS.md#which-removed-block-makes-card-digits-follow-the-evidence). The model received the correct command prefix. The terminal feed-forward features for both endpoints matched the physical cuts exactly on 216 unmodified prefixes. Repeating those endpoints after the interventions reproduced the same outputs.
+
+Cut suppresses the three additional blocks. Full restores them. Attention and FFN restore just that type of update across all three. A lowercase a restores one attention path, b one whole block and minus removes one block from Full. All other weights, including the stopping correction, stayed fixed.
+
+Source and Other card measure changes in the two-digit score difference. Net subtracts the second from the first. Ten and All require four correct predictions among ten digits and the entire vocabulary respectively, out of 144 sets on discovery and 72 on other subjects. Correct and Stopped count individual prompts among 576 and 288.
+
+| Panel | Path | Source | Other card | Net | Ten | All | Correct | Stopped |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Discovery | cut | 0.844 | 0.239 | 0.605 | 3 | 3 | 102 | 120 |
+| Discovery | full | 9.152 | 1.873 | 7.279 | 89 | 54 | 313 | 125 |
+| Discovery | attention | 0.612 | 0.275 | 0.337 | 0 | 0 | 64 | 6 |
+| Discovery | ffn | 2.523 | 0.896 | 1.628 | 21 | 7 | 152 | 227 |
+| Discovery | a17 | 0.393 | 0.133 | 0.260 | 0 | 0 | 24 | 315 |
+| Discovery | a20 | 0.961 | 0.423 | 0.537 | 0 | 0 | 86 | 97 |
+| Discovery | a21 | 1.946 | 0.592 | 1.354 | 4 | 4 | 101 | 37 |
+| Discovery | b17 | 1.674 | 0.510 | 1.163 | 8 | 0 | 10 | 556 |
+| Discovery | b20 | 4.088 | 0.972 | 3.116 | 39 | 13 | 146 | 280 |
+| Discovery | b21 | 1.532 | 0.585 | 0.947 | 7 | 2 | 89 | 301 |
+| Discovery | minus17 | 8.055 | 1.386 | 6.669 | 79 | 53 | 314 | 103 |
+| Discovery | minus20 | 2.723 | 0.985 | 1.738 | 22 | 1 | 71 | 350 |
+| Discovery | minus21 | 5.199 | 1.396 | 3.803 | 69 | 9 | 136 | 324 |
+| Other | cut | 0.818 | 0.243 | 0.574 | 0 | 0 | 31 | 51 |
+| Other | full | 9.078 | 1.740 | 7.338 | 48 | 26 | 157 | 64 |
+| Other | attention | 0.729 | 0.266 | 0.463 | 0 | 0 | 28 | 16 |
+| Other | ffn | 2.621 | 0.871 | 1.749 | 13 | 6 | 95 | 101 |
+| Other | a17 | 0.422 | 0.150 | 0.272 | 0 | 0 | 17 | 161 |
+| Other | a20 | 1.046 | 0.363 | 0.683 | 0 | 0 | 44 | 39 |
+| Other | a21 | 2.178 | 0.320 | 1.857 | 5 | 5 | 66 | 28 |
+| Other | b17 | 1.726 | 0.551 | 1.175 | 2 | 0 | 0 | 285 |
+| Other | b20 | 3.992 | 1.094 | 2.898 | 15 | 5 | 82 | 131 |
+| Other | b21 | 1.774 | 0.638 | 1.136 | 3 | 2 | 43 | 175 |
+| Other | minus17 | 8.389 | 1.087 | 7.302 | 44 | 27 | 166 | 50 |
+| Other | minus20 | 3.070 | 1.004 | 2.066 | 11 | 0 | 39 | 178 |
+| Other | minus21 | 4.943 | 1.511 | 3.432 | 29 | 0 | 58 | 172 |
+
+The leading single attention path on discovery was a21. Changes compare Net against a reference. Ahead and Behind count subjects among twelve per panel.
+
+| Panel | Path | Reference | Change | Ahead | Behind |
+|---|---|---|---:|---:|---:|
+| Discovery | a21 | cut | 0.749 | 9 | 3 |
+| Discovery | full | cut | 6.674 | 11 | 1 |
+| Discovery | attention | ffn | -1.291 | 0 | 12 |
+| Discovery | full | minus17 | 0.610 | 10 | 2 |
+| Discovery | full | minus20 | 5.541 | 11 | 1 |
+| Discovery | full | minus21 | 3.476 | 11 | 1 |
+| Other | a21 | cut | 1.283 | 11 | 1 |
+| Other | full | cut | 6.764 | 12 | 0 |
+| Other | attention | ffn | -1.286 | 0 | 12 |
+| Other | full | minus17 | 0.037 | 8 | 4 |
+| Other | full | minus20 | 5.273 | 12 | 0 |
+| Other | full | minus21 | 3.906 | 12 | 0 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |
