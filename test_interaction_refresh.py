@@ -64,6 +64,7 @@ class RefreshTests(TestCase):
             request_transfer=SimpleNamespace(milestones=list, report=list),
             name_study=SimpleNamespace(milestones=list, report=list),
             preference_study=SimpleNamespace(milestones=list, report=list),
+            selection_study=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

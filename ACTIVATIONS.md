@@ -8337,3 +8337,17 @@ Protect the 1,128 earlier command inputs, then remove the leading four singular 
 - **Rotated** subtracts the name preference of the next scenario in the family, keeping the overall size of the requested correction fixed.
 
 Compare the four stored changes to Boost, Quiet and the original Matched file. Freeze the files before preparing a new 2,304-question panel with different identifiers and quantities. Check for overlap with prior draws, generate normally with the same 24-token budget and no supplied signals, and reproduce the original responses after restoring the files. Keep the familiar scenarios, fresh scenarios and independent tool sessions separate. Compare answer and pair turnover on all examples and on the subset solved by the independent 120B teacher.
+
+### Can the teacher transfer the effect of choosing between records?
+
+Use only the 768 teacher calibration prompts. Convert the average untreated YES minus NO log probability to the difference in probabilities conditional on the two answer choices. For a margin m this is tanh(m / 2). A recorded tie contributes zero. Make three targets using the same groups of eight inputs, holding the direction of comparison fixed within each group.
+
+- **Contrast** uses the untreated preference.
+- **Causal** uses the change from the preference after removing the selection component at teacher block 65 to the untreated preference.
+- **Shuffled** uses the same calculation for the equal-norm permutation of the removed component.
+
+For each group, take the inner product with the selection contrast and divide by four. Multiply the result by the selection contrast on each student example. Preserve the original instruction direction. Reverse the sign for the reversed output code. This expands the 768 measurements to the 2,304 corresponding student states. No correct answer is used in this transfer. Replacing every answer label must leave the targets unchanged.
+
+Start from Boost. Remove the student's name preference and replace the student's selection component with the transferred component, scaled by 0.25 in the student's signal units. This fixed scale was chosen from the observed order of magnitude of the student response on the previously studied panel. Do not rescale any individual teacher treatment to improve its fit. Use the same frozen gates, four value rows, command and continuation constraints, and unweighted ridge solution as [the earlier correction](#can-four-saved-rows-remove-the-preference-for-one-name).
+
+Freeze and check the new files before the first answer is generated on the sealed replication. The three transferred files and earlier correction share that panel. Require the four shared reference files to reproduce the earlier answers and signals. Report measured agreement with the intended signal separately from independent replies, paired reversals, correct stability, complete sets, tool use and reading. Compare Causal directly to Contrast, Shuffled and the student-only correction. Recheck on an unrelated problem family before making a general claim.

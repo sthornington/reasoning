@@ -990,6 +990,7 @@ def sequence_jobs():
                             import dense_three_route_tools as route_tools
                             import dense_three_route_trace as route_trace
                             import dense_three_route_trial as route_trial
+                            import dense_three_selection_trial as selection_trial
                             import dense_three_space_audit as presence_split
                             import dense_three_span_audit as span_audit
                             import dense_three_span_fit as span_fit
@@ -2180,16 +2181,19 @@ def sequence_jobs():
                                             yield from name_effect.jobs()
                                             yield name_teacher.job()
                                             yield preference_trial.fit.job()
+                                            yield selection_trial.fit.job()
                                             yield preference_trial.fresh.job()
                                             yield from request_trial.jobs(request_trial.DIRECT)
                                             yield from request_trial.jobs(request_trial.TOOLS)
                                             yield from preference_trial.jobs(preference_trial.NEW)
                                             yield preference_trial.fresh.reference_job()
+                                            yield from selection_trial.jobs(selection_trial.NEW)
                                             yield action_teacher.job()
                                             yield action_trial.fit.job()
                                             yield request_trace.data.teacher_job()
                                             yield from preference_trial.jobs(preference_trial.KNOWN)
                                             yield from preference_trial.jobs(preference_trial.TOOLS)
+                                            yield from selection_trial.jobs(selection_trial.TOOLS)
                                             yield from word_patch.jobs()
                                             yield from word_trial.jobs(word_trial.NEW)
                                             yield word_trial.fresh.reference_job()

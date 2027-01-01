@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**[One refitted row raised correct date requests from 55 to 163 of 216 on unseen names.](#could-one-row-recover-the-date-on-unseen-requests)** The same row copied from the larger student scored 27. All three files chose the same first token on every request. The [reasoning comparison](#did-the-repaired-student-switch-records-on-new-problems) still shows substantial gaps against the 120B teacher.
+**[One refitted row raised correct date requests from 55 to 163 of 216 on unseen names.](#could-one-row-recover-the-date-on-unseen-requests)** The same row copied from the larger student scored 27. All three files chose the same first token on every request. The [reasoning comparison](#did-the-repaired-student-switch-records-on-new-problems) still shows substantial gaps against the 120B teacher. A [new teacher intervention](#does-the-120b-teacher-use-the-same-kind-of-selection-signal) isolates a signal the model uses to choose between two records.
 
 ## How the student reached 712.7 MB
 
@@ -2812,6 +2812,23 @@ This is a 20.8% smaller deployment than the 2.28B parent. Average request time f
 
 The fitted and double-strength files each lost 21 of the parent's complete sets and gained one. The first tokens were unchanged in both cases. The corrected model used 869.6 MB including the direct connection. Its 321 allowed first tokens included 127 of 128 when A meant yes and all 128 when B meant yes. When the prompt requested YES or NO, it opened with an allowed word only 66 times. On 56 of those 128 prompts it began with A or B. The [format test](ACTIVATIONS.md#does-the-shorter-student-know-the-answer-in-the-wrong-format) measures how many decisions can be recovered by raising the two word scores equally.
 
+### Does the 120B teacher use the same kind of selection signal?
+
+**When the two parcels required opposite decisions, removing the selection signal at block 65 cost the teacher 22 of its 62 correct choices.** Six became ties and 16 reversed. Removing a name preference instead cost one. A scrambled change of equal size cost none.
+
+These are calibration questions. We measured the teacher's relative preference for YES and NO at the end of a prompt. Each group of eight prompts varied the requested record and the quantities of both records. Using the same contrasts as the [student replay](#can-we-separate-a-name-preference-from-choosing-the-right-record), we subtracted the name preference or its interaction with the two quantities from the teacher's internal state. The last control permuted the coordinates of the interaction before subtraction.
+
+| Individual prompts | Both untreated runs agree, no ties | Correct before | Remove name preference | Remove selection | Scramble selection |
+|---|---:|---:|---:|---:|---:|
+| Parcel decision must switch | 64 of 64 | 62 | 61 | 40 | 62 |
+| Parcel decision must stay fixed | 319 of 320 | 319 | 319 | 319 | 319 |
+| Inventory decision must switch | 54 of 64 | 36 | 34 | 27 | 36 |
+| Inventory decision must stay fixed | 281 of 320 | 149 | 144 | 139 | 145 |
+
+Fifty of 768 questions had a tied score on at least one untreated run. There were no sign reversals between two nonzero untreated scores. All nine inventory losses on the switch questions became ties. We have clearer evidence for parcel selection than for inventory. Correct here means the higher-scored choice among two allowed tokens. It does not measure a full generated reply.
+
+The [new transfer experiment](ACTIVATIONS.md#can-the-teacher-transfer-the-effect-of-choosing-between-records) uses these teacher measurements to change four existing rows in the compact student. Compare the teacher's ordinary responses with the response to the intervention and the scrambled control. All three stored edits use the same file size. Their training measurements cannot establish that the student gained a reasoning skill.
+
 ### Can we separate a name preference from choosing the right record?
 
 **In a controlled replay, removing the preference recovered 88 teacher-solved parcel pairs and 22 inventory pairs on net.** Subtracting the same kind of signal from a different scenario lost four parcel pairs and one inventory pair on net. The effect depended on which information we removed.
@@ -2847,7 +2864,11 @@ We trained one projection on the compact student's activations at the three date
 
 For the three-date score, the records stay fixed and the question asks for each exhibit in turn. The original student never got all three requests right. After refitting, date accuracy improved at every name length. One-token names went from 21 to 65 correct, two-token names from 17 to 51 and three-token names from 17 to 47. Each group has 72 questions.
 
+The improvement held in all four groups of exhibits. Each group had 54 date questions. The four scores rose from 8, 18, 14 and 15 to 29, 51, 33 and 50 respectively. Eleven of the twelve individual name stems improved and one tied. Each stem appeared in 18 related prompts.
+
 The date edit gained 117 correct requests and lost nine. It preserved the opening token on every prompt. The student chose the correct source for 185 date questions, so another 31 failed before date selection could help. The same catalog requests remained correct, although some wrong replies changed. The name edit gained six catalog replies and lost 15. No file got even one of the 72 three-token catalog requests right.
+
+A separate first pass through previously studied problems reproduced all 384 short reasoning replies with the date edit. With supplied earthquake histories it solved 141 of 480 requests, up from 97. It kept 111 of the 120B teacher’s 356 successes, up from 67, gaining 52 and losing eight. With rainfall histories both students scored zero of 480 while the teacher solved 308. This test supplies the history and the full set of file comparisons is still running.
 
 These are **independent first requests**. Completing a search requires using the returned evidence, deciding when to stop looking and producing a grounded answer. We score those separately. [Training and single-request measurements](reports/cognition.md#can-the-student-select-a-date-and-stop-at-the-end-of-a-name) include the copied projection and wrong-target controls.
 

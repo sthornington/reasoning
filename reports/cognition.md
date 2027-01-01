@@ -77893,6 +77893,58 @@ Right, Switch, Stable and Eight cover all problems. Kept counts name pairs share
 | permuted | parcel | 772 | 61 | 168 | 2 | 227 | 71 | 75 | -4 | -38 | 33 |
 | permuted | inventory | 572 | 20 | 147 | 0 | 21 | 11 | 12 | -1 | -18 | 14 |
 
+Development prompts only. In the 120B model, subtract a measured component from the final prompt state at block 65. Name and Selection use the YES minus NO log probability. Right counts correct forced choices of 128. Flip measures a sign change from the average of the original and replay. Largest replay drift was 1.00000. Thresholds 0, 1 and 2 are low, middle and high.
+
+| Treatment | Task | Threshold | Name | Selection | Right | Flip |
+|---|---|---|---:|---:|---:|---:|
+| intact | inventory | 0 | 0.172 | 0.375 | 83 | 0 |
+| intact | inventory | 1 | 0.199 | 0.328 | 63 | 0 |
+| intact | inventory | 2 | 0.188 | 0.297 | 42 | 0 |
+| intact | parcel | 0 | 0.455 | 0.723 | 128 | 0 |
+| intact | parcel | 1 | 0.471 | 4.258 | 126 | 0 |
+| intact | parcel | 2 | 0.332 | 0.555 | 128 | 0 |
+| bias | inventory | 0 | 0.051 | 0.391 | 83 | 1 |
+| bias | inventory | 1 | 0.051 | 0.328 | 69 | 1 |
+| bias | inventory | 2 | 0.090 | 0.344 | 38 | 0 |
+| bias | parcel | 0 | 0.137 | 0.777 | 128 | 0 |
+| bias | parcel | 1 | 0.422 | 4.176 | 125 | 1 |
+| bias | parcel | 2 | 0.127 | 0.543 | 128 | 0 |
+| selection | inventory | 0 | 0.156 | 0.031 | 78 | 1 |
+| selection | inventory | 1 | 0.164 | 0.039 | 58 | 1 |
+| selection | inventory | 2 | 0.191 | 0.031 | 44 | 1 |
+| selection | parcel | 0 | 0.455 | 0.121 | 128 | 0 |
+| selection | parcel | 1 | 0.443 | 1.336 | 104 | 16 |
+| selection | parcel | 2 | 0.340 | 0.121 | 128 | 0 |
+| shuffled | inventory | 0 | 0.152 | 0.383 | 82 | 0 |
+| shuffled | inventory | 1 | 0.199 | 0.367 | 66 | 0 |
+| shuffled | inventory | 2 | 0.148 | 0.336 | 40 | 0 |
+| shuffled | parcel | 0 | 0.475 | 0.770 | 128 | 0 |
+| shuffled | parcel | 1 | 0.506 | 4.434 | 125 | 0 |
+| shuffled | parcel | 2 | 0.324 | 0.582 | 128 | 0 |
+| replay | inventory | 0 | 0.164 | 0.352 | 84 | 0 |
+| replay | inventory | 1 | 0.176 | 0.336 | 68 | 0 |
+| replay | inventory | 2 | 0.137 | 0.297 | 41 | 0 |
+| replay | parcel | 0 | 0.469 | 0.789 | 128 | 0 |
+| replay | parcel | 1 | 0.494 | 4.199 | 125 | 0 |
+| replay | parcel | 2 | 0.348 | 0.609 | 128 | 0 |
+
+Single prompts in the same calibration. Keep requires two untreated preferences of the same sign without a tie. Switch means the correct response depends on the requested name. Before, After, Gained and Lost count individual answers among the kept prompts. Inactive counts sign changes where both records have the same high or low condition. Selection and Shuffled make no intervention there, so changes give a check on numerical variability.
+
+| Task | Type | Edit | Total | Keep | Before | After | Gained | Lost | Inactive |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parcel | switch | bias | 64 | 64 | 62 | 61 | 0 | 1 | 0 |
+| parcel | switch | selection | 64 | 64 | 62 | 40 | 0 | 22 | 0 |
+| parcel | switch | shuffled | 64 | 64 | 62 | 62 | 0 | 0 | 0 |
+| parcel | stable | bias | 320 | 319 | 319 | 319 | 0 | 0 | 0 |
+| parcel | stable | selection | 320 | 319 | 319 | 319 | 0 | 0 | 0 |
+| parcel | stable | shuffled | 320 | 319 | 319 | 319 | 0 | 0 | 0 |
+| inventory | switch | bias | 64 | 54 | 36 | 34 | 0 | 2 | 0 |
+| inventory | switch | selection | 64 | 54 | 36 | 27 | 0 | 9 | 0 |
+| inventory | switch | shuffled | 64 | 54 | 36 | 36 | 0 | 0 | 0 |
+| inventory | stable | bias | 320 | 281 | 149 | 144 | 0 | 5 | 0 |
+| inventory | stable | selection | 320 | 281 | 149 | 139 | 0 | 10 | 0 |
+| inventory | stable | shuffled | 320 | 281 | 149 | 145 | 0 | 4 | 0 |
+
 **Can four saved rows remove the preference for one name?** [Protocol](ACTIVATIONS.md#can-four-saved-rows-remove-the-preference-for-one-name).
 
 <a id="can-four-saved-rows-remove-the-preference-for-one-name"></a>
@@ -77907,6 +77959,18 @@ Norm measures the stored change. Guard gives maximum drift on command inputs. Af
 | emphasis | 194.92301 | 0.00215 | 0.40266 | 0.10547 | 0.33536 | 0.00045 | 0.33536 | 0.07254 | 0.02558 | 2148 |
 | selection | 139.50560 | 0.00148 | 0.19948 | 0.08531 | 0.18839 | 0.00047 | 0.33536 | 0.33143 | 0.12583 | 2115 |
 | rotated | 200.40692 | 0.00247 | 0.59106 | 0.15305 | 0.33536 | 0.00044 | 0.33536 | 0.25111 | 0.01985 | 2155 |
+
+**Can the teacher transfer the effect of choosing between records?** [Protocol](ACTIVATIONS.md#can-the-teacher-transfer-the-effect-of-choosing-between-records).
+
+<a id="can-the-teacher-transfer-the-effect-of-choosing-between-records"></a>
+
+Training on 2,304 student states with 768 teacher prompts. Guard measures maximum command drift, After measures continuation drift. Desired gives the size of the teacher selection component. Initial and Error compare the full signal to the intended correction before and after fitting. Name measures the residual preference. Residual compares the fitted interaction alone to its teacher target. Values use root mean squares except Guard and Agree. Agree counts signs matching the intended signal.
+
+| File | Guard | After | Desired | Initial | Error | Name | Residual | Agree |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| contrast | 0.00169 | 0.41143 | 0.06713 | 0.36792 | 0.12670 | 0.07529 | 0.05785 | 2101 |
+| causal | 0.00237 | 0.41165 | 0.04324 | 0.37344 | 0.12783 | 0.07473 | 0.05959 | 2087 |
+| shuffled | 0.00210 | 0.41366 | 0.00616 | 0.38516 | 0.13411 | 0.07417 | 0.07041 | 2017 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
