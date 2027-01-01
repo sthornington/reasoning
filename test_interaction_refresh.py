@@ -49,6 +49,8 @@ class RefreshTests(TestCase):
             key_lock=SimpleNamespace(milestones=list, report=list),
             wind_alias=SimpleNamespace(milestones=list, report=list),
             prefixes=SimpleNamespace(milestones=list, report=list),
+            short_reference=SimpleNamespace(milestones=list, report=list),
+            selector_axis=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

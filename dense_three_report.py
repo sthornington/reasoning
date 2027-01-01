@@ -2,6 +2,7 @@
 
 import dense_scale_transfer_report as scoring
 import dense_three_address_report as address
+import dense_three_axis_report as selector_axis
 import dense_three_balance_report as balance
 import dense_three_binding_report as binding
 import dense_three_boundary_report as boundary
@@ -14,6 +15,7 @@ import dense_three_coverage_report as coverage
 import dense_three_delivery_report as delivery
 import dense_three_depth_report as depth
 import dense_three_digit_report as digit
+import dense_three_direct_report as short_reference
 import dense_three_drift_gate_report as drift_gate
 import dense_three_drift_report as drift
 import dense_three_drift_transfer_report as drift_transfer
@@ -94,6 +96,8 @@ def milestones():
     yield from key_lock.milestones()
     yield from wind_alias.milestones()
     yield from prefixes.milestones()
+    yield from short_reference.milestones()
+    yield from selector_axis.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -377,4 +381,6 @@ def report():
         *key_lock.report(),
         *wind_alias.report(),
         *prefixes.report(),
+        *short_reference.report(),
+        *selector_axis.report(),
     ]

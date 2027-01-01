@@ -901,6 +901,7 @@ def sequence_jobs():
                             import dense_three_address_tools as address_evidence
                             import dense_three_address_trace as address_trace
                             import dense_three_address_trial as address_trial
+                            import dense_three_axis_trial as selector_axis
                             import dense_three_balance_trial as balance_trial
                             import dense_three_binding_external as binding_external
                             import dense_three_binding_fit as binding_fit
@@ -924,6 +925,7 @@ def sequence_jobs():
                             import dense_three_depth_tools as depth_evidence
                             import dense_three_depth_trial as depth_three
                             import dense_three_digit_path as digit_path
+                            import dense_three_direct_reference as short_reference
                             import dense_three_drift as drift_fit
                             import dense_three_drift_gate as drift_gate
                             import dense_three_drift_trace as drift_trace
@@ -2098,9 +2100,14 @@ def sequence_jobs():
                                             yield selector_prefix_fit.job()
                                             yield from selector_prefix.jobs(selector_prefix.TOOLS)
                                             yield from selector_prefix_lock.jobs()
+                                            yield short_reference.job()
+                                            yield selector_axis.fit.job()
+                                            yield from selector_axis.jobs(selector_axis.TOOLS)
+                                            yield from selector_axis.jobs(selector_axis.LOCK)
                                             yield from key_trial.jobs(key_trial.DIRECT)
                                             yield from general_tests[2:]
                                             yield from selector_prefix.jobs(selector_prefix.DIRECT)
+                                            yield from selector_axis.jobs(selector_axis.DIRECT)
                                             yield from drift_trial.jobs()
                                             yield from topic_trial.jobs(topic_trial.DIRECT)
                                             yield from topic_trial.jobs("sessions")

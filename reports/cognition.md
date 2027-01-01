@@ -75868,6 +75868,42 @@ Development only. Initial counts correct choices on 216 prompts. Three counts gr
 | contrast | 213 | 69 | 182 | 179 | 11.4746 |
 | paired | 213 | 69 | 0 | 0 | 0.3055 |
 
+Independent sessions on the previously studied evidence panels. Within teacher successes, compare each file to its source selector before the new constraint and to the original Matched model. Seconds cover both panels. The original selector reproduced the earlier control and restoring it reproduced all 240 sessions.
+
+| Key | Task | Source | Teacher | Before | After | Missed | Gained | Lost | New vs original | Lost vs original | Seconds |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| matched | search | matched | 188 | 2 | 2 | 186 | 0 | 0 | 0 | 0 | 28.16 |
+| matched | reading | matched | 48 | 7 | 7 | 41 | 0 | 0 | 0 | 0 | 28.16 |
+| answer | search | ordinary | 188 | 5 | 2 | 186 | 0 | 3 | 0 | 0 | 27.83 |
+| answer | reading | ordinary | 48 | 4 | 8 | 40 | 4 | 0 | 1 | 0 | 27.83 |
+| paired | search | contrast | 188 | 4 | 3 | 185 | 1 | 2 | 1 | 0 | 28.21 |
+| paired | reading | contrast | 48 | 2 | 6 | 42 | 4 | 0 | 0 | 1 | 28.21 |
+| prompt | search | ordinary | 188 | 5 | 4 | 184 | 0 | 1 | 2 | 0 | 28.31 |
+| prompt | reading | ordinary | 48 | 4 | 4 | 44 | 0 | 0 | 0 | 3 | 28.31 |
+
+Reopen each model's own responses on identical prompts after correct requests or with evidence supplied. Right counts initial selection of the requested record. Self counts use of a generated token during a card digit. Displaced counts a correct initial selection followed by self-copying. Each pair compares the source and edited selectors. All replays reproduced the independent replies and restored their original traces.
+
+| Key | Task | Source | Cases | Right before | Right after | Self before | Self after | Displaced before | Displaced after |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| answer | Search | ordinary | 45 | 17 | 11 | 4 | 0 | 1 | 0 |
+| answer | Reading | ordinary | 48 | 31 | 31 | 7 | 0 | 5 | 0 |
+| paired | Search | contrast | 45 | 18 | 12 | 18 | 0 | 9 | 0 |
+| paired | Reading | contrast | 48 | 14 | 15 | 18 | 0 | 4 | 0 |
+| prompt | Search | ordinary | 45 | 17 | 16 | 4 | 6 | 1 | 2 |
+| prompt | Reading | ordinary | 48 | 31 | 30 | 7 | 7 | 5 | 5 |
+
+**Can one direction suppress reply tokens while preserving input scores?** [Protocol](ACTIVATIONS.md#can-one-direction-suppress-reply-tokens-while-preserving-input-scores). The same direction is subtracted from Ordinary and Contrast with separate scales. Opposite adds it to Ordinary at the same scale. One row changes in the 712.7 MB file.
+
+<a id="can-one-direction-suppress-reply-tokens-while-preserving-input-scores"></a>
+
+Development only. Max is the largest absolute score change on the 648 protected positions. RMS measures change across every prompt position. Changed counts different initial choices and Three counts correct triples. Overtaken and Displaced use four supplied reply tokens, as in the earlier prefix experiment. Gap is the smallest score advantage of a prompt winner over the best reply token.
+
+| Key | Source | Scale | Max | RMS | Changed | Initial | Three | Overtaken | Displaced | Gap |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| single | ordinary | 15.850 | 3.05e-07 | 0.0415 | 0 | 210 | 66 | 0 | 0 | 1.000 |
+| centered | contrast | 23.391 | 8.72e-07 | 0.0613 | 0 | 213 | 69 | 0 | 0 | 1.000 |
+| opposite | ordinary | 15.850 | 3.47e-07 | 0.0415 | 0 | 210 | 66 | 204 | 198 | -17.443 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |
