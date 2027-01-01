@@ -88093,6 +88093,210 @@ The frozen comparison reproduced its replies and traces after rollback. Runtime 
 | reword | aligned | 15.00 | 759.45 | 939.22 | 818.4 | 15.78 |
 | reword | exchanged | 15.00 | 759.45 | 939.22 | 818.4 | 15.56 |
 
+**plain106** has 1,046,616,320 body and adapter parameters. Its 991,268-byte comparison brings total size to 491,031,332 bytes. Only the final 14,080 coefficients change. The maximum absolute response of a new projection on the 96 command inputs was 6.20e-07. This checks those inputs only.
+
+| Comparison | Sign | Flip | Stable | Complete | All codes |
+|---|---:|---:|---:|---:|---:|
+| frozen | 254 | 0 | 97 | 0 | 0 |
+| teacher | 901 | 156 | 410 | 33 | 7 |
+| aligned | 911 | 161 | 420 | 44 | 13 |
+| exchanged | 426 | 5 | 99 | 0 | 0 |
+
+Generated replies on problems separate from fitting. The scenarios informed earlier designs. Sign supplies the required alphabet for an internal diagnostic. Invalid includes unfinished or unrecognized replies. Right counts all correct replies. The last four columns partition direct teacher successes into shared replies, misses with a wrong or zero comparison, invalid output despite the right sign and a valid wrong answer despite the right sign.
+
+| Panel | Reader | Sign | Invalid | Right | Shared | Sign miss | Invalid after sign | Wrong after sign |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| replica | 540 MB | 1226 | 186 | 1111 | 963 | 187 | 82 | 1 |
+| replica | frozen | 773 | 676 | 421 | 328 | 629 | 276 | 0 |
+| replica | teacher | 1225 | 709 | 675 | 564 | 188 | 481 | 0 |
+| replica | aligned | 1206 | 708 | 667 | 554 | 214 | 465 | 0 |
+| replica | exchanged | 709 | 730 | 386 | 284 | 696 | 253 | 0 |
+| reword | 540 MB | 1162 | 224 | 1015 | 873 | 266 | 107 | 3 |
+| reword | frozen | 767 | 527 | 506 | 434 | 620 | 195 | 0 |
+| reword | teacher | 1202 | 608 | 751 | 635 | 249 | 365 | 0 |
+| reword | aligned | 1163 | 628 | 720 | 609 | 274 | 366 | 0 |
+| reword | exchanged | 713 | 653 | 405 | 334 | 668 | 247 | 0 |
+
+Among correct internal signs on all prompts, count replies using the other alphabet, immediate stops and remaining mismatches. Same sign is a subset of Other alphabet that used YES or A for positive and NO or B for negative. This diagnostic ignores case and surrounding whitespace, requires termination and gives no answer credit.
+
+| Panel | Reader | Other alphabet | Same sign | Stop | Other mismatch |
+|---|---|---:|---:|---:|---:|
+| replica | frozen | 302 | 302 | 50 | 0 |
+| replica | teacher | 460 | 460 | 89 | 1 |
+| replica | aligned | 437 | 437 | 101 | 1 |
+| replica | exchanged | 222 | 222 | 100 | 1 |
+| reword | frozen | 161 | 161 | 26 | 74 |
+| reword | teacher | 285 | 285 | 97 | 69 |
+| reword | aligned | 280 | 280 | 96 | 67 |
+| reword | exchanged | 164 | 164 | 101 | 43 |
+
+Flip requires both answers when relevant evidence changes, Stable requires both when the other record changes, Both requires all eight replies and All spans three response codes. Paired requires success on both phrasings. Sets overlap. Before and After count teacher successes retained by the two indicated files. Low and High are exploratory 95% intervals for the net change from 4,000 resamples of scenarios within tasks.
+
+Teacher budget direct
+
+| Panel | Task | Unit | From | To | Right | Teacher | Before | After | Missed | Gained | Lost | Net | Low | High | Up | Down |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| replica | total | answer | frozen | teacher | 675 | 1233 | 328 | 564 | 669 | 293 | 57 | 236 | 200 | 270 | 30 | 1 |
+| replica | total | flip | frozen | teacher | 212 | 494 | 5 | 146 | 348 | 144 | 3 | 141 | 113 | 166 | 24 | 0 |
+| replica | total | stable | frozen | teacher | 309 | 604 | 139 | 255 | 349 | 148 | 32 | 116 | 95 | 136 | 31 | 1 |
+| replica | total | both | frozen | teacher | 50 | 185 | 0 | 15 | 170 | 15 | 0 | 15 | 8 | 21 | 10 | 0 |
+| replica | total | all | frozen | teacher | 0 | 57 | 0 | 0 | 57 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replica | total | answer | frozen | aligned | 667 | 1233 | 328 | 554 | 679 | 289 | 63 | 226 | 188 | 261 | 30 | 2 |
+| replica | total | flip | frozen | aligned | 202 | 494 | 5 | 137 | 357 | 134 | 2 | 132 | 101 | 160 | 22 | 0 |
+| replica | total | stable | frozen | aligned | 309 | 604 | 139 | 252 | 352 | 145 | 32 | 113 | 90 | 134 | 29 | 0 |
+| replica | total | both | frozen | aligned | 57 | 185 | 0 | 20 | 165 | 20 | 0 | 20 | 10 | 31 | 8 | 0 |
+| replica | total | all | frozen | aligned | 0 | 57 | 0 | 0 | 57 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replica | total | answer | exchanged | aligned | 667 | 1233 | 284 | 554 | 679 | 303 | 33 | 270 | 227 | 309 | 31 | 0 |
+| replica | total | flip | exchanged | aligned | 202 | 494 | 4 | 137 | 357 | 134 | 1 | 133 | 104 | 160 | 24 | 0 |
+| replica | total | stable | exchanged | aligned | 309 | 604 | 77 | 252 | 352 | 184 | 9 | 175 | 141 | 207 | 28 | 0 |
+| replica | total | both | exchanged | aligned | 57 | 185 | 0 | 20 | 165 | 20 | 0 | 20 | 10 | 31 | 8 | 0 |
+| replica | total | all | exchanged | aligned | 0 | 57 | 0 | 0 | 57 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replica | total | answer | teacher | aligned | 667 | 1233 | 564 | 554 | 679 | 18 | 28 | -10 | -28 | 8 | 8 | 11 |
+| replica | total | flip | teacher | aligned | 202 | 494 | 146 | 137 | 357 | 16 | 25 | -9 | -26 | 8 | 7 | 10 |
+| replica | total | stable | teacher | aligned | 309 | 604 | 255 | 252 | 352 | 10 | 13 | -3 | -14 | 7 | 6 | 8 |
+| replica | total | both | teacher | aligned | 57 | 185 | 15 | 20 | 165 | 10 | 5 | 5 | -5 | 15 | 5 | 2 |
+| replica | total | all | teacher | aligned | 0 | 57 | 0 | 0 | 57 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replica | total | answer | 540 MB | teacher | 675 | 1233 | 963 | 564 | 669 | 98 | 497 | -399 | -450 | -346 | 2 | 30 |
+| replica | total | flip | 540 MB | teacher | 212 | 494 | 305 | 146 | 348 | 30 | 189 | -159 | -197 | -121 | 3 | 23 |
+| replica | total | stable | 540 MB | teacher | 309 | 604 | 436 | 255 | 349 | 56 | 237 | -181 | -212 | -150 | 4 | 26 |
+| replica | total | both | 540 MB | teacher | 50 | 185 | 62 | 15 | 170 | 6 | 53 | -47 | -69 | -28 | 1 | 14 |
+| replica | total | all | 540 MB | teacher | 0 | 57 | 10 | 0 | 57 | 0 | 10 | -10 | -18 | -3 | 0 | 6 |
+| replica | total | answer | 540 MB | aligned | 667 | 1233 | 963 | 554 | 679 | 103 | 512 | -409 | -462 | -355 | 2 | 30 |
+| replica | total | flip | 540 MB | aligned | 202 | 494 | 305 | 137 | 357 | 32 | 200 | -168 | -208 | -126 | 3 | 23 |
+| replica | total | stable | 540 MB | aligned | 309 | 604 | 436 | 252 | 352 | 57 | 241 | -184 | -216 | -153 | 3 | 26 |
+| replica | total | both | 540 MB | aligned | 57 | 185 | 62 | 20 | 165 | 12 | 54 | -42 | -64 | -21 | 2 | 13 |
+| replica | total | all | 540 MB | aligned | 0 | 57 | 10 | 0 | 57 | 0 | 10 | -10 | -18 | -3 | 0 | 6 |
+| reword | total | answer | frozen | teacher | 751 | 1249 | 434 | 635 | 614 | 307 | 106 | 201 | 149 | 254 | 26 | 5 |
+| reword | total | flip | frozen | teacher | 234 | 499 | 8 | 168 | 331 | 163 | 3 | 160 | 122 | 199 | 22 | 1 |
+| reword | total | stable | frozen | teacher | 335 | 608 | 192 | 280 | 328 | 143 | 55 | 88 | 58 | 117 | 24 | 5 |
+| reword | total | both | frozen | teacher | 63 | 175 | 0 | 33 | 142 | 33 | 0 | 33 | 20 | 48 | 13 | 0 |
+| reword | total | all | frozen | teacher | 0 | 47 | 0 | 0 | 47 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reword | total | answer | frozen | aligned | 720 | 1249 | 434 | 609 | 640 | 297 | 122 | 175 | 128 | 222 | 26 | 4 |
+| reword | total | flip | frozen | aligned | 207 | 499 | 8 | 141 | 358 | 136 | 3 | 133 | 99 | 168 | 23 | 0 |
+| reword | total | stable | frozen | aligned | 313 | 608 | 192 | 261 | 347 | 140 | 71 | 69 | 41 | 96 | 22 | 5 |
+| reword | total | both | frozen | aligned | 50 | 175 | 0 | 20 | 155 | 20 | 0 | 20 | 11 | 30 | 10 | 0 |
+| reword | total | all | frozen | aligned | 0 | 47 | 0 | 0 | 47 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reword | total | answer | exchanged | aligned | 720 | 1249 | 334 | 609 | 640 | 319 | 44 | 275 | 207 | 343 | 28 | 2 |
+| reword | total | flip | exchanged | aligned | 207 | 499 | 7 | 141 | 358 | 137 | 3 | 134 | 101 | 167 | 22 | 0 |
+| reword | total | stable | exchanged | aligned | 313 | 608 | 99 | 261 | 347 | 173 | 11 | 162 | 120 | 205 | 27 | 1 |
+| reword | total | both | exchanged | aligned | 50 | 175 | 0 | 20 | 155 | 20 | 0 | 20 | 11 | 30 | 10 | 0 |
+| reword | total | all | exchanged | aligned | 0 | 47 | 0 | 0 | 47 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reword | total | answer | teacher | aligned | 720 | 1249 | 635 | 609 | 640 | 23 | 49 | -26 | -52 | 3 | 8 | 13 |
+| reword | total | flip | teacher | aligned | 207 | 499 | 168 | 141 | 358 | 14 | 41 | -27 | -48 | -4 | 4 | 11 |
+| reword | total | stable | teacher | aligned | 313 | 608 | 280 | 261 | 347 | 12 | 31 | -19 | -33 | -5 | 4 | 13 |
+| reword | total | both | teacher | aligned | 50 | 175 | 33 | 20 | 155 | 4 | 17 | -13 | -21 | -5 | 1 | 9 |
+| reword | total | all | teacher | aligned | 0 | 47 | 0 | 0 | 47 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reword | total | answer | 540 MB | teacher | 751 | 1249 | 873 | 635 | 614 | 112 | 350 | -238 | -309 | -164 | 4 | 28 |
+| reword | total | flip | 540 MB | teacher | 234 | 499 | 248 | 168 | 331 | 55 | 135 | -80 | -126 | -35 | 5 | 22 |
+| reword | total | stable | 540 MB | teacher | 335 | 608 | 375 | 280 | 328 | 65 | 160 | -95 | -129 | -61 | 4 | 26 |
+| reword | total | both | 540 MB | teacher | 63 | 175 | 42 | 33 | 142 | 21 | 30 | -9 | -25 | 5 | 3 | 6 |
+| reword | total | all | 540 MB | teacher | 0 | 47 | 2 | 0 | 47 | 0 | 2 | -2 | -5 | 0 | 0 | 2 |
+| reword | total | answer | 540 MB | aligned | 720 | 1249 | 873 | 609 | 640 | 105 | 369 | -264 | -333 | -193 | 3 | 27 |
+| reword | total | flip | 540 MB | aligned | 207 | 499 | 248 | 141 | 358 | 51 | 158 | -107 | -156 | -59 | 5 | 21 |
+| reword | total | stable | 540 MB | aligned | 313 | 608 | 375 | 261 | 347 | 54 | 168 | -114 | -147 | -79 | 4 | 28 |
+| reword | total | both | 540 MB | aligned | 50 | 175 | 42 | 20 | 155 | 13 | 35 | -22 | -34 | -12 | 1 | 11 |
+| reword | total | all | 540 MB | aligned | 0 | 47 | 2 | 0 | 47 | 0 | 2 | -2 | -5 | 0 | 0 | 2 |
+| paired | total | answer | frozen | teacher | 479 | 1202 | 137 | 387 | 815 | 300 | 50 | 250 | 205 | 292 | 25 | 4 |
+| paired | parcel | answer | frozen | teacher | 157 | 381 | 44 | 157 | 224 | 131 | 18 | 113 | 88 | 133 | 8 | 0 |
+| paired | inventory | answer | frozen | teacher | 104 | 188 | 43 | 76 | 112 | 47 | 14 | 33 | 5 | 60 | 6 | 2 |
+| paired | order | answer | frozen | teacher | 31 | 376 | 27 | 30 | 346 | 13 | 10 | 3 | -6 | 13 | 3 | 2 |
+| paired | route | answer | frozen | teacher | 187 | 257 | 23 | 124 | 133 | 109 | 8 | 101 | 78 | 123 | 8 | 0 |
+| paired | total | flip | frozen | teacher | 108 | 478 | 0 | 73 | 405 | 73 | 0 | 73 | 50 | 97 | 16 | 0 |
+| paired | total | stable | frozen | teacher | 205 | 585 | 46 | 164 | 421 | 139 | 21 | 118 | 94 | 142 | 23 | 3 |
+| paired | total | both | frozen | teacher | 21 | 172 | 0 | 4 | 168 | 4 | 0 | 4 | 1 | 8 | 3 | 0 |
+| paired | parcel | both | frozen | teacher | 4 | 90 | 0 | 4 | 86 | 4 | 0 | 4 | 1 | 8 | 3 | 0 |
+| paired | inventory | both | frozen | teacher | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | order | both | frozen | teacher | 0 | 82 | 0 | 0 | 82 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | route | both | frozen | teacher | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | total | all | frozen | teacher | 0 | 44 | 0 | 0 | 44 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | total | answer | frozen | aligned | 473 | 1202 | 137 | 377 | 825 | 294 | 54 | 240 | 195 | 285 | 22 | 5 |
+| paired | parcel | answer | frozen | aligned | 147 | 381 | 44 | 147 | 234 | 122 | 19 | 103 | 82 | 124 | 8 | 0 |
+| paired | inventory | answer | frozen | aligned | 104 | 188 | 43 | 79 | 109 | 51 | 15 | 36 | 4 | 65 | 5 | 3 |
+| paired | order | answer | frozen | aligned | 27 | 376 | 27 | 26 | 350 | 11 | 12 | -1 | -11 | 10 | 1 | 2 |
+| paired | route | answer | frozen | aligned | 195 | 257 | 23 | 125 | 132 | 110 | 8 | 102 | 78 | 125 | 8 | 0 |
+| paired | total | flip | frozen | aligned | 103 | 478 | 0 | 64 | 414 | 64 | 0 | 64 | 43 | 84 | 13 | 0 |
+| paired | total | stable | frozen | aligned | 200 | 585 | 46 | 157 | 428 | 135 | 24 | 111 | 84 | 137 | 22 | 4 |
+| paired | total | both | frozen | aligned | 23 | 172 | 0 | 2 | 170 | 2 | 0 | 2 | 0 | 6 | 1 | 0 |
+| paired | parcel | both | frozen | aligned | 2 | 90 | 0 | 2 | 88 | 2 | 0 | 2 | 0 | 6 | 1 | 0 |
+| paired | inventory | both | frozen | aligned | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | order | both | frozen | aligned | 0 | 82 | 0 | 0 | 82 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | route | both | frozen | aligned | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | total | all | frozen | aligned | 0 | 44 | 0 | 0 | 44 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | total | answer | exchanged | aligned | 473 | 1202 | 190 | 377 | 825 | 223 | 36 | 187 | 144 | 228 | 26 | 1 |
+| paired | parcel | answer | exchanged | aligned | 147 | 381 | 112 | 147 | 234 | 54 | 19 | 35 | 12 | 59 | 5 | 0 |
+| paired | inventory | answer | exchanged | aligned | 104 | 188 | 32 | 79 | 109 | 54 | 7 | 47 | 25 | 65 | 7 | 1 |
+| paired | order | answer | exchanged | aligned | 27 | 376 | 5 | 26 | 350 | 22 | 1 | 21 | 6 | 42 | 6 | 0 |
+| paired | route | answer | exchanged | aligned | 195 | 257 | 41 | 125 | 132 | 93 | 9 | 84 | 62 | 105 | 8 | 0 |
+| paired | total | flip | exchanged | aligned | 103 | 478 | 0 | 64 | 414 | 64 | 0 | 64 | 43 | 84 | 13 | 0 |
+| paired | total | stable | exchanged | aligned | 200 | 585 | 43 | 157 | 428 | 121 | 7 | 114 | 87 | 140 | 25 | 0 |
+| paired | total | both | exchanged | aligned | 23 | 172 | 0 | 2 | 170 | 2 | 0 | 2 | 0 | 6 | 1 | 0 |
+| paired | parcel | both | exchanged | aligned | 2 | 90 | 0 | 2 | 88 | 2 | 0 | 2 | 0 | 6 | 1 | 0 |
+| paired | inventory | both | exchanged | aligned | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | order | both | exchanged | aligned | 0 | 82 | 0 | 0 | 82 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | route | both | exchanged | aligned | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | total | all | exchanged | aligned | 0 | 44 | 0 | 0 | 44 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | total | answer | teacher | aligned | 473 | 1202 | 387 | 377 | 825 | 22 | 32 | -10 | -32 | 11 | 6 | 11 |
+| paired | parcel | answer | teacher | aligned | 147 | 381 | 157 | 147 | 234 | 10 | 20 | -10 | -27 | 3 | 1 | 4 |
+| paired | inventory | answer | teacher | aligned | 104 | 188 | 76 | 79 | 109 | 8 | 5 | 3 | -11 | 19 | 3 | 2 |
+| paired | order | answer | teacher | aligned | 27 | 376 | 30 | 26 | 350 | 1 | 5 | -4 | -7 | -1 | 0 | 4 |
+| paired | route | answer | teacher | aligned | 195 | 257 | 124 | 125 | 132 | 3 | 2 | 1 | -2 | 4 | 2 | 1 |
+| paired | total | flip | teacher | aligned | 103 | 478 | 73 | 64 | 414 | 9 | 18 | -9 | -23 | 3 | 3 | 7 |
+| paired | total | stable | teacher | aligned | 200 | 585 | 164 | 157 | 428 | 10 | 17 | -7 | -23 | 7 | 4 | 6 |
+| paired | total | both | teacher | aligned | 23 | 172 | 4 | 2 | 170 | 1 | 3 | -2 | -7 | 2 | 1 | 2 |
+| paired | parcel | both | teacher | aligned | 2 | 90 | 4 | 2 | 88 | 1 | 3 | -2 | -7 | 2 | 1 | 2 |
+| paired | inventory | both | teacher | aligned | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | order | both | teacher | aligned | 0 | 82 | 0 | 0 | 82 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | route | both | teacher | aligned | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | total | all | teacher | aligned | 0 | 44 | 0 | 0 | 44 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | total | answer | 540 MB | teacher | 479 | 1202 | 707 | 387 | 815 | 114 | 434 | -320 | -386 | -256 | 7 | 25 |
+| paired | parcel | answer | 540 MB | teacher | 157 | 381 | 220 | 157 | 224 | 29 | 92 | -63 | -91 | -32 | 1 | 7 |
+| paired | inventory | answer | 540 MB | teacher | 104 | 188 | 82 | 76 | 112 | 44 | 50 | -6 | -38 | 28 | 4 | 4 |
+| paired | order | answer | 540 MB | teacher | 31 | 376 | 254 | 30 | 346 | 4 | 228 | -224 | -258 | -193 | 0 | 8 |
+| paired | route | answer | 540 MB | teacher | 187 | 257 | 151 | 124 | 133 | 37 | 64 | -27 | -58 | 9 | 2 | 6 |
+| paired | total | flip | 540 MB | teacher | 108 | 478 | 160 | 73 | 405 | 41 | 128 | -87 | -128 | -49 | 5 | 17 |
+| paired | total | stable | 540 MB | teacher | 205 | 585 | 285 | 164 | 421 | 55 | 176 | -121 | -154 | -88 | 6 | 24 |
+| paired | total | both | 540 MB | teacher | 21 | 172 | 19 | 4 | 168 | 3 | 18 | -15 | -25 | -6 | 1 | 8 |
+| paired | parcel | both | 540 MB | teacher | 4 | 90 | 8 | 4 | 86 | 3 | 7 | -4 | -10 | 1 | 1 | 3 |
+| paired | inventory | both | 540 MB | teacher | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | order | both | 540 MB | teacher | 0 | 82 | 11 | 0 | 82 | 0 | 11 | -11 | -19 | -4 | 0 | 5 |
+| paired | route | both | 540 MB | teacher | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | total | all | 540 MB | teacher | 0 | 44 | 1 | 0 | 44 | 0 | 1 | -1 | -3 | 0 | 0 | 1 |
+| paired | total | answer | 540 MB | aligned | 473 | 1202 | 707 | 377 | 825 | 115 | 445 | -330 | -398 | -267 | 7 | 24 |
+| paired | parcel | answer | 540 MB | aligned | 147 | 381 | 220 | 147 | 234 | 31 | 104 | -73 | -110 | -39 | 1 | 7 |
+| paired | inventory | answer | 540 MB | aligned | 104 | 188 | 82 | 79 | 109 | 44 | 47 | -3 | -30 | 24 | 4 | 3 |
+| paired | order | answer | 540 MB | aligned | 27 | 376 | 254 | 26 | 350 | 2 | 230 | -228 | -262 | -196 | 0 | 8 |
+| paired | route | answer | 540 MB | aligned | 195 | 257 | 151 | 125 | 132 | 38 | 64 | -26 | -56 | 9 | 2 | 6 |
+| paired | total | flip | 540 MB | aligned | 103 | 478 | 160 | 64 | 414 | 39 | 135 | -96 | -140 | -56 | 6 | 16 |
+| paired | total | stable | 540 MB | aligned | 200 | 585 | 285 | 157 | 428 | 53 | 181 | -128 | -162 | -94 | 6 | 23 |
+| paired | total | both | 540 MB | aligned | 23 | 172 | 19 | 2 | 170 | 2 | 19 | -17 | -27 | -7 | 1 | 9 |
+| paired | parcel | both | 540 MB | aligned | 2 | 90 | 8 | 2 | 88 | 2 | 8 | -6 | -12 | 0 | 1 | 4 |
+| paired | inventory | both | 540 MB | aligned | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | order | both | 540 MB | aligned | 0 | 82 | 11 | 0 | 82 | 0 | 11 | -11 | -19 | -4 | 0 | 5 |
+| paired | route | both | 540 MB | aligned | 21 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| paired | total | all | 540 MB | aligned | 0 | 44 | 1 | 0 | 44 | 0 | 1 | -1 | -3 | 0 | 0 | 1 |
+
+Among the 540 MB model’s shared successes on both descriptions, where did each cut fail?
+
+| From | To | Reference | Both | Familiar only | Reword only | Neither |
+|---|---|---:|---:|---:|---:|---:|
+| 540 MB | frozen | 707 | 79 | 113 | 181 | 334 |
+| 540 MB | teacher | 707 | 273 | 87 | 162 | 185 |
+| 540 MB | aligned | 707 | 262 | 89 | 149 | 207 |
+| 540 MB | exchanged | 707 | 127 | 59 | 72 | 449 |
+
+The frozen comparison reproduced its replies and traces after rollback. Runtime memory is in MiB. Milliseconds per input include repeats and traces.
+
+| Panel | Reader | KV | Device | Buffers | RSS | ms |
+|---|---|---:|---:|---:|---:|---:|
+| replica | frozen | 15.00 | 736.38 | 916.15 | 795.5 | 13.77 |
+| replica | teacher | 15.00 | 736.38 | 916.15 | 795.5 | 13.80 |
+| replica | aligned | 15.00 | 736.38 | 916.15 | 795.4 | 13.53 |
+| replica | exchanged | 15.00 | 736.38 | 916.15 | 795.4 | 13.49 |
+| reword | frozen | 15.00 | 736.38 | 916.15 | 795.3 | 15.23 |
+| reword | teacher | 15.00 | 736.38 | 916.15 | 795.2 | 14.54 |
+| reword | aligned | 15.00 | 736.38 | 916.15 | 795.4 | 14.42 |
+| reword | exchanged | 15.00 | 736.38 | 916.15 | 795.3 | 14.33 |
+
 **Can the smaller student learn which alphabet to use?** [Protocol](ACTIVATIONS.md#can-the-smaller-student-learn-which-alphabet-to-use).
 
 <a id="can-the-smaller-student-learn-which-alphabet-to-use"></a>
@@ -88336,7 +88540,30 @@ Initial includes the previous format correction. Detector replaces one command r
 | joint | 384 | 355 | 355 | 372 | 371 | 0 |
 | swapped | 384 | 189 | 189 | 372 | 371 | 0 |
 
-Independent tool sessions and rollback are pending.
+First actions on 240 independent evidence sessions. First and Grounded count correct first requests and correct grounded outcomes on 192 searches. Unneeded counts calls on 48 reading controls. Seconds cover model generation. The unmodified file repeated the earlier sessions and all histories reproduced on rollback.
+
+| Write | Web | Facts | Invalid | Other parsed action | First | Grounded | Unneeded | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| initial | 0 | 0 | 240 | 0 | 0 | 0 | 0 | 4.99 |
+| detector | 0 | 0 | 185 | 55 | 0 | 0 | 0 | 16.03 |
+| coordinates | 0 | 0 | 240 | 0 | 0 | 0 | 0 | 4.96 |
+| joint | 32 | 11 | 195 | 2 | 12 | 0 | 14 | 13.13 |
+| swapped | 91 | 5 | 143 | 1 | 10 | 0 | 21 | 18.35 |
+
+Complete searches and matched reading outcomes. Gained and Lost are relative to Initial on the same direct teacher successes.
+
+| Task | Write | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| search | initial | 0 | 188 | 0 | 188 | 0 | 0 |
+| reading | initial | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | detector | 0 | 188 | 0 | 188 | 0 | 0 |
+| reading | detector | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | coordinates | 0 | 188 | 0 | 188 | 0 | 0 |
+| reading | coordinates | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | joint | 0 | 188 | 0 | 188 | 0 | 0 |
+| reading | joint | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | swapped | 0 | 188 | 0 | 188 | 0 | 0 |
+| reading | swapped | 0 | 48 | 0 | 48 | 0 | 0 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

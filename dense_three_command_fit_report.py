@@ -4,6 +4,7 @@ import dense_three_alphabet_report as prior
 import dense_three_command_trial as study
 from dense_channel_report import table
 from followups import row
+from width_study import read
 
 fit = study.fit
 TITLE = "**Can a fixed-size command refit restore evidence sessions?**"
@@ -19,6 +20,18 @@ def milestones():
             yield study.test.marker(c, p)
 
 
+def first_choices(doc, s):
+    cat = read(s.g.h.x.h.SNAPSHOT)
+    a = s.g.t.task.score(doc["first"]["rows"], "direct", cat, keep_reading=True)
+    b = s.g.score(doc["second"]["rows"], "direct")
+    unneeded = sum(
+        q["need"] == "read" and v["actions"][0][0] in ("facts", "web")
+        for k, bench in s.PANELS
+        for q, v in zip(bench.panel(), doc[k]["rows"], strict=True)
+    )
+    return a["first"] + len(b["first"]), a["grounded"] + len(b["correct"]), unneeded
+
+
 def tools(c):
     study.verify(c)
     z = study.engine.stage(c)
@@ -30,14 +43,23 @@ def tools(c):
     for a in fit.ORDER[:-1]:
         hits, _, doc, sec, _ = z.checked(a)
         first.append(
-            row(a, *prior.actions(doc, [k for k, _ in z.s.PANELS]), f"{sec:.2f}")
+            row(
+                a,
+                *prior.actions(doc, [k for k, _ in z.s.PANELS]),
+                *first_choices(doc, z.s),
+                f"{sec:.2f}",
+            )
         )
         for k in ("search", "reading"):
             rows.append(row(k, a, *prior.retention(before[k], hits[k], teacher[k])))
     return [
-        "First actions on 240 independent evidence sessions. Seconds cover model generation. The unmodified file repeated the earlier sessions and all histories reproduced on rollback.",
+        "First actions on 240 independent evidence sessions. First and Grounded count correct first requests and correct grounded outcomes on 192 searches. Unneeded counts calls on 48 reading controls. Seconds cover model generation. The unmodified file repeated the earlier sessions and all histories reproduced on rollback.",
         "",
-        *table("Write/Web/Facts/Invalid/Other parsed action/Seconds", first, 1),
+        *table(
+            "Write/Web/Facts/Invalid/Other parsed action/First/Grounded/Unneeded/Seconds",
+            first,
+            1,
+        ),
         "Complete searches and matched reading outcomes. Gained and Lost are relative to Initial on the same direct teacher successes.",
         "",
         *table("Task/Write/Right/Teacher/Kept/Missed/Gained/Lost", rows, 2),

@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[A 45 KB edit raised the 515 MB student from 428 to 712 of the teacher’s 1,202 correct decisions across both phrasings.](#what-did-the-answer-format-hide-at-515-mb)** The same comparison produced more usable answers. The earlier 540 MB model kept 707, including 209 that the smaller model still missed. [All 240 search and reading sessions failed on the first action.](#where-did-the-515-mb-student-lose-tool-use) [Refitting the command head](#can-the-student-learn-the-command-sequence-again) recovered most internal choices on synthetic histories.
+**[The repaired 515 MB model made 12 correct first requests in 192 searches and completed none.](#did-the-repaired-command-head-complete-a-search)** The [format repair](#what-did-the-answer-format-hide-at-515-mb) retained 712 of 1,202 teacher decisions under both phrasings. [The earlier five-row repair repeated at 491 MB](#did-the-five-row-repair-repeat-at-491-mb), recovering 73 teacher reversals from zero.
 
 ## How the student reached 712.7 MB
+
+**[A 45 KB edit raised the 515 MB student from 428 to 712 of the teacher’s 1,202 correct decisions across both phrasings.](#what-did-the-answer-format-hide-at-515-mb)** The same comparison produced more usable answers. The earlier 540 MB model kept 707, including 209 that the smaller model still missed. [All 240 search and reading sessions failed on the first action.](#where-did-the-515-mb-student-lose-tool-use) [Refitting the command head](#can-the-student-learn-the-command-sequence-again) recovered most internal choices on synthetic histories.
 
 **[Refitting five rows recovered 89 of the teacher’s 478 correct evidence reversals across both phrasings.](#can-five-refitted-rows-rescue-the-515-mb-student)** The same 515 MB file with the old rows kept zero. The 540 MB model kept 160. Ordering, routes and parcels improved. Inventory stayed flat.
 
@@ -3075,6 +3077,40 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Did the five-row repair repeat at 491 MB?
+
+**Yes, with large remaining losses.** We changed only 14,080 coefficients after the next physical cut. Across both phrasings the 491 MB model retained 137 teacher decisions with the original rows, 387 with direct teacher-derived targets and 377 when matching the same five internal responses from the 540 MB model. Neither repair yet includes the new output correction. Both rollbacks reproduced the original replies and traces.
+
+| Teacher successes under both phrasings | Decisions / 1,202 | Reversals / 478 | Eight decisions / 172 | All codes / 44 |
+|---|---:|---:|---:|---:|
+| 515 MB, original comparison | 270 | 0 | 0 | 0 |
+| 515 MB, fit to teacher targets | 410 | 68 | 3 | 0 |
+| 515 MB, match the 540 MB responses | 428 | 89 | 8 | 0 |
+| 491 MB, original comparison | 137 | 0 | 0 | 0 |
+| 491 MB, fit to teacher targets | 387 | 73 | 4 | 0 |
+| 491 MB, match the 540 MB responses | 377 | 64 | 2 | 0 |
+| 491 MB, match the wrong request | 190 | 0 | 0 | 0 |
+
+At 491 MB, fitting to teacher targets gained 300 shared answers and lost 50. Matching the 540 MB responses gained 294 and lost 54. Refitting recovered reversals at both sizes on the same development scenarios. Matching the donor did slightly better than direct fitting at 515 MB, and the order reversed at 491 MB. The repeated result supports refitting after pruning. A preferred source of supervision remains uncertain. The 491 MB file occupies 491,031,332 bytes, with 1,046,616,320 model and adapter parameters plus the comparison. See the [matched comparisons](reports/cognition.md#can-new-projections-recover-the-decision-after-pruning).
+
+### Did the repaired command head complete a search?
+
+**No.** It made 12 correct first requests across 192 searches, then finished none correctly. It also failed all 48 controls with the evidence supplied. The 120B teacher completed 188 searches and all 48 readings. These results rule out treating the earlier synthetic command scores as a reliable measure of tool use.
+
+| Change to the 515 MB model | Web calls | Database calls | Invalid first actions | Correct first requests / 192 | Unneeded calls / 48 |
+|---|---:|---:|---:|---:|---:|
+| None | 0 | 0 | 240 | 0 | 0 |
+| Detector | 0 | 0 | 185 | 0 | 0 |
+| Command coordinates | 0 | 0 | 240 | 0 | 0 |
+| Both | 32 | 11 | 195 | 12 | 14 |
+| Both, exchange sources | 91 | 5 | 143 | 10 | 21 |
+
+Web and database counts include first actions on the reading controls. The two changes together made some calls possible. Simply swapping the source choices increased calls from 43 to 96 but reduced correct first requests from 12 to ten. These runs provide little evidence that the refitted head knows which record to seek.
+
+**What happened after a correct start?** On the 192 search prompts the combined model made 29 parseable first calls. Seventeen chose the wrong source for the first step. The other 12 chose the right source and supplied the exact identifier. Four obtained everything needed in that call. All eight that needed another record made the correct second call too. After obtaining the necessary evidence, ten produced an invalid reply straight away and two made an extra call before failing. All 12 ended with an invalid reply. This is a small selected subset. It shows that retrieval and final response can fail separately.
+
+The unchanged model and the final rollback reproduced all original histories. See the [full session comparison](reports/cognition.md#can-a-fixed-size-command-refit-restore-evidence-sessions).
 
 ### Can the student learn the command sequence again?
 
