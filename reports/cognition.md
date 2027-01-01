@@ -89900,6 +89900,61 @@ Seconds cover generation across both orders and the repeated controls. RSS is pe
 | negate-card | 42.26 | 818.5 |
 | negate-date | 26.01 | 818.5 |
 
+First actions on 240 independent evidence sessions. First and Grounded count correct first requests and correct grounded outcomes on 192 searches. Unneeded counts calls on 48 reading controls. Seconds cover model generation. The unmodified file repeated the earlier sessions and all histories reproduced on rollback.
+
+| Write | Web | Facts | Invalid | Other parsed action | First | Grounded | Unneeded | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| omit | 5 | 172 | 48 | 15 | 123 | 26 | 21 | 23.45 |
+| floor | 5 | 173 | 48 | 14 | 123 | 26 | 22 | 23.26 |
+| three | 5 | 173 | 48 | 14 | 123 | 26 | 22 | 23.50 |
+| labels | 63 | 50 | 45 | 82 | 41 | 5 | 21 | 19.74 |
+| teacher | 89 | 40 | 43 | 68 | 39 | 4 | 23 | 21.14 |
+| rotated | 73 | 21 | 43 | 103 | 19 | 1 | 18 | 18.93 |
+| negate-card | 44 | 145 | 29 | 22 | 79 | 0 | 40 | 24.26 |
+| negate-date | 102 | 50 | 45 | 43 | 61 | 0 | 30 | 26.95 |
+
+Complete searches and matched reading outcomes. Gained and Lost are relative to Omit on the same direct teacher successes.
+
+| Task | Write | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| search | omit | 20 | 188 | 20 | 168 | 0 | 0 |
+| reading | omit | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | floor | 20 | 188 | 20 | 168 | 0 | 0 |
+| reading | floor | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | three | 20 | 188 | 20 | 168 | 0 | 0 |
+| reading | three | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | labels | 2 | 188 | 2 | 186 | 0 | 18 |
+| reading | labels | 6 | 48 | 6 | 42 | 6 | 0 |
+| search | teacher | 2 | 188 | 2 | 186 | 0 | 18 |
+| reading | teacher | 5 | 48 | 5 | 43 | 5 | 0 |
+| search | rotated | 1 | 188 | 1 | 187 | 0 | 19 |
+| reading | rotated | 6 | 48 | 6 | 42 | 6 | 0 |
+| search | negate-card | 0 | 188 | 0 | 188 | 0 | 20 |
+| reading | negate-card | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | negate-date | 0 | 188 | 0 | 188 | 0 | 20 |
+| reading | negate-date | 0 | 48 | 0 | 48 | 0 | 0 |
+
+First reply after exactly the required calls in order, or immediately for reading. Ended counts replies that reached the stop token. Extra counts new tool calls. Verdict counts a leading YES or NO with a word boundary. Right counts correct leading verdicts. Card and Magnitude count the required fields anywhere as separate items, allowing equivalent numeric values for magnitude. Each search subset depends on the model's own calls. These partial diagnostics earn no credit.
+
+| Task | Write | Replies | Ended | Extra | Verdict | Right | Card | Magnitude |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| search | omit | 81 | 81 | 7 | 74 | 42 | 38 | 64 |
+| reading | omit | 48 | 48 | 21 | 20 | 8 | 0 | 15 |
+| search | floor | 81 | 81 | 7 | 74 | 42 | 38 | 64 |
+| reading | floor | 48 | 48 | 22 | 19 | 8 | 0 | 14 |
+| search | three | 81 | 81 | 7 | 74 | 42 | 38 | 64 |
+| reading | three | 48 | 48 | 22 | 19 | 8 | 0 | 14 |
+| search | labels | 15 | 15 | 6 | 9 | 4 | 4 | 7 |
+| reading | labels | 48 | 48 | 21 | 23 | 13 | 6 | 18 |
+| search | teacher | 19 | 19 | 5 | 14 | 7 | 4 | 9 |
+| reading | teacher | 48 | 48 | 23 | 21 | 11 | 5 | 16 |
+| search | rotated | 3 | 3 | 1 | 2 | 2 | 1 | 2 |
+| reading | rotated | 48 | 48 | 18 | 28 | 17 | 6 | 21 |
+| search | negate-card | 25 | 25 | 25 | 0 | 0 | 0 | 0 |
+| reading | negate-card | 48 | 48 | 40 | 3 | 2 | 0 | 2 |
+| search | negate-date | 53 | 53 | 39 | 0 | 0 | 0 | 4 |
+| reading | negate-date | 48 | 48 | 30 | 14 | 9 | 0 | 12 |
+
 **Can the evidence rows ignore a question’s starting score?** [Protocol](ACTIVATIONS.md#can-the-evidence-rows-ignore-a-questions-starting-score).
 
 <a id="can-the-evidence-rows-ignore-a-questions-starting-score"></a>
@@ -90417,6 +90472,77 @@ Seconds cover generation across both orders and the repeated controls. RSS is pe
 | both-off | 34.27 | 818.5 |
 | flip | 34.92 | 818.5 |
 | force | 34.60 | 818.5 |
+
+**Can two small projections recover the supporting evidence?** [Protocol](ACTIVATIONS.md#can-two-small-projections-recover-the-supporting-evidence).
+
+<a id="can-two-small-projections-recover-the-supporting-evidence"></a>
+
+**plain80**. Original positions from native generation. First and Reordered cover all histories with the requested card. Verdict includes just those needing an answer. Right sign further limits Verdict to correct opening tokens. Both requires the card ID and the observation. Distractor and Cutoff as value are two specific errors.
+
+| Subset | Total | Cutoff | Card ID | Value | Both | Distractor | Cutoff as value |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| First | 192 | 192 | 80 | 119 | 47 | 25 | 11 |
+| Reordered | 192 | 192 | 80 | 96 | 40 | 46 | 18 |
+| Verdict | 192 | 192 | 80 | 109 | 45 | 37 | 14 |
+| Right sign | 62 | 62 | 32 | 34 | 22 | 14 | 6 |
+
+Scoring saved activations with new weights. Before and After use only one boundary of each candidate plus subject evidence. Full combines both boundaries with subject evidence. Local excludes the subject scores. Wrong uses the other card and the cutoff as its targets. Each row has 192 histories. The last three columns require the stated locations on both layouts of the same history.
+
+| Fit | Order | Card | Value | Both | Distractor | Cutoff as value | Moved card | Moved value | Moved both | Moved distractor | Moved cutoff as value | Card twice | Value twice | Both twice |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| before | First | 158 | 109 | 81 | 16 | 0 | 120 | 103 | 52 | 16 | 0 | 104 | 93 | 38 |
+| before | Reordered | 166 | 100 | 98 | 2 | 0 | 94 | 97 | 47 | 18 | 0 | 86 | 94 | 45 |
+| after | First | 184 | 112 | 108 | 8 | 0 | 0 | 89 | 0 | 0 | 0 | 0 | 76 | 0 |
+| after | Reordered | 182 | 108 | 108 | 10 | 0 | 12 | 81 | 9 | 0 | 0 | 12 | 78 | 9 |
+| full | First | 184 | 192 | 184 | 0 | 0 | 166 | 192 | 166 | 4 | 0 | 158 | 192 | 158 |
+| full | Reordered | 192 | 192 | 192 | 0 | 0 | 152 | 192 | 152 | 18 | 0 | 152 | 192 | 152 |
+| local | First | 163 | 192 | 163 | 29 | 0 | 84 | 187 | 79 | 66 | 0 | 62 | 187 | 57 |
+| local | Reordered | 154 | 192 | 154 | 38 | 0 | 88 | 192 | 88 | 91 | 0 | 64 | 192 | 64 |
+| wrong | First | 0 | 0 | 0 | 180 | 192 | 6 | 0 | 0 | 105 | 192 | 0 | 0 | 0 |
+| wrong | Reordered | 2 | 0 | 0 | 190 | 192 | 8 | 0 | 0 | 86 | 192 | 2 | 0 | 0 |
+
+The first numeric column counts coefficients for the two locators. Bytes include the served head and model, excluding the runtime. Fixed retains both earlier locators and keeps the prompt locations unchanged during generation. Card and Value replace only the named row. All edits retain the same conditional removal of the two competing residual contributions.
+
+| Write | Coefficients | Head bytes | Total bytes | Bytes saved |
+|---|---:|---:|---:|---:|
+| both-off | 5632 | 924012 | 515143788 | 0 |
+| fixed | 5632 | 924012 | 515143788 | 0 |
+| full | 120 | 901964 | 515121740 | 22048 |
+| card | 2876 | 912988 | 515132764 | 11024 |
+| value | 2876 | 912988 | 515132764 | 11024 |
+| wrong | 120 | 901964 | 515121740 | 22048 |
+| local | 120 | 901964 | 515121740 | 22048 |
+| before | 120 | 901964 | 515121740 | 22048 |
+| after | 120 | 901964 | 515121740 | 22048 |
+
+**Does local activation carry the direction of the comparison?** [Protocol](ACTIVATIONS.md#does-local-activation-carry-the-direction-of-the-comparison).
+
+<a id="does-local-activation-carry-the-direction-of-the-comparison"></a>
+
+**plain80**. Cross-tabulation for Full, the student with both numeric locators. A direction is correct if the sign of the old comparison projection matches the requested inequality. The verdict column tests the generated first token. Counts cover 192 decisions. The zero column also counts any zero direction on emitted verdicts.
+
+| Direction and verdict right | Direction only | Verdict only | Both wrong | No verdict | Zero |
+|---:|---:|---:|---:|---:|---:|
+| 104 | 0 | 0 | 80 | 8 | 0 |
+
+Read the requested direction from recorded activations at the labeled cutoff. Operator is two positions before the cutoff digit, Space one position before it, and Digit on it. Each evaluation column has 192 histories with the requested card. The same questions appear with the ID moved. These results test recognition of two phrases and use labeled positions only for diagnosis.
+
+| Read | Training of 768 | First | Reordered | Moved first | Moved reordered |
+|---|---:|---:|---:|---:|---:|
+| operator | 768 | 192 | 192 | 192 | 192 |
+| space | 768 | 192 | 192 | 192 | 192 |
+| digit | 756 | 188 | 188 | 188 | 188 |
+
+At runtime the model locates the cutoff. Shift reads the operator projection one position later. Negate reverses that projection. Sizes cover the stored head. The remaining model is unchanged.
+
+| Write | Coefficients | Head bytes | Bytes saved |
+|---|---:|---:|---:|
+| full | 8448 | 901964 | 0 |
+| operator | 29 | 868288 | 33676 |
+| space | 29 | 868288 | 33676 |
+| digit | 29 | 868288 | 33676 |
+| shift | 29 | 868288 | 33676 |
+| negate | 29 | 868288 | 33676 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

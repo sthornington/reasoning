@@ -65,6 +65,7 @@ import dense_three_inventory_report as inventory
 import dense_three_key_lock_report as key_lock
 import dense_three_key_report as key_transfer
 import dense_three_local_report as local_skip
+import dense_three_local_rule_report as local_rule
 import dense_three_locator_report as locations
 import dense_three_logic_profile as logic_profile
 import dense_three_logic_report as logic_signals
@@ -77,6 +78,7 @@ import dense_three_mux_report as selector
 import dense_three_name_report as name_study
 import dense_three_narrow_report as narrow_width
 import dense_three_nuisance_report as nuisance
+import dense_three_numeric_pairs as numeric_pairs
 import dense_three_numeric_report as numeric
 import dense_three_offset_report as offsets
 import dense_three_opening as opening
@@ -273,6 +275,8 @@ def milestones():
     yield from verdict.milestones()
     yield from verdict_writes.milestones()
     yield from numeric.milestones()
+    yield from numeric_pairs.milestones()
+    yield from local_rule.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -646,4 +650,6 @@ def report():
         *verdict.report(),
         *verdict_writes.report(),
         *numeric.report(),
+        *numeric_pairs.report(),
+        *local_rule.report(),
     ]

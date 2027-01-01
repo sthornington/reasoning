@@ -1018,6 +1018,7 @@ def sequence_jobs():
                             import dense_three_key_lock as key_lock
                             import dense_three_key_trace as key_trace
                             import dense_three_key_trial as key_trial
+                            import dense_three_local_rule_trial as inequality
                             import dense_three_local_trial as local_skip
                             import dense_three_locator as locator
                             import dense_three_locator_capture as locator_capture
@@ -1037,6 +1038,7 @@ def sequence_jobs():
                             import dense_three_narrow_trial as narrow_trials
                             import dense_three_nuisance_trace as shelf_trace
                             import dense_three_nuisance_trial as distractor_trial
+                            import dense_three_numeric_layout as span_layout
                             import dense_three_numeric_trial as span_test
                             import dense_three_offset_teacher as premise_reference
                             import dense_three_offset_trial as premise_offset
@@ -2529,14 +2531,22 @@ def sequence_jobs():
                                             yield span_test.fit.job(new_states.CUTS[0])
                                             span_checks = list(span_test.jobs(new_states.CUTS[0]))
                                             yield from span_checks[:5]
+                                            yield inequality.fit.fit.job(new_states.CUTS[0])
+                                            yield inequality.fit.build()
+                                            yield inequality.fit.job(new_states.CUTS[0])
+                                            rule_checks = list(inequality.jobs(new_states.CUTS[0]))
+                                            yield from rule_checks[:3]
                                             yield from repeat_tests[7:14]
                                             yield from span_checks[5:10]
+                                            yield from rule_checks[3:7]
                                             yield from subject_tests[9:18]
                                             yield subject_generate.reference()
                                             field_jobs = list(subject_generate.jobs(new_states.CUTS[0]))
                                             yield from field_jobs[:14]
                                             yield from decision_jobs[7:14]
                                             yield from span_checks[10:20]
+                                            yield from rule_checks[7:14]
+                                            yield from span_layout.jobs(new_states.CUTS[0])
                                             yield from repeat_month.jobs(new_states.CUTS[0])
                                             yield from subject_month.jobs(new_states.CUTS[0])
                                             yield from order_checks[6:11]
@@ -2559,6 +2569,7 @@ def sequence_jobs():
                                             yield from subject_tests[18:]
                                             yield from decision_jobs[14:]
                                             yield from span_checks[20:]
+                                            yield from rule_checks[14:]
                                             yield from field_jobs[14:]
                                             yield single_calibration.job(new_states.CUTS[1])
                                             yield command_probe.job(new_states.CUTS[1])
@@ -2603,6 +2614,10 @@ def sequence_jobs():
                                             yield span_test.fit.fit.job(new_states.CUTS[1])
                                             yield span_test.fit.job(new_states.CUTS[1])
                                             yield from span_test.jobs(new_states.CUTS[1])
+                                            yield inequality.fit.fit.job(new_states.CUTS[1])
+                                            yield inequality.fit.job(new_states.CUTS[1])
+                                            yield from inequality.jobs(new_states.CUTS[1])
+                                            yield from span_layout.jobs(new_states.CUTS[1])
                                             yield from subject_generate.jobs(new_states.CUTS[1])
                                             yield from repeat_month.jobs(new_states.CUTS[1])
                                             yield from subject_month.jobs(new_states.CUTS[1])

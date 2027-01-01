@@ -1,6 +1,7 @@
 """Report field locations independently of success on generated decisions."""
 
 import dense_three_evidence_trial_report as old
+import dense_three_numeric_pairs as pairs
 import dense_three_numeric_trial as m
 from dense_action_parent import isolated
 from dense_channel_report import table
@@ -95,6 +96,7 @@ def report():
                 "The original and rollback reproduced every earlier Both-off reply and comparison signal. Changing only card locations or fixing the original addresses left initial tokens unchanged. The full edit reproduced the first token of Value. Each order covers 384 histories. Gains and losses compare with Both-off on teacher successes."
             )
             out.extend(body)
+            out.extend(pairs.thresholds(c))
         if m.sessions.engine.marker(c).exists():
             out.extend(
                 line.replace("relative to Initial", "relative to Both-off")

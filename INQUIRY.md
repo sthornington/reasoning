@@ -1,8 +1,12 @@
 # Can the student conserve reasoning and tool use?
 
-**[Removing two competing contributions together recovered 13 complete decisions without losing any.](#what-happens-when-both-competing-signals-are-removed)** The same edit matched every token produced by forcing the model’s own verdict. It retained 17 of 114 teacher verdicts. The next experiment targets the evidence needed to finish those answers.
+**[A 29-coefficient readout raised complete verdicts from 81 to 145 of 192.](#can-a-smaller-local-readout-fix-the-comparison-direction)** On 768 supplied histories the student completed 503 replies but kept only 326 of the teacher’s 510 successes. These results use familiar wording. The next test changes the language and the evidence.
 
 ## How the student reached 712.7 MB
+
+**[Two smaller evidence projections raised complete verdicts from 33 to 81 of 192.](#did-locating-the-supporting-numbers-improve-complete-answers)** The student kept 50 of 114 teacher verdicts and gave both complete answers on 33 of 96 cutoff reversals. Correct opening decisions declined. The independent session test is still pending.
+
+**[Removing two competing contributions together recovered 13 complete decisions without losing any.](#what-happens-when-both-competing-signals-are-removed)** The same edit matched every token produced by forcing the model’s own verdict. It retained 17 of 114 teacher verdicts. The next experiment targets the evidence needed to finish those answers.
 
 **[Removing a competing A/B output eliminated the letters, but the student then gave the same answer distribution for YES and NO questions.](#did-removing-the-letter-output-recover-judgment)** It said NO 89 times in each group of 96. Complete answers stayed at 20 of 192, including ten of the teacher’s 114 successes. The remaining controls are running.
 
@@ -3123,6 +3127,49 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Can a smaller local readout fix the comparison direction?
+
+**Changing where the student reads the inequality raised complete verdicts from 81 to 145 of 192.** Of 114 correct teacher verdicts, the student retained 90, up from 50. It gained 40 and lost none relative to the previous student on these teacher successes. The new version still missed 24. Its remaining errors on all verdicts comprised eight missing or wrong openings, 14 failures at the card and 25 at the value.
+
+| Measure on the same supplied histories | Earlier projection | Local projection |
+|---|---:|---:|
+| Correct opening verdicts of 192 | 104 | 184 |
+| Exact YES of 96 | 37 | 65 |
+| Exact NO of 96 | 44 | 80 |
+| Complete verdicts in first order of 96 | 40 | 72 |
+| Complete verdicts in second order of 96 | 41 | 73 |
+| Both signs right on cutoff reversals of 96 | 52 | 92 |
+| Both complete on cutoff reversals of 96 | 33 | 61 |
+| Kept among 34 successful teacher pairs | 12 | 23 |
+| All actions exact of 768 | 439 | 503 |
+| Kept among 510 teacher successes | 286 | 326 |
+
+**Why change this projection?** After replacing the two number locators, the existing direction signal agreed with the requested inequality on 104 of 184 generated verdicts. All 104 had the right sign. Every other generated verdict had the wrong sign. The [smaller readout](reports/cognition.md#does-local-activation-carry-the-direction-of-the-comparison) uses 28 activation coordinates and an intercept in place of 8,448 coefficients. It reads the position two tokens before the cutoff found by the model. It receives no labeled locations at deployment. The intervention leaves the selected numbers and the arithmetic unchanged.
+
+The file shrank from 515,121,740 to 515,088,064 bytes. The new run took 32.99 seconds, including repeats. Peak host process memory was 818.5 MiB. This does not establish a speedup. The student gave 503 complete replies to the teacher’s 510 but missed 184 of the teacher’s successes. The close totals hide different behavior.
+
+This is a pilot on familiar instructions, including repeated observations under two orderings, with two recurring ways to ask for the comparison. The results do not establish transfer to new language, autonomous tool use or general intelligence. Further controls include shifting and reversing the readout, restoring the original model, changing how the inequality is worded and evaluating unaided tasks.
+
+### Did locating the supporting numbers improve complete answers?
+
+**The 515 MB student rose from 33 to 81 complete verdicts on 192 cases.** It retained 50 of 114 teacher verdicts, gaining 33 and losing one. It completed 40 verdicts in the original record order and 41 after reordering. All other action totals held steady. Overall, complete replies rose from 395 to 439 of 768. The 120B teacher solved 510 of those histories and the student retained 286. These are supplied development histories. Related observations occur in both orders.
+
+| Change | Correct sign | Complete verdict | Teacher verdicts kept | All replies kept from teacher |
+|---|---:|---:|---:|---:|
+| Remove both competing contributions | 122 | 33 | 17 | 254 |
+| Keep selected positions fixed | 122 | 38 | 21 | 258 |
+| Fixed positions and new card row | 122 | 62 | 38 | 275 |
+| Fixed positions and new measurement row | 104 | 39 | 22 | 258 |
+| Fixed positions and both new rows | 104 | 81 | 50 | 286 |
+
+The measurement change reduced the number of correct first decisions. It also made it possible to copy a value more reliably. We checked 96 pairs where changing the cutoff alone reversed the required answer. The new rows gave both complete answers on 33 pairs, up from 16 with fixed positions. They retained 12 of the teacher’s 34 successful pairs, up from six. Both signs were correct on 52 pairs and neither was correct on 44. Some failures were consistent reversals.
+
+**How the weights changed.** The [two new projections](reports/cognition.md#can-two-small-projections-recover-the-supporting-evidence) combine the activation just before and just after each candidate number with four scores for nearby subject matches. On the 384 histories with the requested card, both relevant numbers were located in 376 cases, up from 87. Requiring success on both field layouts left 310. Using only the preceding boundary with subject information got 83. Using only the following boundary with subject information got nine. Removing the subject scores got 121. Training on the wrong fields got zero. Native code and the offline fit agreed on all 3,840 pairs of positions.
+
+The two projections shrank from 5,632 to 120 coefficients. Deployment size fell from 515,143,788 to 515,121,740 bytes. The joint run took 33.27 seconds including repeat checks, with peak host process memory of 818.5 MiB. One run cannot establish a latency improvement. This early comparison covers five files. The negative controls, rollback, field swaps, independent sessions and unaided reasoning trials remain separate checks.
+
+On an [earlier independent search comparison](reports/cognition.md#can-two-residual-projections-replace-three-opening-rows-in-the-file), replacing three command rows with two projections retained only two of 188 teacher searches, down from 20. Correct reading responses went from zero to six of 48. These are different deployments, and the reading improvement does not compensate for the search loss.
 
 ### What happens when both competing signals are removed?
 
