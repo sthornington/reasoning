@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 2.01B student matched the 2.28B parent’s total on a familiar test](#did-teaching-the-shorter-model-when-to-stop-recover-complete-answers) with an 11.9% smaller file.** Teaching it when to stop raised complete sets from five to 63 at the planned strength and 72 at double strength. The parent reached [72 sets](#did-the-broader-teacher-fit-work-in-the-deployed-student), up from [18](#did-the-single-connection-work-on-fresh-problems), after broader training of [four layer 13 channels](#does-separating-the-instruction-from-the-answer-code-help). The best smaller file lost one of the parent’s sets and gained another. The 120B teacher still solved 20 sets it missed. A [separate test with new inventory problems](#did-removing-the-distracting-signal-help-on-new-inventory-problems) exposed a shortcut in the parent.
+**[The 2.01B student matched the 2.28B parent’s total on a familiar test](#did-teaching-the-shorter-model-when-to-stop-recover-complete-answers) with an 11.9% smaller file.** Teaching it when to stop raised complete sets from five to 63 at the planned strength and 72 at double strength. The parent reached [72 sets](#did-the-broader-teacher-fit-work-in-the-deployed-student), up from [18](#did-the-single-connection-work-on-fresh-problems), after broader training of [four layer 13 channels](#does-separating-the-instruction-from-the-answer-code-help). The best smaller file lost one of the parent’s sets and gained another. The 120B teacher still solved 20 sets it missed. On [inventory problems that break a shortcut](#does-changing-only-the-irrelevant-number-change-the-answer), the teacher scored 480 of 480 and the parent 289. A [targeted weight edit](#did-removing-the-distracting-signal-help-on-new-inventory-problems) left the accuracy gap open on a second draw.
 
 **[The 2.28B student retained 72 of the teacher’s 92 complete sets](#did-the-broader-teacher-fit-work-in-the-deployed-student), up from [18 on the same problems](#did-the-single-connection-work-on-fresh-problems).** We trained four [layer 13 channels](#does-separating-the-instruction-from-the-answer-code-help) on a wider range of teacher examples. At the same file size, the student retained 159 of 188 correct premise changes. This test reused familiar task templates. [Changing only an irrelevant count](#does-changing-only-the-irrelevant-number-change-the-answer) flipped 104 of 192 inventory answers. [Independent search remains a major gap](#did-the-connection-repair-independent-tool-use).
 
@@ -2713,6 +2713,20 @@ The removal test requires answering all four questions correctly when the quanti
 
 The comparison isolates a real sensitivity in the weights. Reducing it can also make the model less willing to change its answer when the relevant quantity changes. The next test of a repair should require both kinds of behavior on the same problem.
 
+### Is the correct next action still visible after the cut?
+
+**A linear readout of the 1.82B model identified the correct source in 192 of 192 histories that required a lookup.** That score tells us what can be recovered if we already know the model needs evidence. To decide whether to look anything up, the same analysis was right on 353 of 384 histories. For the verdict after the evidence was present it got 97 of 192, one above chance expectation.
+
+| Model | Need evidence or decide, of 384 | Source when searching, of 192 | Verdict when deciding, of 192 | Correct next action, of 384 | All four initial states, of 48 |
+|---|---:|---:|---:|---:|---:|
+| 2.28B | 331 | 178 | 98 | 240 | 9 |
+| 2.01B | 288 | 168 | 97 | 208 | 8 |
+| 1.82B | 353 | 192 | 97 | 266 | 19 |
+
+These [exploratory readouts](ACTIVATIONS.md#which-parts-of-a-tool-decision-can-we-read-after-cutting-layers) used the final feed-forward activations before the stop correction. We held out two of twelve subjects at a time and projected away the directions occupied by short answers and their continuations. Every row uses the same method. The smaller file exposes a stronger signal in this comparison.
+
+Splitting the verdict into two judgments helped locate the difficulty. At 1.82B the readout recognized the question direction on 382 of 384 histories. It recognized which side of the threshold the observation fell on in 107 of 192. Combining those predictions yielded 106 correct verdicts. Each subject has a fixed measurement, so this is a weak test of numerical understanding. A readout has yet to choose the argument, complete an actual request or use its result.
+
 ### Did teaching the shorter model when to stop recover complete answers?
 
 **The 2.01B file recovered 63 of the teacher's 92 complete sets at the planned strength, up from five. Doubling the correction recovered 72, matching the 2.28B parent's total.** One previously solved set was lost and one new set gained. The smaller file still missed 20 sets the 120B teacher solved.
@@ -2760,6 +2774,8 @@ The opening check uses the task key and was added after inspecting completion fa
 | Expanded fit at zero | 20 | 0 | 172 |
 | Expanded fit reversed | 0 | 102 | 90 |
 | Expanded fit active | 104 | 0 | 88 |
+
+**The 120B teacher got all 480 answers right, including all 24 removal tests.** It changed zero answers in the 192 irrelevant comparisons. The 2.28B expanded fit got 289 of 480 right and 49 of 240 meaningful premise changes correct. The teacher had up to 768 tokens and the student had 24. Both completed every answer.
 
 The [primary test](ACTIVATIONS.md#can-the-student-subtract-when-comparing-the-shelves-would-fail) required correct replies for both quantities removed, both directions of the question and both settings of the irrelevant shelf. **Every student scored zero of 24.** The expanded fit solved 10 of 24 sets when the other shelf happened to equal the threshold plus the amount removed. It solved three when that shelf was low and the amount removed changed, and zero when the shelf was high.
 

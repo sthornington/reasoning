@@ -223,6 +223,9 @@ elif [[ "${1:-}" == "--scale-pack" ]]; then
     script=dense_scale_pack.py
     ram=6g
     shift
+elif [[ "${1:-}" == "--three-route" ]]; then
+    script=dense_three_route.py
+    shift
 elif [[ "${1:-}" == "--three-finish" ]]; then
     script=dense_three_finish.py
     shift

@@ -74293,6 +74293,7 @@ Successes shared with the 120B teacher. The changes compare the combined fit aga
 | zero | 480 | 235 | 5 | 0 | 0 |
 | reverse | 480 | 193 | 1 | 0 | 0 |
 | both | 480 | 289 | 49 | 17 | 1 |
+| 120B | 480 | 480 | 240 | 120 | 40 |
 
 Each column counts up to 24 combinations of problem and code with every premise and instruction correct. Pairs require success for both irrelevant counts. All requires all five versions. The primary result is Remove pair.
 
@@ -74305,6 +74306,7 @@ Each column counts up to 24 combinations of problem and code with every premise 
 | zero | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | reverse | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | both | 10 | 4 | 0 | 3 | 0 | 0 | 0 | 0 |
+| 120B | 24 | 24 | 24 | 24 | 24 | 24 | 24 | 24 |
 
 Exploratory comparison after seeing the primary result. Raise only the irrelevant shelf count. Down means the student switches from inferring that the target meets the threshold to inferring that it falls short. Up is the reverse. Each row has 96 matched pairs. Invalid covers pairs missing either answer.
 
@@ -74324,6 +74326,8 @@ Exploratory comparison after seeing the primary result. Raise only the irrelevan
 | reverse | remove | 0 | 50 | 46 | 0 |
 | both | start | 56 | 0 | 40 | 0 |
 | both | remove | 48 | 0 | 48 | 0 |
+| 120B | start | 0 | 0 | 96 | 0 |
+| 120B | remove | 0 | 0 | 96 | 0 |
 
 Single-request costs. Peak resident memory and registered buffers are in MiB.
 
@@ -74335,6 +74339,34 @@ Single-request costs. Peak resident memory and registered buffers are in MiB.
 | zero | 24.80 | 1374.7 | 1358.56 | 1538.33 |
 | reverse | 24.70 | 1374.6 | 1358.56 | 1538.33 |
 | both | 24.64 | 1374.6 | 1358.56 | 1538.33 |
+
+Teacher successes retained. Gains and losses compare the combined edit with each reference on the teacher's successes. Missed counts all remaining teacher successes lost by the combined edit.
+
+| File | Linked | Start low | Start high | Remove low | Remove high | Start pair | Remove pair | All |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2.98B cached | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| pad | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| prior | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| control | 0 | 0 | 1 | 0 | 2 | 0 | 0 | 0 |
+| zero | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reverse | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| both | 10 | 4 | 0 | 3 | 0 | 0 | 0 | 0 |
+| 120B | 24 | 24 | 24 | 24 | 24 | 24 | 24 | 24 |
+
+| Reference | Set | Gained | Lost | Missed |
+|---|---|---:|---:|---:|
+| 2.98B cached | remove | 0 | 0 | 24 |
+| 2.98B cached | all | 0 | 0 | 24 |
+| pad | remove | 0 | 0 | 24 |
+| pad | all | 0 | 0 | 24 |
+| prior | remove | 0 | 0 | 24 |
+| prior | all | 0 | 0 | 24 |
+| control | remove | 0 | 0 | 24 |
+| control | all | 0 | 0 | 24 |
+| zero | remove | 0 | 0 | 24 |
+| zero | all | 0 | 0 | 24 |
+| reverse | remove | 0 | 0 | 24 |
+| reverse | all | 0 | 0 | 24 |
 
 **Can we remove later blocks once the premise signal has a direct path?** [Protocol](ACTIVATIONS.md#can-we-remove-later-blocks-once-the-premise-signal-has-a-direct-path). Keep minimizes the largest relative change among candidates that have an equal-cost control. Cost maximizes it at the selected size. The ratios measure squared norms of summed updates on the original training states. New states after removal can differ. Layer numbers start at zero.
 
@@ -74522,6 +74554,17 @@ Storage includes the direct connection. Timing includes repeats. Peak resident m
 | fit | 22 | 2,012,224,000 | 967,405,616 | 22.06 | 1249.6 | 1226.11 | 1405.88 |
 | reverse | 22 | 2,012,224,000 | 967,405,616 | 122.40 | 1249.7 | 1226.11 | 1405.88 |
 | twice | 22 | 2,012,224,000 | 967,405,616 | 20.64 | 1249.7 | 1226.11 | 1405.88 |
+
+**Which parts of a tool decision can we read after cutting layers?** [Protocol](ACTIVATIONS.md#which-parts-of-a-tool-decision-can-we-read-after-cutting-layers). Exploratory predictions on 384 early histories before the stopping edit. Hold out two of twelve subjects at once. Need and Direction each have 384 trials. Source, Verdict, Value and Combined each have 192. Value tests the side of the threshold and Combined uses its predicted sign with the instruction direction. Action requires the correct lookup or decision and the correct choice within that category. Four requires all four initial evidence states, out of 48 groups.
+
+| File | Fit | Need | Source | Verdict | Direction | Value | Combined | Action | Four |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | raw | 347 | 178 | 100 | 367 | 76 | 74 | 252 | 14 |
+| original | protected | 331 | 178 | 98 | 367 | 77 | 72 | 240 | 9 |
+| keep4 | raw | 317 | 161 | 99 | 367 | 82 | 78 | 225 | 7 |
+| keep4 | protected | 288 | 168 | 97 | 351 | 78 | 75 | 208 | 8 |
+| keep7 | raw | 347 | 192 | 98 | 381 | 122 | 120 | 263 | 19 |
+| keep7 | protected | 353 | 192 | 97 | 382 | 107 | 106 | 266 | 19 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

@@ -22,6 +22,8 @@ class RefreshTests(TestCase):
         obj = SimpleNamespace(
             nuisance=SimpleNamespace(milestones=list, report=list),
             finish=SimpleNamespace(milestones=list, report=list),
+            finish_tools=SimpleNamespace(milestones=list, report=list),
+            route=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],
