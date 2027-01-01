@@ -42,6 +42,7 @@ import dense_three_gap_transplant as late_transfer
 import dense_three_gate_report as gate_study
 import dense_three_gate_trial as gate
 import dense_three_gqa_report as groups
+import dense_three_group_report as group_screen
 import dense_three_handoff_report as mode_swap
 import dense_three_identifier_report as identifier
 import dense_three_inventory_report as inventory
@@ -174,6 +175,7 @@ def milestones():
     yield from local_skip.milestones()
     yield from crossed_reason.milestones()
     yield from sketch.milestones()
+    yield from group_screen.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -497,4 +499,5 @@ def report():
         *local_skip.report(),
         *crossed_reason.report(),
         *sketch.report(),
+        *group_screen.report(),
     ]

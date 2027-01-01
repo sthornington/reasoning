@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Four directions preserved 1,139 of 1,152 internal comparison signs.](#which-part-should-we-compress-at-block-13)** That is a calibration result. In [independent generation with the full edit](#did-the-two-groups-of-weights-still-need-each-other), the student kept 43 of 191 complete teacher successes. Thirty-three required both groups of weights.
+**[The student can closely reproduce a layer’s output and still miss how it should change.](#can-we-remove-whole-groups-from-block-13)** After a simulated 40% cut in one layer and a learned repair, ordinary output error was 4% and error on matched changes was 46%. Training directly on the changes reduced the latter to 40%. The [best completed single-pass comparison](#did-the-two-groups-of-weights-still-need-each-other) kept 776 of 1,240 correct teacher answers and 43 of 191 complete sets.
 
 ## How the student reached 712.7 MB
+
+**[Four directions preserved 1,139 of 1,152 internal comparison signs.](#which-part-should-we-compress-at-block-13)** That is a calibration result. In [independent generation with the full edit](#did-the-two-groups-of-weights-still-need-each-other), the student kept 43 of 191 complete teacher successes. Thirty-three required both groups of weights.
 
 **[On fresh problems the weight edit kept 770 of 1,240 teacher successes, up from 672.](#did-the-ordering-gain-survive-a-change-in-what-mattered)** Ordering accounted for the entire net improvement. Inventory lost 55. The [sorting controls](#did-the-top-24-directions-beat-a-random-24-on-the-new-problems) reveal a reversal between absolute accuracy and teacher retention. On the earlier problems [one student now computes the swapped comparison in a single pass](#can-the-student-make-the-same-comparison-on-its-own), keeping 574 of 848 teacher successes.
 
@@ -3011,6 +3013,26 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Can we remove whole groups from block 13?
+
+**A small correction recovered much of the layer’s output while missing a large share of its response to new evidence.** At a simulated 40% cut, the ordinary output error was 4.01%. Error in how that output changed when one premise changed was 46.48%. A model can look close to its original state on two prompts while responding quite differently to the change between them.
+
+The feed-forward matrices account for 296.4 MB of the 589.7 MB student. We tested one block with 20 groups of 256 channels and protected the four groups that carry the comparison. For every budget, ranking groups by their separate contributions chose exactly the same groups as exhaustively testing every eligible combination on the average training objective. Optimizing for the worst of three measurements offered little relief.
+
+We then trained a correction to predict each missing contribution from the sum of the surviving groups. The plain fit used reasoning prompts and command prefixes. The paired fit gave equal weight to a third target, the change in the output when one premise changes. All rows below use the same rank of 128 for the correction.
+
+| Share of block 13 channels removed | Change error before repair | Plain output error | Plain change error | Paired output error | Paired change error | Potential net saving |
+|---|---:|---:|---:|---:|---:|---:|
+| 20% | 37.77% | 2.64% | 30.57% | 2.94% | 27.00% | 2.28 MB |
+| 40% | 55.83% | 4.01% | 46.48% | 4.49% | 40.09% | 5.99 MB |
+| 60% | 70.89% | 5.18% | 60.12% | 5.81% | 52.22% | 9.71 MB |
+
+The paired fit preserved more sensitivity to evidence at each cut size and each of three ranks. Every time it also increased error on ordinary prompts and command prefixes. At 40%, shuffling the training targets raised change error to 135.61%, worse than leaving the cut uncorrected. The same shuffled correction reduced ordinary output error from 51.60% to 20.92%. Even a mismatched correction can recover some of what prompts have in common.
+
+These errors compare internal vectors on eight scenarios set aside within calibration. The three cuts use the same data. Command states came from an earlier model. We saved and reloaded the small correction files, each 1.44 MB at rank 128. Savings assume repacking the base matrices and deduct that file size. We have yet to measure generated decisions, search, latency or memory for a narrower model.
+
+The [protocol](ACTIVATIONS.md#can-we-remove-whole-groups-from-block-13) describes the fitted controls. The [full table](reports/cognition.md#can-we-remove-whole-groups-from-block-13) includes every rank and split.
 
 ### Which part should we compress at block 13?
 

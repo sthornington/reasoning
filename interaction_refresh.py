@@ -168,6 +168,7 @@ def recent(previous, changed):
         three.local_skip,
         three.crossed_reason,
         three.sketch,
+        three.group_screen,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):

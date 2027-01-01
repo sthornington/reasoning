@@ -974,6 +974,7 @@ def sequence_jobs():
                             import dense_three_gqa as group_pack
                             import dense_three_gqa_trace as group_trace
                             import dense_three_gqa_trial as group_trial
+                            import dense_three_group_repair as group_repair
                             import dense_three_identifier_wind as identifier
                             import dense_three_inventory as shelf_trial
                             import dense_three_key_fit as key_fit
@@ -2263,6 +2264,8 @@ def sequence_jobs():
                                             yield from sketch_states.jobs()
                                             yield sketches.runner.job()
                                             yield sketches.fit.job()
+                                            yield group_repair.screen.job()
+                                            yield group_repair.job()
                                             yield from local_skip.jobs(local_skip.CROSS)
                                             yield crossed_thinking.job()
                                             yield from sketches.jobs(sketches.CROSS)

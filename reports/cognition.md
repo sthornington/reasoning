@@ -80725,6 +80725,61 @@ Training diagnostics from 1,152 prompts. Each fold holds out eight whole scenari
 | change3 | 3 | 8472 | 33896 | 589625220 | 0.58330 | 1.02465 | 626 | 0.58094 | 1.02157 | 622 |
 | weight3 | 3 | 8472 | 33896 | 589625220 | 0.93296 | 1.03070 | 584 | 0.93296 | 1.03070 | 584 |
 
+**Can we remove whole groups from block 13?** [Protocol](ACTIVATIONS.md#can-we-remove-whole-groups-from-block-13).
+
+<a id="can-we-remove-whole-groups-from-block-13"></a>
+
+The 15-block model stores 296,440,320 bytes of feed-forward matrices, with 18,585,600 in block 13. Each of its 20 groups contains 256 channels. We protected four groups. Before substituting the recorded products, the four measured channels had 1.03% relative reconstruction error.
+
+Each entry measures missing output norm relative to the intact output. Lower is better. Fit covers 864 reasoning prompts and 752 command prefixes. Check covers 288 prompts and 376 prefixes, separated by scenario and command name. Change measures sensitivity to one altered premise. The earlier command states are a proxy. Bytes count potentially removable base weights in this layer.
+
+| Groups cut | Choice | Bytes | Fit prompt | Fit change | Fit command | Check prompt | Check change | Check command |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 4 | individual | 3717120 | 33.65% | 37.76% | 31.26% | 33.66% | 37.77% | 31.43% |
+| 4 | joint | 3717120 | 33.65% | 37.76% | 31.26% | 33.66% | 37.77% | 31.43% |
+| 4 | worst | 3717120 | 37.20% | 37.53% | 32.29% | 37.20% | 37.06% | 32.44% |
+| 8 | individual | 7434240 | 51.53% | 56.05% | 48.42% | 51.60% | 55.83% | 48.56% |
+| 8 | joint | 7434240 | 51.53% | 56.05% | 48.42% | 51.60% | 55.83% | 48.56% |
+| 8 | worst | 7434240 | 54.48% | 55.38% | 49.35% | 54.55% | 55.31% | 49.48% |
+| 12 | individual | 11151360 | 67.85% | 71.18% | 63.17% | 68.03% | 70.89% | 63.39% |
+| 12 | joint | 11151360 | 67.85% | 71.18% | 63.17% | 68.03% | 70.89% | 63.39% |
+| 12 | worst | 11151360 | 67.85% | 71.18% | 63.17% | 68.03% | 70.89% | 63.39% |
+
+Using the joint selection, we predicted the missing output from the retained output. Plain fits prompts and commands. Paired also fits the response to changed evidence. Shuffle breaks input–target pairing within each of those three sources. Added counts saved half-precision factor bytes. Net subtracts that cost from potential matrix savings. All three errors use the check split. No narrower executable or generated answer is measured here.
+
+| Groups cut | Fit | Rank | Added | Net | Prompt | Change | Command |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 4 | none | 0 | 0 | 3717120 | 33.66% | 37.77% | 31.43% |
+| 4 | plain | 8 | 90112 | 3627008 | 7.71% | 36.64% | 14.32% |
+| 4 | plain | 32 | 360448 | 3356672 | 4.43% | 35.16% | 7.88% |
+| 4 | plain | 128 | 1441792 | 2275328 | 2.64% | 30.57% | 5.87% |
+| 4 | paired | 8 | 90112 | 3627008 | 10.42% | 33.80% | 16.91% |
+| 4 | paired | 32 | 360448 | 3356672 | 6.30% | 29.93% | 12.14% |
+| 4 | paired | 128 | 1441792 | 2275328 | 2.94% | 27.00% | 6.52% |
+| 4 | shuffle | 8 | 90112 | 3627008 | 12.30% | 59.63% | 26.76% |
+| 4 | shuffle | 32 | 360448 | 3356672 | 13.08% | 76.56% | 29.69% |
+| 4 | shuffle | 128 | 1441792 | 2275328 | 13.83% | 92.28% | 32.62% |
+| 8 | none | 0 | 0 | 7434240 | 51.60% | 55.83% | 48.56% |
+| 8 | plain | 8 | 90112 | 7344128 | 11.89% | 54.13% | 21.53% |
+| 8 | plain | 32 | 360448 | 7073792 | 6.66% | 52.49% | 11.99% |
+| 8 | plain | 128 | 1441792 | 5992448 | 4.01% | 46.48% | 8.94% |
+| 8 | paired | 8 | 90112 | 7344128 | 15.49% | 49.56% | 24.83% |
+| 8 | paired | 32 | 360448 | 7073792 | 9.46% | 44.07% | 18.93% |
+| 8 | paired | 128 | 1441792 | 5992448 | 4.49% | 40.09% | 10.09% |
+| 8 | shuffle | 8 | 90112 | 7344128 | 18.80% | 87.02% | 41.55% |
+| 8 | shuffle | 32 | 360448 | 7073792 | 19.80% | 109.55% | 46.09% |
+| 8 | shuffle | 128 | 1441792 | 5992448 | 20.92% | 135.61% | 50.17% |
+| 12 | none | 0 | 0 | 11151360 | 68.03% | 70.89% | 63.39% |
+| 12 | plain | 8 | 90112 | 11061248 | 16.01% | 69.10% | 27.11% |
+| 12 | plain | 32 | 360448 | 10790912 | 8.42% | 66.99% | 15.45% |
+| 12 | plain | 128 | 1441792 | 9709568 | 5.18% | 60.12% | 11.62% |
+| 12 | paired | 8 | 90112 | 11061248 | 19.64% | 63.40% | 32.92% |
+| 12 | paired | 32 | 360448 | 10790912 | 12.25% | 56.29% | 24.11% |
+| 12 | paired | 128 | 1441792 | 9709568 | 5.81% | 52.22% | 13.07% |
+| 12 | shuffle | 8 | 90112 | 11061248 | 23.93% | 115.25% | 52.75% |
+| 12 | shuffle | 32 | 360448 | 10790912 | 25.21% | 149.65% | 57.89% |
+| 12 | shuffle | 128 | 1441792 | 9709568 | 26.78% | 181.06% | 63.27% |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

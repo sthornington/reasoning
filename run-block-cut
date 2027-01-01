@@ -284,6 +284,14 @@ elif [[ "${1:-}" == "--stock-cases" ]]; then
     script=dense_three_stock_cases.py
     ram=5g
     shift
+elif [[ "${1:-}" == "--group-repair" ]]; then
+    script=dense_three_group_repair.py
+    ram=2600m
+    shift
+elif [[ "${1:-}" == "--group-screen" ]]; then
+    script=dense_three_group_screen.py
+    ram=2600m
+    shift
 elif [[ "${1:-}" == "--sketch-fit" ]]; then
     script=dense_three_sketch_fit.py
     ram=1500m
