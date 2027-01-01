@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**A four-row weight edit helped on some reasoning tests and cost correct answers on fresh problems.** At 712.7 MB the student [kept 21 of the teacher’s 104 complete sets, up from 18](#did-the-four-row-edit-hold-up-on-fresh-problems), while correct individual answers fell from 587 to 554. In a [separate tool experiment](#did-protecting-the-requested-record-help-with-tools), the student completed just 5 of the teacher’s 188 searches. Neither result supports replacing the teacher.
+**[Strengthening a connection and editing four rows](#what-happened-when-we-restored-the-signal-strength) raised retention from 18 to 30 of the 120B teacher’s 104 complete sets.** We used the same 712.7 MB student on previously studied questions. The [four rows alone](#did-the-four-row-edit-hold-up-on-fresh-problems) kept 21 sets. In a [separate tool experiment](#did-protecting-the-requested-record-help-with-tools), the student kept just five of 188 teacher-solved searches.
 
 ## How the student reached 712.7 MB
 
@@ -2795,6 +2795,23 @@ This is a 20.8% smaller deployment than the 2.28B parent. Average request time f
 | Twice the change | 321 | 297 | 115 | 52 | 2 | 19.04 |
 
 The fitted and double-strength files each lost 21 of the parent's complete sets and gained one. The first tokens were unchanged in both cases. The corrected model used 869.6 MB including the direct connection. Its 321 allowed first tokens included 127 of 128 when A meant yes and all 128 when B meant yes. When the prompt requested YES or NO, it opened with an allowed word only 66 times. On 56 of those 128 prompts it began with A or B. The [format test](ACTIVATIONS.md#does-the-shorter-student-know-the-answer-in-the-wrong-format) measures how many decisions can be recovered by raising the two word scores equally.
+
+### What happened when we restored the signal strength?
+
+**The 712.7 MB student kept 30 of 104 teacher-solved sets, up from 18.** The stronger connection alone accounted for part of the improvement. On the same questions the stronger connection without the four-row edit kept 24 sets. Adding the edit improved consistency across a change in the evidence, while costing one correct answer overall compared with amplification alone.
+
+We reconstructed the effect of the four edited rows on separate calibration examples. The root mean square signal dropped from 0.6255 to 0.1101. We multiplied the stored output vector by their ratio, 5.683. All four deployments used exactly 712,737,884 bytes. Each student generated full replies independently with the same 24-token limit. We verified that scaling the output vector left the measured upstream scalar unchanged. Reinstalling the original reproduced all replies and signals.
+
+| Version | Valid replies of 1,152 | Correct replies of 1,152 | Teacher answers of 856 | Teacher reversals of 291 | Teacher sets of 104 |
+|---|---:|---:|---:|---:|---:|
+| Original | 1,003 | 587 | 447 | 68 | 18 |
+| Four rows alone | 925 | 554 | 431 | 81 | 21 |
+| Stronger connection alone | 1,081 | 631 | 473 | 78 | 24 |
+| Both | 1,045 | 630 | 484 | 95 | 30 |
+
+**The combined edit still missed 74 of the teacher’s sets.** It gained 19 and lost seven. Counting all variants of the same underlying problem together, seven problems improved, one declined and 24 tied. With familiar wording the student kept 20 of 47 teacher sets, up from 13. With changed structures it kept seven of 30, up from two. On new wording the total stayed at three of 27 but every one of the original three was lost.
+
+We studied these answers before proposing amplification, so this is a development result. The [numerical controls](ACTIVATIONS.md#can-the-student-tell-when-a-change-should-matter) test when a quantity should be ignored. Independent searches are a separate check. [Timing, memory and detailed scores](reports/cognition.md#can-the-student-tell-when-a-change-should-matter).
 
 ### Did the four-row edit hold up on fresh problems?
 

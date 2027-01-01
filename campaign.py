@@ -928,6 +928,7 @@ def sequence_jobs():
                             import dense_three_depth_trial as depth_three
                             import dense_three_digit_path as digit_path
                             import dense_three_direct_reference as short_reference
+                            import dense_three_donor as premise_donor
                             import dense_three_drift as drift_fit
                             import dense_three_drift_gate as drift_gate
                             import dense_three_drift_trace as drift_trace
@@ -2124,6 +2125,7 @@ def sequence_jobs():
                                             yield from selector_axis.jobs(selector_axis.LOCK)
                                             yield from premise_offset.jobs(premise_offset.TOOLS)
                                             yield from record_boundary.jobs(record_boundary.REPEAT)
+                                            yield premise_donor.job()
                                             yield from record_boundary.jobs(record_boundary.CROSS)
                                             yield boundary_reference.job()
                                             yield from record_boundary.jobs(record_boundary.TOOLS)

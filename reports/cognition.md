@@ -76248,6 +76248,8 @@ Compare independent answers with Matched on each 1,152-question panel. Fixed and
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | earlier | centered | 1016 | 684 | 53 | 190 | 105 | 10 | 51 |
 | repeat | centered | 925 | 554 | 27 | 182 | 173 | 17 | 59 |
+| repeat | strong | 1081 | 631 | 27 | 14 | 13 | 45 | 2 |
+| repeat | rescaled | 1045 | 630 | 40 | 201 | 185 | 47 | 20 |
 
 Count each of the 32 underlying problems once. Combine all views and codes first. Min and Max are the smallest and largest score changes on one problem. Both counts complete sets of four.
 
@@ -76261,6 +76263,14 @@ Count each of the 32 underlying problems once. Combine all views and codes first
 | repeat | centered | teacher answer | 8 | 9 | 15 | -6 | 10 |
 | repeat | centered | both | 7 | 22 | 3 | -1 | 2 |
 | repeat | centered | teacher both | 3 | 27 | 2 | -1 | 2 |
+| repeat | strong | answer | 15 | 14 | 3 | -2 | 6 |
+| repeat | strong | teacher answer | 14 | 14 | 4 | -2 | 4 |
+| repeat | strong | both | 8 | 24 | 0 | 0 | 1 |
+| repeat | strong | teacher both | 6 | 26 | 0 | 0 | 1 |
+| repeat | rescaled | answer | 20 | 1 | 11 | -4 | 7 |
+| repeat | rescaled | teacher answer | 19 | 5 | 8 | -4 | 10 |
+| repeat | rescaled | both | 13 | 19 | 0 | 0 | 3 |
+| repeat | rescaled | teacher both | 7 | 24 | 1 | -1 | 3 |
 
 Within complete sets the teacher solved, by presentation. Teacher rows above also restrict the comparison to teacher successes. Problems with none count as ties.
 
@@ -76272,6 +76282,32 @@ Within complete sets the teacher solved, by presentation. Teacher rows above als
 | repeat | centered | familiar | 47 | 13 | 17 | 5 | 1 |
 | repeat | centered | words | 27 | 3 | 1 | 1 | 3 |
 | repeat | centered | structure | 30 | 2 | 3 | 3 | 2 |
+| repeat | strong | familiar | 47 | 13 | 19 | 6 | 0 |
+| repeat | strong | words | 27 | 3 | 2 | 0 | 1 |
+| repeat | strong | structure | 30 | 2 | 3 | 1 | 0 |
+| repeat | rescaled | familiar | 47 | 13 | 20 | 9 | 2 |
+| repeat | rescaled | words | 27 | 3 | 3 | 3 | 3 |
+| repeat | rescaled | structure | 30 | 2 | 7 | 7 | 2 |
+
+Amplified files on the replication. The comparison is with Matched within teacher successes when available. A dash for Teacher means the comparison still includes all questions. Restoring Matched reproduced its replies and signals.
+
+| File | Unit | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|
+| strong | answer | 856 | 473 | 383 | 38 | 12 |
+| strong | reversal | 291 | 78 | 213 | 17 | 7 |
+| strong | both | 104 | 24 | 80 | 7 | 1 |
+| rescaled | answer | 856 | 484 | 372 | 178 | 141 |
+| rescaled | reversal | 291 | 95 | 196 | 51 | 24 |
+| rescaled | both | 104 | 30 | 74 | 19 | 7 |
+
+Model and adapter parameters. File bytes include the command head and output vector. Buffers and RSS are MiB. Time per request includes repeated measurements and tracing.
+
+| Panel | File | Params | Bytes | KV | Device | Buffers | RSS | ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| repeat | matched | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.2 | 19.69 |
+| repeat | centered | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.2 | 20.86 |
+| repeat | strong | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.4 | 18.81 |
+| repeat | rescaled | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1007.2 | 19.30 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
