@@ -8,6 +8,7 @@ import dense_three_coverage_report as coverage
 import dense_three_delivery_report as delivery
 import dense_three_gain as gain
 import dense_three_gate_trial as gate
+import dense_three_inventory_report as inventory
 import dense_three_opening as opening
 import dense_three_stop_report as stop
 import dense_three_trial as t
@@ -30,6 +31,7 @@ def milestones():
     yield from confirm.markers()
     yield from bridge.milestones()
     yield from coverage.milestones()
+    yield from inventory.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -281,4 +283,5 @@ def report():
         *bridge.report(),
         *confirm.report(),
         *coverage.report(),
+        *inventory.report(),
     ]
