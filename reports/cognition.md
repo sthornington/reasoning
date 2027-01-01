@@ -74456,6 +74456,26 @@ Storage includes the one-vector connection. Timing includes repeats. Peak reside
 | cost7 | 19 | 1,815,226,368 | 869,442,640 | 142.61 | 1156.3 | 1126.68 | 1306.45 |
 | zero7 | 19 | 1,815,226,368 | 869,442,640 | 140.36 | 1156.6 | 1126.68 | 1306.45 |
 
+Independent tool use after the physical cuts. Original uses the expanded 2.28B fit. Each turn has 24 tokens. Gains and losses refer to the same 188 searches and 48 readings solved by the teacher. Restoring the original reproduced the exact requests and answers.
+
+| File | Search | Gained | Lost | Reading | Gained | Lost | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| original | 0 | 0 | 0 | 3 | 0 | 0 | 53.28 |
+| keep4 | 0 | 0 | 0 | 0 | 0 | 3 | 40.44 |
+| cost4 | 0 | 0 | 0 | 0 | 0 | 3 | 44.63 |
+| keep7 | 0 | 0 | 0 | 0 | 0 | 3 | 38.13 |
+| cost7 | 0 | 0 | 0 | 0 | 0 | 3 | 38.11 |
+
+First failure on a previously successful search. Opening, Request, Sequence and Solved count cumulative progress on the teacher's 188 successes. Request includes the argument. Sequence requires all necessary requests in order. The remaining columns divide losses relative to Original into mutually exclusive groups. Second includes a missing or incorrect second request. Extra is a needless call after the required sequence. Invalid includes timeouts. Answer is a parsed but incorrect final decision or supporting detail.
+
+| Edit | Opening | Request | Sequence | Solved | Source | Argument | Second | Extra | Invalid | Answer |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 29 | 11 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| keep4 | 105 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cost4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| keep7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cost7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
 **Can we remove a distracting comparison from the premise signal?** [Protocol](ACTIVATIONS.md#can-we-remove-a-distracting-comparison-from-the-premise-signal). The first table holds out each inventory problem in turn. Forced decisions use saved inputs. Flips are changes under an irrelevant intervention. Correct and Wrong require opposite answers under a real change. Ranked counts a positive movement even if both scores stay on the same side of zero. Each count has 192 pairs.
 
 | Fit | Flips | Correct | Ranked | Wrong |
@@ -75247,6 +75267,23 @@ Counterfactual swaps inside the isolated action readout. Intact counts pairs wit
 | Rain | Measurement corrected | 20 | 0 | 20 | 20 |
 | Rain | Correction after lookup | 6 | 0 | 5 | 6 |
 | Rain | Still missing card | 48 | 48 | 48 | 48 |
+
+**Can the student keep reasoning with half its attention groups?** [Protocol](ACTIVATIONS.md#can-the-student-keep-reasoning-with-half-its-attention-groups). Selected protects the six development contrasts. Opposite keeps the four other groups in every block. All files include the unchanged adapter and command weights. Counts exclude runner code.
+
+<a id="can-the-student-keep-reasoning-with-half-its-attention-groups"></a>
+
+| File | Parameters | Bytes |
+|---|---:|---:|
+| joint | 1,815,547,392 | 870,546,524 |
+| selected | 1,541,606,912 | 712,737,884 |
+| opposite | 1,541,606,912 | 712,737,884 |
+
+Mean relative squared error across 19 blocks on 1,872 development contexts. Each block is measured in isolation on the intact student. These estimates do not measure answer quality.
+
+| File | Common | Premise | Instruction | Interaction | Stop | Evidence |
+|---|---:|---:|---:|---:|---:|---:|
+| selected | 0.3067 | 0.3242 | 0.2810 | 0.3081 | 0.3091 | 0.3262 |
+| opposite | 0.6268 | 0.6676 | 0.7057 | 0.6695 | 0.6133 | 0.5973 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

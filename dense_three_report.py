@@ -20,6 +20,7 @@ import dense_three_finish_tools_report as finish_tools
 import dense_three_format_report as format_answers
 import dense_three_gain as gain
 import dense_three_gate_trial as gate
+import dense_three_gqa_report as groups
 import dense_three_inventory_report as inventory
 import dense_three_nuisance_report as nuisance
 import dense_three_opening as opening
@@ -70,6 +71,7 @@ def milestones():
     yield from span.milestones()
     yield from binding.milestones()
     yield from presence.milestones()
+    yield from groups.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -341,4 +343,5 @@ def report():
         *span.report(),
         *binding.report(),
         *presence.report(),
+        *groups.report(),
     ]

@@ -935,7 +935,9 @@ def sequence_jobs():
                             import dense_three_gain as three_gain
                             import dense_three_gate as three_gate
                             import dense_three_gate_trial as gate_trial
+                            import dense_three_gqa as group_pack
                             import dense_three_gqa_trace as group_trace
+                            import dense_three_gqa_trial as group_trial
                             import dense_three_inventory as shelf_trial
                             import dense_three_nuisance_trace as shelf_trace
                             import dense_three_nuisance_trial as distractor_trial
@@ -2041,6 +2043,8 @@ def sequence_jobs():
                                             general_tests = list(generalization.jobs())
                                             yield from general_tests[:2]
                                             yield from group_trace.jobs()
+                                            yield group_pack.job()
+                                            yield from group_trial.jobs()
                                             yield from presence_split.jobs()
                                             yield from availability[1:7]
                                             yield from bindings[2:]
