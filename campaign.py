@@ -946,6 +946,7 @@ def sequence_jobs():
                             import dense_three_identifier_wind as identifier
                             import dense_three_inventory as shelf_trial
                             import dense_three_key_fit as key_fit
+                            import dense_three_key_lock as key_lock
                             import dense_three_key_trace as key_trace
                             import dense_three_key_trial as key_trial
                             import dense_three_nuisance_trace as shelf_trace
@@ -2087,6 +2088,7 @@ def sequence_jobs():
                                             yield from key_trace.jobs()
                                             yield key_fit.job()
                                             yield from key_trial.jobs(key_trial.TOOLS)
+                                            yield from key_lock.jobs()
                                             yield topic_teacher.job()
                                             yield from key_trial.jobs(key_trial.DIRECT)
                                             yield from general_tests[2:]

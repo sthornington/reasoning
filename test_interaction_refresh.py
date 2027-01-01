@@ -46,6 +46,7 @@ class RefreshTests(TestCase):
             topic=SimpleNamespace(milestones=list, report=list),
             identifier=SimpleNamespace(milestones=list, report=list),
             key_transfer=SimpleNamespace(milestones=list, report=list),
+            key_lock=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

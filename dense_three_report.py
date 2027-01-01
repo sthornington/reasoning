@@ -26,6 +26,7 @@ import dense_three_gate_trial as gate
 import dense_three_gqa_report as groups
 import dense_three_identifier_report as identifier
 import dense_three_inventory_report as inventory
+import dense_three_key_lock_report as key_lock
 import dense_three_key_report as key_transfer
 import dense_three_nuisance_report as nuisance
 import dense_three_opening as opening
@@ -88,6 +89,7 @@ def milestones():
     yield from topic.milestones()
     yield from identifier.milestones()
     yield from key_transfer.milestones()
+    yield from key_lock.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -368,4 +370,5 @@ def report():
         *topic.report(),
         *identifier.report(),
         *key_transfer.report(),
+        *key_lock.report(),
     ]

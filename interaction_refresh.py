@@ -125,6 +125,7 @@ def recent(previous, changed):
         three.topic,
         three.identifier,
         three.key_transfer,
+        three.key_lock,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):

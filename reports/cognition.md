@@ -75750,6 +75750,60 @@ Development data only. Correct counts the requested position winning among all t
 | contrast | 213 | 69 | 1.0151 | 0.8161 |
 | rotated | 4 | 0 | 1.8188 | 8.2905 |
 
+Independent searches and readings within the teacher's 188 and 48 successes. Gains and losses are relative to the compact Matched control. Reinstalling its selector reproduced all 240 sessions.
+
+| Key | Search | Gained | Lost | Reading | Gained | Lost | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| matched | 2 | 0 | 0 | 7 | 0 | 0 | 27.26 |
+| ordinary | 5 | 3 | 0 | 4 | 0 | 3 | 28.02 |
+| contrast | 4 | 3 | 1 | 2 | 0 | 5 | 28.91 |
+| rotated | 3 | 3 | 2 | 1 | 0 | 6 | 27.42 |
+
+First reply after completing the required requests in order. Parsed counts answers with valid formatting. Details requires the card and measurement together. All includes the correct verdict.
+
+| Key | Sequence | Parsed | Verdict | Card | Measurement | Details | All |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| matched | 45 | 25 | 16 | 3 | 25 | 3 | 2 |
+| ordinary | 45 | 18 | 11 | 8 | 18 | 8 | 5 |
+| contrast | 45 | 6 | 5 | 5 | 6 | 5 | 4 |
+| rotated | 45 | 6 | 5 | 3 | 6 | 3 | 3 |
+
+**Does the selector start copying its own reply?** [Protocol](ACTIVATIONS.md#does-the-selector-start-copying-its-own-reply). Reopen 45 first opportunities to answer after correct lookup sequences and 48 reading questions from each student's own sessions. Initial is the number of correct selections at the start of generation. Active counts responses where a card coordinate fired. Right counts active responses starting on the requested card. Self counts those selecting a generated token at an active card coordinate. Lost is the intersection of Self and Right.
+
+<a id="does-the-selector-start-copying-its-own-reply"></a>
+
+| Key | Panel | Cases | Initial | Active | Right | Self | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| contrast | Search | 45 | 18 | 33 | 16 | 18 | 9 |
+| contrast | Reading | 48 | 14 | 23 | 7 | 18 | 4 |
+| ordinary | Search | 45 | 17 | 33 | 15 | 4 | 1 |
+| ordinary | Reading | 48 | 31 | 23 | 10 | 7 | 5 |
+| matched | Search | 45 | 5 | 33 | 3 | 0 | 0 |
+| matched | Reading | 48 | 23 | 23 | 8 | 0 | 0 |
+
+Natural responses match each original session. Fixed uses the initial winning position throughout. Next uses the following position in the prompt. Neither uses a supplied record label. Changes, gains and losses compare with Natural. All requires valid formatting, the correct decision and both supporting numbers. Removing the intervention restored every response and pointer trace. These are fixed-history replays.
+
+| Key | Panel | Pointer | Changed | Parsed | Card | Verdict | Value | All | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| contrast | Search | Natural | 0 | 6 | 5 | 5 | 6 | 4 | 0 | 0 |
+| contrast | Search | Fixed | 18 | 11 | 8 | 8 | 11 | 5 | 1 | 0 |
+| contrast | Search | Next | 33 | 0 | 0 | 0 | 0 | 0 | 0 | 4 |
+| contrast | Reading | Natural | 0 | 5 | 3 | 3 | 5 | 2 | 0 | 0 |
+| contrast | Reading | Fixed | 18 | 14 | 7 | 10 | 14 | 6 | 4 | 0 |
+| contrast | Reading | Next | 23 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+| ordinary | Search | Natural | 0 | 18 | 8 | 11 | 18 | 5 | 0 | 0 |
+| ordinary | Search | Fixed | 4 | 19 | 8 | 11 | 19 | 5 | 0 | 0 |
+| ordinary | Search | Next | 33 | 0 | 0 | 0 | 0 | 0 | 0 | 5 |
+| ordinary | Reading | Natural | 0 | 15 | 5 | 9 | 15 | 4 | 0 | 0 |
+| ordinary | Reading | Fixed | 7 | 21 | 10 | 14 | 21 | 8 | 4 | 0 |
+| ordinary | Reading | Next | 23 | 0 | 0 | 0 | 0 | 0 | 0 | 4 |
+| matched | Search | Natural | 0 | 25 | 3 | 16 | 25 | 2 | 0 | 0 |
+| matched | Search | Fixed | 0 | 25 | 3 | 16 | 25 | 2 | 0 | 0 |
+| matched | Search | Next | 33 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+| matched | Reading | Natural | 0 | 21 | 8 | 14 | 21 | 7 | 0 | 0 |
+| matched | Reading | Fixed | 0 | 21 | 8 | 14 | 21 | 7 | 0 | 0 |
+| matched | Reading | Next | 23 | 0 | 0 | 0 | 0 | 0 | 0 | 7 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |
