@@ -2,6 +2,9 @@
 
 import dense_scale_transfer_report as scoring
 import dense_three_boundary_report as boundary
+import dense_three_confirm_report as confirm
+import dense_three_delivery_report as delivery
+import dense_three_gain as gain
 import dense_three_gate_trial as gate
 import dense_three_opening as opening
 import dense_three_stop_report as stop
@@ -19,6 +22,10 @@ def milestones():
     yield opening.marker(w.REVERSE)
     yield stop.s.READY
     yield gate.g.READY
+    yield delivery.d.READY
+    yield gain.READY
+    yield gain.stage().marker(t.DIRECT, gain.RESET)
+    yield from confirm.markers()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -41,7 +48,7 @@ def generated(mode, t=t, w=w):
 
         goal = measure(ref)
         scores = {name: measure(doc[label]["rows"]) for name, doc in records.items()}
-        if w is gate.g:
+        if w is gate.g or w is gain:
             grouped = gate.g.m.grouped
             groups = [
                 sorted({q.group for q in qs if q.kind == kind})
@@ -49,8 +56,13 @@ def generated(mode, t=t, w=w):
             ]
             if list(map(len, groups)) != [8] * 4:
                 raise ValueError("Different scoring families")
-            for key, reverse in ((w.BOTH, w.BACK), (w.RAW, w.FLIP)):
-                for refname in (w.ORIGINAL, reverse):
+            pairs = (
+                ((w.BOTH, w.BACK), (w.RAW, w.FLIP))
+                if w is gate.g
+                else [confirm.f.PAIRS[k] for k in (4, 16, 64)]
+            )
+            for key, reverse in pairs:
+                for refname in (w.ORIGINAL if w is gate.g else "midpoint", reverse):
                     baseline = scores[refname]["reversal"] & goal["reversal"]
                     used = scores[key]["reversal"] & goal["reversal"]
                     dist = grouped.describe(
@@ -219,6 +231,25 @@ def gate_report():
     ]
 
 
+def strengths():
+    if not gain.READY.is_file():
+        return []
+    doc = gain.checked()
+    return [
+        "**Can a stronger write help the reloaded student?** [Protocol](ACTIVATIONS.md#can-a-stronger-write-help-the-reloaded-student). The exported files interpolate the four signed output columns around the midpoint of Reader and Flip. The deployment size stays constant. Actual is the realized multiple of the signed direction after saving. Error is the norm of the discrepancy relative to the target signed component, using unit strength for the midpoint.",
+        "",
+        *table(
+            "File/Target/Actual/Error",
+            [
+                row(k, v, *(f"{n:.8f}" for n in doc["check"][k]))
+                for k, v in gain.SCALE.items()
+            ],
+            1,
+        ),
+        *generated(t.DIRECT, gain.stage(), gain),
+    ]
+
+
 def report():
     if not w.READY.is_file():
         return []
@@ -241,4 +272,7 @@ def report():
         *tools(),
         *generated(t.LONG),
         *gate_report(),
+        *delivery.report(),
+        *strengths(),
+        *confirm.report(),
     ]

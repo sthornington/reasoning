@@ -898,6 +898,9 @@ def sequence_jobs():
                             import dense_thought_target
                             import dense_thought_trial
                             import dense_three_boundary as three_boundary
+                            import dense_three_confirm as confirm_gate
+                            import dense_three_delivery as three_delivery
+                            import dense_three_gain as three_gain
                             import dense_three_gate as three_gate
                             import dense_three_gate_trial as gate_trial
                             import dense_three_opening as three_opening
@@ -1926,11 +1929,17 @@ def sequence_jobs():
                                             yield from lookup_trial.jobs(lookup_trace.WIDE, lookup_trial.service.SERVED)
                                             yield from gate_trial.jobs(three_trial.DIRECT)
                                             yield from three_trial.jobs(three_trial.TOOLS)
+                                            yield from three_delivery.jobs()
+                                            yield from three_gain.jobs()
+                                            gate_checks = list(confirm_gate.jobs())
+                                            yield from gate_checks[:11]
                                             yield from card_checks[4:6]
                                             yield from swaps[4:]
                                             yield from lookup_trial.jobs(lookup_trace.SMALL, lookup_trial.service.SERVED)
                                             yield from gate_trial.jobs(three_trial.TOOLS)
+                                            yield gate_checks[11]
                                             yield from review_jobs[7:9]
+                                            yield from gate_checks[12:]
                                             yield from serving[10:]
                                             yield from three_trial.jobs(three_trial.LONG)
                                             yield from gate_trial.jobs(three_trial.LONG)
