@@ -106,6 +106,7 @@ class RefreshTests(TestCase):
             wording_factors=SimpleNamespace(milestones=list, report=list),
             learned_wording=SimpleNamespace(milestones=list, report=list),
             mixed_language=SimpleNamespace(milestones=list, report=list),
+            weak_comparison=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

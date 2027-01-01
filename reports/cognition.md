@@ -84700,6 +84700,109 @@ Memory in MiB. Milliseconds per input include repeats and tracing.
 | paired | hybrid | 860 | 186 | 356 | 26 | 2 |
 | paired | shuffled | 549 | 40 | 218 | 0 | 0 |
 
+**Early generation check.** After Joint, reopening Start reproduced the earlier text and comparisons under both wordings. Shared uses the previous verified run. The remaining controls and final rollback are pending. Gained and Lost measure changes on teacher successes relative to Start.
+
+Paired cases by task. Teacher counts use the direct budget. Change measures absolute count differences from Start with scenario resampling.
+
+| Task | Unit | Edit | Right | Teacher | Kept | Missed | Change | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parcel | answer | start | 119 | 381 | 119 | 262 | 0 | 0 | 0 |
+| parcel | answer | shared | 128 | 381 | 128 | 253 | 9 | -9 | 26 |
+| parcel | answer | joint | 133 | 381 | 132 | 249 | 14 | -25 | 51 |
+| parcel | both | start | 0 | 90 | 0 | 90 | 0 | 0 | 0 |
+| parcel | both | shared | 0 | 90 | 0 | 90 | 0 | 0 | 0 |
+| parcel | both | joint | 0 | 90 | 0 | 90 | 0 | 0 | 0 |
+| parcel | all | start | 0 | 26 | 0 | 26 | 0 | 0 | 0 |
+| parcel | all | shared | 0 | 26 | 0 | 26 | 0 | 0 | 0 |
+| parcel | all | joint | 0 | 26 | 0 | 26 | 0 | 0 | 0 |
+| inventory | answer | start | 63 | 188 | 34 | 154 | 0 | 0 | 0 |
+| inventory | answer | shared | 41 | 188 | 25 | 163 | -22 | -45 | 0 |
+| inventory | answer | joint | 85 | 188 | 63 | 125 | 22 | -5 | 50 |
+| inventory | both | start | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | shared | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | joint | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | start | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | shared | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | all | joint | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| order | answer | start | 87 | 376 | 82 | 294 | 0 | 0 | 0 |
+| order | answer | shared | 102 | 376 | 97 | 279 | 15 | 7 | 22 |
+| order | answer | joint | 151 | 376 | 147 | 229 | 64 | 34 | 94 |
+| order | both | start | 0 | 82 | 0 | 82 | 0 | 0 | 0 |
+| order | both | shared | 0 | 82 | 0 | 82 | 0 | 0 | 0 |
+| order | both | joint | 0 | 82 | 0 | 82 | 0 | 0 | 0 |
+| order | all | start | 0 | 18 | 0 | 18 | 0 | 0 | 0 |
+| order | all | shared | 0 | 18 | 0 | 18 | 0 | 0 | 0 |
+| order | all | joint | 0 | 18 | 0 | 18 | 0 | 0 | 0 |
+| route | answer | start | 29 | 257 | 6 | 251 | 0 | 0 | 0 |
+| route | answer | shared | 90 | 257 | 57 | 200 | 61 | 43 | 82 |
+| route | answer | joint | 175 | 257 | 122 | 135 | 146 | 108 | 183 |
+| route | both | start | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | shared | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | both | joint | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | all | start | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | all | shared | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| route | all | joint | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+**Generated answers for replica**
+
+| Budget | Unit | Edit | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| direct | answer | start | 711 | 1233 | 580 | 653 | 0 | 0 |
+| direct | answer | shared | 931 | 1233 | 812 | 421 | 334 | 102 |
+| direct | answer | joint | 906 | 1233 | 769 | 464 | 351 | 162 |
+| direct | flip | start | 119 | 494 | 111 | 383 | 0 | 0 |
+| direct | flip | shared | 263 | 494 | 198 | 296 | 130 | 43 |
+| direct | flip | joint | 234 | 494 | 150 | 344 | 103 | 64 |
+| direct | stable | start | 285 | 604 | 223 | 381 | 0 | 0 |
+| direct | stable | shared | 396 | 604 | 339 | 265 | 166 | 50 |
+| direct | stable | joint | 392 | 604 | 327 | 277 | 181 | 77 |
+| direct | both | start | 6 | 185 | 4 | 181 | 0 | 0 |
+| direct | both | shared | 34 | 185 | 12 | 173 | 11 | 3 |
+| direct | both | joint | 37 | 185 | 7 | 178 | 7 | 4 |
+| direct | all | start | 0 | 57 | 0 | 57 | 0 | 0 |
+| direct | all | shared | 4 | 57 | 1 | 56 | 1 | 0 |
+| direct | all | joint | 4 | 57 | 0 | 57 | 0 | 0 |
+
+**Generated answers for reword**
+
+| Budget | Unit | Edit | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| direct | answer | start | 534 | 1249 | 440 | 809 | 0 | 0 |
+| direct | answer | shared | 624 | 1249 | 478 | 771 | 125 | 87 |
+| direct | answer | joint | 773 | 1249 | 664 | 585 | 394 | 170 |
+| direct | flip | start | 22 | 499 | 20 | 479 | 0 | 0 |
+| direct | flip | shared | 23 | 499 | 17 | 482 | 13 | 16 |
+| direct | flip | joint | 141 | 499 | 102 | 397 | 98 | 16 |
+| direct | stable | start | 222 | 608 | 180 | 428 | 0 | 0 |
+| direct | stable | shared | 277 | 608 | 205 | 403 | 56 | 31 |
+| direct | stable | joint | 318 | 608 | 265 | 343 | 170 | 85 |
+| direct | both | start | 0 | 175 | 0 | 175 | 0 | 0 |
+| direct | both | shared | 0 | 175 | 0 | 175 | 0 | 0 |
+| direct | both | joint | 2 | 175 | 0 | 175 | 0 | 0 |
+| direct | all | start | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | all | shared | 0 | 47 | 0 | 47 | 0 | 0 |
+| direct | all | joint | 0 | 47 | 0 | 47 | 0 | 0 |
+
+**Generated answers for paired**
+
+| Budget | Unit | Edit | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| direct | answer | start | 298 | 1202 | 241 | 961 | 0 | 0 |
+| direct | answer | shared | 361 | 1202 | 307 | 895 | 152 | 86 |
+| direct | answer | joint | 544 | 1202 | 464 | 738 | 332 | 109 |
+| direct | flip | start | 9 | 478 | 8 | 470 | 0 | 0 |
+| direct | flip | shared | 8 | 478 | 8 | 470 | 8 | 8 |
+| direct | flip | joint | 64 | 478 | 35 | 443 | 34 | 7 |
+| direct | stable | start | 100 | 585 | 80 | 505 | 0 | 0 |
+| direct | stable | shared | 127 | 585 | 107 | 478 | 60 | 33 |
+| direct | stable | joint | 206 | 585 | 170 | 415 | 136 | 46 |
+| direct | both | start | 0 | 172 | 0 | 172 | 0 | 0 |
+| direct | both | shared | 0 | 172 | 0 | 172 | 0 | 0 |
+| direct | both | joint | 0 | 172 | 0 | 172 | 0 | 0 |
+| direct | all | start | 0 | 44 | 0 | 44 | 0 | 0 |
+| direct | all | shared | 0 | 44 | 0 | 44 | 0 | 0 |
+| direct | all | joint | 0 | 44 | 0 | 44 | 0 | 0 |
+
 **Does the repair work when the evidence and question change separately?** [Protocol](ACTIVATIONS.md#does-the-repair-work-when-the-evidence-and-question-change-separately).
 
 <a id="does-the-repair-work-when-the-evidence-and-question-change-separately"></a>
@@ -84954,6 +85057,226 @@ The comparison multiplies each activated gate by a value. Additive removes only 
 | roads-reach | rotate | 267 | 83 | 117 | 11 | 0 |
 | roads-reach | four | 288 | 106 | 129 | 26 | 4 |
 | roads-reach | scramble | 187 | 6 | 85 | 0 | 0 |
+
+**Actual generation on the earlier two descriptions.** Start and Shared reproduced their earlier responses and comparison traces. The final rollback of the full series is pending. These rows cover all four tasks. Teacher successes are exact intersections under both descriptions with the 24-token limit. Changes use Shared as reference.
+
+| Edit | Unit | First | Second | Both | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| shared | answer | 931 | 624 | 361 | 1202 | 307 | 895 | 0 | 0 |
+| shared | both | 34 | 0 | 0 | 172 | 0 | 172 | 0 | 0 |
+| shared | all | 4 | 0 | 0 | 44 | 0 | 44 | 0 | 0 |
+| match-gates | answer | 963 | 650 | 395 | 1202 | 300 | 902 | 107 | 114 |
+| match-gates | both | 42 | 0 | 0 | 172 | 0 | 172 | 0 | 0 |
+| match-gates | all | 6 | 0 | 0 | 44 | 0 | 44 | 0 | 0 |
+| match-values | answer | 876 | 592 | 408 | 1202 | 361 | 841 | 261 | 207 |
+| match-values | both | 21 | 0 | 0 | 172 | 0 | 172 | 0 | 0 |
+| match-values | all | 2 | 0 | 0 | 44 | 0 | 44 | 0 | 0 |
+| joint | answer | 906 | 773 | 544 | 1202 | 464 | 738 | 291 | 134 |
+| joint | both | 37 | 2 | 0 | 172 | 0 | 172 | 0 | 0 |
+| joint | all | 4 | 0 | 0 | 44 | 0 | 44 | 0 | 0 |
+
+**Can training on the weakest comparison protect earlier successes?** [Protocol](ACTIVATIONS.md#can-training-on-the-weakest-comparison-protect-earlier-successes).
+
+<a id="can-training-on-the-weakest-comparison-protect-earlier-successes"></a>
+
+Each physical cut removes groups of 256 channels. We fit the same eight gate and value rows using the earlier 120B votes. Four is the previous four-description alignment. Mean penalizes individual decisions with weak margins. Weakest gives more weight to large errors within a set of eight decisions under four descriptions. Preserve raises the target margin for decisions on which the intact student and teacher agreed. Reassign permutes that extra protection within task, rule and code. Damped applies a stronger weight penalty to Preserve.
+
+**Calibration only.** Training counts correct signs on all four descriptions of the examples used to fit the final file. All other prediction columns use four folds withholding whole scenarios in all descriptions. First and Second use one description each. Paired requires both, All four also requires the two recombinations. Flip and Stable count matched pairs, Sets all eight decisions and Codes all three output codes. These last four counts require all four descriptions. Each comparison sign is given the requested alphabet.
+
+There are 1,536 individual decisions, 768 pairs of each kind, 384 sets and 128 groups of codes. Each task has one quarter of those counts. Intact is the number of correct generated replies by the wider student on the first description alone. Kept counts those same decisions with correct signs on all four descriptions. Gained and Lost use Four as reference on those intact successes. These are proxies for preservation. Actual teacher retention needs independent generation.
+
+**Initial series.** Only Damped uses the strong penalty here.
+
+**spared26** has 1,219,666,176 model and adapter parameters and occupies 565,477,156 bytes including the comparison. The four-description baseline reproduced exactly. Each new file changes only the final eight rows. Compare the optimization objective before and after within each row. Change measures the Euclidean norm of the change in the eight rows. Drift is the largest absolute change on protected command projections.
+
+| Edit | Steps | Before | After | Change | Drift |
+|---|---:|---:|---:|---:|---:|
+| mean | 28 | 671.39 | 59.30 | 16.136 | 3.03e-06 |
+| weakest | 28 | 1345.43 | 70.55 | 19.210 | 2.37e-06 |
+| preserve | 28 | 1972.16 | 146.42 | 27.047 | 2.73e-06 |
+| reassign | 28 | 2463.20 | 170.34 | 29.807 | 3.27e-06 |
+| damped | 28 | 1972.16 | 759.74 | 1.623 | 3.04e-06 |
+
+| Task | Edit | Training | First | Second | Paired | All four | Flip | Stable | Sets | Codes | Intact | Kept | Gained | Lost | Missed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| total | four | 1224 | 1146 | 1099 | 965 | 865 | 212 | 364 | 42 | 3 | 995 | 616 | 0 | 0 | 379 |
+| total | mean | 1535 | 1139 | 1101 | 948 | 840 | 186 | 348 | 34 | 2 | 995 | 581 | 41 | 76 | 414 |
+| total | weakest | 1536 | 1146 | 1090 | 935 | 823 | 179 | 338 | 26 | 1 | 995 | 570 | 43 | 89 | 425 |
+| total | preserve | 1536 | 1139 | 1097 | 940 | 825 | 177 | 336 | 29 | 1 | 995 | 591 | 62 | 87 | 404 |
+| total | reassign | 1536 | 1124 | 1085 | 919 | 816 | 170 | 333 | 25 | 2 | 995 | 570 | 62 | 108 | 425 |
+| total | damped | 1320 | 1157 | 1113 | 991 | 898 | 221 | 383 | 57 | 6 | 995 | 626 | 46 | 36 | 369 |
+| parcel | four | 240 | 245 | 233 | 194 | 160 | 4 | 63 | 0 | 0 | 284 | 127 | 0 | 0 | 157 |
+| parcel | mean | 384 | 246 | 221 | 178 | 146 | 1 | 53 | 0 | 0 | 284 | 111 | 12 | 28 | 173 |
+| parcel | weakest | 384 | 253 | 222 | 175 | 143 | 1 | 51 | 0 | 0 | 284 | 109 | 14 | 32 | 175 |
+| parcel | preserve | 384 | 250 | 232 | 180 | 141 | 1 | 50 | 0 | 0 | 284 | 111 | 19 | 35 | 173 |
+| parcel | reassign | 384 | 246 | 227 | 178 | 142 | 1 | 52 | 0 | 0 | 284 | 109 | 20 | 38 | 175 |
+| parcel | damped | 300 | 245 | 221 | 191 | 159 | 1 | 62 | 0 | 0 | 284 | 117 | 10 | 20 | 167 |
+| inventory | four | 229 | 217 | 214 | 148 | 123 | 2 | 47 | 0 | 0 | 200 | 83 | 0 | 0 | 117 |
+| inventory | mean | 383 | 216 | 235 | 161 | 135 | 2 | 52 | 0 | 0 | 200 | 83 | 14 | 14 | 117 |
+| inventory | weakest | 384 | 221 | 229 | 160 | 133 | 2 | 49 | 0 | 0 | 200 | 80 | 13 | 16 | 120 |
+| inventory | preserve | 384 | 219 | 231 | 164 | 138 | 0 | 54 | 0 | 0 | 200 | 91 | 20 | 12 | 109 |
+| inventory | reassign | 384 | 218 | 231 | 160 | 140 | 3 | 55 | 0 | 0 | 200 | 83 | 19 | 19 | 117 |
+| inventory | damped | 254 | 220 | 229 | 164 | 139 | 3 | 53 | 0 | 0 | 200 | 89 | 13 | 7 | 111 |
+| order | four | 383 | 351 | 347 | 332 | 314 | 122 | 143 | 28 | 2 | 296 | 243 | 0 | 0 | 53 |
+| order | mean | 384 | 346 | 344 | 326 | 310 | 120 | 140 | 24 | 1 | 296 | 244 | 11 | 10 | 52 |
+| order | weakest | 384 | 345 | 341 | 324 | 308 | 119 | 140 | 20 | 1 | 296 | 243 | 12 | 12 | 53 |
+| order | preserve | 384 | 347 | 336 | 320 | 303 | 115 | 137 | 20 | 1 | 296 | 241 | 16 | 18 | 55 |
+| order | reassign | 384 | 337 | 329 | 309 | 299 | 110 | 132 | 20 | 2 | 296 | 238 | 17 | 22 | 58 |
+| order | damped | 384 | 356 | 350 | 340 | 325 | 133 | 151 | 40 | 6 | 296 | 252 | 14 | 5 | 44 |
+| route | four | 372 | 333 | 305 | 291 | 268 | 84 | 111 | 14 | 1 | 215 | 163 | 0 | 0 | 52 |
+| route | mean | 384 | 331 | 301 | 283 | 249 | 63 | 103 | 10 | 1 | 215 | 143 | 4 | 24 | 72 |
+| route | weakest | 384 | 327 | 298 | 276 | 239 | 57 | 98 | 6 | 0 | 215 | 138 | 4 | 29 | 77 |
+| route | preserve | 384 | 323 | 298 | 276 | 243 | 61 | 95 | 9 | 0 | 215 | 148 | 7 | 22 | 67 |
+| route | reassign | 384 | 323 | 298 | 272 | 235 | 56 | 94 | 5 | 0 | 215 | 140 | 6 | 29 | 75 |
+| route | damped | 382 | 336 | 313 | 296 | 275 | 84 | 117 | 17 | 0 | 215 | 168 | 9 | 4 | 47 |
+
+**Matched controls with strong weight regularization.** Preserve here reproduced the original Damped weights and scores exactly. The stronger setting was added after seeing overfitting on the first fold at 565 MB.
+
+**spared26** has 1,219,666,176 model and adapter parameters and occupies 565,477,156 bytes including the comparison. The four-description baseline reproduced exactly. Each new file changes only the final eight rows. Compare the optimization objective before and after within each row. Change measures the Euclidean norm of the change in the eight rows. Drift is the largest absolute change on protected command projections.
+
+| Edit | Steps | Before | After | Change | Drift |
+|---|---:|---:|---:|---:|---:|
+| mean | 28 | 671.39 | 238.22 | 0.894 | 3.20e-06 |
+| weakest | 28 | 1345.43 | 379.50 | 1.269 | 1.84e-06 |
+| preserve | 28 | 1972.16 | 759.74 | 1.623 | 3.04e-06 |
+| reassign | 28 | 2463.20 | 930.91 | 1.854 | 2.93e-06 |
+
+| Task | Edit | Training | First | Second | Paired | All four | Flip | Stable | Sets | Codes | Intact | Kept | Gained | Lost | Missed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| total | four | 1224 | 1146 | 1099 | 965 | 865 | 212 | 364 | 42 | 3 | 995 | 616 | 0 | 0 | 379 |
+| total | mean | 1288 | 1151 | 1110 | 977 | 878 | 212 | 367 | 48 | 5 | 995 | 602 | 29 | 43 | 393 |
+| total | weakest | 1318 | 1151 | 1102 | 976 | 880 | 213 | 369 | 48 | 5 | 995 | 601 | 33 | 48 | 394 |
+| total | preserve | 1320 | 1157 | 1113 | 991 | 898 | 221 | 383 | 57 | 6 | 995 | 626 | 46 | 36 | 369 |
+| total | reassign | 1349 | 1158 | 1113 | 991 | 899 | 226 | 383 | 59 | 7 | 995 | 616 | 46 | 46 | 379 |
+| parcel | four | 240 | 245 | 233 | 194 | 160 | 4 | 63 | 0 | 0 | 284 | 127 | 0 | 0 | 157 |
+| parcel | mean | 266 | 245 | 224 | 190 | 158 | 3 | 61 | 0 | 0 | 284 | 116 | 13 | 24 | 168 |
+| parcel | weakest | 290 | 244 | 223 | 190 | 159 | 3 | 63 | 0 | 0 | 284 | 116 | 13 | 24 | 168 |
+| parcel | preserve | 300 | 245 | 221 | 191 | 159 | 1 | 62 | 0 | 0 | 284 | 117 | 10 | 20 | 167 |
+| parcel | reassign | 310 | 241 | 221 | 188 | 160 | 2 | 64 | 0 | 0 | 284 | 116 | 13 | 24 | 168 |
+| inventory | four | 229 | 217 | 214 | 148 | 123 | 2 | 47 | 0 | 0 | 200 | 83 | 0 | 0 | 117 |
+| inventory | mean | 256 | 219 | 228 | 158 | 130 | 2 | 50 | 0 | 0 | 200 | 76 | 4 | 11 | 124 |
+| inventory | weakest | 260 | 219 | 224 | 157 | 131 | 3 | 48 | 0 | 0 | 200 | 76 | 7 | 14 | 124 |
+| inventory | preserve | 254 | 220 | 229 | 164 | 139 | 3 | 53 | 0 | 0 | 200 | 89 | 13 | 7 | 111 |
+| inventory | reassign | 271 | 220 | 231 | 162 | 134 | 2 | 51 | 0 | 0 | 200 | 79 | 10 | 14 | 121 |
+| order | four | 383 | 351 | 347 | 332 | 314 | 122 | 143 | 28 | 2 | 296 | 243 | 0 | 0 | 53 |
+| order | mean | 384 | 352 | 348 | 334 | 317 | 125 | 145 | 31 | 4 | 296 | 246 | 5 | 2 | 50 |
+| order | weakest | 384 | 353 | 346 | 334 | 317 | 125 | 145 | 32 | 4 | 296 | 246 | 7 | 4 | 50 |
+| order | preserve | 384 | 356 | 350 | 340 | 325 | 133 | 151 | 40 | 6 | 296 | 252 | 14 | 5 | 44 |
+| order | reassign | 384 | 359 | 347 | 339 | 327 | 135 | 152 | 40 | 5 | 296 | 255 | 15 | 3 | 41 |
+| route | four | 372 | 333 | 305 | 291 | 268 | 84 | 111 | 14 | 1 | 215 | 163 | 0 | 0 | 52 |
+| route | mean | 382 | 335 | 310 | 295 | 273 | 82 | 111 | 17 | 1 | 215 | 164 | 7 | 6 | 51 |
+| route | weakest | 384 | 335 | 309 | 295 | 273 | 82 | 113 | 16 | 1 | 215 | 163 | 6 | 6 | 52 |
+| route | preserve | 382 | 336 | 313 | 296 | 275 | 84 | 117 | 17 | 0 | 215 | 168 | 9 | 4 | 47 |
+| route | reassign | 384 | 338 | 314 | 302 | 278 | 87 | 116 | 19 | 2 | 215 | 166 | 8 | 5 | 49 |
+
+**Earlier generated answers.** Wider counts the decisions solved under both previous descriptions by the 589.68 MB student and the direct 120B teacher. Sign means at least one failed wording also had a wrong comparison sign. Remaining means the sign was right on every failed wording. Previously solved counts losses the starting repair still answered correctly under both descriptions. This is an overlapping subset of Lost. Both rollbacks reproduced.
+
+| Task | Edit | Wider | Kept | Lost | Sign | Remaining | Previously solved |
+|---|---|---:|---:|---:|---:|---:|---:|
+| total | start | 445 | 236 | 209 | 196 | 13 | 0 |
+| total | shared | 445 | 199 | 246 | 235 | 11 | 83 |
+| total | joint | 445 | 293 | 152 | 133 | 19 | 64 |
+| total | hybrid | 445 | 261 | 184 | 172 | 12 | 81 |
+| parcel | start | 205 | 118 | 87 | 82 | 5 | 0 |
+| parcel | shared | 205 | 99 | 106 | 102 | 4 | 39 |
+| parcel | joint | 205 | 134 | 71 | 65 | 6 | 33 |
+| parcel | hybrid | 205 | 123 | 82 | 80 | 2 | 37 |
+| inventory | start | 18 | 9 | 9 | 9 | 0 | 0 |
+| inventory | shared | 18 | 12 | 6 | 6 | 0 | 2 |
+| inventory | joint | 18 | 11 | 7 | 6 | 1 | 2 |
+| inventory | hybrid | 18 | 10 | 8 | 8 | 0 | 2 |
+| order | start | 167 | 96 | 71 | 65 | 6 | 0 |
+| order | shared | 167 | 64 | 103 | 96 | 7 | 41 |
+| order | joint | 167 | 106 | 61 | 56 | 5 | 29 |
+| order | hybrid | 167 | 98 | 69 | 64 | 5 | 39 |
+| route | start | 55 | 13 | 42 | 40 | 2 | 0 |
+| route | shared | 55 | 24 | 31 | 31 | 0 | 1 |
+| route | joint | 55 | 42 | 13 | 6 | 7 | 0 |
+| route | hybrid | 55 | 30 | 25 | 20 | 5 | 3 |
+
+**Initial series.** Only Damped uses the strong penalty here.
+
+**spared53** has 1,161,256,192 model and adapter parameters and occupies 540,351,780 bytes including the comparison. The four-description baseline reproduced exactly. Each new file changes only the final eight rows. Compare the optimization objective before and after within each row. Change measures the Euclidean norm of the change in the eight rows. Drift is the largest absolute change on protected command projections.
+
+| Edit | Steps | Before | After | Change | Drift |
+|---|---:|---:|---:|---:|---:|
+| mean | 28 | 583.61 | 65.44 | 12.973 | 2.53e-06 |
+| weakest | 28 | 1123.42 | 79.55 | 15.452 | 1.61e-06 |
+| preserve | 28 | 1880.84 | 210.97 | 23.819 | 1.70e-06 |
+| reassign | 28 | 2201.29 | 232.15 | 25.870 | 2.08e-06 |
+| damped | 28 | 1880.84 | 863.76 | 1.300 | 2.07e-06 |
+
+| Task | Edit | Training | First | Second | Paired | All four | Flip | Stable | Sets | Codes | Intact | Kept | Gained | Lost | Missed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| total | four | 1242 | 1102 | 1091 | 916 | 806 | 172 | 331 | 23 | 0 | 995 | 544 | 0 | 0 | 451 |
+| total | mean | 1536 | 1123 | 1061 | 905 | 797 | 160 | 323 | 15 | 2 | 995 | 542 | 52 | 54 | 453 |
+| total | weakest | 1536 | 1117 | 1068 | 902 | 789 | 150 | 316 | 7 | 0 | 995 | 533 | 58 | 69 | 462 |
+| total | preserve | 1536 | 1106 | 1062 | 891 | 751 | 139 | 303 | 11 | 0 | 995 | 525 | 70 | 89 | 470 |
+| total | reassign | 1535 | 1083 | 1052 | 874 | 756 | 134 | 307 | 9 | 0 | 995 | 510 | 65 | 99 | 485 |
+| total | damped | 1309 | 1138 | 1104 | 948 | 837 | 190 | 340 | 29 | 2 | 995 | 588 | 67 | 23 | 407 |
+| parcel | four | 246 | 239 | 225 | 180 | 144 | 1 | 53 | 0 | 0 | 284 | 123 | 0 | 0 | 161 |
+| parcel | mean | 384 | 249 | 212 | 176 | 142 | 4 | 53 | 0 | 0 | 284 | 120 | 12 | 15 | 164 |
+| parcel | weakest | 384 | 251 | 216 | 179 | 142 | 4 | 53 | 0 | 0 | 284 | 117 | 13 | 19 | 167 |
+| parcel | preserve | 384 | 242 | 219 | 173 | 127 | 1 | 48 | 0 | 0 | 284 | 104 | 12 | 31 | 180 |
+| parcel | reassign | 384 | 238 | 214 | 161 | 130 | 2 | 53 | 0 | 0 | 284 | 106 | 17 | 34 | 178 |
+| parcel | damped | 292 | 252 | 219 | 174 | 142 | 2 | 47 | 0 | 0 | 284 | 122 | 13 | 14 | 162 |
+| inventory | four | 261 | 255 | 231 | 167 | 142 | 11 | 55 | 0 | 0 | 200 | 69 | 0 | 0 | 131 |
+| inventory | mean | 384 | 266 | 232 | 177 | 148 | 9 | 53 | 0 | 0 | 200 | 70 | 15 | 14 | 130 |
+| inventory | weakest | 384 | 261 | 231 | 178 | 148 | 9 | 55 | 0 | 0 | 200 | 71 | 17 | 15 | 129 |
+| inventory | preserve | 384 | 263 | 233 | 182 | 142 | 8 | 49 | 0 | 0 | 200 | 75 | 25 | 19 | 125 |
+| inventory | reassign | 384 | 257 | 233 | 178 | 146 | 6 | 52 | 0 | 0 | 200 | 64 | 20 | 25 | 136 |
+| inventory | damped | 262 | 261 | 231 | 177 | 150 | 14 | 55 | 0 | 0 | 200 | 88 | 22 | 3 | 112 |
+| order | four | 373 | 317 | 342 | 298 | 278 | 101 | 117 | 15 | 0 | 296 | 225 | 0 | 0 | 71 |
+| order | mean | 384 | 317 | 336 | 291 | 274 | 98 | 114 | 11 | 2 | 296 | 223 | 14 | 16 | 73 |
+| order | weakest | 384 | 312 | 333 | 283 | 270 | 92 | 110 | 4 | 0 | 296 | 218 | 16 | 23 | 78 |
+| order | preserve | 384 | 313 | 326 | 282 | 259 | 87 | 112 | 8 | 0 | 296 | 218 | 20 | 27 | 78 |
+| order | reassign | 384 | 307 | 328 | 281 | 261 | 86 | 105 | 6 | 0 | 296 | 214 | 15 | 26 | 82 |
+| order | damped | 382 | 326 | 352 | 310 | 289 | 110 | 122 | 18 | 0 | 296 | 233 | 12 | 4 | 63 |
+| route | four | 362 | 291 | 293 | 271 | 242 | 59 | 106 | 8 | 0 | 215 | 127 | 0 | 0 | 88 |
+| route | mean | 384 | 291 | 281 | 261 | 233 | 49 | 103 | 4 | 0 | 215 | 129 | 11 | 9 | 86 |
+| route | weakest | 384 | 293 | 288 | 262 | 229 | 45 | 98 | 3 | 0 | 215 | 127 | 12 | 12 | 88 |
+| route | preserve | 384 | 288 | 284 | 254 | 223 | 43 | 94 | 3 | 0 | 215 | 128 | 13 | 12 | 87 |
+| route | reassign | 383 | 281 | 277 | 254 | 219 | 40 | 97 | 3 | 0 | 215 | 126 | 13 | 14 | 89 |
+| route | damped | 373 | 299 | 302 | 287 | 256 | 64 | 116 | 11 | 2 | 215 | 145 | 20 | 2 | 70 |
+
+**Matched controls with strong weight regularization.** Preserve here reproduced the original Damped weights and scores exactly. The stronger setting was added after seeing overfitting on the first fold at 565 MB.
+
+**spared53** has 1,161,256,192 model and adapter parameters and occupies 540,351,780 bytes including the comparison. The four-description baseline reproduced exactly. Each new file changes only the final eight rows. Compare the optimization objective before and after within each row. Change measures the Euclidean norm of the change in the eight rows. Drift is the largest absolute change on protected command projections.
+
+| Edit | Steps | Before | After | Change | Drift |
+|---|---:|---:|---:|---:|---:|
+| mean | 28 | 583.61 | 244.46 | 0.685 | 2.28e-06 |
+| weakest | 28 | 1123.42 | 395.97 | 0.990 | 2.33e-06 |
+| preserve | 28 | 1880.84 | 863.76 | 1.300 | 2.07e-06 |
+| reassign | 28 | 2201.29 | 1028.51 | 1.452 | 1.72e-06 |
+
+| Task | Edit | Training | First | Second | Paired | All four | Flip | Stable | Sets | Codes | Intact | Kept | Gained | Lost | Missed |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| total | four | 1242 | 1102 | 1091 | 916 | 806 | 172 | 331 | 23 | 0 | 995 | 544 | 0 | 0 | 451 |
+| total | mean | 1305 | 1129 | 1082 | 920 | 814 | 181 | 329 | 25 | 2 | 995 | 548 | 33 | 29 | 447 |
+| total | weakest | 1322 | 1132 | 1088 | 925 | 806 | 178 | 327 | 25 | 3 | 995 | 544 | 33 | 33 | 451 |
+| total | preserve | 1309 | 1138 | 1104 | 948 | 837 | 190 | 340 | 29 | 2 | 995 | 588 | 67 | 23 | 407 |
+| total | reassign | 1351 | 1147 | 1099 | 942 | 829 | 190 | 341 | 34 | 2 | 995 | 564 | 48 | 28 | 431 |
+| parcel | four | 246 | 239 | 225 | 180 | 144 | 1 | 53 | 0 | 0 | 284 | 123 | 0 | 0 | 161 |
+| parcel | mean | 268 | 248 | 216 | 168 | 138 | 2 | 45 | 0 | 0 | 284 | 118 | 12 | 17 | 166 |
+| parcel | weakest | 280 | 252 | 217 | 170 | 136 | 2 | 44 | 0 | 0 | 284 | 115 | 10 | 18 | 169 |
+| parcel | preserve | 292 | 252 | 219 | 174 | 142 | 2 | 47 | 0 | 0 | 284 | 122 | 13 | 14 | 162 |
+| parcel | reassign | 303 | 253 | 220 | 170 | 135 | 1 | 46 | 0 | 0 | 284 | 114 | 7 | 16 | 170 |
+| inventory | four | 261 | 255 | 231 | 167 | 142 | 11 | 55 | 0 | 0 | 200 | 69 | 0 | 0 | 131 |
+| inventory | mean | 277 | 262 | 230 | 173 | 145 | 13 | 56 | 0 | 0 | 200 | 71 | 7 | 5 | 129 |
+| inventory | weakest | 281 | 263 | 229 | 172 | 141 | 12 | 53 | 0 | 0 | 200 | 69 | 6 | 6 | 131 |
+| inventory | preserve | 262 | 261 | 231 | 177 | 150 | 14 | 55 | 0 | 0 | 200 | 88 | 22 | 3 | 112 |
+| inventory | reassign | 285 | 266 | 231 | 176 | 148 | 14 | 56 | 0 | 0 | 200 | 74 | 9 | 4 | 126 |
+| order | four | 373 | 317 | 342 | 298 | 278 | 101 | 117 | 15 | 0 | 296 | 225 | 0 | 0 | 71 |
+| order | mean | 382 | 322 | 348 | 305 | 283 | 105 | 119 | 14 | 0 | 296 | 229 | 7 | 3 | 67 |
+| order | weakest | 383 | 323 | 348 | 305 | 283 | 107 | 121 | 15 | 1 | 296 | 229 | 9 | 5 | 67 |
+| order | preserve | 382 | 326 | 352 | 310 | 289 | 110 | 122 | 18 | 0 | 296 | 233 | 12 | 4 | 63 |
+| order | reassign | 384 | 330 | 350 | 313 | 293 | 114 | 126 | 23 | 0 | 296 | 240 | 18 | 3 | 56 |
+| route | four | 362 | 291 | 293 | 271 | 242 | 59 | 106 | 8 | 0 | 215 | 127 | 0 | 0 | 88 |
+| route | mean | 378 | 297 | 288 | 274 | 248 | 61 | 109 | 11 | 2 | 215 | 130 | 7 | 4 | 85 |
+| route | weakest | 378 | 294 | 294 | 278 | 246 | 57 | 109 | 10 | 2 | 215 | 131 | 8 | 4 | 84 |
+| route | preserve | 373 | 299 | 302 | 287 | 256 | 64 | 116 | 11 | 2 | 215 | 145 | 20 | 2 | 70 |
+| route | reassign | 379 | 298 | 298 | 283 | 253 | 61 | 113 | 11 | 2 | 215 | 136 | 14 | 5 | 79 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

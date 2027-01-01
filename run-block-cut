@@ -353,6 +353,14 @@ elif [[ "${1:-}" == "--mix-test" ]]; then
     script=dense_three_mix_exam.py
     ram=5g
     shift
+elif [[ "${1:-}" == "--strong-fit" ]]; then
+    script=dense_three_margin_control.py
+    ram=2500m
+    shift
+elif [[ "${1:-}" == "--margin-fit" ]]; then
+    script=dense_three_margin_fit.py
+    ram=2500m
+    shift
 elif [[ "${1:-}" == "--mix-fit" ]]; then
     script=dense_three_mix_fit.py
     ram=2200m
@@ -919,7 +927,7 @@ elif [[ "${1:-}" == "--card-union" ]]; then
     shift
 fi
 workers=2
-if [[ "$script" == dense_three_tangent_fit.py || "$script" == dense_three_port_fit.py || "$script" == dense_three_rephrase_fit.py || "$script" == dense_three_mix_fit.py ]]; then
+if [[ "$script" == dense_three_tangent_fit.py || "$script" == dense_three_port_fit.py || "$script" == dense_three_rephrase_fit.py || "$script" == dense_three_mix_fit.py || "$script" == dense_three_margin_fit.py || "$script" == dense_three_margin_control.py ]]; then
     workers=1
 fi
 exec docker run --rm --network=none --memory="$ram" --memory-swap="$ram" --cpus=3 \

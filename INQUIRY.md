@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 565 MB edit gained 361 teacher successes and lost 152 previously shared by the wider student.](#how-much-of-the-intact-student-survived-the-joint-edit)** It still missed 548 of the 120B teacher’s 1,202 decisions. [Varying question and evidence phrasing separately](#did-one-easy-scenario-account-for-the-improvement) helped on the internal check across all eight graph scenarios at both sizes when training on four combinations.
+**[Restricting the weight change helped both students on held-out scenarios.](#how-far-should-the-comparison-weights-move)** The 565 MB model improved from 42 to 57 complete sets in the internal check. The 540 MB model went from 23 to 29. Neither solved a full quantity set. [Tracing earlier losses](#where-did-the-lost-decisions-first-go-wrong) found incorrect comparisons in 133 of 152 cases.
 
 ## How the student reached 712.7 MB
+
+**[The 565 MB edit gained 361 teacher successes and lost 152 previously shared by the wider student.](#how-much-of-the-intact-student-survived-the-joint-edit)** It still missed 548 of the 120B teacher’s 1,202 decisions. [Varying question and evidence phrasing separately](#did-one-easy-scenario-account-for-the-improvement) helped on the internal check across all eight graph scenarios at both sizes when training on four combinations.
 
 **[Varying how a question is phrased improved consistency at both sizes.](#does-varying-one-phrase-at-a-time-improve-consistency)** With the same training budget, correct internal decisions under both mixed descriptions rose from 121 to 245 at 565 MB and from 136 to 237 at 540 MB. [The gate and value changes worked best together.](#which-part-of-the-repair-should-we-protect)
 
@@ -3051,6 +3053,42 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Where did the lost decisions first go wrong?
+
+The earlier 565 MB joint edit [lost 152 decisions](#how-much-of-the-intact-student-survived-the-joint-edit) the wider student and 120B teacher had both solved. **On 133 of them, at least one failed reply already had a wrong sign in the block 13 comparison.** This includes 65 of the 71 lost parcel decisions. The other 19 cases had the correct sign on every failed wording. The sign check assumes the requested answer format. It locates a discrepancy without establishing its cause.
+
+| Task | Wider student and teacher correct | Lost after joint edit | Wrong sign on a failure | Correct signs on every failure |
+|---|---:|---:|---:|---:|
+| Parcel | 205 | 71 | 65 | 6 |
+| Inventory | 18 | 7 | 6 | 1 |
+| Order | 167 | 61 | 56 | 5 |
+| Routes | 55 | 13 | 6 | 7 |
+
+The 540 MB student also improved on individual answers with the same joint edit. It got 544 correct under both previous descriptions, up from 298 with the starting repair. The edit retained 464 of the short-budget teacher’s 1,202 individual successes, up from 241. It solved zero complete sets across both descriptions. The starting file reproduced its earlier answers and comparisons when reopened. The remaining controls are reported with the [two-description results](reports/cognition.md#can-one-file-learn-to-make-the-same-decision-in-two-wordings).
+
+### How far should the comparison weights move?
+
+**A smaller adjustment generalized better in the internal check at both sizes.** We started from the four-description fit. We trained the same eight rows to make the comparison more decisive, giving extra weight to the weakest decisions within each set. We increased the target margin when the intact student and the longer-budget teacher agreed on a training reply. A control moved the same extra emphasis to other examples within each task, rule and answer code.
+
+The less constrained edits solved every training decision across all four descriptions. They lost complete sets on held-out scenarios at both sizes. After seeing this pattern on the first 565 MB fold, we strengthened the weight penalty. That reduced the size of the subsequent weight change by factors of about 17 and 18 at the two sizes. These comparisons are exploratory.
+
+| Size and fit | Training | Held out | Complete sets | Intact successes kept | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|
+| 565 MB, four descriptions | 1,224 | 865 | 42 | 616 | 0 | 0 |
+| Targeted, weak penalty | 1,536 | 825 | 29 | 591 | 62 | 87 |
+| Targeted, strong penalty | 1,320 | 898 | 57 | 626 | 46 | 36 |
+| Reassigned, strong penalty | 1,349 | 899 | 59 | 616 | 46 | 46 |
+| 540 MB, four descriptions | 1,242 | 806 | 23 | 544 | 0 | 0 |
+| Targeted, weak penalty | 1,536 | 751 | 11 | 525 | 70 | 89 |
+| Targeted, strong penalty | 1,309 | 837 | 29 | 588 | 67 | 23 |
+| Reassigned, strong penalty | 1,351 | 829 | 34 | 564 | 48 | 28 |
+
+Training and Held out count the same 1,536 decisions with correct signs in all four descriptions. Each of 384 complete sets requires eight decisions in each description. Held-out predictions use four folds that exclude entire scenarios from both the starting fit and the new adjustment. The intact student actually answered 995 of these questions correctly in the first description. Kept counts those with correct internal predictions in all four forms. Gained and Lost use the four-description starting fit as reference on those 995 decisions.
+
+**The protection signal is mixed.** Targeting teacher agreement retained more of the wider student’s individual successes than reassigning the same emphasis, but the reassigned control solved more complete sets. None of the methods solved a complete parcel or inventory set. With the stronger targeted edit, the 565 MB model retained 117 of 284 intact parcel successes, down from 127. The 540 MB model retained 122, down from 123.
+
+All files keep the same storage budget. The [full comparison](reports/cognition.md#can-training-on-the-weakest-comparison-protect-earlier-successes) includes separate controls for the training objective, the weight change and drift on protected inputs. The new edits still need independent answer generation, reasoning transfer and tool tests.
 
 ### How much of the intact student survived the joint edit?
 
