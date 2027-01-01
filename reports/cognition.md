@@ -89405,6 +89405,26 @@ Move the observation from last to first or first to last, holding the question, 
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Oxygen | Last | 143 | 96 | 0 | 35 | 131 | 35 | 113 | 0 |
 | Solar | First | 126 | 96 | 2 | 18 | 116 | 20 | 103 | 0 |
+| Oxygen | First | 140 | 96 | 13 | 25 | 134 | 46 | 108 | 0 |
+| Solar | Last | 141 | 93 | 0 | 36 | 129 | 34 | 108 | 0 |
+
+Same 120B questions with the observation moved. Each row pools both topics. Both counts complete correct replies in both orders on the same question. Added and Lost compare placing the observation last against placing it first.
+
+| Action | N | First | Last | Both | Added | Lost |
+|---|---:|---:|---:|---:|---:|---:|
+| Catalog | 192 | 192 | 189 | 189 | 0 | 3 |
+| Date | 96 | 15 | 0 | 0 | 0 | 15 |
+| Answer | 96 | 43 | 71 | 34 | 37 | 9 |
+
+Training comparisons only. Moved means the log probability of the newly required action increased relative to the old one. Both requires the actual top token to start the right action on both sides. Pool the two verdict probabilities to score the answer action. These pairs overlap.
+
+| From | To | N | Moved | Both |
+|---|---|---:|---:|---:|
+| Catalog | Date | 384 | 378 | 95 |
+| Catalog | Answer | 384 | 384 | 265 |
+| Date | Answer | 384 | 365 | 64 |
+
+Teacher training only. Of 1,536 first tokens, 1,536 were among the four operation tokens and 1,074 matched the exact required token including the direction of the verdict. Training pools both verdict tokens before softening the action scores.
 
 **plain80**. Original and the three previously frozen edits. Move counts a positive margin shift toward the new action. Larger also exceeds the unrelated digit change at both endpoints. Both requires the correct first rank among the three openings at both endpoints. Each is out of 144 overlapping pairs. Conditional compares the date effect with and without the requested card over 48 pairs. These are score diagnostics before generation.
 
@@ -89426,6 +89446,66 @@ Move the observation from last to first or first to last, holding the question, 
 | Solar | Last | projected | 132 | 104 | 10 | 18 |
 | Oxygen | First | mixed | 124 | 110 | 0 | 24 |
 | Solar | Last | mixed | 130 | 107 | 10 | 18 |
+
+Same measurements after training with 1,536 separate examples. No parameters added.
+
+| Topic | Observation | Write | Move | Larger | Both | Conditional |
+|---|---|---|---:|---:|---:|---:|
+| Oxygen | Last | original | 133 | 118 | 0 | 22 |
+| Solar | First | original | 93 | 72 | 6 | 15 |
+| Oxygen | Last | labels | 137 | 130 | 2 | 30 |
+| Solar | First | labels | 125 | 108 | 30 | 13 |
+| Oxygen | Last | teacher | 140 | 134 | 0 | 25 |
+| Solar | First | teacher | 108 | 78 | 21 | 17 |
+| Oxygen | Last | displaced | 141 | 134 | 0 | 25 |
+| Solar | First | displaced | 86 | 69 | 4 | 17 |
+| Oxygen | First | original | 120 | 96 | 0 | 22 |
+| Solar | Last | original | 116 | 88 | 0 | 12 |
+| Oxygen | First | labels | 129 | 117 | 0 | 25 |
+| Solar | Last | labels | 137 | 123 | 45 | 16 |
+| Oxygen | First | teacher | 127 | 104 | 0 | 22 |
+| Solar | Last | teacher | 134 | 113 | 44 | 18 |
+| Oxygen | First | displaced | 121 | 99 | 0 | 22 |
+| Solar | Last | displaced | 130 | 107 | 22 | 18 |
+
+**Does transferring a change in confidence preserve more decisions?** [Protocol](ACTIVATIONS.md#does-transferring-a-change-in-confidence-preserve-more-decisions).
+
+<a id="does-transferring-a-change-in-confidence-preserve-more-decisions"></a>
+
+The same three rows receive different training signals. Labels uses exact actions. Teacher uses softened scores. Displaced swaps the teacher scores between opposite card conditions. Center replaces each group’s average with the training action frequencies. Scaled also matches the variation of the exact labels. Opposite reverses that variation. All three new treatments use the same average. These edits add no parameters and save no bytes.
+
+**plain80**. Opening diagnostics on the initial order. Open and Next are earlier controls out of 384 and 372. Earthquake and Rainfall each have 120 openings. On oxygen and solar, Rank counts the required action winning among all 23 actions. Pass also requires both thresholds. Each is out of 192. Change requires both endpoints passing with the correct action on 144 changed pairs per topic. Complete generation and independent search are separate tests.
+
+| Write | Open | Next | Earthquake | Rainfall | Oxygen rank | Pass | Change | Solar rank | Pass | Change |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 347 | 372 | 100 | 53 | 96 | 96 | 0 | 102 | 102 | 6 |
+| labels | 325 | 372 | 99 | 55 | 98 | 98 | 2 | 107 | 77 | 11 |
+| teacher | 325 | 372 | 93 | 69 | 96 | 96 | 0 | 104 | 70 | 6 |
+| displaced | 322 | 372 | 90 | 77 | 96 | 96 | 0 | 90 | 75 | 0 |
+| center | 328 | 372 | 96 | 68 | 97 | 97 | 1 | 101 | 63 | 1 |
+| scaled | 325 | 372 | 99 | 64 | 98 | 98 | 2 | 107 | 76 | 5 |
+| opposite | 310 | 372 | 86 | 68 | 84 | 84 | 1 | 83 | 57 | 0 |
+
+Relative scores among three actions only. Move counts shifts toward the required action, Larger also beats the unrelated digit change and Both requires correct choices at both endpoints. Each is out of 144. Conditional compares the date effect with and without the requested card over 48 pairs.
+
+| Topic | Observation | Write | Move | Larger | Both | Conditional |
+|---|---|---|---:|---:|---:|---:|
+| Oxygen | Last | original | 133 | 118 | 0 | 22 |
+| Solar | First | original | 93 | 72 | 6 | 15 |
+| Oxygen | Last | center | 140 | 133 | 1 | 27 |
+| Solar | First | center | 111 | 84 | 21 | 15 |
+| Oxygen | Last | scaled | 135 | 129 | 2 | 30 |
+| Solar | First | scaled | 125 | 108 | 27 | 16 |
+| Oxygen | Last | opposite | 78 | 57 | 1 | 24 |
+| Solar | First | opposite | 54 | 35 | 1 | 13 |
+| Oxygen | First | original | 120 | 96 | 0 | 22 |
+| Solar | Last | original | 116 | 88 | 0 | 12 |
+| Oxygen | First | center | 128 | 107 | 0 | 23 |
+| Solar | Last | center | 133 | 115 | 24 | 19 |
+| Oxygen | First | scaled | 126 | 110 | 3 | 25 |
+| Solar | Last | scaled | 135 | 124 | 41 | 19 |
+| Oxygen | First | opposite | 66 | 40 | 4 | 11 |
+| Solar | Last | opposite | 85 | 41 | 3 | 16 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

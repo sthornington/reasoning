@@ -109,8 +109,10 @@ import dense_three_sum_report as sum_study
 import dense_three_syntax_report as wording_factors
 import dense_three_tail_report as continuation
 import dense_three_tangent_report as derivatives
+import dense_three_teacher_changes_report as teacher_changes
 import dense_three_terminal_report as terminal_study
 import dense_three_threshold_report as threshold
+import dense_three_time_report as operation_time
 import dense_three_topic_report as topic
 import dense_three_transfer_report as transfer
 import dense_three_translate_report as translate
@@ -249,6 +251,8 @@ def milestones():
     yield from recast.milestones()
     yield from domains.milestones()
     yield from record_order.milestones()
+    yield from operation_time.milestones()
+    yield from teacher_changes.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -610,4 +614,6 @@ def report():
         *recast.report(),
         *domains.report(),
         *record_order.report(),
+        *operation_time.report(),
+        *teacher_changes.report(),
     ]

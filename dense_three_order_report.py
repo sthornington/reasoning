@@ -103,26 +103,26 @@ def teacher():
     return questions, targets, rows
 
 
-def replies(c, qs, teacher_results):
+def replies(c, qs, teacher_results, method=study, *, description=None):
     if len(qs) != 2:
         raise ValueError("Missing teacher order")
-    t = study.trial
+    t = method.trial
     t.verify(c)
     z = t.stage(c)
     roles = first.fit.held_roles()
     before = {}
     matches, groups, costs = [], [], []
-    for a in study.ORDER[:-1]:
+    for a in method.ORDER[:-1]:
         raw, _, seconds, rss = z.checked(t.PANEL, a)
         costs.append(row(a, f"{seconds:.2f}", f"{rss:.1f}"))
         for index in (0, 1):
             cut = raw[384 * index : 384 * (index + 1)]
             if (
                 not index
-                and a == study.BASE
+                and a == method.BASE
                 and cut
-                != study.original_trial.stage(c).checked(
-                    study.original_trial.PANEL, study.baseline.BASE
+                != method.original_trial.stage(c).checked(
+                    method.original_trial.PANEL, method.baseline.BASE
                 )[0]
             ):
                 raise ValueError("Original answers changed on replay")
@@ -154,8 +154,10 @@ def replies(c, qs, teacher_results):
                         ),
                     )
                 )
+    if description is None:
+        description = "Teacher uses the soft labels, Labels the exact actions and Displaced the teacher distribution from the opposite card condition."
     return [
-        "Exact next replies on 768 supplied histories. Teacher uses the soft labels, Labels the exact actions and Displaced the teacher distribution from the opposite card condition. The original baseline replies repeated under both replay and rollback. All comparison traces matched.",
+        f"Exact next replies on 768 supplied histories. {description} The original baseline replies repeated under both replay and rollback. All comparison traces matched.",
         "",
         *table("Topic/Observation/Write/Exact/Change/Stable/Groups", groups, 3),
         "Teacher overlap by required action, pooled across the two topics for each order. Gains and losses are against Original on the same teacher successes.",
@@ -166,6 +168,64 @@ def replies(c, qs, teacher_results):
         "Generation time in seconds includes repeated controls. RSS measures peak host process memory in MiB.",
         "",
         *table("Write/Seconds/RSS", costs, 1),
+    ]
+
+
+def teacher_shifts(items):
+    if not items or len(items) % 8:
+        raise ValueError("Missing training groups")
+    # Keep the actual greedy token, including tokens outside the four choices.
+    decisions = [
+        min(2, coach.TOKENS.index(i)) if i in coach.TOKENS else -1
+        for _, i, *scores in items
+    ]
+    logits = [
+        (a, b, max(y, n) + math.log1p(math.exp(-abs(y - n))))
+        for _, _, a, b, y, n in items
+    ]
+    counts = []
+    for start, stop, left, right in ((0, 4, 0, 1), (2, 6, 0, 2), (4, 6, 1, 2)):
+        progress = both = n = 0
+        for base in range(0, len(logits), 8):
+            for noise in (0, 1):
+                a, b = base + start + noise, base + stop + noise
+                n += 1
+                progress += int(
+                    logits[b][right] - logits[b][left]
+                    > logits[a][right] - logits[a][left]
+                )
+                both += int(decisions[a] == left and decisions[b] == right)
+        counts.append((first.ROLES[left], first.ROLES[right], n, progress, both))
+    return counts
+
+
+def teacher_orders(qs, targets):
+    if len(qs) != 2:
+        return []
+    roles = first.fit.held_roles()
+    results = []
+    for k, role in enumerate(first.ROLES):
+        present = {i for i, r in enumerate(roles) if r == k}
+
+        def wins(which, block=present):
+            return {i for i in block if i in targets[which ^ (i // 192)][1]}
+
+        last, early = wins(0), wins(1)
+        results.append(
+            row(
+                role,
+                len(present),
+                len(early),
+                len(last),
+                len(early & last),
+                len(last - early),
+                len(early - last),
+            )
+        )
+    return [
+        "Same 120B questions with the observation moved. Each row pools both topics. Both counts complete correct replies in both orders on the same question. Added and Lost compare placing the observation last against placing it first.",
+        "",
+        *table("Action/N/First/Last/Both/Added/Lost", results, 1),
     ]
 
 
@@ -187,8 +247,20 @@ def report():
             2,
         ),
     ]
+    out.extend(teacher_orders(questions, targets))
     if coach.SOFT.exists():
         items = coach.checked(True)
+        out.extend(
+            [
+                "Training comparisons only. Moved means the log probability of the newly required action increased relative to the old one. Both requires the actual top token to start the right action on both sides. Pool the two verdict probabilities to score the answer action. These pairs overlap.",
+                "",
+                *table(
+                    "From/To/N/Moved/Both",
+                    [row(*result) for result in teacher_shifts(items)],
+                    2,
+                ),
+            ]
+        )
         labels = [q["gold"].split()[0] for q in coach.examples()]
         right = sum(
             v[1] == coach.TOKENS[coach.OPTIONS.index(k)]

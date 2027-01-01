@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 515 MB student improved from 52 to 107 exact replies out of 384.](#what-did-better-score-separation-recover-in-complete-replies)** Every success was a catalog request. The [120B teacher got 247](#does-record-order-change-how-the-student-uses-evidence), including only two of 96 date requests. On [independent searches](#did-matching-topics-improve-independent-searches) the student kept 10 of 188 teacher successes.
+**[The teacher’s scores moved in the right direction in 1,127 of 1,152 training comparisons.](#what-can-we-learn-from-a-teacher-that-picks-the-wrong-action)** The 515 MB student learned some of that change, but fewer correct actions cleared its confidence checks. The [best independent search result](#did-matching-topics-improve-independent-searches) still kept only 10 of 188 teacher successes.
 
 ## How the student reached 712.7 MB
+
+**[The 515 MB student improved from 52 to 107 exact replies out of 384.](#what-did-better-score-separation-recover-in-complete-replies)** Every success was a catalog request. The [120B teacher got 247](#does-record-order-change-how-the-student-uses-evidence), including only two of 96 date requests. On [independent searches](#did-matching-topics-improve-independent-searches) the student kept 10 of 188 teacher successes.
 
 **[Record order changed the 515 MB student's sensitivity to new evidence.](#does-record-order-change-how-the-student-uses-evidence)** The direct 120B teacher itself got only 2 of 96 date requests right in the new panel. On [independent searches](#did-matching-topics-improve-independent-searches) the best topic edit kept 10 of the teacher’s 188 successes.
 
@@ -3093,6 +3095,26 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### What can we learn from a teacher that picks the wrong action?
+
+**When the evidence changed, the 120B teacher moved its scores toward the right action on 1,127 of 1,152 training pairs. It picked correctly on both sides of only 424.** For example, when the needed action changed from finding a catalog to checking a date, the relative score improved on 378 of 384 pairs. Only 95 pairs had both first actions correct. These are overlapping comparisons from 1,536 training examples. They measure the choice of action, before testing arguments, verdicts or stops.
+
+On 384 separate questions the teacher gave 247 exact replies in the initial order and 263 with the same evidence rearranged. It solved 223 in both orders. Placing the observation last helped verdicts, from 43 to 71 of 96, and cost all 15 correct date requests. The teacher itself is sensitive to order.
+
+We trained three rows in the 515 MB student to copy either the teacher's preferences or how they change within a question. We also taught it the correct actions directly. Every run kept the same deployed size. On the original order the student must first rank the action above 22 alternatives. Then its detector and confidence checks must allow the edit to act.
+
+| Training signal | Correct first rank / 384 | Still correct after both checks / 384 | Both sides of a changed pair / 288 |
+|---|---:|---:|---:|
+| Original student | 198 | 198 | 6 |
+| Exact actions | 205 | 175 | 13 |
+| Teacher scores | 200 | 166 | 6 |
+| Teacher scores from opposite card condition | 186 | 171 | 0 |
+| Changes around the group mean | 198 | 160 | 2 |
+| Changes scaled to match the spread of the labels | 205 | 174 | 7 |
+| Same changes reversed | 167 | 141 | 1 |
+
+**The teacher signal helps compared with reversing it. We have no advantage over teaching the correct action directly.** Scaling the changes lets the student rank seven more actions correctly than the original student. The checks reject 31 correct rankings. The decoder can fall back to the underlying model, so these figures alone cannot tell us how many replies succeed. [See the paired teacher tests](reports/cognition.md#can-teacher-confidence-carry-an-evidence-change-across-record-orders) and [all student controls](reports/cognition.md#does-transferring-a-change-in-confidence-preserve-more-decisions).
 
 ### What did better score separation recover in complete replies?
 
