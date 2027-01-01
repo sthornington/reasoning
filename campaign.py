@@ -965,6 +965,8 @@ def sequence_jobs():
                             import dense_three_digit_trial as digit_trials
                             import dense_three_direct_reference as short_reference
                             import dense_three_direction as direction_row
+                            import dense_three_domain_capture as domain_capture
+                            import dense_three_domain_panel as domain_panel
                             import dense_three_donor as premise_donor
                             import dense_three_donor_fit as premise_fit
                             import dense_three_donor_guard as premise_guard
@@ -2423,11 +2425,14 @@ def sequence_jobs():
                                             yield from (j for j in request_checks if not j.key.startswith("requests-guard-"))
                                             yield from recast_capture.jobs(new_states.CUTS[0])
                                             yield recast.fit_job(new_states.CUTS[0])
+                                            yield domain_panel.job()
+                                            yield domain_capture.job(new_states.CUTS[0])
                                             yield from (j for j in prefix_checks[3:] if not j.key.startswith("card-prefix-guard-"))
                                             yield from alphabet.jobs(new_states.CUTS[1])
                                             yield from session_worker.jobs(new_states.CUTS[1])
                                             transfer_checks = list(recast.jobs(new_states.CUTS[0]))
                                             yield from (j for j in transfer_checks if not j.key.startswith("recast-guard-"))
+                                            yield domain_panel.teacher_job()
                                             yield from recast_trial.jobs(new_states.CUTS[0])
                                             yield from (j for j in layout_checks if j.key.startswith("layout-guard-"))
                                             yield from (j for j in direction_checks if j.key.startswith("direction-guard-"))
@@ -2447,6 +2452,7 @@ def sequence_jobs():
                                             yield from request_rows.jobs(new_states.CUTS[1])
                                             yield from recast_capture.jobs(new_states.CUTS[1])
                                             yield recast.fit_job(new_states.CUTS[1])
+                                            yield domain_capture.job(new_states.CUTS[1])
                                             yield from recast.jobs(new_states.CUTS[1])
                                             yield from recast_trial.jobs(new_states.CUTS[1])
                                             yield locator_capture.job(new_states.CUTS[1])

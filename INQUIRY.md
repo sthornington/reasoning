@@ -3123,6 +3123,12 @@ The direct 120B teacher solved 188 searches and all 48 reading controls. Exact s
 
 On separate synthetic histories the joint edit raised correct opening actions from 62 to 90 out of 120 earthquake questions. It still failed all 120 rainfall openings. The next test matches histories across topics and edits the detector and action rows separately. [See the measurements](reports/cognition.md#is-the-first-failure-choosing-the-source-or-finishing-the-request) and [the transfer test](ACTIVATIONS.md#does-matching-activations-across-topics-improve-tool-use).
 
+### Did the format and stopping repairs help independent searches?
+
+**All three versions of the 491 MB format test produced invalid first actions on all 240 sessions.** The output projections that helped on two-record decisions left the student unable to start a valid search or submit a valid decision. These versions precede the later command refits. The direct 120B teacher completed 188 of 192 searches and all 48 reading controls.
+
+The separate 515 MB card-pointer experiment had 12 correct first calls in every condition. After the original joint edit, three searches matched the teacher. Training through the first answer digit raised that to four. Both shorter training controls also gave four. Every condition made 14 unneeded calls and failed all 48 reading controls. Rollback reproduced the earlier generations. See the [format comparison](reports/cognition.md#can-the-smaller-student-learn-which-alphabet-to-use) and [card-pointer controls](reports/cognition.md#does-the-student-copy-from-its-own-unfinished-answer).
+
 ### Did preventing premature stops improve the answer?
 
 **The edit prevented all 25 stops of this kind and recovered all 23 missing measurements. It also displaced nine correct card addresses.** The net result was one fewer fully correct reply. This is a useful failure to reproduce because it shows exactly what a local fix costs.

@@ -88695,6 +88695,25 @@ Runtime memory is in MiB. Milliseconds per input include traces and repeats.
 | replication | common | 15.00 | 736.38 | 916.15 | 795.2 | 13.20 |
 | replication | opposite | 15.00 | 736.38 | 916.15 | 795.2 | 13.34 |
 
+**Search and reading.** The same weights ran complete evidence sessions and matched reading controls with the existing search interface. Restoration reproduced both histories and replies. Gains and losses use the same direct teacher successes as Zero.
+
+| Task | Write | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| search | zero | 0 | 188 | 0 | 188 | 0 | 0 |
+| reading | zero | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | requested | 0 | 188 | 0 | 188 | 0 | 0 |
+| reading | requested | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | common | 0 | 188 | 0 | 188 | 0 | 0 |
+| reading | common | 0 | 48 | 0 | 48 | 0 | 0 |
+
+First actions across both panels. A valid call can still request the wrong evidence.
+
+| Write | Web | Facts | Invalid | Other parsed action |
+|---|---:|---:|---:|---:|
+| zero | 0 | 0 | 240 | 0 |
+| requested | 0 | 0 | 240 | 0 |
+| common | 0 | 0 | 240 | 0 |
+
 **Why did the 515 MB model make no valid tool calls?** [Protocol](ACTIVATIONS.md#why-did-the-515-mb-model-make-no-valid-tool-calls).
 
 <a id="why-did-the-515-mb-model-make-no-valid-tool-calls"></a>
@@ -89079,6 +89098,41 @@ Assisted replies use the corrected operation sequence. Initial counts a correct 
 | short | 240 | 130 | 10 | 10 | 9 | 9 | 128 | 154 | 83 | 209 | 55 |
 | duplicate | 240 | 130 | 5 | 5 | 5 | 5 | 129 | 158 | 84 | 214 | 55 |
 | prefix | 240 | 122 | 0 | 0 | 0 | 0 | 122 | 163 | 80 | 218 | 54 |
+
+First actions on 240 independent evidence sessions. First and Grounded count correct first requests and correct grounded outcomes on 192 searches. Unneeded counts calls on 48 reading controls. Seconds cover model generation. The unmodified file repeated the earlier sessions and all histories reproduced on rollback.
+
+| Write | Web | Facts | Invalid | Other parsed action | First | Grounded | Unneeded | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| joint | 32 | 11 | 196 | 1 | 12 | 3 | 14 | 13.84 |
+| short | 32 | 11 | 196 | 1 | 12 | 4 | 14 | 13.76 |
+| duplicate | 32 | 11 | 196 | 1 | 12 | 4 | 14 | 14.02 |
+| prefix | 32 | 11 | 196 | 1 | 12 | 4 | 14 | 14.10 |
+
+Complete searches and matched reading outcomes. Gained and Lost are relative to Joint on the same direct teacher successes.
+
+| Task | Write | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| search | joint | 3 | 188 | 3 | 185 | 0 | 0 |
+| reading | joint | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | short | 4 | 188 | 4 | 184 | 1 | 0 |
+| reading | short | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | duplicate | 4 | 188 | 4 | 184 | 1 | 0 |
+| reading | duplicate | 0 | 48 | 0 | 48 | 0 | 0 |
+| search | prefix | 4 | 188 | 4 | 184 | 1 | 0 |
+| reading | prefix | 0 | 48 | 0 | 48 | 0 | 0 |
+
+First reply after exactly the required calls in order, or immediately for reading. Ended counts replies that reached the stop token. Extra counts new tool calls. Verdict counts a leading YES or NO with a word boundary. Right counts correct leading verdicts. Card and Magnitude count the required fields anywhere as separate items, allowing equivalent numeric values for magnitude. Each search subset depends on the model's own calls. These partial diagnostics earn no credit.
+
+| Task | Write | Replies | Ended | Extra | Verdict | Right | Card | Magnitude |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| search | joint | 12 | 10 | 2 | 8 | 7 | 6 | 3 |
+| reading | joint | 48 | 48 | 14 | 0 | 0 | 0 | 0 |
+| search | short | 12 | 10 | 2 | 8 | 7 | 7 | 4 |
+| reading | short | 48 | 48 | 14 | 0 | 0 | 0 | 0 |
+| search | duplicate | 12 | 9 | 2 | 8 | 7 | 7 | 4 |
+| reading | duplicate | 48 | 48 | 14 | 0 | 0 | 0 | 0 |
+| search | prefix | 12 | 9 | 2 | 8 | 7 | 7 | 4 |
+| reading | prefix | 48 | 48 | 14 | 0 | 0 | 0 | 0 |
 
 **Is the first failure choosing the source or finishing the request?** [Protocol](ACTIVATIONS.md#is-the-first-failure-choosing-the-source-or-finishing-the-request).
 
