@@ -6,6 +6,7 @@ from statistics import median
 
 import dense_three_first_block as first
 import dense_three_narrow_report as previous
+import dense_three_prompt_swap as swap
 import dense_three_reallocate as move
 from dense_channel_report import table
 from followups import row
@@ -19,6 +20,7 @@ def milestones():
     yield probe.READY
     yield first.READY
     yield move.READY
+    yield swap.READY
 
 
 def rates(records, reference):
@@ -128,7 +130,46 @@ def report():
         "",
         *parts,
         *allocation(),
+        *exchanges(),
     ]
+
+
+def paired(qs, replies):
+    """Separate a constant valid answer from a reversed response or a missing one."""
+    grid = {}
+    for q, (text, done) in zip(qs, replies, strict=True):
+        key = (q.group, q.code, q.side, q.direction)
+        expected = previous.response(q, q.answer)
+        if key in grid or expected != (1 if q.side == q.direction else -1):
+            raise ValueError("Changed counterfactual cell")
+        grid[key] = expected * previous.response(q, text) if done else 0
+    groups = {q.group for q in qs}
+    if len(groups) != 8 or len(grid) != 96:
+        raise ValueError("Incomplete matched pilot")
+    counts = [0] * 10
+    for group in groups:
+        complete = 0
+        for code in ("word", "ab", "ba"):
+
+            def outcome(side, rule, group=group, code=code):
+                return grid[group, code, side, rule]
+
+            for i in (0, 1):
+                for k, pair in enumerate(
+                    ((outcome(0, i), outcome(1, i)), (outcome(i, 0), outcome(i, 1)))
+                ):
+                    slot = (
+                        3
+                        if 0 in pair
+                        else 2
+                        if pair[0] != pair[1]
+                        else int(pair[0] < 0)
+                    )
+                    counts[4 * k + slot] += 1
+            complete += int(all(outcome(s, r) == 1 for s in (0, 1) for r in (0, 1)))
+        counts[8] += complete
+        counts[9] += int(complete == 3)
+    return counts
 
 
 def allocation():
@@ -141,10 +182,27 @@ def allocation():
     qs = [move.data.questions()[i] for i in idx]
     teacher = move.data.reference().checked()["rows"]
     target = previous.hits(qs, [(teacher[i][1], teacher[i][3]) for i in idx])
+    from dense_three_crossed_thinking import DEST, EXAM, requests, stage
+
+    paired_rows = [
+        row("direct", *paired(qs, [(teacher[i][1], teacher[i][3]) for i in idx]))
+    ]
+    if DEST.exists():
+        longer = stage().checked(EXAM)["rows"]
+        if [q.uid for q in requests(move.data.questions(), teacher)] != [
+            r[0] for r in longer
+        ]:
+            raise ValueError("Teacher prompt order changed")
+        paired_rows.append(
+            row("long", *paired(qs, [(longer[i][1], longer[i][3]) for i in idx]))
+        )
     rows, contrasts, hits = [], [], {}
     for a in move.ORDER[:-1]:
         raw, _, sec, rss = z.results(a)
         hits[a], valid, stopped = scores(qs, raw)
+        paired_rows.append(
+            row(a, *paired(qs, [(s, t[-1] == probe.STOP) for t, s in raw]))
+        )
         baseline = a if a == move.BASE else "paired" + str(move.EDITS[a][1])
         ref = doc["files"][baseline]
         cost = ref["bytes"] + move.fit.head(baseline).stat().st_size
@@ -198,4 +256,56 @@ def allocation():
         "Changes on identical questions. The last two columns count only direct teacher successes.",
         "",
         *table("After/Before/Gained/Lost/Teacher gained/Teacher lost", contrasts, 2),
+        "Exploratory check of the same replies. Each half has 48 pairs where both correct answers must differ. Input changes the decisive fact and Rule reverses the question. Each pair has both answers correct, both reversed, the same valid answer twice, or at least one missing or invalid reply. Four requires both inputs under both rules, out of 24 sets. All requires all three answer codes, out of eight scenarios. The longer teacher had extra reasoning time.",
+        "",
+        *table(
+            "File/Input right/Reversed/Same/Invalid/Rule right/Reversed/Same/Invalid/Four/All",
+            paired_rows,
+            1,
+        ),
+    ]
+
+
+def exchanges():
+    if not swap.READY.exists():
+        return []
+    swap.checked(swap.RESET)
+    idx = move.selection()
+    qs = [move.data.questions()[i] for i in idx]
+    teacher = move.data.reference().checked()["rows"]
+    target = previous.hits(qs, [(teacher[i][1], teacher[i][3]) for i in idx])
+    rows = []
+    for a in swap.ORDER[:-1]:
+        recipient = swap.ARMS[a][0]
+        old = move.stage().results(recipient)[0]
+        raw = swap.checked(a)[0]
+        base = scores(qs, old)[0]
+        hits, valid, stop = scores(qs, raw)
+        summary = paired(qs, [(s, t[-1] == probe.STOP) for t, s in raw])
+        rows.append(
+            row(
+                a,
+                recipient,
+                len(hits),
+                len(hits & target),
+                len((hits - base) & target),
+                len((base - hits) & target),
+                valid,
+                stop,
+                summary[0],
+                summary[4],
+                summary[8],
+                sum(x != y for x, y in zip(raw, old, strict=True)),
+            )
+        )
+    return [
+        "Diagnostic swaps on the same 96 inputs. Self supplies the narrower file’s own block 13 comparison. Supply replaces it with the original student’s value. Reverse supplies the compressed value to the original. Opposite uses the original value from a paired question with the decisive input changed. The substitution affects only the first generated token. Every intervention reproduced the recipient’s own measured comparison before replacement. The original and self controls reproduced their exact replies.",
+        "",
+        "Gains and losses count direct teacher successes relative to the recipient alone. Input and Rule count pairs correct on both sides. Changed counts different token records. Using a second student makes these diagnostics unsuitable for deployment scores.",
+        "",
+        *table(
+            "Swap/Recipient/Right/Kept/Gained/Lost/Valid/Stop/Input/Rule/Four/Changed",
+            rows,
+            2,
+        ),
     ]

@@ -1006,6 +1006,7 @@ def sequence_jobs():
                             import dense_three_presence_fit as presence_fit
                             import dense_three_presence_probe as presence_probe
                             import dense_three_presence_trace as presence_trace
+                            import dense_three_prompt_swap as prompt_swap
                             import dense_three_prompt_trial as prompt_history
                             import dense_three_reallocate as reallocated
                             import dense_three_refold as refold
@@ -2304,6 +2305,7 @@ def sequence_jobs():
                                             yield first_block.stop.job()
                                             yield first_block.job()
                                             yield reallocated.job()
+                                            yield prompt_swap.job()
                                             yield from streamed.jobs(streamed.CROSS)
                                             yield from early_masks.jobs(early_masks.TOOLS)
                                             yield from streamed.jobs(streamed.TOOLS)

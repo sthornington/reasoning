@@ -86,3 +86,48 @@ class Reallocate(unittest.TestCase):
         source["random106"][0] = [1, 1]
         with self.assertRaises(ValueError):
             move.plans(source)
+
+
+class MatchedAnswers(unittest.TestCase):
+    def test_decisive_input(self):
+        m = report.move
+        all_q = m.data.questions()
+        qs = [all_q[i] for i in m.selection()]
+        actual = [(q.answer, True) for q in qs]
+        constant = [(m.data.s.CODES[q.code][0], True) for q in qs]
+        side = [(m.data.s.CODES[q.code][q.direction], True) for q in qs]
+        reverse = [
+            (m.data.s.CODES[q.code][int(q.side == q.direction)], True) for q in qs
+        ]
+        self.assertEqual(report.paired(qs, actual), [48, 0, 0, 0, 48, 0, 0, 0, 24, 8])
+        self.assertEqual(report.paired(qs, constant), [0, 0, 48, 0, 0, 0, 48, 0, 0, 0])
+        self.assertEqual(report.paired(qs, side), [0, 0, 48, 0, 24, 24, 0, 0, 0, 0])
+        self.assertEqual(report.paired(qs, reverse), [0, 48, 0, 0, 0, 48, 0, 0, 0, 0])
+        actual[0] = (qs[0].answer, False)
+        self.assertEqual(report.paired(qs, actual), [47, 0, 0, 1, 47, 0, 0, 1, 23, 7])
+        with self.assertRaises(ValueError):
+            report.paired(qs, actual[:-1])
+        with self.assertRaises(ValueError):
+            report.paired(qs[:-1] + qs[:1], actual)
+
+
+class Exchange(unittest.TestCase):
+    def test_swaps(self):
+        swap = report.swap
+        data = swap.move.data
+        qs = [data.questions()[i] for i in swap.move.selection()]
+        opposite = swap.opposite(qs)
+        for i, j in enumerate(opposite):
+            self.assertEqual(i, opposite[j])
+            self.assertEqual(qs[i].code, qs[j].code)
+            self.assertNotEqual(qs[i].side, qs[j].side)
+        with self.assertRaises((ValueError, KeyError)):
+            swap.opposite(qs[:-1])
+        src = swap.program()
+        self.assertIn("bridge.patch=use && step==0;", src)
+        self.assertIn("if(b.patch) b.value=b.forced;", src)
+        self.assertIn(
+            'check(!b.patch,"External signal forbidden");',
+            swap.prior.runner.program(swap.prior.runner.CPU),
+        )
+        self.assertEqual(swap.stage(swap.RESET).marker(swap.RESET), swap.READY)

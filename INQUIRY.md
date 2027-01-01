@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 583.69 MB repair kept all 776 answers the original student and teacher got right and added six.](#does-the-small-physical-cut-hold-up-on-all-1536-decisions)** The teacher solved all four of the student’s lost answers when given extra thinking time. Against that stronger target the repair kept 982 of 1,521 successes. The size saving was 1%.
+**[Protecting the first block raised the 565.48 MB score from 3 to 42 out of 96.](#did-protecting-the-first-block-preserve-the-decision)** The student solved both sides of just one of 48 decisive input changes. [A smaller cut](#does-the-small-physical-cut-hold-up-on-all-1536-decisions) held up better, saving about 1% of the deployment.
 
 ## How the student reached 712.7 MB
+
+**[The 583.69 MB repair kept all 776 answers the original student and teacher got right and added six.](#does-the-small-physical-cut-hold-up-on-all-1536-decisions)** The teacher solved all four of the student’s lost answers when given extra thinking time. Against that stronger target the repair kept 982 of 1,521 successes. The size saving was 1%.
 
 **[Choosing three directions for the decision signal kept 780 teacher successes. Reconstructing the activation kept 573.](#which-three-directions-matter-to-the-decision)** Both used the same space. The full comparison kept 776. The saving was only 56,480 bytes. [Tracing earlier errors](#why-did-the-student-stop-before-answering) also showed how a cut can disrupt the student as it reads.
 
@@ -3025,6 +3027,30 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Did protecting the first block preserve the decision?
+
+**At 565.48 MB the student often started answering again, but usually ignored the decisive change.** We moved eleven removals from block zero into later blocks, holding exact file size and parameter count fixed. We tested both the ranked selection and a seeded random control on 96 questions from eight other scenarios.
+
+| Model | Right of 96 | Valid | Direct teacher successes kept of 80 | Input pairs right of 48 | Rule pairs right of 48 | Complete sets of 24 |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B, long budget | 96 | 96 | 80 | 48 | 48 | 24 |
+| 120B, short budget | 80 | 96 | 80 | 32 | 33 | 13 |
+| Original student | 57 | 95 | 45 | 13 | 19 | 6 |
+| 565.48 MB, ranked | 3 | 8 | 1 | 0 | 0 | 0 |
+| 565.48 MB, ranked with first block protected | 42 | 88 | 37 | 1 | 12 | 0 |
+| 565.48 MB, random | 10 | 21 | 10 | 0 | 0 | 0 |
+| 565.48 MB, random with first block protected | 36 | 74 | 28 | 4 | 1 | 0 |
+| 540.35 MB, ranked | 0 | 0 | 0 | 0 | 0 | 0 |
+| 540.35 MB, ranked with first block protected | 24 | 50 | 18 | 0 | 0 | 0 |
+| 540.35 MB, random | 1 | 3 | 0 | 0 | 0 | 0 |
+| 540.35 MB, random with first block protected | 2 | 6 | 2 | 0 | 0 | 0 |
+
+Each input pair changes one fact that requires the opposite conclusion. Each rule pair keeps the facts and reverses the question. Each set requires all four replies under one answer code. The 565.48 MB ranked student with block zero protected repeated the same valid answer on **40 of 48 input pairs**. It reversed both answers on two pairs, gave at least one invalid reply on five and solved one. Its random control solved four input pairs despite fewer correct individual answers.
+
+These paired counts are a follow-up on the same replies. They expose a failure hidden by improvements in formatting. None of the eight smaller files passed a complete set. Reopening the original reproduced the initial answers and internal comparisons.
+
+[Paired outcomes, timing and file sizes](reports/cognition.md#what-made-the-compressed-student-stop-before-answering) · [Next diagnostic](ACTIVATIONS.md#does-the-original-comparison-rescue-a-compressed-student)
 
 ### Does measuring the whole prompt change the choice of weights?
 

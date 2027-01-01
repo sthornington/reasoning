@@ -8672,10 +8672,20 @@ Capture the feed-forward products immediately before each of the first thirteen 
 
 Use the exact unpacked weights and adapter scaling. Compute each group’s contribution to the projected down output. Accumulate dot products across chunks before normalization. Check the sum against the direct product. Retain the small matrices privately. Release the temporary input sketches after verifying the measurements. Report held-out relative errors by source and the worst value across measurements and blocks. These local estimates do not account for error accumulating through subsequent layers.
 
-Protect block zero in all five methods at both removal budgets, 26 and 53 groups. Match the number of layers’ adapter groups removed to preserve the exact deployed bytes and parameter count. Use this comparison to separate selection within a layer from allocation across layers.
+Protect block zero in all five methods at both removal budgets, 26 and 53 groups. Match the number of removed groups in layers with adapters to preserve the exact deployed bytes and parameter count. Use this comparison to separate selection within a layer from allocation across layers.
 
 - Spared and Shuffled reproduce the reallocated final-position cut and its seeded random control.
 - History keeps their group counts in every layer. Minimize the marginal increase in the mean of the original three squared errors and the mean of the two earlier-position errors, assigning half the weight to each mean.
 - Spread selects the available removal with the smallest resulting worst error in the affected block across the three original measurements and four earlier-position estimates. Limit each block to half its groups. Control applies the same fixed within-layer permutations to Spread.
 
 Use `python3 -B dense_three_prompt_states.py`, `./run-block-cut --prompt-select` and `python3 -B dense_three_prompt_trial.py build`. The campaign rebuilds and verifies each file, runs it independently on the full relevance panel, autonomous search, reading and the transfer panel, then reopens the original. Within the relevance panel also report paired gains and losses on scenarios 5 through 7 from each family. These 576 decisions were outside the three CPU pilots, though we have used them in earlier full-panel studies.
+
+### Did moving the cuts preserve responses to changes in evidence?
+
+After observing the individual answer totals, group the 96 replies by scenario and answer code. Each group includes both values of a decisive input and both directions of the comparison. Hold the rule fixed and compare the two values, then hold the value fixed and compare the two rules. In each pairing, both answers must differ. Partition the outcomes into both correct, both reversed, the same valid answer repeated and invalid. Count complete four-answer groups, then complete scenarios over all three codes. Report the unaltered student and both teacher budgets on precisely the same groups. These are exploratory checks on correlated observations.
+
+### Does the original comparison rescue a compressed student?
+
+Run `python3 -B dense_three_prompt_swap.py` on the 96 reallocation prompts. Use the same two narrower students with the first block protected and the same selected groups, output files and adapter sizes as in the deployment test. Load the unaltered model first and last. Supply each narrowed student with its own saved scalar as a control. Then supply the original model’s scalar on the same question and on the question with the opposite input. Reverse the same-question exchange by supplying the compressed signal to the original. The recipient computes its own signal before every substitution and must match its recorded values exactly. Intervene only at the first generated token. Generate all further tokens using the recipient alone. No teacher answer or benchmark label is a donor.
+
+Check the measured signal, applied signal and repeats in the decoder traces. The control substitutions and rollback must reproduce exact token records. Compare against each recipient’s independent generation. Report answer recovery, teacher successes retained and lost, invalid outputs and pairs correct on both sides. A swap uses two models and cannot count as an independent deployment.

@@ -81497,6 +81497,49 @@ Matched effect of sparing block zero. The two teacher columns restrict the same 
 | 26 | 13 | 0 | 11 | 0 |
 | 106 | 0 | 0 | 0 | 0 |
 
+Physical reallocation on 96 questions from eight different scenarios. Spared and Shuffled protect block zero at the same deployment size as Paired and Random. Shuffled and Random use the same seeded order within each layer. All versions use the same output file. Reopening the original reproduced its tokens and comparison values.
+
+Teacher counts short-budget 120B successes. Code columns count correct answers out of 32. RSS is peak host memory in MiB. Time is milliseconds per input including repeat controls and tracing. Empty replies can lower this time.
+
+| File | Total bytes | Parameters | Right | Teacher | Kept | Valid | Stop | Word | AB | BA | RSS | Time |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 589681444 | 1275917568 | 57 | 80 | 45 | 95 | 0 | 20 | 18 | 19 | 818.1 | 1232.70 |
+| spared26 | 565477156 | 1219666176 | 42 | 80 | 37 | 88 | 0 | 16 | 13 | 13 | 795.1 | 1097.78 |
+| paired26 | 565477156 | 1219666176 | 3 | 80 | 1 | 8 | 35 | 3 | 0 | 0 | 795.8 | 1181.82 |
+| shuffled26 | 565477156 | 1219666176 | 36 | 80 | 28 | 74 | 2 | 15 | 14 | 7 | 795.0 | 1149.76 |
+| random26 | 565477156 | 1219666176 | 10 | 80 | 10 | 21 | 46 | 10 | 0 | 0 | 795.7 | 1113.67 |
+| spared53 | 540351780 | 1161256192 | 24 | 80 | 18 | 50 | 10 | 13 | 7 | 4 | 772.6 | 1038.27 |
+| paired53 | 540351780 | 1161256192 | 0 | 80 | 0 | 0 | 96 | 0 | 0 | 0 | 770.1 | 1006.14 |
+| shuffled53 | 540351780 | 1161256192 | 2 | 80 | 2 | 6 | 83 | 2 | 0 | 0 | 772.6 | 991.05 |
+| random53 | 540351780 | 1161256192 | 1 | 80 | 0 | 3 | 68 | 1 | 0 | 0 | 770.8 | 1021.81 |
+
+Changes on identical questions. The last two columns count only direct teacher successes.
+
+| After | Before | Gained | Lost | Teacher gained | Teacher lost |
+|---|---|---:|---:|---:|---:|
+| spared26 | paired26 | 41 | 2 | 37 | 1 |
+| shuffled26 | random26 | 31 | 5 | 23 | 5 |
+| spared26 | shuffled26 | 29 | 23 | 28 | 19 |
+| spared53 | paired53 | 24 | 0 | 18 | 0 |
+| shuffled53 | random53 | 2 | 1 | 2 | 0 |
+| spared53 | shuffled53 | 24 | 2 | 18 | 2 |
+
+Exploratory check of the same replies. Each half has 48 pairs where both correct answers must differ. Input changes the decisive fact and Rule reverses the question. Each pair has both answers correct, both reversed, the same valid answer twice, or at least one missing or invalid reply. Four requires both inputs under both rules, out of 24 sets. All requires all three answer codes, out of eight scenarios. The longer teacher had extra reasoning time.
+
+| File | Input right | Reversed | Same | Invalid | Rule right | Reversed | Same | Invalid | Four | All |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| direct | 32 | 0 | 16 | 0 | 33 | 1 | 14 | 0 | 13 | 4 |
+| long | 48 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 24 | 8 |
+| original | 13 | 3 | 31 | 1 | 19 | 9 | 19 | 1 | 6 | 2 |
+| spared26 | 1 | 2 | 40 | 5 | 12 | 15 | 15 | 6 | 0 | 0 |
+| paired26 | 0 | 0 | 2 | 46 | 0 | 0 | 2 | 46 | 0 | 0 |
+| shuffled26 | 4 | 5 | 27 | 12 | 1 | 2 | 28 | 17 | 0 | 0 |
+| random26 | 0 | 1 | 9 | 38 | 0 | 1 | 8 | 39 | 0 | 0 |
+| spared53 | 0 | 1 | 21 | 26 | 0 | 1 | 17 | 30 | 0 | 0 |
+| paired53 | 0 | 0 | 0 | 48 | 0 | 0 | 0 | 48 | 0 | 0 |
+| shuffled53 | 0 | 0 | 2 | 46 | 0 | 0 | 0 | 48 | 0 | 0 |
+| random53 | 0 | 0 | 1 | 47 | 0 | 0 | 1 | 47 | 0 | 0 |
+
 **Does protecting earlier prompt positions improve real cuts?** [Protocol](ACTIVATIONS.md#does-protecting-earlier-prompt-positions-improve-real-cuts).
 
 <a id="does-protecting-earlier-prompt-positions-improve-real-cuts"></a>
