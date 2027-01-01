@@ -18,6 +18,7 @@ import dense_three_component_report as components
 import dense_three_compose_report as compose_study
 import dense_three_confirm_report as confirm
 import dense_three_coverage_report as coverage
+import dense_three_crossed_reason_report as crossed_reason
 import dense_three_crossed_report as crossed_order
 import dense_three_cutoff_report as cutoff_study
 import dense_three_delivery_report as delivery
@@ -170,6 +171,7 @@ def milestones():
     yield from mode_swap.milestones()
     yield from components.milestones()
     yield from local_skip.milestones()
+    yield from crossed_reason.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -491,4 +493,5 @@ def report():
         *mode_swap.report(),
         *components.report(),
         *local_skip.report(),
+        *crossed_reason.report(),
     ]

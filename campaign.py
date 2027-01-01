@@ -932,6 +932,7 @@ def sequence_jobs():
                             import dense_three_compose_trial as compose_trial
                             import dense_three_confirm as confirm_gate
                             import dense_three_coverage as three_coverage
+                            import dense_three_crossed_thinking as crossed_thinking
                             import dense_three_crossed_trial as crossed_modes
                             import dense_three_cutoff_fit as cutoff_fit
                             import dense_three_cutoff_trial as cutoff_trial
@@ -2258,6 +2259,7 @@ def sequence_jobs():
                                             yield from crossed_tests[3:]
                                             yield from local_tests[3:]
                                             yield from local_skip.jobs(local_skip.CROSS)
+                                            yield crossed_thinking.job()
                                             yield from delivery_gap.jobs(delivery_gap.STOCK)
                                             yield from late_repair.jobs(late_repair.STOCK)
                                             yield from late_transfer.jobs()

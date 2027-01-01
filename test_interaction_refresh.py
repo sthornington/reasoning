@@ -87,6 +87,7 @@ class RefreshTests(TestCase):
             mode_swap=SimpleNamespace(milestones=list, report=list),
             components=SimpleNamespace(milestones=list, report=list),
             local_skip=SimpleNamespace(milestones=list, report=list),
+            crossed_reason=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

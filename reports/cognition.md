@@ -80232,7 +80232,7 @@ Model and adapter parameters. File bytes include the command head and output vec
 
 <a id="can-the-student-tell-when-the-same-evidence-change-should-be-ignored"></a>
 
-Previously unseen matched questions with independent generation. Ridge19 is the uncut 19-block parent of Ridge. Interim results. The additional controls and final reopening of Late are pending.
+Previously unseen matched questions with independent generation. Ridge19 is the uncut 19-block parent of Ridge. Reopening Late reproduced every response and comparison.
 
 Each of 32 scenarios contributes 48 prompts. Flip and Stable count correct pairs out of 768. Joined requires both pairs for the same evidence change. Both requires Joined for both instructions out of 384. All requires both instructions and three answer codes out of 128. False flips count changes between valid choices on the stable pairs.
 
@@ -80242,6 +80242,10 @@ Each of 32 scenarios contributes 48 prompts. Flip and Stable count correct pairs
 | late | 838 | 155 | 346 | 70 | 2 | 0 | 118 |
 | ridge19 | 966 | 235 | 413 | 112 | 43 | 11 | 118 |
 | ridge | 986 | 242 | 423 | 114 | 42 | 11 | 127 |
+| first | 952 | 205 | 410 | 86 | 32 | 8 | 113 |
+| rest | 902 | 185 | 386 | 105 | 34 | 7 | 91 |
+| random | 934 | 187 | 402 | 83 | 26 | 4 | 100 |
+| null | 879 | 171 | 363 | 91 | 24 | 2 | 86 |
 
 Teacher successes. Signal uses the block 13 comparison. Kept uses the completed reply. Gains and losses compare with Late.
 
@@ -80265,6 +80269,30 @@ Teacher successes. Signal uses the block 13 comparison. Kept uses the completed 
 | ridge | joined | 489 | 118 | 111 | 378 | 87 | 41 |
 | ridge | both | 191 | 44 | 42 | 149 | 42 | 2 |
 | ridge | all | 62 | 11 | 11 | 51 | 11 | 0 |
+| first | answer | 1240 | 756 | 737 | 503 | 305 | 240 |
+| first | flip | 502 | 216 | 203 | 299 | 127 | 58 |
+| first | stable | 612 | 314 | 300 | 312 | 156 | 128 |
+| first | joined | 489 | 102 | 86 | 403 | 67 | 46 |
+| first | both | 191 | 36 | 32 | 159 | 32 | 2 |
+| first | all | 62 | 8 | 8 | 54 | 8 | 0 |
+| rest | answer | 1240 | 867 | 804 | 436 | 330 | 198 |
+| rest | flip | 502 | 206 | 174 | 328 | 119 | 79 |
+| rest | stable | 612 | 361 | 339 | 273 | 178 | 111 |
+| rest | joined | 489 | 113 | 99 | 390 | 77 | 43 |
+| rest | both | 191 | 40 | 33 | 158 | 33 | 2 |
+| rest | all | 62 | 8 | 7 | 55 | 7 | 0 |
+| random | answer | 1240 | 742 | 720 | 520 | 326 | 278 |
+| random | flip | 502 | 190 | 180 | 322 | 118 | 72 |
+| random | stable | 612 | 308 | 293 | 319 | 172 | 151 |
+| random | joined | 489 | 87 | 80 | 409 | 66 | 51 |
+| random | both | 191 | 32 | 25 | 166 | 25 | 2 |
+| random | all | 62 | 6 | 4 | 58 | 4 | 0 |
+| null | answer | 1240 | 811 | 725 | 515 | 315 | 262 |
+| null | flip | 502 | 212 | 158 | 344 | 105 | 81 |
+| null | stable | 612 | 342 | 287 | 325 | 156 | 141 |
+| null | joined | 489 | 139 | 88 | 401 | 66 | 43 |
+| null | both | 191 | 49 | 24 | 167 | 24 | 2 |
+| null | all | 62 | 10 | 2 | 60 | 2 | 0 |
 
 All cases including teacher errors. Ridge19 and Ridge have identical comparison weights and signals.
 
@@ -80276,6 +80304,24 @@ All cases including teacher errors. Ridge19 and Ridge have identical comparison 
 | ridge19 | ridge | joined | 112 | 107 | 5 | 7 |
 | ridge19 | ridge | both | 43 | 40 | 3 | 2 |
 | ridge19 | ridge | all | 11 | 11 | 0 | 0 |
+| ridge | first | answer | 986 | 927 | 59 | 25 |
+| ridge | first | flip | 242 | 192 | 50 | 13 |
+| ridge | first | stable | 423 | 394 | 29 | 16 |
+| ridge | first | joined | 114 | 76 | 38 | 10 |
+| ridge | first | both | 42 | 28 | 14 | 4 |
+| ridge | first | all | 11 | 7 | 4 | 1 |
+| random | first | answer | 934 | 846 | 88 | 106 |
+| random | first | flip | 187 | 128 | 59 | 77 |
+| random | first | stable | 402 | 350 | 52 | 60 |
+| random | first | joined | 83 | 51 | 32 | 35 |
+| random | first | both | 26 | 17 | 9 | 15 |
+| random | first | all | 4 | 3 | 1 | 5 |
+| null | first | answer | 879 | 663 | 216 | 289 |
+| null | first | flip | 171 | 102 | 69 | 103 |
+| null | first | stable | 363 | 246 | 117 | 164 |
+| null | first | joined | 91 | 52 | 39 | 34 |
+| null | first | both | 24 | 16 | 8 | 16 |
+| null | first | all | 2 | 0 | 2 | 8 |
 | late | ridge | answer | 838 | 582 | 256 | 404 |
 | late | ridge | flip | 155 | 88 | 67 | 154 |
 | late | ridge | stable | 346 | 207 | 139 | 216 |
@@ -80299,6 +80345,42 @@ Within teacher successes by task. Low and High are the middle 95% of the net cha
 | route | answer | ridge19 | ridge | 264 | 118 | 142 | 25 | 1 | 24 | 12 | 36 |
 | route | joined | ridge19 | ridge | 97 | 3 | 8 | 5 | 0 | 5 | 1 | 10 |
 | route | both | ridge19 | ridge | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| parcel | answer | ridge | first | 383 | 283 | 266 | 2 | 19 | -17 | -26 | -8 |
+| parcel | joined | ridge | first | 190 | 18 | 4 | 0 | 14 | -14 | -30 | -2 |
+| parcel | both | ridge | first | 94 | 6 | 0 | 0 | 6 | -6 | -18 | 0 |
+| inventory | answer | ridge | first | 209 | 51 | 49 | 1 | 3 | -2 | -5 | 0 |
+| inventory | joined | ridge | first | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | ridge | first | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| order | answer | ridge | first | 384 | 294 | 294 | 12 | 12 | 0 | -15 | 14 |
+| order | joined | ridge | first | 192 | 85 | 79 | 8 | 14 | -6 | -23 | 8 |
+| order | both | ridge | first | 96 | 36 | 32 | 4 | 8 | -4 | -13 | 4 |
+| route | answer | ridge | first | 264 | 142 | 128 | 8 | 22 | -14 | -25 | -3 |
+| route | joined | ridge | first | 97 | 8 | 3 | 2 | 7 | -5 | -12 | 0 |
+| route | both | ridge | first | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| parcel | answer | random | first | 383 | 250 | 266 | 48 | 32 | 16 | -10 | 46 |
+| parcel | joined | random | first | 190 | 7 | 4 | 4 | 7 | -3 | -14 | 9 |
+| parcel | both | random | first | 94 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | answer | random | first | 209 | 52 | 49 | 0 | 3 | -3 | -7 | 0 |
+| inventory | joined | random | first | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | random | first | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| order | answer | random | first | 384 | 283 | 294 | 39 | 28 | 11 | -13 | 38 |
+| order | joined | random | first | 192 | 63 | 79 | 28 | 12 | 16 | -7 | 51 |
+| order | both | random | first | 96 | 25 | 32 | 15 | 8 | 7 | -5 | 23 |
+| route | answer | random | first | 264 | 135 | 128 | 17 | 24 | -7 | -24 | 13 |
+| route | joined | random | first | 97 | 10 | 3 | 3 | 10 | -7 | -15 | 2 |
+| route | both | random | first | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| parcel | answer | null | first | 383 | 234 | 266 | 98 | 66 | 32 | 3 | 59 |
+| parcel | joined | null | first | 190 | 13 | 4 | 4 | 13 | -9 | -22 | 4 |
+| parcel | both | null | first | 94 | 3 | 0 | 0 | 3 | -3 | -7 | 0 |
+| inventory | answer | null | first | 209 | 91 | 49 | 24 | 66 | -42 | -54 | -31 |
+| inventory | joined | null | first | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| inventory | both | null | first | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| order | answer | null | first | 384 | 285 | 294 | 43 | 34 | 9 | -20 | 43 |
+| order | joined | null | first | 192 | 74 | 79 | 27 | 22 | 5 | -17 | 30 |
+| order | both | null | first | 96 | 21 | 32 | 16 | 5 | 11 | 3 | 21 |
+| route | answer | null | first | 264 | 115 | 128 | 42 | 29 | 13 | -2 | 34 |
+| route | joined | null | first | 97 | 1 | 3 | 3 | 1 | 2 | -2 | 7 |
+| route | both | null | first | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | parcel | answer | late | ridge | 383 | 256 | 283 | 56 | 29 | 27 | 0 | 56 |
 | parcel | joined | late | ridge | 190 | 20 | 18 | 15 | 17 | -2 | -24 | 27 |
 | parcel | both | late | ridge | 94 | 2 | 6 | 6 | 2 | 4 | -6 | 18 |
@@ -80320,6 +80402,18 @@ False flips among 192 stable pairs per task, including cases the teacher missed.
 | inventory | ridge19 | ridge | 8 | 11 | 3 | 0 |
 | order | ridge19 | ridge | 26 | 23 | 0 | 3 |
 | route | ridge19 | ridge | 13 | 21 | 9 | 1 |
+| parcel | ridge | first | 72 | 75 | 13 | 10 |
+| inventory | ridge | first | 11 | 6 | 1 | 6 |
+| order | ridge | first | 23 | 19 | 9 | 13 |
+| route | ridge | first | 21 | 13 | 4 | 12 |
+| parcel | random | first | 59 | 75 | 44 | 28 |
+| inventory | random | first | 5 | 6 | 1 | 0 |
+| order | random | first | 23 | 19 | 12 | 16 |
+| route | random | first | 13 | 13 | 7 | 7 |
+| parcel | null | first | 39 | 75 | 60 | 24 |
+| inventory | null | first | 21 | 6 | 6 | 21 |
+| order | null | first | 13 | 19 | 18 | 12 |
+| route | null | first | 13 | 13 | 6 | 6 |
 | parcel | late | ridge | 48 | 72 | 44 | 20 |
 | inventory | late | ridge | 33 | 11 | 9 | 31 |
 | order | late | ridge | 23 | 23 | 20 | 20 |
@@ -80332,6 +80426,10 @@ Model and adapter parameters. File bytes include the command head and output vec
 | crossed | late | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.5 | 16.06 |
 | crossed | ridge19 | 1541373184 | 712737884 | 19.00 | 951.87 | 1131.64 | 1006.8 | 19.79 |
 | crossed | ridge | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.6 | 16.07 |
+| crossed | first | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.6 | 15.97 |
+| crossed | rest | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.6 | 16.34 |
+| crossed | random | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.6 | 16.18 |
+| crossed | null | 1275917568 | 589591324 | 15.00 | 830.43 | 1010.20 | 889.5 | 16.53 |
 
 **Did the first comparison cause the lost teacher answers?** [Protocol](ACTIVATIONS.md#did-the-first-comparison-cause-the-lost-teacher-answers).
 

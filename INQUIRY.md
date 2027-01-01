@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**[On fresh problems the weight edit kept 770 of 1,240 teacher successes, up from 672.](#did-the-ordering-gain-survive-a-change-in-what-mattered)** Ordering accounted for the entire net improvement. Inventory lost 55. On the earlier problems [one student now computes the swapped comparison in a single pass](#can-the-student-make-the-same-comparison-on-its-own), keeping 574 of 848 teacher successes.
+**[On fresh problems the weight edit kept 770 of 1,240 teacher successes, up from 672.](#did-the-ordering-gain-survive-a-change-in-what-mattered)** Ordering accounted for the entire net improvement. Inventory lost 55. The [sorting controls](#did-the-top-24-directions-beat-a-random-24-on-the-new-problems) reveal a reversal between absolute accuracy and teacher retention. On the earlier problems [one student now computes the swapped comparison in a single pass](#can-the-student-make-the-same-comparison-on-its-own), keeping 574 of 848 teacher successes.
 
 ## How the student reached 712.7 MB
 
@@ -3041,7 +3041,23 @@ Ridge changed its answer on 127 of 768 pairs where it should have stayed put, up
 
 These are single runs with tracing and 24 tokens per answer. The memory figures can overlap. The file shrank by 17.3% and measured time per prompt fell by 18.8%.
 
-The [protocol](ACTIVATIONS.md#can-the-student-tell-when-the-same-evidence-change-should-be-ignored) fixes the relevance test. The [detailed counts](reports/cognition.md#can-the-student-tell-when-the-same-evidence-change-should-be-ignored) track the remaining controls and the final reopening of Late.
+The [protocol](ACTIVATIONS.md#can-the-student-tell-when-the-same-evidence-change-should-be-ignored) fixes the relevance test. The [detailed counts](reports/cognition.md#can-the-student-tell-when-the-same-evidence-change-should-be-ignored) include all five controls. Reopening Late reproduced every original answer and comparison signal.
+
+### Did the top 24 directions beat a random 24 on the new problems?
+
+**The top 24 preserved seven more complete sets than the random 24. All seven came from ordering.** First gained 15 sets and lost eight on that task. Resampling its eight scenarios gave a middle 95% range from five fewer sets to 23 more. That leaves the advantage of this particular ranking uncertain. Neither selection kept a complete set in the three other tasks.
+
+| Directions used to fit the file | Right of 1,536 | Teacher successes kept of 1,240 | Complete sets kept of 191 | All three codes kept of 62 |
+|---|---:|---:|---:|---:|
+| All 96, Ridge | 986 | 770 | 42 | 11 |
+| Top 24, First | 952 | 737 | 32 | 8 |
+| Remaining 72, Rest | 902 | 804 | 33 | 7 |
+| Random 24 | 934 | 720 | 25 | 4 |
+| Common correction alone | 879 | 725 | 24 | 2 |
+
+The [ordering of directions](#can-sorting-the-activations-isolate-the-teachers-response-to-evidence) used training examples only. These five independent files have identical sizes. The rank controls how we fit the weights. It does not reduce the number of stored weights here.
+
+**Why did Rest retain more correct teacher answers while solving fewer questions?** Rest kept 34 more of the direct teacher’s successes than Ridge did. Among the 296 questions that teacher missed, Rest got 98 right and Ridge got 216. That deficit of 118 outweighs Rest’s advantage of 34. We [scheduled the same teacher with more time](ACTIVATIONS.md#does-more-teacher-deliberation-change-which-student-looks-strongest) to check how the ranking changes with a different set of teacher successes. The student outputs stay frozen.
 
 ### Can the student make the same comparison on its own?
 
