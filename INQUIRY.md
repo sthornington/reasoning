@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 2.28B student solved 18 of 96 complete sets on a fresh draw, up from zero](#did-the-single-connection-work-on-fresh-problems).** A single connection from [layer 13](#does-separating-the-instruction-from-the-answer-code-help) raised correct premise changes from 17 to 59. All replies were valid, including the controls. The gain was confined to parcel comparisons and ordering. The fresh scores use the task key.
+**[The 2.28B student kept 18 of the 120B teacher’s 92 complete sets on a fresh draw, up from zero](#did-the-single-connection-work-on-fresh-problems).** A single connection from [layer 13](#does-separating-the-instruction-from-the-answer-code-help) raised correct premise changes from 17 to 59 of the teacher’s 188. The teacher had 768 tokens per prompt and the student had 24. The gains came from parcel comparisons and ordering. [A follow-up on saved activations](#what-went-wrong-on-inventory-and-routing) points to a way to improve the other two families.
 
 **[A single new connection took the 2.28B student from zero to 57 of the teacher’s 184 complete sets](#can-the-student-use-its-own-signal-without-a-second-model).** Four channels in [layer 13](#does-separating-the-instruction-from-the-answer-code-help) send one number straight to the final layer. It costs 11,280 bytes and requires a custom runner. Every reply was valid. All the new complete sets were in parcel comparisons and ordering. Inventory and routing stayed at zero. These two panels helped us design the method.
 
@@ -2721,7 +2721,22 @@ There is a shortcut in the inventory template. The other shelf's count equals th
 
 The primary connection gained 73 individual answers over the original layout and lost 29. It gained 50 premise changes and lost eight. Resampling whole problems within families gave 95% ranges for the net change of +21 to +67 answers, +25 to +59 premise changes and +8 to +29 complete sets. All replies were valid. Reopening the original layout reproduced every reply.
 
-The [design and strength](ACTIVATIONS.md#can-a-single-model-deliver-its-own-layer-13-signal-at-the-output) were fixed before drawing these new prompts. We reused the task templates. This tests new instances and gives no evidence of transfer to a different kind of problem. These are scores against the task key. The [detailed results](reports/cognition.md) report teacher overlap separately when available.
+The [design and strength](ACTIVATIONS.md#can-a-single-model-deliver-its-own-layer-13-signal-at-the-output) were fixed before drawing these new prompts. We reused the task templates. This tests new instances and gives no evidence of transfer to a different kind of problem. The table above uses the task key. The [detailed results](reports/cognition.md) separate raw scores from teacher overlap.
+
+### How many of the teacher’s successes did the student retain?
+
+The 120B teacher solved 92 of the 96 sets of four. The connected student retained 18, or 19.6%. The teacher had a 768-token reasoning budget. The student gave a direct answer with 24 tokens available. These figures describe the short-answer deployment. They leave open how much a longer student budget would help.
+
+| Measure | Teacher solved | Unedited student retained | Connected student retained | Teacher successes still lost |
+|---|---:|---:|---:|---:|
+| Individual prompts | 380 | 197 | 241 | 139 |
+| Correct changes of premise | 188 | 17 | 59 | 129 |
+| Both directions under both premises | 92 | 0 | 18 | 74 |
+| All twelve variants of one problem | 28 | 0 | 4 | 24 |
+
+The connected student retained nine of 24 complete parcel sets and nine of 24 ordering sets. It lost all 24 inventory sets and all 20 routing sets the teacher solved. It did not correct any of the teacher’s four mistaken answers. With just eight independent problems per family, this is early evidence about the mechanism. Tool use and general reasoning remain separate requirements.
+
+The [inventory challenge](ACTIVATIONS.md#can-the-student-subtract-when-comparing-the-shelves-would-fail) now tests whether the student can ignore a misleading shelf count and reverse its answer when only the quantity removed changes.
 
 ### How did the three ordinary student sizes compare?
 

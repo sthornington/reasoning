@@ -74041,6 +74041,48 @@ Elapsed generation time includes repeated requests and local input and output. R
 | plus16 | 16 | 400 | 9.53 | 23.84 | 1374.8 | 1358.56 | 1538.33 |
 | minus16 | -16 | 400 | 9.53 | 23.82 | 1374.6 | 1358.56 | 1538.33 |
 
+Independent new replies, 24 tokens per request. Counts retain correct teacher replies. Valid includes only complete replies with an allowed label. Each panel has 384 prompts, 192 premise changes, 96 sets of four and 32 sets of twelve. Midpoint and Pad both use a zero connection. Reopening Pad reproduced its sequences exactly.
+
+| Panel | File | Valid | Cutoff | Answer | Reversal | Four | Twelve |
+|---|---|---:|---:|---:|---:|---:|---:|
+| new | teacher |  |  | 380 | 188 | 92 | 28 |
+| new | pad | 384 | 0 | 197 | 17 | 0 | 0 |
+| new | middle | 384 | 0 | 203 | 20 | 0 | 0 |
+| new | plus16 | 384 | 0 | 241 | 59 | 18 | 4 |
+| new | minus16 | 384 | 0 | 149 | 15 | 0 | 0 |
+
+Complete sets of four by task family. Each panel includes 24 sets per family.
+
+| Panel | File | parcel | inventory | order | route |
+|---|---|---:|---:|---:|---:|
+| new | pad | 0 | 0 | 0 | 0 |
+| new | middle | 0 | 0 | 0 | 0 |
+| new | plus16 | 9 | 0 | 9 | 0 |
+| new | minus16 | 0 | 0 | 0 | 0 |
+
+Gains and losses on the same measure. The 95% range resamples underlying problems within task families.
+
+| Panel | Edit | Reference | Measure | Gained | Lost | Net | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| new | plus16 | pad | answer | 73 | 29 | 44 | 21 | 67 |
+| new | plus16 | pad | reversal | 50 | 8 | 42 | 25 | 59 |
+| new | plus16 | pad | four | 18 | 0 | 18 | 8 | 29 |
+| new | plus16 | middle | answer | 71 | 33 | 38 | 16 | 60 |
+| new | plus16 | middle | reversal | 49 | 10 | 39 | 22 | 56 |
+| new | plus16 | middle | four | 18 | 0 | 18 | 8 | 29 |
+| new | plus16 | minus16 | answer | 218 | 126 | 92 | 48 | 135 |
+| new | plus16 | minus16 | reversal | 59 | 15 | 44 | 21 | 66 |
+| new | plus16 | minus16 | four | 18 | 0 | 18 | 8 | 29 |
+
+Elapsed generation time includes repeated requests and local input and output. RSS is peak host process memory including mapped pages. GPU and All are separate totals of the reported inference buffers, in MiB. All includes mapped and host buffers. These figures overlap in memory and should not be added.
+
+| File | Scale | Requests | Seconds | Ms per request | Peak RSS MiB | GPU | All |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| pad | 0 | 400 | 9.56 | 23.90 | 1374.6 | 1358.56 | 1538.33 |
+| middle | 0 | 400 | 9.61 | 24.02 | 1374.7 | 1358.56 | 1538.33 |
+| plus16 | 16 | 400 | 9.53 | 23.84 | 1374.8 | 1358.56 | 1538.33 |
+| minus16 | -16 | 400 | 9.53 | 23.82 | 1374.6 | 1358.56 | 1538.33 |
+
 **Does suppression travel to fresh problems?** [Protocol](ACTIVATIONS.md#does-suppression-travel-to-fresh-problems). The two earlier panels selected a Reader strength of 1 before the draw. Opposite reverses its sign. Both and Back compare the original suppression and its reversed sign at unit strength. No teacher answers enter inference.
 
 Fresh direct comparison with 24 tokens available. These are raw correct counts on 384 questions, 192 premise changes, 96 groups of four and 32 groups of twelve. Restoring Pad reproduced its replies. Seconds measures timed generation. Buffers totals reported MiB on the GB10.
@@ -74055,6 +74097,50 @@ Fresh direct comparison with 24 tokens available. These are raw correct counts o
 | Midpoint | 384 | 203 | 20 | 0 | 0 | 2,278,841,088 | 1,097,892,480 | 5.0 | 2962.9 |
 | Selected | 384 | 206 | 25 | 0 | 0 | 2,278,841,088 | 1,097,892,480 | 5.1 | 2962.9 |
 | Opposite | 384 | 191 | 17 | 0 | 0 | 2,278,841,088 | 1,097,892,480 | 5.1 | 2962.9 |
+
+Retained teacher successes. The change table compares only these successes and resamples whole problems within each family to obtain a central 95% range.
+
+| File | Answers | Reversals | Four | Twelve |
+|---|---:|---:|---:|---:|
+| 120B | 380 | 188 | 92 | 28 |
+| 2.98B | 248 | 57 | 7 | 0 |
+| 2.63B | 223 | 48 | 2 | 0 |
+| Pad | 201 | 20 | 0 | 0 |
+| Both | 206 | 26 | 0 | 0 |
+| Back | 199 | 20 | 0 | 0 |
+| Midpoint | 203 | 20 | 0 | 0 |
+| Selected | 206 | 25 | 0 | 0 |
+| Opposite | 191 | 17 | 0 | 0 |
+
+| Edit | Reference | Unit | Gained | Lost | Net | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|
+| Both | Pad | answer | 15 | 10 | 5 | -3 | 13 |
+| Both | Pad | reversal | 12 | 6 | 6 | 0 | 12 |
+| Both | Pad | four | 0 | 0 | 0 | 0 | 0 |
+| Both | Back | answer | 28 | 21 | 7 | -1 | 15 |
+| Both | Back | reversal | 14 | 8 | 6 | -1 | 13 |
+| Both | Back | four | 0 | 0 | 0 | 0 | 0 |
+| Both | 2.63B | answer | 72 | 89 | -17 | -31 | -4 |
+| Both | 2.63B | reversal | 11 | 33 | -22 | -32 | -12 |
+| Both | 2.63B | four | 0 | 2 | -2 | -5 | 0 |
+| Both | 2.98B | answer | 71 | 113 | -42 | -54 | -31 |
+| Both | 2.98B | reversal | 18 | 49 | -31 | -41 | -21 |
+| Both | 2.98B | four | 0 | 7 | -7 | -8 | -5 |
+| Selected | Pad | answer | 14 | 9 | 5 | -2 | 12 |
+| Selected | Pad | reversal | 8 | 3 | 5 | 0 | 10 |
+| Selected | Pad | four | 0 | 0 | 0 | 0 | 0 |
+| Selected | Opposite | answer | 29 | 14 | 15 | 8 | 22 |
+| Selected | Opposite | reversal | 12 | 4 | 8 | 2 | 14 |
+| Selected | Opposite | four | 0 | 0 | 0 | 0 | 0 |
+| Selected | Midpoint | answer | 13 | 10 | 3 | -4 | 10 |
+| Selected | Midpoint | reversal | 8 | 3 | 5 | -1 | 10 |
+| Selected | Midpoint | four | 0 | 0 | 0 | 0 | 0 |
+| Selected | 2.63B | answer | 72 | 89 | -17 | -29 | -6 |
+| Selected | 2.63B | reversal | 11 | 34 | -23 | -33 | -13 |
+| Selected | 2.63B | four | 0 | 2 | -2 | -5 | 0 |
+| Selected | 2.98B | answer | 70 | 112 | -42 | -52 | -32 |
+| Selected | 2.98B | reversal | 17 | 49 | -32 | -41 | -23 |
+| Selected | 2.98B | four | 0 | 7 | -7 | -8 | -5 |
 
 **Can broader teacher examples repair the premise calculation?** [Protocol](ACTIVATIONS.md#can-broader-teacher-examples-repair-the-premise-calculation). The expanded training set includes two earlier transfer draws. These tests reuse different development problems. Instruction updates both the rule and the answer code. Control flips the premise labels in half of the added problems.
 
