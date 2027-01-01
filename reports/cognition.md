@@ -78979,6 +78979,81 @@ Compare the same middle cutoff in both groups. Each has N trials. Switch counts 
 | inventory | ba | value | 64 | 1 | 1 | 4 | 0.0 | 1 | 1 |
 | inventory | ba | both | 64 | 28 | 28 | 98 | 0.0 | 0 | 0 |
 
+Independent continuations after changing the first decision signal. Restoring the recipient exactly reproduced every reply and upstream signal. Swaps require paired inputs and remain diagnostic.
+
+| Family | Request | Swap | Trials | Original | Donor | Both | Changed | Two ways |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| parcel | switch | gate | 192 | 116 | 124 | 53 | 68 | 16 |
+| parcel | switch | value | 192 | 116 | 56 | 6 | 31 | 0 |
+| parcel | switch | both | 192 | 116 | 117 | 51 | 65 | 24 |
+| parcel | switch | roundtrip | 192 | 116 | 63 | 0 | 0 | 0 |
+| parcel | switch | undo | 192 | 116 | 63 | 0 | 0 | 0 |
+| parcel | stable | gate | 960 | 688 | 710 | 615 | 190 | 273 |
+| parcel | stable | value | 960 | 688 | 707 | 642 | 129 | 272 |
+| parcel | stable | both | 960 | 688 | 687 | 582 | 231 | 286 |
+| parcel | stable | roundtrip | 960 | 688 | 688 | 688 | 0 | 292 |
+| parcel | stable | undo | 960 | 688 | 688 | 688 | 0 | 292 |
+| inventory | switch | gate | 192 | 103 | 98 | 48 | 92 | 21 |
+| inventory | switch | value | 192 | 103 | 91 | 7 | 13 | 1 |
+| inventory | switch | both | 192 | 103 | 102 | 54 | 101 | 26 |
+| inventory | switch | roundtrip | 192 | 103 | 85 | 0 | 0 | 0 |
+| inventory | switch | undo | 192 | 103 | 85 | 0 | 0 | 0 |
+| inventory | stable | gate | 960 | 475 | 473 | 277 | 421 | 121 |
+| inventory | stable | value | 960 | 475 | 479 | 444 | 76 | 124 |
+| inventory | stable | both | 960 | 475 | 469 | 249 | 467 | 122 |
+| inventory | stable | roundtrip | 960 | 475 | 475 | 475 | 0 | 126 |
+| inventory | stable | undo | 960 | 475 | 475 | 475 | 0 | 126 |
+
+Compare the same middle cutoff in both groups. Each has N trials. Switch counts changes with one record at or above the cutoff and the other below. Same counts changes when the records agree. Outer counts changes on four times as many stable trials outside both records. Gap is the switch rate minus the same rate at the middle cutoff in percentage points. Positive and Negative count scenarios by sign of that gap. Changes can include incorrect answers.
+
+| Family | Code | Swap | N | Switch | Same | Outer | Gap | Positive | Negative |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| parcel | all | gate | 192 | 68 | 35 | 155 | 17.2 | 5 | 3 |
+| parcel | all | value | 192 | 31 | 25 | 104 | 3.1 | 5 | 3 |
+| parcel | all | both | 192 | 65 | 40 | 191 | 13.0 | 5 | 3 |
+| parcel | word | gate | 64 | 20 | 5 | 39 | 23.4 | 5 | 2 |
+| parcel | word | value | 64 | 9 | 7 | 28 | 3.1 | 4 | 2 |
+| parcel | word | both | 64 | 17 | 8 | 48 | 14.1 | 3 | 1 |
+| parcel | ab | gate | 64 | 23 | 11 | 43 | 18.8 | 5 | 3 |
+| parcel | ab | value | 64 | 11 | 12 | 29 | -1.6 | 3 | 3 |
+| parcel | ab | both | 64 | 24 | 14 | 60 | 15.6 | 5 | 2 |
+| parcel | ba | gate | 64 | 25 | 19 | 73 | 9.4 | 4 | 4 |
+| parcel | ba | value | 64 | 11 | 6 | 47 | 7.8 | 4 | 2 |
+| parcel | ba | both | 64 | 24 | 18 | 83 | 9.4 | 3 | 3 |
+| inventory | all | gate | 192 | 92 | 91 | 330 | 0.5 | 3 | 4 |
+| inventory | all | value | 192 | 13 | 14 | 62 | -0.5 | 1 | 3 |
+| inventory | all | both | 192 | 101 | 99 | 368 | 1.0 | 2 | 4 |
+| inventory | word | gate | 64 | 16 | 16 | 64 | 0.0 | 3 | 3 |
+| inventory | word | value | 64 | 8 | 6 | 36 | 3.1 | 2 | 1 |
+| inventory | word | both | 64 | 22 | 20 | 90 | 3.1 | 2 | 2 |
+| inventory | ab | gate | 64 | 44 | 47 | 166 | -4.7 | 1 | 4 |
+| inventory | ab | value | 64 | 3 | 8 | 21 | -7.8 | 1 | 5 |
+| inventory | ab | both | 64 | 47 | 51 | 178 | -6.2 | 1 | 3 |
+| inventory | ba | gate | 64 | 32 | 28 | 100 | 6.2 | 2 | 0 |
+| inventory | ba | value | 64 | 2 | 0 | 5 | 3.1 | 2 | 0 |
+| inventory | ba | both | 64 | 32 | 28 | 100 | 6.2 | 2 | 0 |
+
+**Can recorded activations predict what an edit will do?** [Protocol](ACTIVATIONS.md#can-recorded-activations-predict-what-an-edit-will-do).
+
+<a id="can-recorded-activations-predict-what-an-edit-will-do"></a>
+
+Diagnostic panel previously used for gate swaps. All 2,304 prompts are separate from the teacher calibration. The forecast uses recorded Quiet inputs and the actual differences in four saved value rows. Each answer is predicted by the sign of the first decision signal.
+
+Out of 1,152 trials per task, 768 use cutoffs outside both quantities. Of the remaining 384, half require a switch and half require the same answer when the requested name changes. Each prompt counts once. Plus, Minus and Net compare with Rapid. Low and High are the middle 95% of net changes resampling eight whole scenarios. Better and Worse count scenarios with a positive or negative difference.
+
+| Measure | Task | File | Right | Outer | Switch | Stable | Plus | Minus | Net | Low | High | Better | Worse |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| predicted | parcel | quiet | 843 | 564 | 125 | 154 | 68 | 81 | -13 | -66 | 36 | 3 | 4 |
+| predicted | parcel | rapid | 856 | 573 | 122 | 161 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| predicted | parcel | thought | 858 | 580 | 119 | 159 | 49 | 47 | 2 | -16 | 19 | 5 | 3 |
+| predicted | parcel | switch-gate | 864 | 584 | 115 | 165 | 59 | 51 | 8 | -16 | 29 | 6 | 2 |
+| predicted | parcel | fixed-goal | 861 | 597 | 101 | 163 | 73 | 68 | 5 | -19 | 33 | 3 | 4 |
+| predicted | inventory | quiet | 587 | 390 | 100 | 97 | 269 | 276 | -7 | -30 | 15 | 3 | 4 |
+| predicted | inventory | rapid | 594 | 395 | 101 | 98 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| predicted | inventory | thought | 696 | 490 | 100 | 106 | 325 | 223 | 102 | 32 | 166 | 7 | 1 |
+| predicted | inventory | switch-gate | 684 | 485 | 97 | 102 | 310 | 220 | 90 | 22 | 152 | 7 | 1 |
+| predicted | inventory | fixed-goal | 705 | 500 | 97 | 108 | 331 | 220 | 111 | 27 | 185 | 7 | 1 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

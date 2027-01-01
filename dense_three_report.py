@@ -66,6 +66,7 @@ import dense_three_threshold_report as threshold
 import dense_three_topic_report as topic
 import dense_three_transfer_report as transfer
 import dense_three_translate_report as translate
+import dense_three_transport_report as transport_study
 import dense_three_trial as t
 import dense_three_weather_report as weather_study
 import dense_three_wind_alias_report as wind_alias
@@ -148,6 +149,7 @@ def milestones():
     yield from budget_study.milestones()
     yield from gate_study.milestones()
     yield from thought_guard.milestones()
+    yield from transport_study.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -458,4 +460,5 @@ def report():
         *budget_study.report(),
         *gate_study.report(),
         *thought_guard.report(),
+        *transport_study.report(),
     ]

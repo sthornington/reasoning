@@ -1023,6 +1023,7 @@ def sequence_jobs():
                             import dense_three_translate_tools as translate_tools
                             import dense_three_translate_trace as translate_trace
                             import dense_three_translate_trial as translate_trial
+                            import dense_three_transport as transport_signals
                             import dense_three_trial as three_trial
                             import dense_three_weather_replay as weather_replay
                             import dense_three_width as bridge_width
@@ -2211,6 +2212,7 @@ def sequence_jobs():
                                             yield budget_teacher.job(budget_teacher.LONG)
                                             yield reasoning_budget_trial.fit.job()
                                             yield from gate_replay.jobs()
+                                            yield from transport_signals.jobs()
                                             yield from cutoff_trial.jobs(cutoff_trial.STOCK)
                                             yield cutoff_trial.stock.reference_job()
                                             yield from reasoning_budget_trial.jobs(reasoning_budget_trial.STOCK)

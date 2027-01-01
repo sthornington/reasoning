@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Giving the 120B teacher time to reason raised its subtraction score from 206 to 384 of 384.](#how-reliable-are-the-teachers-training-answers)** These are training questions. We are testing how much transfers to four rows in the compact student. The [earlier teacher intervention](#did-the-teachers-internal-selection-signal-beat-a-shuffled-control) barely differed from a shuffled control.
+**[Swapping the student’s selection gates changed 92 replies when it should and 91 when it shouldn’t.](#did-the-gate-recognize-when-the-name-mattered)** Each group contained 192 subtraction questions. [Training on the teacher’s deliberated answers](#does-the-student-learn-more-from-the-longer-teacher-answers) predicts gains mainly on easier comparisons where either record gives the same verdict.
 
 ## How the student reached 712.7 MB
+
+**[Giving the 120B teacher time to reason raised its subtraction score from 206 to 384 of 384.](#how-reliable-are-the-teachers-training-answers)** These are training questions. We are testing how much transfers to four rows in the compact student. The [earlier teacher intervention](#did-the-teachers-internal-selection-signal-beat-a-shuffled-control) barely differed from a shuffled control.
 
 **[Teaching from an intervention in the 120B model retained 296 comparison pairs. A shuffled control retained 295.](#did-the-teachers-internal-selection-signal-beat-a-shuffled-control)** The [milder student edit](#does-the-student-follow-the-comparison-cutoff) kept 317 of 572, with substantial losses on subtraction. [Independent search](#did-the-student-use-the-evidence-it-found) remains a separate gap.
 
@@ -2888,6 +2890,23 @@ The parcel signal was almost twice as likely to change when the answer depended 
 **Holding the cutoff fixed** avoids comparing hard decisions against easy ones where both quantities lie far beyond the cutoff. At the middle cutoff, the gates changed the parcel sign on 70 of 192 required switches and 29 of 192 stable trials. The difference was positive in five scenarios and negative in three. On inventory, the counts were 95 and 93, a gap of just one percentage point. Four scenarios had a positive difference, three a negative difference and one a tie.
 
 These are [internal signals](reports/cognition.md#can-the-student-read-either-record-from-the-same-values) on eight scenarios per task. Both directions use the same underlying pair. On a required switch, the result of swapping gates in one direction equals the result of swapping values in the reverse direction. The two scores share information. The [replay](ACTIVATIONS.md#can-the-student-read-either-record-from-the-same-values) measures generated responses separately. The [transfer experiment](ACTIVATIONS.md#can-four-rows-learn-what-the-teacher-gains-from-deliberation) asks whether four stored value rows can learn to serve both requests with no second prompt at inference.
+
+**The same pattern appeared in actual answers.** At the middle cutoff swapping gates changed 68 parcel replies when a change was needed and 35 when it was unnecessary. On inventory the counts were 92 and 91. Each group had 192 trials. Changing only values produced counts of 31 and 25 on parcels and 13 and 14 on inventory.
+
+A changed answer can still be wrong. On the parcel switches, the recipient was right before the gate change and gave the correct answer for the other record afterward in 53 of 192 trials. Swapping the values instead achieved this six times. Inventory gave 48 and seven. Recomputing the original scalar changed no answers, and undoing the intervention restored all 2,304 original replies and signals. The [gate replay](reports/cognition.md#can-the-student-read-either-record-from-the-same-values) helps locate what drives the decision. A stronger tendency to switch alone would harm many correct answers.
+
+### Does the student learn more from the longer teacher answers?
+
+The [four-row fit](#how-reliable-are-the-teachers-training-answers) improved calibration. To see which cases might benefit outside calibration, we used a separate set of 2,304 previously measured inputs. We [predicted the internal signal](ACTIVATIONS.md#can-recorded-activations-predict-what-an-edit-will-do) from each saved edit before generating its answers.
+
+| Subtraction questions | Short teacher fit | Deliberated teacher fit | Net change |
+|---|---:|---:|---:|
+| Both records on the same side of an outer cutoff, 768 | 395 | 490 | +95 |
+| Middle cutoff, answer must change with the name, 192 | 101 | 100 | −1 |
+| Middle cutoff, same answer for both names, 192 | 98 | 106 | +8 |
+| Total correct predicted signs, 1,152 | 594 | 696 | +102 |
+
+The projected gain appeared in seven of eight scenarios. The middle 95% of changes from resampling whole scenarios ran from 32 to 166. The largest gain came where the choice of record did not affect the right answer. The control trained to keep the answer fixed after swapping the gates reached 705 correct predicted signs, including 97 on required switches. The [deployed test](reports/cognition.md#can-recorded-activations-predict-what-an-edit-will-do) separately measures the actual scalar and generated answer.
 
 ### Did the teacher’s internal selection signal beat a shuffled control?
 
