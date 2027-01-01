@@ -80707,6 +80707,267 @@ Model and adapter parameters. File bytes include the command head and output vec
 | crossed | gates | 1275917568 | 589636388 | 15.00 | 830.43 | 1010.20 | 889.4 | 15.89 |
 | crossed | one | 1275917568 | 589602596 | 15.00 | 830.43 | 1010.20 | 889.5 | 15.86 |
 
+**Does more teacher deliberation change which student looks strongest?** [Protocol](ACTIVATIONS.md#does-more-teacher-deliberation-change-which-student-looks-strongest).
+
+<a id="does-more-teacher-deliberation-change-which-student-looks-strongest"></a>
+
+Identical questions with two inference budgets for the 120B teacher. The direct comparison has equal limits. Long allows extra reasoning and a different answer format. The students used their frozen 24-token answers throughout. Limit counts forced endings of the reasoning phase. Mean is the average charge per question.
+
+| Mode | Cap | Questions | Finished | Limit | Mean |
+|---|---:|---:|---:|---:|---:|
+| direct | 24 | 1536 | 1536 | 0 | 2.00 |
+| long | 768 | 1536 | 1536 | 0 | 149.39 |
+
+Teacher successes by task and question grouping. New and Lost compare Long with Direct.
+
+| Task | Unit | Direct | Long | Shared | New | Lost |
+|---|---|---:|---:|---:|---:|---:|
+| all | answer | 1240 | 1521 | 1240 | 281 | 0 |
+| parcel | answer | 383 | 384 | 383 | 1 | 0 |
+| inventory | answer | 209 | 384 | 209 | 175 | 0 |
+| order | answer | 384 | 384 | 384 | 0 | 0 |
+| route | answer | 264 | 369 | 264 | 105 | 0 |
+| all | flip | 502 | 753 | 502 | 251 | 0 |
+| parcel | flip | 191 | 192 | 191 | 1 | 0 |
+| inventory | flip | 21 | 192 | 21 | 171 | 0 |
+| order | flip | 192 | 192 | 192 | 0 | 0 |
+| route | flip | 98 | 177 | 98 | 79 | 0 |
+| all | stable | 612 | 757 | 612 | 145 | 0 |
+| parcel | stable | 191 | 192 | 191 | 1 | 0 |
+| inventory | stable | 99 | 192 | 99 | 93 | 0 |
+| order | stable | 192 | 192 | 192 | 0 | 0 |
+| route | stable | 130 | 181 | 130 | 51 | 0 |
+| all | joined | 489 | 745 | 489 | 256 | 0 |
+| parcel | joined | 190 | 192 | 190 | 2 | 0 |
+| inventory | joined | 10 | 192 | 10 | 182 | 0 |
+| order | joined | 192 | 192 | 192 | 0 | 0 |
+| route | joined | 97 | 169 | 97 | 72 | 0 |
+| all | both | 191 | 361 | 191 | 170 | 0 |
+| parcel | both | 94 | 96 | 94 | 2 | 0 |
+| inventory | both | 0 | 96 | 0 | 96 | 0 |
+| order | both | 96 | 96 | 96 | 0 | 0 |
+| route | both | 1 | 73 | 1 | 72 | 0 |
+| all | all | 62 | 105 | 62 | 43 | 0 |
+| parcel | all | 30 | 32 | 30 | 2 | 0 |
+| inventory | all | 0 | 32 | 0 | 32 | 0 |
+| order | all | 32 | 32 | 32 | 0 | 0 |
+| route | all | 0 | 9 | 0 | 9 | 0 |
+
+Right counts all correct student decisions. Direct and Long count teacher successes retained. Missed counts Long successes the student lost. Shared, New, Lost and Neither partition Right by which teacher mode succeeded. The yes and no controls follow the supplied answer code but ignore the evidence. Zero is the instrumented Late control.
+
+| Task | Unit | File | Right | Direct | Long | Missed | Shared | New | Lost | Neither |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| all | answer | yes | 768 | 578 | 753 | 768 | 578 | 175 | 0 | 15 |
+| all | answer | no | 768 | 662 | 768 | 753 | 662 | 106 | 0 | 0 |
+| all | answer | late | 838 | 672 | 829 | 692 | 672 | 157 | 0 | 9 |
+| all | answer | ridge19 | 966 | 752 | 952 | 569 | 752 | 200 | 0 | 14 |
+| all | answer | ridge | 986 | 770 | 971 | 550 | 770 | 201 | 0 | 15 |
+| all | answer | first | 952 | 737 | 937 | 584 | 737 | 200 | 0 | 15 |
+| all | answer | rest | 902 | 804 | 887 | 634 | 804 | 83 | 0 | 15 |
+| all | answer | random | 934 | 720 | 919 | 602 | 720 | 199 | 0 | 15 |
+| all | answer | null | 879 | 725 | 864 | 657 | 725 | 139 | 0 | 15 |
+| all | answer | zero | 838 | 672 | 829 | 692 | 672 | 157 | 0 | 9 |
+| all | answer | joint | 995 | 776 | 980 | 541 | 776 | 204 | 0 | 15 |
+| all | answer | pairs | 684 | 517 | 684 | 837 | 517 | 167 | 0 | 0 |
+| all | answer | values | 865 | 685 | 853 | 668 | 685 | 168 | 0 | 12 |
+| all | answer | gates | 883 | 741 | 883 | 638 | 741 | 142 | 0 | 0 |
+| all | answer | one | 870 | 680 | 856 | 665 | 680 | 176 | 0 | 14 |
+| parcel | answer | yes | 192 | 191 | 192 | 192 | 191 | 1 | 0 | 0 |
+| parcel | answer | no | 192 | 192 | 192 | 192 | 192 | 0 | 0 | 0 |
+| parcel | answer | late | 256 | 256 | 256 | 128 | 256 | 0 | 0 | 0 |
+| parcel | answer | ridge19 | 285 | 284 | 285 | 99 | 284 | 1 | 0 | 0 |
+| parcel | answer | ridge | 284 | 283 | 284 | 100 | 283 | 1 | 0 | 0 |
+| parcel | answer | first | 267 | 266 | 267 | 117 | 266 | 1 | 0 | 0 |
+| parcel | answer | rest | 246 | 245 | 246 | 138 | 245 | 1 | 0 | 0 |
+| parcel | answer | random | 251 | 250 | 251 | 133 | 250 | 1 | 0 | 0 |
+| parcel | answer | null | 234 | 234 | 234 | 150 | 234 | 0 | 0 | 0 |
+| parcel | answer | zero | 256 | 256 | 256 | 128 | 256 | 0 | 0 | 0 |
+| parcel | answer | joint | 284 | 283 | 284 | 100 | 283 | 1 | 0 | 0 |
+| parcel | answer | pairs | 121 | 120 | 121 | 263 | 120 | 1 | 0 | 0 |
+| parcel | answer | values | 275 | 274 | 275 | 109 | 274 | 1 | 0 | 0 |
+| parcel | answer | gates | 251 | 251 | 251 | 133 | 251 | 0 | 0 | 0 |
+| parcel | answer | one | 278 | 277 | 278 | 106 | 277 | 1 | 0 | 0 |
+| inventory | answer | yes | 192 | 91 | 192 | 192 | 91 | 101 | 0 | 0 |
+| inventory | answer | no | 192 | 118 | 192 | 192 | 118 | 74 | 0 | 0 |
+| inventory | answer | late | 202 | 106 | 202 | 182 | 106 | 96 | 0 | 0 |
+| inventory | answer | ridge19 | 192 | 52 | 192 | 192 | 52 | 140 | 0 | 0 |
+| inventory | answer | ridge | 195 | 51 | 195 | 189 | 51 | 144 | 0 | 0 |
+| inventory | answer | first | 190 | 49 | 190 | 194 | 49 | 141 | 0 | 0 |
+| inventory | answer | rest | 179 | 143 | 179 | 205 | 143 | 36 | 0 | 0 |
+| inventory | answer | random | 193 | 52 | 193 | 191 | 52 | 141 | 0 | 0 |
+| inventory | answer | null | 182 | 91 | 182 | 202 | 91 | 91 | 0 | 0 |
+| inventory | answer | zero | 202 | 106 | 202 | 182 | 106 | 96 | 0 | 0 |
+| inventory | answer | joint | 200 | 54 | 200 | 184 | 54 | 146 | 0 | 0 |
+| inventory | answer | pairs | 194 | 89 | 194 | 190 | 89 | 105 | 0 | 0 |
+| inventory | answer | values | 207 | 91 | 207 | 177 | 91 | 116 | 0 | 0 |
+| inventory | answer | gates | 194 | 113 | 194 | 190 | 113 | 81 | 0 | 0 |
+| inventory | answer | one | 207 | 86 | 207 | 177 | 86 | 121 | 0 | 0 |
+| order | answer | yes | 192 | 192 | 192 | 192 | 192 | 0 | 0 | 0 |
+| order | answer | no | 192 | 192 | 192 | 192 | 192 | 0 | 0 | 0 |
+| order | answer | late | 195 | 195 | 195 | 189 | 195 | 0 | 0 | 0 |
+| order | answer | ridge19 | 298 | 298 | 298 | 86 | 298 | 0 | 0 | 0 |
+| order | answer | ridge | 294 | 294 | 294 | 90 | 294 | 0 | 0 | 0 |
+| order | answer | first | 294 | 294 | 294 | 90 | 294 | 0 | 0 | 0 |
+| order | answer | rest | 292 | 292 | 292 | 92 | 292 | 0 | 0 | 0 |
+| order | answer | random | 283 | 283 | 283 | 101 | 283 | 0 | 0 | 0 |
+| order | answer | null | 285 | 285 | 285 | 99 | 285 | 0 | 0 | 0 |
+| order | answer | zero | 195 | 195 | 195 | 189 | 195 | 0 | 0 | 0 |
+| order | answer | joint | 296 | 296 | 296 | 88 | 296 | 0 | 0 | 0 |
+| order | answer | pairs | 189 | 189 | 189 | 195 | 189 | 0 | 0 | 0 |
+| order | answer | values | 196 | 196 | 196 | 188 | 196 | 0 | 0 | 0 |
+| order | answer | gates | 248 | 248 | 248 | 136 | 248 | 0 | 0 | 0 |
+| order | answer | one | 192 | 192 | 192 | 192 | 192 | 0 | 0 | 0 |
+| route | answer | yes | 192 | 104 | 177 | 192 | 104 | 73 | 0 | 15 |
+| route | answer | no | 192 | 160 | 192 | 177 | 160 | 32 | 0 | 0 |
+| route | answer | late | 185 | 115 | 176 | 193 | 115 | 61 | 0 | 9 |
+| route | answer | ridge19 | 191 | 118 | 177 | 192 | 118 | 59 | 0 | 14 |
+| route | answer | ridge | 213 | 142 | 198 | 171 | 142 | 56 | 0 | 15 |
+| route | answer | first | 201 | 128 | 186 | 183 | 128 | 58 | 0 | 15 |
+| route | answer | rest | 185 | 124 | 170 | 199 | 124 | 46 | 0 | 15 |
+| route | answer | random | 207 | 135 | 192 | 177 | 135 | 57 | 0 | 15 |
+| route | answer | null | 178 | 115 | 163 | 206 | 115 | 48 | 0 | 15 |
+| route | answer | zero | 185 | 115 | 176 | 193 | 115 | 61 | 0 | 9 |
+| route | answer | joint | 215 | 143 | 200 | 169 | 143 | 57 | 0 | 15 |
+| route | answer | pairs | 180 | 119 | 180 | 189 | 119 | 61 | 0 | 0 |
+| route | answer | values | 187 | 124 | 175 | 194 | 124 | 51 | 0 | 12 |
+| route | answer | gates | 190 | 129 | 190 | 179 | 129 | 61 | 0 | 0 |
+| route | answer | one | 193 | 125 | 179 | 190 | 125 | 54 | 0 | 14 |
+| all | flip | yes | 0 | 0 | 0 | 753 | 0 | 0 | 0 | 0 |
+| all | flip | no | 0 | 0 | 0 | 753 | 0 | 0 | 0 | 0 |
+| all | flip | late | 155 | 134 | 155 | 598 | 134 | 21 | 0 | 0 |
+| all | flip | ridge19 | 235 | 230 | 235 | 518 | 230 | 5 | 0 | 0 |
+| all | flip | ridge | 242 | 234 | 242 | 511 | 234 | 8 | 0 | 0 |
+| all | flip | first | 205 | 203 | 205 | 548 | 203 | 2 | 0 | 0 |
+| all | flip | rest | 185 | 174 | 185 | 568 | 174 | 11 | 0 | 0 |
+| all | flip | random | 187 | 180 | 187 | 566 | 180 | 7 | 0 | 0 |
+| all | flip | null | 171 | 158 | 171 | 582 | 158 | 13 | 0 | 0 |
+| all | flip | zero | 155 | 134 | 155 | 598 | 134 | 21 | 0 | 0 |
+| all | flip | joint | 246 | 234 | 246 | 507 | 234 | 12 | 0 | 0 |
+| all | flip | pairs | 18 | 5 | 18 | 735 | 5 | 13 | 0 | 0 |
+| all | flip | values | 199 | 165 | 198 | 555 | 165 | 33 | 0 | 1 |
+| all | flip | gates | 130 | 124 | 130 | 623 | 124 | 6 | 0 | 0 |
+| all | flip | one | 194 | 159 | 193 | 560 | 159 | 34 | 0 | 1 |
+| all | stable | yes | 384 | 283 | 373 | 384 | 283 | 90 | 0 | 11 |
+| all | stable | no | 384 | 329 | 384 | 373 | 329 | 55 | 0 | 0 |
+| all | stable | late | 346 | 272 | 342 | 415 | 272 | 70 | 0 | 4 |
+| all | stable | ridge19 | 413 | 305 | 403 | 354 | 305 | 98 | 0 | 10 |
+| all | stable | ridge | 423 | 313 | 412 | 345 | 313 | 99 | 0 | 11 |
+| all | stable | first | 410 | 300 | 399 | 358 | 300 | 99 | 0 | 11 |
+| all | stable | rest | 386 | 339 | 375 | 382 | 339 | 36 | 0 | 11 |
+| all | stable | random | 402 | 293 | 391 | 366 | 293 | 98 | 0 | 11 |
+| all | stable | null | 363 | 287 | 352 | 405 | 287 | 65 | 0 | 11 |
+| all | stable | zero | 346 | 272 | 342 | 415 | 272 | 70 | 0 | 4 |
+| all | stable | joint | 426 | 316 | 415 | 342 | 316 | 99 | 0 | 11 |
+| all | stable | pairs | 313 | 233 | 313 | 444 | 233 | 80 | 0 | 0 |
+| all | stable | values | 343 | 262 | 334 | 423 | 262 | 72 | 0 | 9 |
+| all | stable | gates | 385 | 312 | 385 | 372 | 312 | 73 | 0 | 0 |
+| all | stable | one | 357 | 269 | 347 | 410 | 269 | 78 | 0 | 10 |
+| all | joined | yes | 0 | 0 | 0 | 745 | 0 | 0 | 0 | 0 |
+| all | joined | no | 0 | 0 | 0 | 745 | 0 | 0 | 0 | 0 |
+| all | joined | late | 70 | 65 | 70 | 675 | 65 | 5 | 0 | 0 |
+| all | joined | ridge19 | 112 | 109 | 112 | 633 | 109 | 3 | 0 | 0 |
+| all | joined | ridge | 114 | 111 | 114 | 631 | 111 | 3 | 0 | 0 |
+| all | joined | first | 86 | 86 | 86 | 659 | 86 | 0 | 0 | 0 |
+| all | joined | rest | 105 | 99 | 104 | 641 | 99 | 5 | 0 | 1 |
+| all | joined | random | 83 | 80 | 83 | 662 | 80 | 3 | 0 | 0 |
+| all | joined | null | 91 | 88 | 91 | 654 | 88 | 3 | 0 | 0 |
+| all | joined | zero | 70 | 65 | 70 | 675 | 65 | 5 | 0 | 0 |
+| all | joined | joint | 116 | 113 | 116 | 629 | 113 | 3 | 0 | 0 |
+| all | joined | pairs | 8 | 1 | 8 | 737 | 1 | 7 | 0 | 0 |
+| all | joined | values | 88 | 66 | 87 | 658 | 66 | 21 | 0 | 1 |
+| all | joined | gates | 59 | 56 | 59 | 686 | 56 | 3 | 0 | 0 |
+| all | joined | one | 83 | 68 | 81 | 664 | 68 | 13 | 0 | 2 |
+| all | both | yes | 0 | 0 | 0 | 361 | 0 | 0 | 0 | 0 |
+| all | both | no | 0 | 0 | 0 | 361 | 0 | 0 | 0 | 0 |
+| all | both | late | 2 | 2 | 2 | 359 | 2 | 0 | 0 | 0 |
+| all | both | ridge19 | 43 | 43 | 43 | 318 | 43 | 0 | 0 | 0 |
+| all | both | ridge | 42 | 42 | 42 | 319 | 42 | 0 | 0 | 0 |
+| all | both | first | 32 | 32 | 32 | 329 | 32 | 0 | 0 | 0 |
+| all | both | rest | 34 | 33 | 34 | 327 | 33 | 1 | 0 | 0 |
+| all | both | random | 26 | 25 | 26 | 335 | 25 | 1 | 0 | 0 |
+| all | both | null | 24 | 24 | 24 | 337 | 24 | 0 | 0 | 0 |
+| all | both | zero | 2 | 2 | 2 | 359 | 2 | 0 | 0 | 0 |
+| all | both | joint | 43 | 43 | 43 | 318 | 43 | 0 | 0 | 0 |
+| all | both | pairs | 0 | 0 | 0 | 361 | 0 | 0 | 0 | 0 |
+| all | both | values | 6 | 6 | 6 | 355 | 6 | 0 | 0 | 0 |
+| all | both | gates | 4 | 4 | 4 | 357 | 4 | 0 | 0 | 0 |
+| all | both | one | 6 | 6 | 6 | 355 | 6 | 0 | 0 | 0 |
+| parcel | both | yes | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| parcel | both | no | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| parcel | both | late | 2 | 2 | 2 | 94 | 2 | 0 | 0 | 0 |
+| parcel | both | ridge19 | 6 | 6 | 6 | 90 | 6 | 0 | 0 | 0 |
+| parcel | both | ridge | 6 | 6 | 6 | 90 | 6 | 0 | 0 | 0 |
+| parcel | both | first | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| parcel | both | rest | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| parcel | both | random | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| parcel | both | null | 3 | 3 | 3 | 93 | 3 | 0 | 0 | 0 |
+| parcel | both | zero | 2 | 2 | 2 | 94 | 2 | 0 | 0 | 0 |
+| parcel | both | joint | 6 | 6 | 6 | 90 | 6 | 0 | 0 | 0 |
+| parcel | both | pairs | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| parcel | both | values | 6 | 6 | 6 | 90 | 6 | 0 | 0 | 0 |
+| parcel | both | gates | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| parcel | both | one | 6 | 6 | 6 | 90 | 6 | 0 | 0 | 0 |
+| inventory | both | yes | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| inventory | both | no | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| inventory | both | late | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| inventory | both | ridge19 | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| inventory | both | ridge | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| inventory | both | first | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| inventory | both | rest | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| inventory | both | random | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| inventory | both | null | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| inventory | both | zero | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| inventory | both | joint | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| inventory | both | pairs | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| inventory | both | values | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| inventory | both | gates | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| inventory | both | one | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| order | both | yes | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| order | both | no | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| order | both | late | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| order | both | ridge19 | 37 | 37 | 37 | 59 | 37 | 0 | 0 | 0 |
+| order | both | ridge | 36 | 36 | 36 | 60 | 36 | 0 | 0 | 0 |
+| order | both | first | 32 | 32 | 32 | 64 | 32 | 0 | 0 | 0 |
+| order | both | rest | 33 | 33 | 33 | 63 | 33 | 0 | 0 | 0 |
+| order | both | random | 25 | 25 | 25 | 71 | 25 | 0 | 0 | 0 |
+| order | both | null | 21 | 21 | 21 | 75 | 21 | 0 | 0 | 0 |
+| order | both | zero | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| order | both | joint | 37 | 37 | 37 | 59 | 37 | 0 | 0 | 0 |
+| order | both | pairs | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| order | both | values | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| order | both | gates | 4 | 4 | 4 | 92 | 4 | 0 | 0 | 0 |
+| order | both | one | 0 | 0 | 0 | 96 | 0 | 0 | 0 | 0 |
+| route | both | yes | 0 | 0 | 0 | 73 | 0 | 0 | 0 | 0 |
+| route | both | no | 0 | 0 | 0 | 73 | 0 | 0 | 0 | 0 |
+| route | both | late | 0 | 0 | 0 | 73 | 0 | 0 | 0 | 0 |
+| route | both | ridge19 | 0 | 0 | 0 | 73 | 0 | 0 | 0 | 0 |
+| route | both | ridge | 0 | 0 | 0 | 73 | 0 | 0 | 0 | 0 |
+| route | both | first | 0 | 0 | 0 | 73 | 0 | 0 | 0 | 0 |
+| route | both | rest | 1 | 0 | 1 | 72 | 0 | 1 | 0 | 0 |
+| route | both | random | 1 | 0 | 1 | 72 | 0 | 1 | 0 | 0 |
+| route | both | null | 0 | 0 | 0 | 73 | 0 | 0 | 0 | 0 |
+| route | both | zero | 0 | 0 | 0 | 73 | 0 | 0 | 0 | 0 |
+| route | both | joint | 0 | 0 | 0 | 73 | 0 | 0 | 0 | 0 |
+| route | both | pairs | 0 | 0 | 0 | 73 | 0 | 0 | 0 | 0 |
+| route | both | values | 0 | 0 | 0 | 73 | 0 | 0 | 0 | 0 |
+| route | both | gates | 0 | 0 | 0 | 73 | 0 | 0 | 0 | 0 |
+| route | both | one | 0 | 0 | 0 | 73 | 0 | 0 | 0 | 0 |
+| all | all | yes | 0 | 0 | 0 | 105 | 0 | 0 | 0 | 0 |
+| all | all | no | 0 | 0 | 0 | 105 | 0 | 0 | 0 | 0 |
+| all | all | late | 0 | 0 | 0 | 105 | 0 | 0 | 0 | 0 |
+| all | all | ridge19 | 11 | 11 | 11 | 94 | 11 | 0 | 0 | 0 |
+| all | all | ridge | 11 | 11 | 11 | 94 | 11 | 0 | 0 | 0 |
+| all | all | first | 8 | 8 | 8 | 97 | 8 | 0 | 0 | 0 |
+| all | all | rest | 7 | 7 | 7 | 98 | 7 | 0 | 0 | 0 |
+| all | all | random | 4 | 4 | 4 | 101 | 4 | 0 | 0 | 0 |
+| all | all | null | 2 | 2 | 2 | 103 | 2 | 0 | 0 | 0 |
+| all | all | zero | 0 | 0 | 0 | 105 | 0 | 0 | 0 | 0 |
+| all | all | joint | 11 | 11 | 11 | 94 | 11 | 0 | 0 | 0 |
+| all | all | pairs | 0 | 0 | 0 | 105 | 0 | 0 | 0 | 0 |
+| all | all | values | 2 | 2 | 2 | 103 | 2 | 0 | 0 | 0 |
+| all | all | gates | 0 | 0 | 0 | 105 | 0 | 0 | 0 | 0 |
+| all | all | one | 2 | 2 | 2 | 103 | 2 | 0 | 0 | 0 |
+
 **Should the projection compress the change or the resulting activation?** [Protocol](ACTIVATIONS.md#should-the-projection-compress-the-change-or-the-resulting-activation).
 
 <a id="should-the-projection-compress-the-change-or-the-resulting-activation"></a>
@@ -80879,6 +81140,93 @@ Each removed group contains 256 channels. Each export was rebuilt in temporary s
 | random53 | 53 | 1161256192 | 539326720 | 1025060 | 540351780 | 49329664 | 8.37% |
 | paired26 | 26 | 1219666176 | 564452096 | 1025060 | 565477156 | 24204288 | 4.10% |
 | random26 | 26 | 1219666176 | 564452096 | 1025060 | 565477156 | 24204288 | 4.10% |
+
+CPU pilot on 64 questions. One scenario per task, both choices of relevant evidence, both rules and a single answer code. The same prompts recur in the full test. Restoring the original reproduced every generated token and recorded comparison. Gains and losses count teacher successes relative to the original. Error, matching signs and identical replies compare with that original. RSS is peak host memory in MiB. Time includes tracing and repeats.
+
+| File | Right | Teacher | Kept | Missed | Gained | Lost | Error | Sign | Same | RSS | ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 45 | 54 | 35 | 19 | 0 | 0 | 0.00000 | 64 | 64 | 818.5 | 1368.74 |
+| paired106 | 0 | 54 | 0 | 54 | 0 | 35 | 1.00239 | 22 | 0 | 723.1 | 935.87 |
+| random106 | 0 | 54 | 0 | 54 | 0 | 35 | 1.00491 | 39 | 0 | 723.2 | 1122.47 |
+| paired53 | 1 | 54 | 0 | 54 | 0 | 35 | 1.00039 | 21 | 2 | 769.8 | 1138.31 |
+| random53 | 6 | 54 | 5 | 49 | 1 | 31 | 0.99943 | 41 | 7 | 770.1 | 1365.39 |
+| paired26 | 10 | 54 | 3 | 51 | 0 | 32 | 1.00002 | 32 | 16 | 795.5 | 1554.14 |
+| random26 | 29 | 54 | 28 | 26 | 16 | 23 | 1.00495 | 23 | 14 | 795.1 | 1313.88 |
+
+Each task has 16 questions. Invalid includes unfinished replies and replies outside the answer code. The final two columns partition all original successes lost, regardless of teacher agreement.
+
+| File | Task | Right | Teacher | Kept | Yes | Invalid | Lost invalid | Lost opposite |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| original | inventory | 8 | 10 | 2 | 16 | 0 | 0 | 0 |
+| original | order | 16 | 16 | 16 | 8 | 0 | 0 | 0 |
+| original | parcel | 12 | 16 | 12 | 6 | 0 | 0 | 0 |
+| original | route | 9 | 12 | 5 | 15 | 0 | 0 | 0 |
+| paired106 | inventory | 0 | 10 | 0 | 0 | 16 | 8 | 0 |
+| paired106 | order | 0 | 16 | 0 | 0 | 16 | 16 | 0 |
+| paired106 | parcel | 0 | 16 | 0 | 0 | 16 | 12 | 0 |
+| paired106 | route | 0 | 12 | 0 | 0 | 16 | 9 | 0 |
+| random106 | inventory | 0 | 10 | 0 | 0 | 16 | 8 | 0 |
+| random106 | order | 0 | 16 | 0 | 0 | 16 | 16 | 0 |
+| random106 | parcel | 0 | 16 | 0 | 0 | 16 | 12 | 0 |
+| random106 | route | 0 | 12 | 0 | 0 | 16 | 9 | 0 |
+| paired53 | inventory | 1 | 10 | 0 | 2 | 14 | 7 | 0 |
+| paired53 | order | 0 | 16 | 0 | 0 | 16 | 16 | 0 |
+| paired53 | parcel | 0 | 16 | 0 | 0 | 16 | 12 | 0 |
+| paired53 | route | 0 | 12 | 0 | 0 | 16 | 9 | 0 |
+| random53 | inventory | 1 | 10 | 0 | 2 | 14 | 7 | 0 |
+| random53 | order | 0 | 16 | 0 | 0 | 16 | 16 | 0 |
+| random53 | parcel | 5 | 16 | 5 | 10 | 6 | 4 | 4 |
+| random53 | route | 0 | 12 | 0 | 0 | 16 | 9 | 0 |
+| paired26 | inventory | 7 | 10 | 1 | 12 | 4 | 1 | 0 |
+| paired26 | order | 0 | 16 | 0 | 0 | 16 | 16 | 0 |
+| paired26 | parcel | 0 | 16 | 0 | 0 | 16 | 12 | 0 |
+| paired26 | route | 3 | 12 | 2 | 4 | 12 | 6 | 0 |
+| random26 | inventory | 6 | 10 | 6 | 0 | 5 | 3 | 5 |
+| random26 | order | 5 | 16 | 5 | 0 | 4 | 4 | 7 |
+| random26 | parcel | 8 | 16 | 8 | 16 | 0 | 0 | 7 |
+| random26 | route | 10 | 12 | 9 | 2 | 0 | 0 | 6 |
+
+**What made the compressed student stop before answering?** [Protocol](ACTIVATIONS.md#what-made-the-compressed-student-stop-before-answering).
+
+<a id="what-made-the-compressed-student-stop-before-answering"></a>
+
+The position and block interventions leave the files intact and save zero deployment bytes.
+
+First decoded token on the 64 pilot questions. Whole suppresses the same 106 groups as the physical export. Past limits this to earlier prompt positions, Last to the final position. Lower covers blocks 0 through 5 and Upper covers blocks 6 through 12 at all positions. Restoring the original reproduced every measured score and token.
+
+Raw stop counts winning stop tokens before the output rule. Stop and Code count first tokens after it. Above counts cases where stop scored above both permitted codes. Margin is the median logit difference between stop and the stronger code. Match compares only the first token against the physical cut.
+
+| Scope | Raw stop | Stop | Code | Above | Margin | Match |
+|---|---:|---:|---:|---:|---:|---:|
+| original | 0 | 0 | 64 | 0 | -19.65 | 0 |
+| whole | 64 | 64 | 0 | 64 | +8.71 | 64 |
+| past | 39 | 39 | 25 | 39 | +0.74 | 39 |
+| last | 0 | 0 | 59 | 3 | -2.36 | 0 |
+| lower | 14 | 14 | 50 | 14 | -5.11 | 14 |
+| upper | 64 | 64 | 0 | 64 | +8.22 | 64 |
+
+Independent generation on 32 other prompts from eight scenarios. Each group has 256 channels. First suppresses just the eleven groups in block zero. Full applies the complete selection. Later spares block zero and changes nothing else. The original reproduced exactly after rollback.
+
+Teacher is the direct 120B result. Kept, Lost and New count teacher successes, with changes measured against the intact student. Valid requires a finished reply using the requested code. Stop counts immediate termination.
+
+| Scope | Groups | Right | Teacher | Kept | Lost | New | Valid | Stop |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 0 | 25 | 27 | 20 | 0 | 0 | 32 | 0 |
+| first | 11 | 6 | 27 | 3 | 17 | 0 | 12 | 8 |
+| full53 | 53 | 0 | 27 | 0 | 20 | 0 | 0 | 32 |
+| later53 | 42 | 7 | 27 | 5 | 16 | 1 | 19 | 0 |
+| full26 | 26 | 5 | 27 | 2 | 18 | 0 | 10 | 8 |
+| later26 | 15 | 18 | 27 | 13 | 7 | 0 | 32 | 0 |
+| full106 | 106 | 0 | 27 | 0 | 20 | 0 | 0 | 32 |
+| later106 | 95 | 0 | 27 | 0 | 20 | 0 | 0 | 32 |
+
+Matched effect of sparing block zero. The two teacher columns restrict the same transitions to teacher successes.
+
+| Full groups | Recovered | Lost | Teacher recovered | Teacher lost |
+|---|---:|---:|---:|---:|
+| 53 | 7 | 0 | 5 | 0 |
+| 26 | 13 | 0 | 11 | 0 |
+| 106 | 0 | 0 | 0 | 0 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

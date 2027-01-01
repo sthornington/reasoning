@@ -959,6 +959,7 @@ def sequence_jobs():
                             import dense_three_finish_trace as finish_trace
                             import dense_three_finish_transfer as finish_transfer
                             import dense_three_finish_trial as finish_trial
+                            import dense_three_first_block as first_block
                             import dense_three_format_tools as format_tools
                             import dense_three_format_trial as format_trial
                             import dense_three_gain as three_gain
@@ -1005,6 +1006,7 @@ def sequence_jobs():
                             import dense_three_presence_fit as presence_fit
                             import dense_three_presence_probe as presence_probe
                             import dense_three_presence_trace as presence_trace
+                            import dense_three_reallocate as reallocated
                             import dense_three_refold as refold
                             import dense_three_refold_trace as refold_trace
                             import dense_three_refold_trial as refold_trial
@@ -2290,6 +2292,9 @@ def sequence_jobs():
                                             yield from narrow_trials.jobs(narrow_trials.TOOLS)
                                             yield from early_masks.jobs(early_masks.CROSS)
                                             yield streamed.pilot.job()
+                                            yield first_block.stop.job()
+                                            yield first_block.job()
+                                            yield reallocated.job()
                                             yield from streamed.jobs(streamed.CROSS)
                                             yield from early_masks.jobs(early_masks.TOOLS)
                                             yield from streamed.jobs(streamed.TOOLS)

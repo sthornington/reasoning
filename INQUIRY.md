@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The largest physical cut reduced 589.68 MB to 491.04 MB.](#how-much-signal-did-the-selection-rule-preserve-across-thirteen-blocks)** Evidence-aware selection reduced local error relative to random selection at every budget. The decision and tool tests assess what happens when those errors propagate.
+**[The teacher improved from 1,240 to 1,521 out of 1,536 with more thinking time.](#how-much-does-thinking-time-change-the-target)** The 589.68 MB student scored 995. It completed none of the 170 extra eight-answer sets the teacher solved. [Larger physical cuts](#what-did-spreading-the-cut-across-thirteen-blocks-cost) broke the student’s ability to answer even on a small pilot.
 
 ## How the student reached 712.7 MB
+
+**[The largest physical cut reduced 589.68 MB to 491.04 MB.](#how-much-signal-did-the-selection-rule-preserve-across-thirteen-blocks)** Evidence-aware selection reduced local error relative to random selection at every budget. The decision and tool tests assess what happens when those errors propagate.
 
 **[A 7.50 MB cut kept all 45 original successes in a 64-question pilot.](#what-survived-the-first-physical-cut)** It added one correct route decision. The narrower student kept 36 of 54 teacher successes, and every version still gave the same answer to every inventory question. The full relevance, search and reading tests remain open.
 
@@ -3019,6 +3021,56 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Why did the student stop before answering?
+
+**A cut can disrupt the model while it reads the question.** In the 64-question pilot, suppressing the selected 106 groups across all thirteen blocks made the model stop immediately every time. Restricting that intervention to blocks 6 through 12 did the same. Restricting it to blocks 0 through 5 produced 14 immediate stops. The groups selected across these two spans differ in number and identity.
+
+Prompt position mattered too. With all thirteen blocks affected, changing only the final prompt position caused zero immediate stops. Changing only the earlier positions caused 39. That helps explain why a ranking based on the last position can miss damage that accumulates as the model reads.
+
+All three cut sizes touched the same eleven groups in block zero. On **32 different questions**, the intact student answered 25 correctly. Removing just those groups reduced that to six. We then tested what happened if we spared those eleven groups in each larger selection.
+
+| Groups in original selection | Correct with all cuts | Correct sparing block zero | Valid replies sparing block zero | Teacher successes kept out of 27 |
+|---|---:|---:|---:|---:|
+| 26 | 5 | 18 | 32 | 13 |
+| 53 | 0 | 7 | 19 | 5 |
+| 106 | 0 | 0 | 0 | 0 |
+
+At 53 groups, protecting block zero prevented every immediate stop. Only seven answers were correct. At 106 groups even the stopping problem remained. These temporary interventions leave all files unchanged. A separate test reallocates eleven cuts to later blocks and compares physical exports at equal cost.
+
+[Intervention results](reports/cognition.md#what-made-the-compressed-student-stop-before-answering) · [Controls and reproduction](ACTIVATIONS.md#what-made-the-compressed-student-stop-before-answering)
+
+### How much does thinking time change the target?
+
+On 1,536 decisions drawn from 32 scenarios, the 120B teacher improved from **1,240 to 1,521**. It kept every success and fixed 281 misses. We allowed up to 768 tokens and a separate reasoning phase before the answer, averaging 149.39 tokens. The short version averaged two tokens under a 24-token limit. The answer format also changed, so this comparison measures the combined effect.
+
+The same 589.68 MB student answers were scored against both. On the matched short budget, it got **995** right, retained **776 of 1,240** teacher successes and missed 464. Against the longer teacher it retained **980 of 1,521**, missing 541. It got 204 of the teacher’s 281 additional answers right.
+
+| Required behavior | Short teacher | Longer teacher | Student | Student kept from longer teacher |
+|---|---:|---:|---:|---:|
+| Individual answers out of 1,536 | 1,240 | 1,521 | 995 | 980 |
+| Eight related answers out of 384 sets | 191 | 361 | 43 | 43 |
+| Complete across three answer codes out of 128 sets | 62 | 105 | 11 | 11 |
+
+The gap widens when we require the model to respond to a changed premise when it matters and ignore it when it does not. The student completed **none of the 170 additional eight-answer sets** that the teacher gained. The 32 scenarios recur across questions and sets. These are observations on a controlled relevance task. The student still needs separate tool and reasoning tests.
+
+[Teacher comparisons by task and student](reports/cognition.md#does-more-teacher-deliberation-change-which-student-looks-strongest) · [Procedure](ACTIVATIONS.md#does-more-teacher-deliberation-change-which-student-looks-strongest)
+
+### What did spreading the cut across thirteen blocks cost?
+
+The physical exports lost most of their ability to answer on a 64-question CPU pilot. Each row tests a rebuilt file with its own adapter and the same output file. Both methods remove the same number of groups from every affected block. The original got 45 right and kept 35 of 54 direct teacher successes.
+
+| Deployment | Evidence-aware correct | Random correct | Evidence-aware kept from teacher | Random kept from teacher |
+|---|---:|---:|---:|---:|
+| 565.48 MB | 10 | 29 | 3 | 28 |
+| 540.35 MB | 1 | 6 | 0 | 5 |
+| 491.04 MB | 0 | 0 | 0 | 0 |
+
+The evidence-aware rule produced lower local error at all three sizes, yet it never beat the single random control on answers. At 491.04 MB it ended every reply immediately. Peak host memory fell from 818.5 to 723.1 MiB. The shorter runtime includes those empty replies and cannot establish faster useful inference. Reloading the original reproduced every token and comparison.
+
+These questions cover four scenarios with one answer code. They are a subset of the full test. The [earlier cut in a single block](#what-survived-the-first-physical-cut) kept all 45 successes here and cost much less capacity. We have no evidence that the larger cuts preserve tool use or reasoning.
+
+[File sizes, answers, memory and time](reports/cognition.md#how-much-of-the-original-model-survived-the-larger-physical-cuts) · [Selection and export protocol](ACTIVATIONS.md#how-much-of-the-original-model-survived-the-larger-physical-cuts)
 
 ### How much signal did the selection rule preserve across thirteen blocks?
 

@@ -63,6 +63,7 @@ import dense_three_opening as opening
 import dense_three_phase_report as phase_study
 import dense_three_preference_report as preference_study
 import dense_three_prefix_report as prefixes
+import dense_three_premature_report as stop_test
 import dense_three_presence_report as presence
 import dense_three_refold_report as refold
 import dense_three_repetition_report as repetition
@@ -184,6 +185,7 @@ def milestones():
     yield from early_width.milestones()
     yield from mask_width.milestones()
     yield from stream_width.milestones()
+    yield from stop_test.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -512,4 +514,5 @@ def report():
         *early_width.report(),
         *mask_width.report(),
         *stream_width.report(),
+        *stop_test.report(),
     ]

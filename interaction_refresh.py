@@ -173,6 +173,7 @@ def recent(previous, changed):
         three.early_width,
         three.mask_width,
         three.stream_width,
+        three.stop_test,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):
