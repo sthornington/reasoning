@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Moving the date inside a card dropped the learned locator from 184 of 192 correct positions to zero.](#was-the-student-just-counting-positions)** It kept choosing the old position. On the [original layout](#can-the-student-find-the-date-on-the-right-card), combining reading and copying changes recovered 99 exact replies and nine teacher successes. All 99 were date requests.
+**[Separating local cues from name matches recovered 80 of 384 date locations across two layouts.](#can-the-location-score-work-in-both-field-orders)** The [earlier locator](#was-the-student-just-counting-positions) failed every time the date moved. The new results measure internal positions. The [99 additional exact replies](#can-the-student-find-the-date-on-the-right-card) still apply only to the original layout.
 
 ## How the student reached 712.7 MB
+
+**[Moving the date inside a card dropped the learned locator from 184 of 192 correct positions to zero.](#was-the-student-just-counting-positions)** It kept choosing the old position. On the [original layout](#can-the-student-find-the-date-on-the-right-card), combining reading and copying changes recovered 99 exact replies and nine teacher successes. All 99 were date requests.
 
 **[The 515 MB model improved from 283 to 382 correct replies out of 768.](#can-the-student-find-the-date-on-the-right-card)** It recovered nine teacher successes and lost none in this comparison. The gain came from requesting the right month. A fixed seven-token shortcut tied the learned locator for finding the correct position. [Independent search](#did-the-easier-catalog-requests-help-independent-search) remains a separate test.
 
@@ -3111,6 +3113,21 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Can the location score work in both field orders?
+
+**Removing the distance to the name from one part of the score recovered 80 of 384 card locations across both layouts.** The earlier learned position and fixed-distance shortcut each got zero on this paired measure. The new score uses 28 features describing the activations around a candidate date plus four scores for how closely the name matches somewhere nearby.
+
+| Weights | Correct before the move | Correct after the move | Right in both layouts |
+|---|---:|---:|---:|
+| Local features alone | 16 | 20 | 16 |
+| Nearby name alone | 0 | 15 | 0 |
+| Both signals | 176 | 80 | 80 |
+| Both trained to find the other card | 10 | 0 | 0 |
+
+Each column counts 384 histories across two record orders. The combined score recovered 32 paired locations in the first order and 48 in the second, exceeding either partial score in both. It traded away accuracy on the original layout, where the [earlier locator](#was-the-student-just-counting-positions) found 368 positions. There are still 304 failures on the two-layout measure.
+
+The changed layout informed this design. Only the original training examples supplied gradients. These are offline location predictions from saved activations. The score still needs fresh layouts and full generation. [Measurements](reports/cognition.md#can-pooling-subject-matches-remove-the-seven-position-shortcut) · [Protocol](ACTIVATIONS.md#can-pooling-subject-matches-remove-the-seven-position-shortcut).
 
 ### Was the student just counting positions?
 

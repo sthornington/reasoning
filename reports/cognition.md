@@ -90043,6 +90043,23 @@ Each row covers 192 cases with a requested card. Before and After count position
 | shift | Initial | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | shift | Reordered | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
+**Can pooling subject matches remove the seven-position shortcut?** [Protocol](ACTIVATIONS.md#can-pooling-subject-matches-remove-the-seven-position-shortcut).
+
+<a id="can-pooling-subject-matches-remove-the-seven-position-shortcut"></a>
+
+The same 192 card locations per order. Both requires the correct position on the same question before and after exchanging the fields. Combined uses 28 local features and four pooled name scores. Local and Subject keep only one feature set each. Other trains on the distractor card. The shifted layout informed this comparison. These scores cover recorded activations only.
+
+| Locator | Order | Before | After | Both | Gained | Lost | Old slot | Mismatch | Equal |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| combined | Initial | 88 | 32 | 32 | 0 | 56 | 8 | 16 | 16 |
+| combined | Reordered | 88 | 48 | 48 | 0 | 40 | 16 | 24 | 24 |
+| local | Initial | 8 | 8 | 8 | 0 | 0 | 0 | 4 | 4 |
+| local | Reordered | 8 | 12 | 8 | 4 | 0 | 8 | 4 | 8 |
+| subject | Initial | 0 | 15 | 0 | 15 | 0 | 0 | 8 | 7 |
+| subject | Reordered | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| other | Initial | 8 | 0 | 0 | 0 | 8 | 0 | 0 | 0 |
+| other | Reordered | 2 | 0 | 0 | 0 | 2 | 8 | 0 | 0 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

@@ -3,6 +3,7 @@
 import dense_three_evidence_trial_report as old
 import dense_three_repeat_report as prior
 import dense_three_subject_month as month
+import dense_three_subject_pool as pool
 import dense_three_subject_shift as shift
 import dense_three_subject_trial as m
 from dense_action_parent import isolated
@@ -25,6 +26,7 @@ def milestones():
     for c in f.CUTS:
         yield f.marker(c)
         yield shift.marker(c)
+        yield pool.marker(c)
         yield month.marker(c)
         yield m.trial.marker(c)
         yield m.sessions.engine.marker(c)
@@ -86,6 +88,26 @@ def field_order(doc):
     ]
 
 
+def pooled(doc):
+    return [
+        "**Can pooling subject matches remove the seven-position shortcut?** [Protocol](ACTIVATIONS.md#can-pooling-subject-matches-remove-the-seven-position-shortcut).",
+        "",
+        '<a id="can-pooling-subject-matches-remove-the-seven-position-shortcut"></a>',
+        "",
+        "The same 192 card locations per order. Both requires the correct position on the same question before and after exchanging the fields. Combined uses 28 local features and four pooled name scores. Local and Subject keep only one feature set each. Other trains on the distractor card. The shifted layout informed this comparison. These scores cover recorded activations only.",
+        "",
+        *table(
+            "Locator/Order/Before/After/Both/Gained/Lost/Old slot/Mismatch/Equal",
+            [
+                row(a, k, *v)
+                for a in pool.ORDER
+                for k, v in zip(("Initial", "Reordered"), doc["rows"][a], strict=True)
+            ],
+            2,
+        ),
+    ]
+
+
 def report():
     cuts = [c for c in f.CUTS if f.marker(c).exists()]
     if not cuts:
@@ -99,12 +121,17 @@ def report():
         "",
     ]
     anchored = False
+    pooling = False
     for c in cuts:
         out.extend(tables(c, f.checked(c)))
         if shift.marker(c).exists():
             section = field_order(shift.checked(c))
             out.extend(section[4:] if anchored else section)
             anchored = True
+        if pool.marker(c).exists():
+            section = pooled(pool.checked(c))
+            out.extend(section[4:] if pooling else section)
+            pooling = True
         if m.trial.marker(c).exists():
             out.extend(replies(c))
         if month.marker(c).exists():
