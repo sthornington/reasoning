@@ -1001,6 +1001,7 @@ def sequence_jobs():
                             import dense_three_phase_trial as phase_trial
                             import dense_three_plane_capture as readout_capture
                             import dense_three_plane_trial as residual_repair
+                            import dense_three_port_trial as ported
                             import dense_three_preference_trial as preference_trial
                             import dense_three_prefix_fit as selector_prefix_fit
                             import dense_three_prefix_lock as selector_prefix_lock
@@ -2309,6 +2310,7 @@ def sequence_jobs():
                                                 yield residual_repair.fitted.job(learner)
                                             yield from twins.calibration()
                                             yield from tangent.calibration()
+                                            yield from ported.calibration()
                                             yield from wording.data.jobs()
                                             yield from wording.trials()
                                             yield from tangent.jobs(tangent.trial.WORDS[0])
@@ -2319,6 +2321,8 @@ def sequence_jobs():
                                                 yield from residual_repair.jobs(residual_repair.CROSS, learner)
                                             yield from twins.jobs(twins.WORDS[0])
                                             yield from twins.jobs(twins.WORDS[1])
+                                            yield from ported.jobs(ported.trial.WORDS[0])
+                                            yield from ported.jobs(ported.trial.WORDS[1])
                                             yield from budget_sessions
                                             yield from delivery_tools.jobs()
                                             yield from late_repair.jobs(late_repair.TOOLS)
@@ -2330,6 +2334,7 @@ def sequence_jobs():
                                                 yield from residual_repair.jobs(residual_repair.TOOLS, learner)
                                             yield from tangent.jobs(tangent.trial.TOOLS)
                                             yield from twins.jobs(twins.TOOLS)
+                                            yield from ported.jobs(ported.trial.TOOLS)
                                             yield wording.long_job()
                                             yield routes_probe.long_job()
                                             yield from sketches.jobs(sketches.TOOLS)
@@ -2359,6 +2364,7 @@ def sequence_jobs():
                                                 yield from residual_repair.jobs(residual_repair.REPLAY, learner)
                                             yield from tangent.jobs(tangent.trial.REPLAY)
                                             yield from twins.jobs(twins.REPLAY)
+                                            yield from ported.jobs(ported.trial.REPLAY)
                                             yield from streamed.jobs(streamed.REPLAY)
                                             yield from removal_transfer.jobs(removal_transfer.KNOWN)
                                             yield from removal_transfer.jobs(removal_transfer.CHANGED)

@@ -83320,6 +83320,66 @@ All 72 exploratory settings, including the selected one. Long and direct fit the
 | shared | 1e-06 | margin | 0.5 | 1038 | 282 | 458 | 56 | 7 |
 | shared | 1e-06 | margin | 1.0 | 991 | 237 | 426 | 39 | 4 |
 
+The starting comparison, text and rollback matched the earlier student. Gained and Lost count changes on teacher successes relative to Start. Paired requires the same cases correct under both wordings.
+
+**Generated answers for replica**
+
+| Budget | Unit | Edit | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| direct | answer | start | 711 | 1233 | 580 | 653 | 0 | 0 |
+| direct | answer | shared | 931 | 1233 | 812 | 421 | 334 | 102 |
+| direct | answer | all | 831 | 1233 | 697 | 536 | 227 | 110 |
+| direct | answer | gates | 673 | 1233 | 542 | 691 | 145 | 183 |
+| direct | answer | values | 890 | 1233 | 770 | 463 | 278 | 88 |
+| direct | answer | brief | 838 | 1233 | 774 | 459 | 312 | 118 |
+| direct | answer | student | 746 | 1233 | 633 | 600 | 124 | 71 |
+| direct | answer | reverse | 579 | 1233 | 465 | 768 | 40 | 155 |
+| direct | flip | start | 119 | 494 | 111 | 383 | 0 | 0 |
+| direct | flip | shared | 263 | 494 | 198 | 296 | 130 | 43 |
+| direct | flip | all | 172 | 494 | 141 | 353 | 72 | 42 |
+| direct | flip | gates | 107 | 494 | 92 | 402 | 28 | 47 |
+| direct | flip | values | 198 | 494 | 169 | 325 | 90 | 32 |
+| direct | flip | brief | 196 | 494 | 174 | 320 | 97 | 34 |
+| direct | flip | student | 136 | 494 | 117 | 377 | 51 | 45 |
+| direct | flip | reverse | 63 | 494 | 62 | 432 | 20 | 69 |
+| direct | stable | start | 285 | 604 | 223 | 381 | 0 | 0 |
+| direct | stable | shared | 396 | 604 | 339 | 265 | 166 | 50 |
+| direct | stable | all | 340 | 604 | 272 | 332 | 107 | 58 |
+| direct | stable | gates | 251 | 604 | 195 | 409 | 57 | 85 |
+| direct | stable | values | 376 | 604 | 315 | 289 | 139 | 47 |
+| direct | stable | brief | 351 | 604 | 324 | 280 | 161 | 60 |
+| direct | stable | student | 294 | 604 | 245 | 359 | 58 | 36 |
+| direct | stable | reverse | 241 | 604 | 185 | 419 | 23 | 61 |
+| direct | both | start | 6 | 185 | 4 | 181 | 0 | 0 |
+| direct | both | shared | 34 | 185 | 12 | 173 | 11 | 3 |
+| direct | both | all | 5 | 185 | 2 | 183 | 1 | 3 |
+| direct | both | gates | 1 | 185 | 1 | 184 | 0 | 3 |
+| direct | both | values | 14 | 185 | 10 | 175 | 7 | 1 |
+| direct | both | brief | 17 | 185 | 10 | 175 | 8 | 2 |
+| direct | both | student | 8 | 185 | 6 | 179 | 4 | 2 |
+| direct | both | reverse | 3 | 185 | 2 | 183 | 2 | 4 |
+| direct | all | start | 0 | 57 | 0 | 57 | 0 | 0 |
+| direct | all | shared | 4 | 57 | 1 | 56 | 1 | 0 |
+| direct | all | all | 0 | 57 | 0 | 57 | 0 | 0 |
+| direct | all | gates | 0 | 57 | 0 | 57 | 0 | 0 |
+| direct | all | values | 0 | 57 | 0 | 57 | 0 | 0 |
+| direct | all | brief | 1 | 57 | 1 | 56 | 1 | 0 |
+| direct | all | student | 0 | 57 | 0 | 57 | 0 | 0 |
+| direct | all | reverse | 0 | 57 | 0 | 57 | 0 | 0 |
+
+Memory in MiB. Milliseconds per input include repeats and tracing.
+
+| Panel | Edit | KV | Device | Buffers | RSS | ms |
+|---|---|---:|---:|---:|---:|---:|
+| replica | start | 15.00 | 783.38 | 963.15 | 843.1 | 15.42 |
+| replica | shared | 15.00 | 783.38 | 963.15 | 843.0 | 15.15 |
+| replica | all | 15.00 | 783.38 | 963.15 | 843.1 | 15.04 |
+| replica | gates | 15.00 | 783.38 | 963.15 | 843.0 | 15.17 |
+| replica | values | 15.00 | 783.38 | 963.15 | 842.9 | 15.26 |
+| replica | brief | 15.00 | 783.38 | 963.15 | 843.2 | 15.21 |
+| replica | student | 15.00 | 783.38 | 963.15 | 843.0 | 15.30 |
+| replica | reverse | 15.00 | 783.38 | 963.15 | 843.2 | 15.11 |
+
 **Does the student connect flights or recognize a destination?** [Protocol](ACTIVATIONS.md#does-the-student-connect-flights-or-recognize-a-destination).
 
 <a id="does-the-student-connect-flights-or-recognize-a-destination"></a>
@@ -83383,6 +83443,102 @@ For the same change to a fact, Relevant measures the average signed change in th
 | replica | inventory | shared | 0.4727 | 0.3604 | 99 | 3.10e-06 |
 | replica | order | shared | 0.7030 | 0.2166 | 150 | 3.10e-06 |
 | replica | route | shared | 0.6085 | 0.1167 | 172 | 3.10e-06 |
+
+**Earlier tasks for spared53**
+
+Each task has 384 questions in eight independent scenarios. Flip and Stable count correct pairs out of 192 each, Sets counts all eight linked answers out of 96 sets and All counts all three codes out of 32 groups. Change and its 95% scenario resampling interval compare correct answers with Start. Paired requires the exact same successes under both descriptions.
+
+| Panel | Task | Edit | Right | Flip | Stable | Sets | All | Change | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| replica | parcel | start | 255 | 63 | 94 | 2 | 0 | 0 | 0 | 0 |
+| replica | parcel | shared | 258 | 66 | 97 | 1 | 0 | 3 | -23 | 28 |
+| replica | parcel | all | 247 | 59 | 89 | 1 | 0 | -8 | -23 | 9 |
+| replica | parcel | gates | 213 | 46 | 75 | 0 | 0 | -42 | -55 | -28 |
+| replica | parcel | values | 261 | 70 | 100 | 3 | 0 | 6 | -11 | 21 |
+| replica | parcel | brief | 267 | 77 | 98 | 2 | 0 | 12 | -10 | 35 |
+| replica | parcel | student | 237 | 48 | 90 | 0 | 0 | -18 | -37 | 1 |
+| replica | parcel | reverse | 225 | 40 | 89 | 2 | 0 | -30 | -52 | -8 |
+| replica | inventory | start | 128 | 5 | 56 | 0 | 0 | 0 | 0 | 0 |
+| replica | inventory | shared | 142 | 13 | 59 | 1 | 0 | 14 | 5 | 25 |
+| replica | inventory | all | 133 | 9 | 58 | 1 | 0 | 5 | -5 | 15 |
+| replica | inventory | gates | 125 | 6 | 50 | 0 | 0 | -3 | -22 | 17 |
+| replica | inventory | values | 143 | 13 | 58 | 0 | 0 | 15 | 2 | 30 |
+| replica | inventory | brief | 122 | 5 | 53 | 0 | 0 | -6 | -20 | 6 |
+| replica | inventory | student | 134 | 8 | 57 | 1 | 0 | 6 | -1 | 15 |
+| replica | inventory | reverse | 113 | 1 | 50 | 0 | 0 | -15 | -30 | -1 |
+| replica | order | start | 203 | 46 | 88 | 4 | 0 | 0 | 0 | 0 |
+| replica | order | shared | 250 | 86 | 111 | 12 | 1 | 47 | 26 | 66 |
+| replica | order | all | 228 | 61 | 97 | 3 | 0 | 25 | 4 | 48 |
+| replica | order | gates | 180 | 37 | 69 | 1 | 0 | -23 | -46 | 3 |
+| replica | order | values | 266 | 83 | 119 | 10 | 0 | 63 | 52 | 75 |
+| replica | order | brief | 254 | 88 | 113 | 10 | 1 | 51 | 34 | 67 |
+| replica | order | student | 224 | 63 | 95 | 6 | 0 | 21 | 2 | 43 |
+| replica | order | reverse | 177 | 22 | 76 | 1 | 0 | -26 | -50 | 0 |
+| replica | route | start | 125 | 5 | 47 | 0 | 0 | 0 | 0 | 0 |
+| replica | route | shared | 281 | 98 | 129 | 20 | 3 | 156 | 121 | 194 |
+| replica | route | all | 223 | 43 | 96 | 0 | 0 | 98 | 72 | 128 |
+| replica | route | gates | 155 | 18 | 57 | 0 | 0 | 30 | 4 | 59 |
+| replica | route | values | 220 | 32 | 99 | 1 | 0 | 95 | 74 | 118 |
+| replica | route | brief | 195 | 26 | 87 | 5 | 0 | 70 | 49 | 92 |
+| replica | route | student | 151 | 17 | 52 | 1 | 0 | 26 | 13 | 40 |
+| replica | route | reverse | 64 | 0 | 26 | 0 | 0 | -61 | -79 | -37 |
+
+For the same change to a fact, Relevant measures the average signed change in the internal comparison when the question depends on it. Irrelevant measures the average absolute change when the question asks about the other record. Selective counts pairs where the first is larger than the second, out of 192. Increment isolates the weight change using half the difference between Shared and Reverse. Error checks the maximum discrepancy of their sum from twice Start across the entire panel.
+
+| Panel | Task | Signal | Relevant | Irrelevant | Selective | Error |
+|---|---|---|---:|---:|---:|---:|
+| replica | parcel | start | 0.9051 | 0.7827 | 114 | 1.67e-06 |
+| replica | inventory | start | 0.0742 | 0.1350 | 60 | 1.67e-06 |
+| replica | order | start | 0.3048 | 0.1215 | 121 | 1.67e-06 |
+| replica | route | start | 0.0124 | 0.0322 | 70 | 1.67e-06 |
+| replica | parcel | increment | 0.0750 | 0.4238 | 49 | 1.67e-06 |
+| replica | inventory | increment | 0.2243 | 0.1877 | 100 | 1.67e-06 |
+| replica | order | increment | 0.2062 | 0.1711 | 93 | 1.67e-06 |
+| replica | route | increment | 0.3366 | 0.0651 | 174 | 1.67e-06 |
+| replica | parcel | shared | 0.9801 | 0.7912 | 120 | 1.67e-06 |
+| replica | inventory | shared | 0.2984 | 0.2148 | 118 | 1.67e-06 |
+| replica | order | shared | 0.5109 | 0.1922 | 120 | 1.67e-06 |
+| replica | route | shared | 0.3490 | 0.0757 | 174 | 1.67e-06 |
+
+**Can a learned correction move between compressed students?** [Protocol](ACTIVATIONS.md#can-a-learned-correction-move-between-compressed-students).
+
+<a id="can-a-learned-correction-move-between-compressed-students"></a>
+
+The two spared cuts remove groups of 256 channels using the final prompt position. History uses the whole prompt for selection and did not participate in the original shared correction fit. Transfer uses the saved donor direction and matched input activations. No new teacher answers or target labels enter the transfer.
+
+Copy removes the recipient command directions from the original change. Refit estimates the same effect on the signed comparison from zero. Value adjusts the copy to match the donor value change before gating. Anchored adjusts it to match the donor change after gating. Shuffled breaks the pairing within task, instruction and alphabet and matches the Anchored weight norm.
+
+Hold out complete scenarios in four folds of 1,152 calibration prompts. Error is the norm of the discrepancy divided by the donor effect norm. Signs count agreement on the direction of change. Fit uses the entire calibration sample. Drift measures maximum change on 96 protected command histories and Rounding the largest stored weight discrepancy. Only separate generation can measure reasoning.
+
+**spared26 to history26**. The target has 1,219,666,176 parameters in the model and adapter. The complete file set uses 565,477,156 bytes for every edit.
+
+| Edit | Held error | Held signs | Fit error | Fit signs | Norm | Drift | Rounding |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| copy | 1.8656 | 538 | 1.8656 | 538 | 18.582 | 1.18e-06 | 5.94e-08 |
+| refit | 0.4024 | 1008 | 0.0415 | 1112 | 14.476 | 6.80e-07 | 5.81e-08 |
+| value | 0.3223 | 1036 | 0.1473 | 1121 | 20.096 | 1.06e-06 | 5.83e-08 |
+| anchored | 0.3067 | 1041 | 0.0417 | 1111 | 21.141 | 1.21e-06 | 5.95e-08 |
+| shuffled | 1.0326 | 618 | 0.9575 | 731 | 21.141 | 1.89e-06 | 5.88e-08 |
+
+**spared26 to spared53**. The target has 1,161,256,192 parameters in the model and adapter. The complete file set uses 540,351,780 bytes for every edit.
+
+| Edit | Held error | Held signs | Fit error | Fit signs | Norm | Drift | Rounding |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| copy | 2.1263 | 442 | 2.1263 | 442 | 18.486 | 1.04e-06 | 5.76e-08 |
+| refit | 0.5202 | 975 | 0.0775 | 1095 | 18.155 | 9.34e-07 | 5.90e-08 |
+| value | 0.4903 | 1015 | 0.1726 | 1116 | 22.521 | 1.82e-06 | 5.92e-08 |
+| anchored | 0.4951 | 983 | 0.0778 | 1097 | 23.803 | 1.14e-06 | 5.89e-08 |
+| shuffled | 0.9622 | 685 | 0.9565 | 705 | 23.803 | 1.86e-06 | 5.94e-08 |
+
+**spared53 to spared26**. The target has 1,219,666,176 parameters in the model and adapter. The complete file set uses 565,477,156 bytes for every edit.
+
+| Edit | Held error | Held signs | Fit error | Fit signs | Norm | Drift | Rounding |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| copy | 3.3809 | 485 | 3.3809 | 485 | 13.344 | 1.03e-06 | 5.66e-08 |
+| refit | 0.5143 | 1028 | 0.0610 | 1119 | 10.394 | 6.52e-07 | 5.29e-08 |
+| value | 0.5183 | 1021 | 0.1987 | 1120 | 14.435 | 1.00e-06 | 5.54e-08 |
+| anchored | 0.5355 | 1032 | 0.0630 | 1113 | 15.026 | 9.62e-07 | 5.95e-08 |
+| shuffled | 1.0904 | 636 | 0.9700 | 686 | 15.026 | 1.29e-06 | 5.83e-08 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

@@ -321,6 +321,10 @@ elif [[ "${1:-}" == "--component-fit" ]]; then
     script=dense_three_component_fit.py
     ram=1650m
     shift
+elif [[ "${1:-}" == "--port-fit" ]]; then
+    script=dense_three_port_fit.py
+    ram=1900m
+    shift
 elif [[ "${1:-}" == "--tangent-fit" ]]; then
     script=dense_three_tangent_fit.py
     ram=1900m
@@ -879,7 +883,7 @@ elif [[ "${1:-}" == "--card-union" ]]; then
     shift
 fi
 workers=2
-if [[ "$script" == dense_three_tangent_fit.py ]]; then
+if [[ "$script" == dense_three_tangent_fit.py || "$script" == dense_three_port_fit.py ]]; then
     workers=1
 fi
 exec docker run --rm --network=none --memory="$ram" --memory-swap="$ram" --cpus=3 \

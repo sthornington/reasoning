@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[A shared change to four rows raised the 565.48 MB result from 885 to 1,057 correct answers.](#did-the-shared-correction-survive-independent-generation)** The student completed 67 sets of eight, up from 14. Routes accounted for 142 of the 172 extra answers. A new test removes a shortcut in those questions.
+**[The 540 MB student improved from 711 to 931 correct answers.](#did-the-shared-change-work-at-540-mb)** Routes accounted for 156 of the 220 extra answers. Ordering added 47. [Matching activations across students](#can-we-reuse-the-change-without-new-teacher-answers) reproduced the direction of a learned change much more often than copying its weights.
 
 ## How the student reached 712.7 MB
+
+**[A shared change to four rows raised the 565.48 MB result from 885 to 1,057 correct answers.](#did-the-shared-correction-survive-independent-generation)** The student completed 67 sets of eight, up from 14. Routes accounted for 142 of the 172 extra answers. A new test removes a shortcut in those questions.
 
 **[The best repair kept three of 172 complete teacher sets across both wordings.](#which-answers-survived-both-wordings)** The intact student kept one. [A new teacher-guided change to four value rows](#does-one-shared-change-help-the-student-trace-routes) improved internal route decisions at both sizes. It still needs to work in independent generation.
 
@@ -3041,6 +3043,39 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Did the shared change work at 540 MB?
+
+**The 540.35 MB student improved from 711 to 931 correct answers on the same 1,536 questions.** The gain repeated when we learned the shared direction separately for the smaller file. The same questions, teacher and starting architecture limit what this replication establishes.
+
+| Task | Correct before | Correct after | Change | Scenario resampling range | Complete sets before and after |
+|---|---:|---:|---:|---:|---:|
+| Comparing weights | 255 | 258 | +3 | −23 to +28 | 2 to 1 |
+| Inventory | 128 | 142 | +14 | +5 to +25 | 0 to 1 |
+| Ordering | 203 | 250 | +47 | +26 to +66 | 4 to 12 |
+| Routes | 125 | 281 | +156 | +121 to +194 | 0 to 20 |
+
+The direct teacher completed 185 sets. The 540.35 MB student kept 12 of them, up from four. It completed another 22 that the direct teacher missed. The teacher’s longer budget is a separate reference. Neither score establishes broad conservation. Both sizes still need to handle changed instructions, unfamiliar graphs, search and reading.
+
+All replies and internal signals reproduced after rollback. The file contains 1,161,256,192 model and adapter parameters and occupies 540,351,780 bytes including the comparison, down from 589,681,444 bytes before the cut. The traced run used 783.38 MiB on device, peaked at 843.0 MiB on the host and took 15.15 milliseconds per input. These are single-run timings.
+
+[Task breakdowns and signal measurements](reports/cognition.md#does-the-student-connect-flights-or-recognize-a-destination) · [Full teacher comparisons](reports/cognition.md#can-the-teacher-change-a-shared-value-while-keeping-the-gates-fixed)
+
+### Can we reuse the change without new teacher answers?
+
+We transferred the same four-row correction between students with different groups of weights removed. A direct copy usually moved the internal decision in the wrong direction. We then fed both models the same calibration prompts and measured how the source correction moved its comparison. Starting from the copy, we adjusted the recipient’s weights to match those effects.
+
+| Source to recipient | Protected copy | Fit from zero | Adjusted copy | Shuffled pairs at matched norm |
+|---|---:|---:|---:|---:|
+| 565 MB final position to 565 MB whole prompt | 538 | 1,008 | 1,041 | 618 |
+| 565 MB to 540 MB | 442 | 975 | 983 | 685 |
+| 540 MB to 565 MB | 485 | 1,028 | 1,032 | 636 |
+
+Counts show how often the direction of change matched the donor across 1,152 calibration inputs, holding out whole scenarios in four folds. Starting from the copy adds only four to 33 matches compared with fitting from zero. Most of the benefit comes from aligning the activations. No new teacher responses enter this transfer step. The donor was trained with teacher supervision.
+
+This is an internal measurement. The recipient may still get an answer wrong, even if the donor would get it right. The independent tests measure answers, search and reading after reloading the edited file on its own.
+
+[Full transfer measurements](reports/cognition.md#can-a-learned-correction-move-between-compressed-students) · [Method and negative control](ACTIVATIONS.md#can-a-learned-correction-move-between-compressed-students)
 
 ### Did the shared correction survive independent generation?
 

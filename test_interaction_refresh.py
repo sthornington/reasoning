@@ -102,6 +102,7 @@ class RefreshTests(TestCase):
             twin_study=SimpleNamespace(milestones=list, report=list),
             derivatives=SimpleNamespace(milestones=list, report=list),
             connections=SimpleNamespace(milestones=list, report=list),
+            transfers_between_cuts=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

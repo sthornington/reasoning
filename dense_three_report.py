@@ -63,6 +63,7 @@ import dense_three_offset_report as offsets
 import dense_three_opening as opening
 import dense_three_phase_report as phase_study
 import dense_three_plane_report as plane_study
+import dense_three_port_report as transfers_between_cuts
 import dense_three_preference_report as preference_study
 import dense_three_prefix_report as prefixes
 import dense_three_premature_report as stop_test
@@ -200,6 +201,7 @@ def milestones():
     yield from twin_study.milestones()
     yield from derivatives.milestones()
     yield from connections.milestones()
+    yield from transfers_between_cuts.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -536,4 +538,5 @@ def report():
         *twin_study.report(),
         *derivatives.report(),
         *connections.report(),
+        *transfers_between_cuts.report(),
     ]
