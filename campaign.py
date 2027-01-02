@@ -1052,6 +1052,7 @@ def sequence_jobs():
                             import dense_three_offset_trial as premise_offset
                             import dense_three_opening as three_opening
                             import dense_three_operation_time as operation_time
+                            import dense_three_operator_trial as depth_operator
                             import dense_three_order_distill as order_distill
                             import dense_three_order_teacher as order_teacher
                             import dense_three_phase_trial as phase_trial
@@ -2569,6 +2570,13 @@ def sequence_jobs():
                                             yield from rule_checks[3:7]
                                             yield from transfer_replies[3:]
                                             yield from polarity_checks[4:9]
+                                            yield depth_operator.fit.fit.s.job(new_states.CUTS[0])
+                                            yield depth_operator.fit.fit.p.job(new_states.CUTS[0])
+                                            yield depth_operator.fit.fit.job(new_states.CUTS[0])
+                                            yield depth_operator.fit.build()
+                                            yield depth_operator.fit.job(new_states.CUTS[0])
+                                            operator_tests = list(depth_operator.jobs(new_states.CUTS[0]))
+                                            yield from operator_tests[:7]
                                             yield from subject_tests[9:18]
                                             yield polarity_teacher.job()
                                             yield from decision_jobs[7:14]
@@ -2576,6 +2584,7 @@ def sequence_jobs():
                                             yield from rule_checks[7:14]
                                             yield from contrast_checks[7:14]
                                             yield from polarity_checks[9:18]
+                                            yield from operator_tests[7:14]
                                             yield subject_generate.reference()
                                             field_jobs = list(subject_generate.jobs(new_states.CUTS[0]))
                                             yield from field_jobs[:14]
@@ -2605,6 +2614,7 @@ def sequence_jobs():
                                             yield from rule_checks[14:]
                                             yield from contrast_checks[14:]
                                             yield from polarity_checks[18:]
+                                            yield from operator_tests[14:]
                                             yield from field_jobs[14:]
                                             yield single_calibration.job(new_states.CUTS[1])
                                             yield command_probe.job(new_states.CUTS[1])
@@ -2661,6 +2671,11 @@ def sequence_jobs():
                                             yield polarity_sort.job(new_states.CUTS[1])
                                             yield polarity_trial.fit.job(new_states.CUTS[1])
                                             yield from polarity_trial.jobs(new_states.CUTS[1])
+                                            yield depth_operator.fit.fit.s.job(new_states.CUTS[1])
+                                            yield depth_operator.fit.fit.p.job(new_states.CUTS[1])
+                                            yield depth_operator.fit.fit.job(new_states.CUTS[1])
+                                            yield depth_operator.fit.job(new_states.CUTS[1])
+                                            yield from depth_operator.jobs(new_states.CUTS[1])
                                             yield from span_layout.jobs(new_states.CUTS[1])
                                             yield from subject_generate.jobs(new_states.CUTS[1])
                                             yield from repeat_month.jobs(new_states.CUTS[1])

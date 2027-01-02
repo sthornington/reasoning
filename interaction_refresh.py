@@ -224,6 +224,7 @@ def recent(previous, changed):
         three.contrast,
         three.contrast_reason,
         three.polarity_transfer,
+        three.operator_depth,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):

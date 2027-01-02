@@ -86,6 +86,7 @@ import dense_three_numeric_pairs as numeric_pairs
 import dense_three_numeric_report as numeric
 import dense_three_offset_report as offsets
 import dense_three_opening as opening
+import dense_three_operator_report as operator_depth
 import dense_three_order_report as record_order
 import dense_three_phase_report as phase_study
 import dense_three_plane_report as plane_study
@@ -285,6 +286,7 @@ def milestones():
     yield from contrast.milestones()
     yield from contrast_reason.milestones()
     yield from polarity_transfer.milestones()
+    yield from operator_depth.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -664,4 +666,5 @@ def report():
         *contrast.report(),
         *contrast_reason.report(),
         *polarity_transfer.report(),
+        *operator_depth.report(),
     ]
