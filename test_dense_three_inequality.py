@@ -24,6 +24,15 @@ class TransferTests(unittest.TestCase):
             )
         score = r.hits(qs, [(q["gold"], i != 3) for i, q in enumerate(qs)])
         signs, good = score
+        labels = r.breakdown(qs, "s", "edit", good, signs, signs)
+        self.assertEqual(
+            labels[0],
+            "| s | edit | All | 768 | 767 | 768 | 767 | 1 | 0 | 1 | 0 | 23 | 1 |",
+        )
+        self.assertEqual(
+            labels[1],
+            "| s | edit | New wording | 576 | 576 | 576 | 576 | 0 | 0 | 0 | 0 | 24 | 0 |",
+        )
         self.assertEqual(len(good), 767)
         rows, totals = r.summaries("s", "edit", score, signs, signs)
         self.assertEqual(

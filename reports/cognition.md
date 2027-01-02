@@ -90203,6 +90203,51 @@ Seconds cover generation across both orders and the repeated controls. RSS is pe
 | move-name | 31.39 | 818.3 |
 | move-date | 32.19 | 818.5 |
 
+First actions on 240 independent evidence sessions. First and Grounded count correct first requests and correct grounded outcomes on 192 searches. Unneeded counts calls on 48 reading controls. Seconds cover model generation. The unmodified file repeated the earlier sessions and all histories reproduced on rollback.
+
+| Write | Web | Facts | Invalid | Other parsed action | First | Grounded | Unneeded | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| residual | 63 | 50 | 45 | 82 | 41 | 5 | 21 | 19.71 |
+| match | 42 | 161 | 31 | 6 | 132 | 29 | 39 | 28.51 |
+| teacher | 42 | 161 | 31 | 6 | 132 | 29 | 39 | 28.41 |
+| rotated | 42 | 161 | 31 | 6 | 132 | 29 | 39 | 28.64 |
+| move-name | 90 | 115 | 27 | 8 | 131 | 25 | 36 | 29.27 |
+| move-date | 42 | 161 | 31 | 6 | 132 | 29 | 39 | 28.89 |
+
+Complete searches and matched reading outcomes. Gained and Lost are relative to Residual on the same direct teacher successes.
+
+| Task | Write | Right | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|
+| search | residual | 2 | 188 | 2 | 186 | 0 | 0 |
+| reading | residual | 6 | 48 | 6 | 42 | 0 | 0 |
+| search | match | 24 | 188 | 24 | 164 | 24 | 2 |
+| reading | match | 0 | 48 | 0 | 48 | 0 | 6 |
+| search | teacher | 24 | 188 | 24 | 164 | 24 | 2 |
+| reading | teacher | 0 | 48 | 0 | 48 | 0 | 6 |
+| search | rotated | 24 | 188 | 24 | 164 | 24 | 2 |
+| reading | rotated | 0 | 48 | 0 | 48 | 0 | 6 |
+| search | move-name | 19 | 188 | 19 | 169 | 19 | 2 |
+| reading | move-name | 0 | 48 | 0 | 48 | 0 | 6 |
+| search | move-date | 24 | 188 | 24 | 164 | 24 | 2 |
+| reading | move-date | 0 | 48 | 0 | 48 | 0 | 6 |
+
+First reply after exactly the required calls in order, or immediately for reading. Ended counts replies that reached the stop token. Extra counts new tool calls. Verdict counts a leading YES or NO with a word boundary. Right counts correct leading verdicts. Card and Magnitude count the required fields anywhere as separate items, allowing equivalent numeric values for magnitude. Each search subset depends on the model's own calls. These partial diagnostics earn no credit.
+
+| Task | Write | Replies | Ended | Extra | Verdict | Right | Card | Magnitude |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| search | residual | 15 | 15 | 6 | 9 | 4 | 4 | 7 |
+| reading | residual | 48 | 48 | 21 | 23 | 13 | 6 | 18 |
+| search | match | 125 | 125 | 9 | 116 | 63 | 55 | 76 |
+| reading | match | 48 | 48 | 39 | 6 | 3 | 0 | 6 |
+| search | teacher | 125 | 125 | 9 | 116 | 63 | 55 | 76 |
+| reading | teacher | 48 | 48 | 39 | 6 | 3 | 0 | 6 |
+| search | rotated | 125 | 125 | 9 | 116 | 63 | 55 | 76 |
+| reading | rotated | 48 | 48 | 39 | 6 | 3 | 0 | 6 |
+| search | move-name | 124 | 124 | 11 | 113 | 57 | 46 | 70 |
+| reading | move-name | 48 | 48 | 36 | 10 | 3 | 0 | 8 |
+| search | move-date | 118 | 118 | 9 | 109 | 61 | 51 | 72 |
+| reading | move-date | 48 | 48 | 39 | 6 | 3 | 0 | 6 |
+
 **Can the student locate a date by binding it to the requested subject?** [Protocol](ACTIVATIONS.md#can-the-student-locate-a-date-by-binding-it-to-the-requested-subject).
 
 <a id="can-the-student-locate-a-date-by-binding-it-to-the-requested-subject"></a>
@@ -90543,6 +90588,83 @@ At runtime the model locates the cutoff. Shift reads the operator projection one
 | digit | 29 | 868288 | 33676 |
 | shift | 29 | 868288 | 33676 |
 | negate | 29 | 868288 | 33676 |
+
+**Does the comparison direction transfer to unseen wording?** [Protocol](ACTIVATIONS.md#does-the-comparison-direction-transfer-to-unseen-wording).
+
+<a id="does-the-comparison-direction-transfer-to-unseen-wording"></a>
+
+Each wording has 192 replies from 24 new subjects under two record orders, both directions of the question and two observations across a fixed cutoff. Signs checks just the first word. Exact requires evidence and termination. Four signs and Four exact require all four responses for a subject and order. Gains and losses compare with Full on the four-response groups solved by the direct teacher.
+
+| File | Write | Wording | Signs | Exact | Four signs | Four exact | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | direct | Familiar | 103 | 103 | 3 | 3 | 3 | 3 | 0 | 0 | 0 |
+| 120B | direct | Above or below | 101 | 101 | 4 | 4 | 4 | 4 | 0 | 0 | 0 |
+| 120B | direct | Lower with negation | 106 | 106 | 3 | 3 | 3 | 3 | 0 | 0 | 0 |
+| 120B | direct | More with negation | 112 | 112 | 14 | 14 | 14 | 14 | 0 | 0 | 0 |
+| plain80 | full | Familiar | 152 | 119 | 26 | 19 | 3 | 0 | 3 | 0 | 0 |
+| plain80 | full | Above or below | 95 | 75 | 0 | 0 | 4 | 0 | 4 | 0 | 0 |
+| plain80 | full | Lower with negation | 119 | 99 | 10 | 8 | 3 | 0 | 3 | 0 | 0 |
+| plain80 | full | More with negation | 73 | 50 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| plain80 | operator | Familiar | 188 | 149 | 46 | 34 | 3 | 2 | 1 | 2 | 0 |
+| plain80 | operator | Above or below | 95 | 75 | 0 | 0 | 4 | 0 | 4 | 0 | 0 |
+| plain80 | operator | Lower with negation | 128 | 105 | 16 | 12 | 3 | 2 | 1 | 2 | 0 |
+| plain80 | operator | More with negation | 132 | 98 | 18 | 11 | 14 | 6 | 8 | 6 | 0 |
+| plain80 | space | Familiar | 188 | 149 | 46 | 34 | 3 | 2 | 1 | 2 | 0 |
+| plain80 | space | Above or below | 33 | 26 | 0 | 0 | 4 | 0 | 4 | 0 | 0 |
+| plain80 | space | Lower with negation | 88 | 66 | 0 | 0 | 3 | 0 | 3 | 0 | 0 |
+| plain80 | space | More with negation | 170 | 132 | 35 | 24 | 14 | 6 | 8 | 6 | 0 |
+
+Require all four phrasings in one record order for each of 48 subject and order combinations. Then require both orders for each of 24 subjects. Repeated records are related.
+
+| File | Write | Units | Exact | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 120B | direct | 48 | 1 | 1 | 1 | 0 | 0 | 0 |
+| 120B | direct | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | full | 48 | 0 | 1 | 0 | 1 | 0 | 0 |
+| plain80 | full | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | operator | 48 | 0 | 1 | 0 | 1 | 0 | 0 |
+| plain80 | operator | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | space | 48 | 0 | 1 | 0 | 1 | 0 | 0 |
+| plain80 | space | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Interim comparison for plain80. The first three files have matching upstream traces and identical continuations after identical openings. The other controls and rollback are pending.
+
+Individual replies. Gained and Lost count changes on the same teacher successes relative to Full. Up, Equal and Down count subjects by their net change in teacher successes kept. Topic rows have 12 subjects each. New wording excludes the familiar family.
+
+| File | Write | Subset | Total | Exact | Teacher | Kept | Missed | Gained | Lost | Up | Equal | Down |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| plain80 | full | All | 768 | 343 | 422 | 196 | 226 | 0 | 0 | 0 | 24 | 0 |
+| plain80 | full | New wording | 576 | 224 | 319 | 134 | 185 | 0 | 0 | 0 | 24 | 0 |
+| plain80 | full | Topic 1 | 384 | 139 | 248 | 97 | 151 | 0 | 0 | 0 | 12 | 0 |
+| plain80 | full | Topic 2 | 384 | 204 | 174 | 99 | 75 | 0 | 0 | 0 | 12 | 0 |
+| plain80 | full | Familiar | 192 | 119 | 103 | 62 | 41 | 0 | 0 | 0 | 24 | 0 |
+| plain80 | full | Above or below | 192 | 75 | 101 | 46 | 55 | 0 | 0 | 0 | 24 | 0 |
+| plain80 | full | Lower with negation | 192 | 99 | 106 | 56 | 50 | 0 | 0 | 0 | 24 | 0 |
+| plain80 | full | More with negation | 192 | 50 | 112 | 32 | 80 | 0 | 0 | 0 | 24 | 0 |
+| plain80 | operator | All | 768 | 427 | 422 | 231 | 191 | 96 | 61 | 12 | 7 | 5 |
+| plain80 | operator | New wording | 576 | 278 | 319 | 154 | 165 | 81 | 61 | 11 | 8 | 5 |
+| plain80 | operator | Topic 1 | 384 | 208 | 248 | 146 | 102 | 60 | 11 | 9 | 3 | 0 |
+| plain80 | operator | Topic 2 | 384 | 219 | 174 | 85 | 89 | 36 | 50 | 3 | 4 | 5 |
+| plain80 | operator | Familiar | 192 | 149 | 103 | 77 | 26 | 15 | 0 | 10 | 14 | 0 |
+| plain80 | operator | Above or below | 192 | 75 | 101 | 39 | 62 | 21 | 28 | 2 | 16 | 6 |
+| plain80 | operator | Lower with negation | 192 | 105 | 106 | 57 | 49 | 20 | 19 | 7 | 12 | 5 |
+| plain80 | operator | More with negation | 192 | 98 | 112 | 58 | 54 | 40 | 14 | 13 | 8 | 3 |
+| plain80 | space | All | 768 | 373 | 422 | 195 | 227 | 76 | 77 | 8 | 8 | 8 |
+| plain80 | space | New wording | 576 | 224 | 319 | 118 | 201 | 61 | 77 | 6 | 7 | 11 |
+| plain80 | space | Topic 1 | 384 | 139 | 248 | 91 | 157 | 41 | 47 | 3 | 3 | 6 |
+| plain80 | space | Topic 2 | 384 | 234 | 174 | 104 | 70 | 35 | 30 | 5 | 5 | 2 |
+| plain80 | space | Familiar | 192 | 149 | 103 | 77 | 26 | 15 | 0 | 10 | 14 | 0 |
+| plain80 | space | Above or below | 192 | 26 | 101 | 18 | 83 | 2 | 30 | 1 | 10 | 13 |
+| plain80 | space | Lower with negation | 192 | 66 | 106 | 25 | 81 | 13 | 44 | 0 | 9 | 15 |
+| plain80 | space | More with negation | 192 | 132 | 112 | 75 | 37 | 46 | 3 | 15 | 9 | 0 |
+
+Complete deployment size, generation time including repeats and peak host process memory.
+
+| File | Write | Bytes | Seconds | RSS MiB |
+|---|---|---:|---:|---:|
+| plain80 | full | 515121740 | 43.37 | 819.6 |
+| plain80 | operator | 515088064 | 43.07 | 819.6 |
+| plain80 | space | 515088064 | 43.84 | 819.6 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

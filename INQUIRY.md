@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[A 29-coefficient readout raised complete verdicts from 81 to 145 of 192.](#can-a-smaller-local-readout-fix-the-comparison-direction)** On 768 supplied histories the student completed 503 replies but kept only 326 of the teacher’s 510 successes. These results use familiar wording. The next test changes the language and the evidence.
+**[On 768 fresh evidence questions the edited student completed 427 replies and the teacher 422. They shared only 231 successes.](#did-the-direction-edit-transfer-to-fresh-questions)** Changing one projection gained 96 teacher successes and lost 61. Results reversed across topics, and both local readers failed every four-answer group for one wording family.
 
 ## How the student reached 712.7 MB
+
+**[A 29-coefficient readout raised complete verdicts from 81 to 145 of 192.](#can-a-smaller-local-readout-fix-the-comparison-direction)** On 768 supplied histories the student completed 503 replies but kept only 326 of the teacher’s 510 successes. These results use familiar wording. The next test changes the language and the evidence.
 
 **[Two smaller evidence projections raised complete verdicts from 33 to 81 of 192.](#did-locating-the-supporting-numbers-improve-complete-answers)** The student kept 50 of 114 teacher verdicts and gave both complete answers on 33 of 96 cutoff reversals. Correct opening decisions declined. The independent session test is still pending.
 
@@ -3127,6 +3129,32 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Did the direction edit transfer to fresh questions?
+
+**The edited student completed 427 of 768 replies, five more than the direct 120B teacher. It missed 191 of the teacher’s 422 successes.** An almost identical total masks a large disagreement. The new questions used 24 subjects split between two topics. Each subject had two record orders, four language families, both directions of the question and two observations on opposite sides of a fixed cutoff. All necessary evidence was supplied to both models.
+
+| Deployment | Exact | Kept of 422 | Gained | Lost | All four correct of 192 groups |
+|---|---:|---:|---:|---:|---:|
+| Direct 120B teacher | 422 | 422 | — | — | 24 |
+| Earlier two-locator student | 343 | 196 | 0 | 0 | 27 |
+| Read at the operator | 427 | 231 | 96 | 61 | 57 |
+| Read one position later | 373 | 195 | 76 | 77 | 58 |
+
+Gains and losses use the earlier student as the reference and count only cases the teacher solved. Each group requires all four complete replies for one subject, record order and wording, including both question directions and both measurements. The teacher solved all four wording families together once in 48 subject and order combinations. None of these students did. Neither the teacher nor any student solved everything for a subject in both orders.
+
+| Wording | Teacher exact of 192 | Earlier student | Operator | One later | Operator kept | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Familiar | 103 | 119 | 149 | 149 | 77 | 15 | 0 |
+| Above or below | 101 | 75 | 75 | 26 | 39 | 21 | 28 |
+| Lower with negation | 106 | 99 | 105 | 66 | 57 | 20 | 19 |
+| More with negation | 112 | 50 | 98 | 132 | 58 | 40 | 14 |
+
+On the unfamiliar wordings alone, Operator kept 154 of 319 teacher successes, up from 134. Eleven subjects improved, eight tied and five declined. With all wordings included, Operator went from 97 to 146 of 248 on the first topic and from 99 to 85 of 174 on the second. Different subjects appear in the two topics, so this contrast cannot isolate the effect of topic.
+
+The two local readers tied on the earlier [development comparison](#can-a-smaller-local-readout-fix-the-comparison-direction). Here they finished 54 replies apart. Neither solved any four-response group on above or below. Operator completed 34 of 48 such groups on familiar wording. Changing the measurement in evidence and changing the phrasing exposed different weaknesses.
+
+This is the first comparison of three frozen files on a [sealed panel](reports/cognition.md#does-the-comparison-direction-transfer-to-unseen-wording). Initial comparison traces agreed and matching first tokens had identical continuations. Further controls and rollback are queued. The teacher had 24 tokens and answered directly. These are offline supplied-evidence questions, separate from independent tool sessions or an unrestricted reasoning test.
 
 ### Can a smaller local readout fix the comparison direction?
 

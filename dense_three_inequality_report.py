@@ -15,6 +15,7 @@ WORDS = ("Familiar", "Above or below", "Lower with negation", "More with negatio
 def milestones():
     yield m.data.REF
     for c in f.f.CUTS:
+        yield m.trial.stage(c).marker(m.PANEL, f.SPACE)
         yield m.trial.marker(c)
 
 
@@ -81,24 +82,82 @@ def summaries(c, a, score, base, teacher):
     return rows, totals
 
 
+def breakdown(qs, c, a, hits, base, ref):
+    rows = []
+    if len(qs) != m.data.N:
+        raise ValueError("Unexpected transfer size")
+    groups = {
+        "All": set(range(len(qs))),
+        "New wording": {i for i, q in enumerate(qs) if q["word"] != 0},
+        "Topic 1": {i for i, q in enumerate(qs) if q["topic"] == 0},
+        "Topic 2": {i for i, q in enumerate(qs) if q["topic"] == 1},
+    }
+    groups.update(
+        {
+            name: {i for i, q in enumerate(qs) if q["word"] == k}
+            for k, name in enumerate(WORDS)
+        }
+    )
+    for name, mask in groups.items():
+        units = {qs[i]["unit"] for i in mask}
+        delta = [
+            sum(
+                int(i in hits) - int(i in base)
+                for i in mask & ref
+                if qs[i]["unit"] == u
+            )
+            for u in units
+        ]
+        rows.append(
+            row(
+                c,
+                a,
+                name,
+                len(mask),
+                *old.first.tools.prior.retention(base & mask, hits & mask, ref & mask),
+                sum(x > 0 for x in delta),
+                delta.count(0),
+                sum(x < 0 for x in delta),
+            )
+        )
+    return rows
+
+
 def collect():
     qs = m.data.exam()
     teacher = m.data.teacher().checked()["rows"]
     score = hits(qs, [(text, done) for _, text, _, done in teacher])
     ref = score[1]
     rows, totals = summaries("120B", "direct", score, ref, ref)
-    costs = []
+    costs, individual, interim = [], [], []
     for c in f.f.CUTS:
-        if not m.trial.marker(c).exists():
-            continue
-        raw = m.verify(c)
         z = m.trial.stage(c)
+        if m.trial.marker(c).exists():
+            raw = m.verify(c)
+            arms = f.ORDER[:-1]
+        elif z.marker(m.PANEL, f.SPACE).exists():
+            arms = f.ORDER[:3]
+            raw = {}
+            signal = z.checked(m.PANEL, f.BASE)[1]
+            for a in arms:
+                raw[a], current, *_ = z.checked(m.PANEL, a)
+                if current != signal:
+                    raise ValueError("Changed initial traces")
+            for replies in zip(*raw.values(), strict=True):
+                seen = {}
+                for reply in replies:
+                    if seen.setdefault(reply[0][0], reply) != reply:
+                        raise ValueError("Changed continuation")
+            interim.append(c)
+        else:
+            continue
         model = read(f.f.prior.old.time.cap.export.READY)["data"]["files"][c]
-        for a in f.ORDER[:-1]:
+        for a in arms:
             outcome = hits(qs, [(text, ids[-1] == 2) for ids, text in raw[a]])
             if a == f.BASE:
                 base = outcome[1]
             first, second = summaries(c, a, outcome, base, ref)
+            individual.extend(breakdown(qs, c, a, outcome[1], base, ref))
             rows.extend(first)
             totals.extend(second)
             _, _, sec, rss = z.checked(m.PANEL, a)
@@ -111,13 +170,13 @@ def collect():
                     f"{rss:.1f}",
                 )
             )
-    return rows, totals, costs
+    return rows, totals, costs, individual, interim
 
 
 def report():
     if not m.data.REF.exists():
         return []
-    rows, totals, costs = collect()
+    rows, totals, costs, individual, interim = collect()
     out = [
         TITLE + " [Protocol](ACTIVATIONS.md#" + ANCHOR + ").",
         "",
@@ -135,9 +194,25 @@ def report():
         *table("File/Write/Units/Exact/Teacher/Kept/Missed/Gained/Lost", totals, 2),
     ]
     if costs:
+        if interim:
+            out.extend(
+                [
+                    "Interim comparison for "
+                    + ", ".join(interim)
+                    + ". The first three files have matching upstream traces and identical continuations after identical openings. The other controls and rollback are pending.",
+                    "",
+                ]
+            )
         out.extend(
             [
-                "Complete deployments, generation time including repeats and peak host process memory. Comparison signals and rollback checked across all files.",
+                "Individual replies. Gained and Lost count changes on the same teacher successes relative to Full. Up, Equal and Down count subjects by their net change in teacher successes kept. Topic rows have 12 subjects each. New wording excludes the familiar family.",
+                "",
+                *table(
+                    "File/Write/Subset/Total/Exact/Teacher/Kept/Missed/Gained/Lost/Up/Equal/Down",
+                    individual,
+                    3,
+                ),
+                "Complete deployment size, generation time including repeats and peak host process memory.",
                 "",
                 *table("File/Write/Bytes/Seconds/RSS MiB", costs, 2),
             ]
