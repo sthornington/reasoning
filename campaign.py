@@ -1041,6 +1041,8 @@ def sequence_jobs():
                             import dense_three_name_effect as name_effect
                             import dense_three_name_teacher as name_teacher
                             import dense_three_narrow_trial as narrow_trials
+                            import dense_three_negation_teacher as polarity_teacher
+                            import dense_three_negation_trial as polarity_trial
                             import dense_three_nuisance_trace as shelf_trace
                             import dense_three_nuisance_trial as distractor_trial
                             import dense_three_numeric_layout as span_layout
@@ -2556,13 +2558,22 @@ def sequence_jobs():
                                             contrast_checks = list(contrast_trial.jobs(new_states.CUTS[0]))
                                             yield from contrast_checks[:7]
                                             yield contrast_reason.job()
+                                            yield polarity_trial.data.job()
+                                            yield replace(polarity_trial.fit.build(), key="polarity-rule-build")
+                                            yield polarity_trial.fit.fit.job(new_states.CUTS[0])
+                                            yield polarity_trial.fit.job(new_states.CUTS[0])
+                                            polarity_checks = list(polarity_trial.jobs(new_states.CUTS[0]))
+                                            yield from polarity_checks[:4]
                                             yield from rule_checks[3:7]
                                             yield from transfer_replies[3:]
+                                            yield from polarity_checks[4:9]
                                             yield from subject_tests[9:18]
+                                            yield polarity_teacher.job()
                                             yield from decision_jobs[7:14]
                                             yield from span_checks[10:20]
                                             yield from rule_checks[7:14]
                                             yield from contrast_checks[7:14]
+                                            yield from polarity_checks[9:18]
                                             yield subject_generate.reference()
                                             field_jobs = list(subject_generate.jobs(new_states.CUTS[0]))
                                             yield from field_jobs[:14]
@@ -2591,6 +2602,7 @@ def sequence_jobs():
                                             yield from span_checks[20:]
                                             yield from rule_checks[14:]
                                             yield from contrast_checks[14:]
+                                            yield from polarity_checks[18:]
                                             yield from field_jobs[14:]
                                             yield single_calibration.job(new_states.CUTS[1])
                                             yield command_probe.job(new_states.CUTS[1])
@@ -2643,6 +2655,9 @@ def sequence_jobs():
                                             yield contrast_trial.fit.fit.job(new_states.CUTS[1])
                                             yield contrast_trial.fit.job(new_states.CUTS[1])
                                             yield from contrast_trial.jobs(new_states.CUTS[1])
+                                            yield polarity_trial.fit.fit.job(new_states.CUTS[1])
+                                            yield polarity_trial.fit.job(new_states.CUTS[1])
+                                            yield from polarity_trial.jobs(new_states.CUTS[1])
                                             yield from span_layout.jobs(new_states.CUTS[1])
                                             yield from subject_generate.jobs(new_states.CUTS[1])
                                             yield from repeat_month.jobs(new_states.CUTS[1])

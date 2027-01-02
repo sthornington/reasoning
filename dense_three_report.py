@@ -80,6 +80,7 @@ import dense_three_month_report as month
 import dense_three_mux_report as selector
 import dense_three_name_report as name_study
 import dense_three_narrow_report as narrow_width
+import dense_three_negation_report as polarity_transfer
 import dense_three_nuisance_report as nuisance
 import dense_three_numeric_pairs as numeric_pairs
 import dense_three_numeric_report as numeric
@@ -283,6 +284,7 @@ def milestones():
     yield from inequality_transfer.milestones()
     yield from contrast.milestones()
     yield from contrast_reason.milestones()
+    yield from polarity_transfer.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -661,4 +663,5 @@ def report():
         *inequality_transfer.report(),
         *contrast.report(),
         *contrast_reason.report(),
+        *polarity_transfer.report(),
     ]
