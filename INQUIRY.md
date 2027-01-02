@@ -1,6 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-**[Editing 576 columns in layer 18 raised the 3B model from nine to 14 of 134 teacher pairs.](#can-the-layer-18-signal-guide-a-useful-weight-edit)** The edit gained six pairs and lost one. The same fit on random channels reached ten. The model is still the same size, and 120 teacher pairs remain unsolved.
+**[The layer 18 gain failed to repeat.](#can-the-layer-18-signal-guide-a-useful-weight-edit)** Editing 576 columns raised the 3B model from nine teacher pairs to 14 on the initial problems. On separate problems it fell from 17 to 15. The edit gained no teacher pair there and lost two.
+
+**[Two 2.03 GB files matched the original score while losing all nine of the original successes.](#which-decisions-survive-compression)** Their nine new successes were all ordering problems asked in one direction. The balanced file earned two follow-up calls where the original 3B earned 172.
 
 **[Across three wordings the 3B fallback kept 24 of 96 teacher pairs.](#can-a-short-reply-rescue-an-unfinished-decision)** The same policy kept 60 on the first wording alone. Of the 14 pairs it gained over ordinary deliberation across all wordings, 12 came from ordering. The replay covers five single-turn skills and uses the original weights.
 
@@ -3206,7 +3208,19 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 ### Can the layer 18 signal guide a useful weight edit?
 
-**The change in activations led to a measurable change in answers.** We took 576 channels in the original 3B model where swapping activations had disrupted the preference for changing teacher choices. We fitted a correction to their output weights on 144 training pairs. Then we saved the replacement columns, installed them and let the model answer for itself under a 24-token cap.
+**The gain disappeared on a different problem set.** We installed the same columns without refitting, verified that their norms and both sets of diagnostic margins matched, and generated all three wordings. The repeat shared no requests with the first panel, training or the two margin sets.
+
+| Direct 3B trial | Initial teacher pairs out of 134 | Repeat teacher pairs out of 136 |
+|---|---:|---:|
+| Original | 9 | 17 |
+| Teacher fit on selected channels | 14 | 15 |
+| Teacher fit on random channels | 10 | 16 |
+| Reverse the fitted change | 7 | 9 |
+| Reverse half the training targets | 9 | 17 |
+
+The aligned edit kept 15 of the original model’s 17 teacher successes on the repeat, gained none and lost two ordering problems. The descriptive 95% interval for the change was −5 to zero. In addition, the original solved one grid pair the teacher missed. The edited model lost it. A successful intervention on the teacher’s relative answer preference did not establish better reasoning.
+
+**How the initial gain arose.** We took 576 channels in the original 3B model where swapping activations had disrupted the preference for changing teacher choices. We fitted a correction to their output weights on 144 training pairs. Then we saved the replacement columns, installed them and let the model answer for itself under a 24-token cap.
 
 | Layer 18 trial | First margin change | Second margin change | Teacher pairs retained across three wordings | Gained over original | Lost from original |
 |---|---:|---:|---:|---:|---:|
@@ -3220,9 +3234,30 @@ The selected channels beat the random fit on every paired preference measurement
 
 **Where the gains came from.** On separate generation problems the aligned model gained five ordering pairs and one reading pair, and lost one ordering pair. It solved 13 ordering pairs and one reading pair. The net gain of five had a descriptive 95% bootstrap interval from zero to ten. It retained all ten teacher pairs solved by the random fit and gained four more. None of the 38 teacher pairs in lookup and game play survived. The teacher solved no grid pairs.
 
-We had seen the unedited model’s baseline results on this panel. A separate repeat uses 1,152 different possible requests, with the same frozen columns, controls and scoring. The present edit changes no deployment size. A reduction claim will require it to work in a smaller file.
+We had seen the unedited model’s baseline results on this panel. The repeat used 1,152 different possible requests, with the same frozen columns, controls and scoring. The present edit changes no deployment size. A reduction claim will require it to work in a smaller file.
 
 [Edit and replication protocol](ACTIVATIONS.md#can-the-layer-18-signal-guide-a-useful-weight-edit) · [Detailed scores](reports/cognition.md#can-the-layer-18-signal-guide-a-useful-weight-edit) · [Equal-size compression tests](#can-we-move-bits-to-the-columns-that-need-them)
+
+### Which decisions survive compression?
+
+**Getting the same score hid a complete change of solved problems.** The original direct 3B model solved nine of 134 teacher pairs across all three wordings. Two independent files reached nine apiece. Both lost all nine of the original successes. The net change against the original has a descriptive 95% interval of −8 to +9 for each file. The balanced file beat the matched random and uniform allocations by nine pairs, with an interval of +4 to +14. That is a difference between compression schemes on this panel.
+
+| Down-projection allocation | Teacher pairs kept | Shared with original | Forward out of 15 | Reverse out of 9 | Earned follow-ups | Turns at limit |
+|---|---:|---:|---:|---:|---:|---:|
+| Original BF16 model | 9 | 9 | 5 | 4 | 172 | 25 |
+| Uniform | 0 | 0 | 0 | 0 | 0 | 294 |
+| Random with balanced counts | 0 | 0 | 0 | 0 | 0 | 173 |
+| Activation energy and rounding error | 9 | 0 | 9 | 0 | 12 | 52 |
+| Sensitivity and rounding error | 8 | 0 | 8 | 0 | 16 | 44 |
+| Both estimates balanced | 9 | 0 | 9 | 0 | 2 | 75 |
+
+The ordering questions link four names. Forward asks about the endpoints in the direction of the written links. Reverse asks in the other direction. The relations can mean before or after. A robust solver needs both. We inspected this split after seeing the initial results. A separate replay of the exact files on different problems tests how well it predicts the failure.
+
+None of the files solved a full lookup or game pair. The number of earned second calls is an independent warning. A faster run that fails to reach the second turn can simply be doing less work.
+
+**What shrank?** Each file stores 3,429,006,336 dense text parameters in 2,025,277,449 bytes, compared with 6,858,012,672 bytes for the corresponding BF16 coefficients. This saves 70.5% of the coefficient bytes. With tokenizer and configuration the package takes 2,042,392,478 bytes. Peak CUDA allocation during reload and use was 7,663,320,064 bytes because the loader expands the matrices to BF16. Reload took 2.7 to 2.9 seconds. The balanced model took 19.8 seconds of generation, compared with 24.3 for the original on more calls.
+
+[Protocol](ACTIVATIONS.md#which-decisions-survive-compression) · [Per-model overlap and controls](reports/cognition.md#which-decisions-survive-compression)
 
 ### Can we move bits to the columns that need them?
 

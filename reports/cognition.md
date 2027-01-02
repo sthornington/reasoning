@@ -106655,6 +106655,24 @@ Overlap with the deliberating 120B teacher. Extra pairs are outside the teacher 
 | Exploration B | 9 | opposite | lookup | 18 | 0 | 18 |
 | Exploration B | 9 | opposite | game | 20 | 0 | 20 |
 
+Independent nine-block GPU execution on exploration A. Each run includes repeat checks. Matched counts agreement with predicted actions out of 1,152. Peak RSS measures host memory. Error is the maximum absolute score difference. The original deployment reproduced every score after rollback. Skill columns count retained teacher pairs.
+
+| Edit | Parameters | Bytes | Seconds | ms per request | RSS MiB | Matched | Error |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| original | 650447881 | 306934184 | 5.765 | 5.00 | 745.7 | 1152 | 0 |
+| mean | 650447881 | 306934184 | 5.489 | 4.76 | 745.8 | 1152 | 2.74e-08 |
+| matched | 650447881 | 306934184 | 5.305 | 4.61 | 745.8 | 1152 | 2.52e-08 |
+| permuted | 650447881 | 306934184 | 5.527 | 4.80 | 745.6 | 1152 | 5.14e-08 |
+| opposite | 650447881 | 306934184 | 5.542 | 4.81 | 745.6 | 1152 | 4.98e-08 |
+
+| Edit | Right | Pairs | Teacher pairs | Kept | Lost | Math | Order | Riddle | Grid | Reading | Lookup | Game |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 78 | 3 | 136 | 3 | 133 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
+| mean | 105 | 8 | 136 | 8 | 128 | 0 | 0 | 8 | 0 | 0 | 0 | 0 |
+| matched | 98 | 5 | 136 | 5 | 131 | 1 | 0 | 3 | 0 | 1 | 0 | 0 |
+| permuted | 104 | 7 | 136 | 7 | 129 | 0 | 0 | 7 | 0 | 0 | 0 | 0 |
+| opposite | 52 | 4 | 136 | 4 | 132 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
+
 **How much of the token table does the action model need?** [Protocol](ACTIVATIONS.md#how-much-of-the-token-table-does-the-action-model-need).
 
 <a id="how-much-of-the-token-table-does-the-action-model-need"></a>
@@ -107584,6 +107602,173 @@ Mean preference for changing teacher choices in logit units and pairs with posit
 | e1-a1-original | 0.80455 | 0.77772 | 17 | 19 |
 | e1-a1-uniform | 0.46075 | 0.36201 | 16 | 15 |
 | e1-a1-sensitive | 0.36671 | 0.38355 | 16 | 19 |
+
+Independent files with four-bit gate and up projections and variable precision in the down projections. Every model answers directly under three wordings. Package includes the tokenizer. Peak counts CUDA allocations while reloading and using the BF16 text model. Load time is separate from generation time.
+
+| File | Parameters | Weight bytes | Package bytes | Peak CUDA bytes | Load seconds |
+|---|---:|---:|---:|---:|---:|
+| uniform | 3429006336 | 2025277449 | 2042392478 | 7663320064 | 2.7 |
+| live | 3429006336 | 2025277449 | 2042392478 | 7663320064 | 2.8 |
+| signal | 3429006336 | 2025277449 | 2042392478 | 7663320064 | 2.9 |
+| balanced | 3429006336 | 2025277449 | 2042392478 | 7663320064 | 2.8 |
+| random | 3429006336 | 2025277449 | 2042392478 | 7663320064 | 2.9 |
+
+| Model | Forms | Calls | Tokens | Limit | Seconds | Right | Teacher right | Kept | Lost | Pairs | Teacher pairs | Kept | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 3 | 1036 | 4101 | 25 | 24.3 | 117 | 268 | 93 | 175 | 9 | 134 | 9 | 125 |
+| uniform | 3 | 864 | 8718 | 294 | 30.2 | 60 | 268 | 37 | 231 | 0 | 134 | 0 | 134 |
+| live | 3 | 876 | 4005 | 52 | 17.2 | 120 | 268 | 96 | 172 | 9 | 134 | 9 | 125 |
+| signal | 3 | 880 | 3871 | 44 | 16.5 | 120 | 268 | 96 | 172 | 8 | 134 | 8 | 126 |
+| balanced | 3 | 866 | 4583 | 75 | 19.8 | 119 | 268 | 95 | 173 | 9 | 134 | 9 | 125 |
+| random | 3 | 864 | 5893 | 173 | 30.1 | 90 | 268 | 69 | 199 | 0 | 134 | 0 | 134 |
+
+| File | Reference on teacher pairs | Both | Gained | Lost | Net | Low | High |
+|---|---|---:|---:|---:|---:|---:|---:|
+| live | original | 0 | 9 | 9 | 0 | -8 | 9 |
+| live | uniform | 0 | 9 | 0 | 9 | 4 | 14 |
+| live | random | 0 | 9 | 0 | 9 | 4 | 14 |
+| signal | original | 0 | 8 | 9 | -1 | -9 | 7 |
+| signal | uniform | 0 | 8 | 0 | 8 | 4 | 13 |
+| signal | random | 0 | 8 | 0 | 8 | 4 | 13 |
+| balanced | original | 0 | 9 | 9 | 0 | -8 | 9 |
+| balanced | uniform | 0 | 9 | 0 | 9 | 4 | 14 |
+| balanced | random | 0 | 9 | 0 | 9 | 4 | 14 |
+| random | original | 0 | 0 | 9 | -9 | -14 | -4 |
+| random | uniform | 0 | 0 | 0 | 0 | 0 | 0 |
+
+| File | Forms | Skill | Teacher pairs | Kept | Wrong move | Wrong answer | Limit | Other format |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| original | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| original | 3 | order | 24 | 9 | 0 | 15 | 0 | 0 |
+| original | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| original | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| original | 3 | reading | 24 | 0 | 0 | 23 | 1 | 0 |
+| original | 3 | lookup | 18 | 0 | 8 | 8 | 0 | 2 |
+| original | 3 | game | 20 | 0 | 0 | 0 | 6 | 14 |
+| original | 3 | all | 134 | 9 | 8 | 94 | 7 | 16 |
+| uniform | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| uniform | 3 | order | 24 | 0 | 0 | 17 | 6 | 1 |
+| uniform | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| uniform | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| uniform | 3 | reading | 24 | 0 | 0 | 22 | 2 | 0 |
+| uniform | 3 | lookup | 18 | 0 | 0 | 0 | 16 | 2 |
+| uniform | 3 | game | 20 | 0 | 0 | 0 | 20 | 0 |
+| uniform | 3 | all | 134 | 0 | 0 | 87 | 44 | 3 |
+| live | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| live | 3 | order | 24 | 9 | 0 | 15 | 0 | 0 |
+| live | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| live | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| live | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| live | 3 | lookup | 18 | 0 | 2 | 5 | 9 | 2 |
+| live | 3 | game | 20 | 0 | 0 | 0 | 19 | 1 |
+| live | 3 | all | 134 | 9 | 2 | 92 | 28 | 3 |
+| signal | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| signal | 3 | order | 24 | 8 | 0 | 16 | 0 | 0 |
+| signal | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| signal | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| signal | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| signal | 3 | lookup | 18 | 0 | 2 | 6 | 2 | 8 |
+| signal | 3 | game | 20 | 0 | 0 | 0 | 20 | 0 |
+| signal | 3 | all | 134 | 8 | 2 | 94 | 22 | 8 |
+| balanced | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| balanced | 3 | order | 24 | 9 | 0 | 15 | 0 | 0 |
+| balanced | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| balanced | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| balanced | 3 | reading | 24 | 0 | 0 | 23 | 1 | 0 |
+| balanced | 3 | lookup | 18 | 0 | 0 | 1 | 9 | 8 |
+| balanced | 3 | game | 20 | 0 | 0 | 0 | 20 | 0 |
+| balanced | 3 | all | 134 | 9 | 0 | 87 | 30 | 8 |
+| random | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| random | 3 | order | 24 | 0 | 0 | 18 | 4 | 2 |
+| random | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| random | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| random | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| random | 3 | lookup | 18 | 0 | 0 | 0 | 18 | 0 |
+| random | 3 | game | 20 | 0 | 0 | 0 | 20 | 0 |
+| random | 3 | all | 134 | 0 | 0 | 90 | 42 | 2 |
+
+**Does the frozen layer 18 edit transfer to separate problems?** [Protocol](ACTIVATIONS.md#can-the-layer-18-signal-guide-a-useful-weight-edit).
+
+Earlier teacher recordings on separate problems, with three wordings. The same original and four sets of stored columns were tested without refitting. No request overlaps training, margin checks or the initial generation comparison. The change table compares the aligned edit with each reference on teacher pairs only.
+
+| Model | Forms | Calls | Tokens | Limit | Seconds | Right | Teacher right | Kept | Lost | Pairs | Teacher pairs | Kept | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | 3 | 1044 | 4115 | 26 | 22.6 | 126 | 274 | 102 | 172 | 18 | 136 | 17 | 119 |
+| aligned | 3 | 1044 | 4033 | 25 | 23.3 | 127 | 274 | 103 | 171 | 15 | 136 | 15 | 121 |
+| random | 3 | 1046 | 4107 | 27 | 23.1 | 126 | 274 | 102 | 172 | 17 | 136 | 16 | 120 |
+| reverse | 3 | 1044 | 4243 | 34 | 23.0 | 108 | 274 | 85 | 189 | 10 | 136 | 9 | 127 |
+| signs | 3 | 1046 | 4207 | 23 | 23.6 | 128 | 274 | 105 | 169 | 18 | 136 | 17 | 119 |
+
+| Reference | Both | Gained | Lost | Net | Low | High |
+|---|---:|---:|---:|---:|---:|---:|
+| original | 15 | 0 | 2 | -2 | -5 | 0 |
+| random | 15 | 0 | 1 | -1 | -3 | 0 |
+| reverse | 8 | 7 | 1 | 6 | 1 | 11 |
+| signs | 14 | 1 | 3 | -2 | -6 | 2 |
+
+| File | Forms | Skill | Teacher pairs | Kept | Wrong move | Wrong answer | Limit | Other format |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| original | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| original | 3 | order | 24 | 17 | 0 | 7 | 0 | 0 |
+| original | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| original | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| original | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| original | 3 | lookup | 20 | 0 | 9 | 8 | 0 | 3 |
+| original | 3 | game | 21 | 0 | 0 | 0 | 4 | 17 |
+| original | 3 | all | 136 | 17 | 9 | 86 | 4 | 20 |
+| aligned | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| aligned | 3 | order | 24 | 15 | 0 | 9 | 0 | 0 |
+| aligned | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| aligned | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| aligned | 3 | reading | 24 | 0 | 0 | 23 | 1 | 0 |
+| aligned | 3 | lookup | 20 | 0 | 9 | 7 | 0 | 4 |
+| aligned | 3 | game | 21 | 0 | 0 | 0 | 4 | 17 |
+| aligned | 3 | all | 136 | 15 | 9 | 86 | 5 | 21 |
+| random | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| random | 3 | order | 24 | 16 | 0 | 8 | 0 | 0 |
+| random | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| random | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| random | 3 | reading | 24 | 0 | 0 | 23 | 1 | 0 |
+| random | 3 | lookup | 20 | 0 | 9 | 8 | 0 | 3 |
+| random | 3 | game | 21 | 0 | 0 | 0 | 4 | 17 |
+| random | 3 | all | 136 | 16 | 9 | 86 | 5 | 20 |
+| reverse | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| reverse | 3 | order | 24 | 9 | 0 | 15 | 0 | 0 |
+| reverse | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| reverse | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| reverse | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| reverse | 3 | lookup | 20 | 0 | 9 | 11 | 0 | 0 |
+| reverse | 3 | game | 21 | 0 | 0 | 8 | 2 | 11 |
+| reverse | 3 | all | 136 | 9 | 9 | 105 | 2 | 11 |
+| signs | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| signs | 3 | order | 24 | 17 | 0 | 7 | 0 | 0 |
+| signs | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| signs | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| signs | 3 | reading | 24 | 0 | 0 | 23 | 1 | 0 |
+| signs | 3 | lookup | 20 | 0 | 9 | 8 | 0 | 3 |
+| signs | 3 | game | 21 | 0 | 0 | 0 | 5 | 16 |
+| signs | 3 | all | 136 | 17 | 9 | 85 | 6 | 19 |
+
+**Which decisions survive compression?** [Protocol](ACTIVATIONS.md#which-decisions-survive-compression).
+
+<a id="which-decisions-survive-compression"></a>
+
+Both, gained and lost compare the same teacher successes with the original 3B under three wordings. Forward asks from the first subject to the last object in the chain of stated relations, even when the relation is after. Reverse asks the opposite way. The split was suggested by the initial data. Earned calls count all follow-ups across the three wordings. A successful opening does not guarantee a correct final decision.
+
+| Panel | Model | Teacher pairs kept | Both | Gained | Lost | Teacher forward | Kept | Teacher reverse | Kept | Earned calls |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Initial | original | 9 | 9 | 0 | 0 | 15 | 5 | 9 | 4 | 172 |
+| Initial | layer 18 | 14 | 8 | 6 | 1 | 15 | 8 | 9 | 5 | 170 |
+| Initial | balanced | 9 | 0 | 9 | 9 | 15 | 9 | 9 | 0 | 2 |
+| Initial | random | 0 | 0 | 0 | 9 | 15 | 0 | 9 | 0 | 0 |
+| Initial | uniform | 0 | 0 | 0 | 9 | 15 | 0 | 9 | 0 | 0 |
+| Initial | live | 9 | 0 | 9 | 9 | 15 | 9 | 9 | 0 | 12 |
+| Initial | signal | 8 | 0 | 8 | 9 | 15 | 8 | 9 | 0 | 16 |
+
+| Panel | Model | Teacher pairs kept | Both | Gained | Lost | Teacher forward | Kept | Teacher reverse | Kept | Earned calls |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Repeat | original | 17 | 17 | 0 | 0 | 13 | 10 | 11 | 7 | 180 |
+| Repeat | layer 18 | 15 | 15 | 0 | 2 | 13 | 9 | 11 | 6 | 180 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

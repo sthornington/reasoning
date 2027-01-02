@@ -697,7 +697,9 @@ def sequence_jobs():
                             import dense_reasoning_native as native_format
                             import dense_reasoning_noise as projection_noise
                             import dense_reasoning_precision as reasoning_precision
+                            import dense_reasoning_projections as separate_projections
                             import dense_reasoning_rank as reasoning_rank
+                            import dense_reasoning_repack as repeat_packed
                             import dense_reasoning_restore as reasoning_restore
                             import dense_reasoning_trade as bit_trade
                             import dense_reasoning_transfer as repeat_reasoning_edit
@@ -2840,6 +2842,8 @@ def sequence_jobs():
                                             yield precision_components.job()
                                             yield repeat_reasoning_edit.job()
                                             yield from adaptive_precision.jobs()
+                                            yield separate_projections.job()
+                                            yield from repeat_packed.jobs()
                                             yield from device_trials.jobs()
                                             yield live_reserve_policy.job()
                                             yield close_reasoning.job()

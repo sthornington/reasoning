@@ -2,6 +2,7 @@
 
 import dense_reasoning_components as c
 import dense_reasoning_mixed as m
+import dense_reasoning_overlap as overlap
 import dense_reasoning_transfer as repeat
 import dense_three_action_exit_report as prior
 from dense_channel_report import table
@@ -14,6 +15,7 @@ TOTAL = "Model/Forms/Calls/Tokens/Limit/Seconds/Right/Teacher right/Kept/Lost/Pa
 
 
 def milestones():
+    yield from overlap.milestones()
     yield n.DONE
     yield t.DONE
     yield c.DONE
@@ -179,6 +181,7 @@ def report():
         *components(assessment),
         *physical(assessment),
         *transfer(assessment),
+        *overlap.report(assessment),
     ]
 
 
