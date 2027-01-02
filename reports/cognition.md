@@ -107878,12 +107878,20 @@ All skills. Kept and lost compare the same interface on both models. Pairs requi
 | Initial | uniform | 3 | 0 | 0 | 134 | 134 | 0 | 0 | 134 |
 | Initial | live | 3 | 9 | 9 | 134 | 134 | 9 | 9 | 125 |
 | Initial | signal | 3 | 8 | 8 | 134 | 134 | 8 | 8 | 126 |
+| Initial | fit complete | 3 | 14 | 34 | 134 | 134 | 12 | 31 | 103 |
+| Initial | fit shuffled | 3 | 5 | 24 | 134 | 134 | 5 | 20 | 114 |
+| Initial | fit random | 3 | 9 | 21 | 134 | 134 | 9 | 21 | 113 |
+| Initial | fit content | 3 | 15 | 27 | 134 | 134 | 13 | 25 | 109 |
 | Initial | live reserve | 1 | 61 | 79 | 142 | 142 | 61 | 78 | 64 |
 | Initial | live reserve | 2 | 52 | 65 | 141 | 141 | 52 | 65 | 76 |
 | Initial | live reserve | 3 | 24 | 34 | 134 | 134 | 24 | 33 | 101 |
 | Repeat | 120B | 3 | 136 | 136 | 136 | 136 | 136 | 136 | 0 |
 | Repeat | original | 3 | 18 | 28 | 136 | 136 | 17 | 26 | 110 |
 | Repeat | layer 18 | 3 | 15 | 23 | 136 | 136 | 15 | 22 | 114 |
+| Repeat | fit complete | 3 | 17 | 37 | 136 | 136 | 17 | 34 | 102 |
+| Repeat | fit shuffled | 3 | 7 | 25 | 136 | 136 | 7 | 23 | 113 |
+| Repeat | fit random | 3 | 16 | 27 | 136 | 136 | 15 | 26 | 110 |
+| Repeat | fit content | 3 | 17 | 26 | 136 | 136 | 17 | 26 | 110 |
 
 Earned, changed, correct changes and wrong changes count individual follow-up turns across wordings. Right and pairs require success across all listed wordings. This test never generates an observation for a failed opening. Wrong changes count an extra command that the proposed parser would execute incorrectly.
 
@@ -107905,6 +107913,14 @@ Earned, changed, correct changes and wrong changes count individual follow-up tu
 | Initial | live | 3 | game | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
 | Initial | signal | 3 | lookup | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
 | Initial | signal | 3 | game | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| Initial | fit complete | 3 | lookup | 64 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
+| Initial | fit complete | 3 | game | 144 | 72 | 72 | 0 | 0 | 44 | 0 | 20 | 20 | 19 |
+| Initial | fit shuffled | 3 | lookup | 58 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
+| Initial | fit shuffled | 3 | game | 144 | 91 | 91 | 0 | 0 | 43 | 0 | 19 | 20 | 15 |
+| Initial | fit random | 3 | lookup | 52 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
+| Initial | fit random | 3 | game | 144 | 92 | 92 | 0 | 0 | 35 | 0 | 12 | 20 | 12 |
+| Initial | fit content | 3 | lookup | 40 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
+| Initial | fit content | 3 | game | 134 | 56 | 56 | 0 | 0 | 31 | 0 | 12 | 20 | 12 |
 | Initial | live reserve | 1 | lookup | 20 | 0 | 0 | 0 | 10 | 10 | 1 | 1 | 23 | 1 |
 | Initial | live reserve | 1 | game | 48 | 40 | 40 | 0 | 2 | 42 | 0 | 18 | 23 | 17 |
 | Initial | live reserve | 2 | lookup | 42 | 0 | 0 | 0 | 7 | 7 | 1 | 1 | 22 | 1 |
@@ -107917,6 +107933,14 @@ Earned, changed, correct changes and wrong changes count individual follow-up tu
 | Repeat | original | 3 | game | 136 | 110 | 110 | 0 | 0 | 30 | 0 | 10 | 21 | 9 |
 | Repeat | layer 18 | 3 | lookup | 42 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
 | Repeat | layer 18 | 3 | game | 138 | 98 | 98 | 0 | 0 | 29 | 0 | 8 | 21 | 7 |
+| Repeat | fit complete | 3 | lookup | 66 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| Repeat | fit complete | 3 | game | 144 | 59 | 59 | 0 | 1 | 44 | 0 | 20 | 21 | 17 |
+| Repeat | fit shuffled | 3 | lookup | 62 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| Repeat | fit shuffled | 3 | game | 144 | 91 | 90 | 1 | 0 | 41 | 0 | 18 | 21 | 16 |
+| Repeat | fit random | 3 | lookup | 56 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| Repeat | fit random | 3 | game | 144 | 99 | 99 | 0 | 0 | 35 | 0 | 11 | 21 | 11 |
+| Repeat | fit content | 3 | lookup | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| Repeat | fit content | 3 | game | 136 | 41 | 41 | 0 | 0 | 29 | 0 | 9 | 21 | 9 |
 
 **Can the last projection learn complete teacher replies?** [Protocol](ACTIVATIONS.md#can-the-last-projection-learn-complete-teacher-replies).
 
@@ -107926,10 +107950,147 @@ On the teacher training prefixes, before editing the student had 263 of 408 desi
 
 | Fit | Change norm | Predicted content | Predicted stops | Actual content | Actual stops |
 |---|---:|---:|---:|---:|---:|
-| complete | 1.03607 | 321 | 331 | pending | pending |
-| shuffled | 1.03607 | 273 | 330 | pending | pending |
-| random | 1.03608 | 278 | 326 | pending | pending |
-| content | 1.03609 | 321 | 315 | pending | pending |
+| complete | 1.03607 | 321 | 331 | 320 | 331 |
+| shuffled | 1.03607 | 273 | 330 | 274 | 330 |
+| random | 1.03608 | 278 | 326 | 278 | 326 |
+| content | 1.03609 | 321 | 315 | 322 | 315 |
+
+| Set | Intervention | Group | Pairs | Mean margin change | Positive |
+|---|---|---|---:|---:|---:|
+| verify | swap | sensitive | 24 | 0.44820 | 18 |
+| verify | swap | quiet | 24 | 0.00026 | 11 |
+| verify | swap | energy | 24 | 0.37936 | 19 |
+| verify | swap | random | 24 | 0.14874 | 10 |
+| verify | edit | complete | 24 | 0.36927 | 24 |
+| verify | edit | shuffled | 24 | -0.16339 | 6 |
+| verify | edit | random | 24 | 0.13923 | 23 |
+| verify | edit | content | 24 | 0.36911 | 24 |
+| repeat | swap | sensitive | 24 | 0.47193 | 21 |
+| repeat | swap | quiet | 24 | -0.00053 | 9 |
+| repeat | swap | energy | 24 | 0.37153 | 20 |
+| repeat | swap | random | 24 | 0.14613 | 12 |
+| repeat | edit | complete | 24 | 0.34865 | 24 |
+| repeat | edit | shuffled | 24 | -0.14982 | 4 |
+| repeat | edit | random | 24 | 0.14124 | 24 |
+| repeat | edit | content | 24 | 0.34809 | 24 |
+
+| Panel | Model | Forms | Calls | Tokens | Limit | Seconds | Right | Teacher right | Kept | Lost | Pairs | Teacher pairs | Kept | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| initial | original | 3 | 1036 | 4101 | 25 | 24.3 | 117 | 268 | 93 | 175 | 9 | 134 | 9 | 125 |
+| initial | complete | 3 | 1072 | 3277 | 4 | 21.5 | 120 | 268 | 101 | 167 | 14 | 134 | 12 | 122 |
+| initial | shuffled | 3 | 1066 | 3319 | 1 | 19.1 | 108 | 268 | 84 | 184 | 5 | 134 | 5 | 129 |
+| initial | random | 3 | 1060 | 3537 | 4 | 21.6 | 121 | 268 | 97 | 171 | 9 | 134 | 9 | 125 |
+| initial | content | 3 | 1038 | 3583 | 18 | 24.0 | 122 | 268 | 101 | 167 | 15 | 134 | 13 | 121 |
+| repeat | original | 3 | 1044 | 4115 | 26 | 22.6 | 126 | 274 | 102 | 172 | 18 | 136 | 17 | 119 |
+| repeat | complete | 3 | 1074 | 3221 | 10 | 21.6 | 122 | 274 | 105 | 169 | 17 | 136 | 17 | 119 |
+| repeat | shuffled | 3 | 1070 | 3280 | 1 | 19.2 | 111 | 274 | 87 | 187 | 7 | 136 | 7 | 129 |
+| repeat | random | 3 | 1064 | 3630 | 6 | 21.2 | 126 | 274 | 103 | 171 | 16 | 136 | 15 | 121 |
+| repeat | content | 3 | 1048 | 3599 | 26 | 23.2 | 120 | 274 | 103 | 171 | 17 | 136 | 17 | 119 |
+
+| Panel | Complete relative to | Both | Gained | Lost | Net | Low | High |
+|---|---|---:|---:|---:|---:|---:|---:|
+| initial | original | 6 | 6 | 3 | 3 | -3 | 9 |
+| initial | shuffled | 4 | 8 | 1 | 7 | 1 | 13 |
+| initial | random | 7 | 5 | 2 | 3 | -3 | 9 |
+| initial | content | 12 | 0 | 1 | -1 | -4 | 0 |
+| repeat | original | 14 | 3 | 3 | 0 | -5 | 5 |
+| repeat | shuffled | 6 | 11 | 1 | 10 | 5 | 16 |
+| repeat | random | 12 | 5 | 3 | 2 | -4 | 8 |
+| repeat | content | 17 | 0 | 0 | 0 | 0 | 0 |
+
+| Panel | Complete relative to with identical final action parsing | Both | Gained | Lost | Net | Low | High |
+|---|---|---:|---:|---:|---:|---:|---:|
+| initial | original | 15 | 16 | 4 | 12 | 2 | 23 |
+| initial | shuffled | 19 | 12 | 1 | 11 | 3 | 19 |
+| initial | random | 19 | 12 | 2 | 10 | 1 | 19 |
+| initial | content | 24 | 7 | 1 | 6 | 1 | 11 |
+| repeat | original | 21 | 13 | 5 | 8 | -1 | 16 |
+| repeat | shuffled | 19 | 15 | 4 | 11 | 4 | 17 |
+| repeat | random | 22 | 12 | 4 | 8 | 1 | 15 |
+| repeat | content | 26 | 8 | 0 | 8 | 3 | 13 |
+
+| Panel | Model | Forms | Skill | Teacher pairs | Kept | Wrong move | Wrong answer | Limit | Other format |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| initial | original | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial | original | 3 | order | 24 | 9 | 0 | 15 | 0 | 0 |
+| initial | original | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial | original | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| initial | original | 3 | reading | 24 | 0 | 0 | 23 | 1 | 0 |
+| initial | original | 3 | lookup | 18 | 0 | 8 | 8 | 0 | 2 |
+| initial | original | 3 | game | 20 | 0 | 0 | 0 | 6 | 14 |
+| initial | original | 3 | all | 134 | 9 | 8 | 94 | 7 | 16 |
+| initial | complete | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial | complete | 3 | order | 24 | 11 | 0 | 13 | 0 | 0 |
+| initial | complete | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial | complete | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| initial | complete | 3 | reading | 24 | 1 | 0 | 23 | 0 | 0 |
+| initial | complete | 3 | lookup | 18 | 0 | 8 | 8 | 0 | 2 |
+| initial | complete | 3 | game | 20 | 0 | 0 | 0 | 0 | 20 |
+| initial | complete | 3 | all | 134 | 12 | 8 | 92 | 0 | 22 |
+| initial | shuffled | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial | shuffled | 3 | order | 24 | 5 | 0 | 19 | 0 | 0 |
+| initial | shuffled | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial | shuffled | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| initial | shuffled | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial | shuffled | 3 | lookup | 18 | 0 | 8 | 9 | 0 | 1 |
+| initial | shuffled | 3 | game | 20 | 0 | 0 | 3 | 1 | 16 |
+| initial | shuffled | 3 | all | 134 | 5 | 8 | 103 | 1 | 17 |
+| initial | random | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial | random | 3 | order | 24 | 9 | 0 | 15 | 0 | 0 |
+| initial | random | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial | random | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| initial | random | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial | random | 3 | lookup | 18 | 0 | 8 | 8 | 0 | 2 |
+| initial | random | 3 | game | 20 | 0 | 0 | 0 | 1 | 19 |
+| initial | random | 3 | all | 134 | 9 | 8 | 95 | 1 | 21 |
+| initial | content | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial | content | 3 | order | 24 | 12 | 0 | 12 | 0 | 0 |
+| initial | content | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial | content | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| initial | content | 3 | reading | 24 | 1 | 0 | 23 | 0 | 0 |
+| initial | content | 3 | lookup | 18 | 0 | 8 | 7 | 0 | 3 |
+| initial | content | 3 | game | 20 | 0 | 0 | 0 | 5 | 15 |
+| initial | content | 3 | all | 134 | 13 | 8 | 90 | 5 | 18 |
+| repeat | original | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat | original | 3 | order | 24 | 17 | 0 | 7 | 0 | 0 |
+| repeat | original | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| repeat | original | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| repeat | original | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat | original | 3 | lookup | 20 | 0 | 9 | 8 | 0 | 3 |
+| repeat | original | 3 | game | 21 | 0 | 0 | 0 | 4 | 17 |
+| repeat | original | 3 | all | 136 | 17 | 9 | 86 | 4 | 20 |
+| repeat | complete | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat | complete | 3 | order | 24 | 16 | 0 | 8 | 0 | 0 |
+| repeat | complete | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| repeat | complete | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| repeat | complete | 3 | reading | 24 | 1 | 0 | 23 | 0 | 0 |
+| repeat | complete | 3 | lookup | 20 | 0 | 9 | 8 | 0 | 3 |
+| repeat | complete | 3 | game | 21 | 0 | 0 | 0 | 0 | 21 |
+| repeat | complete | 3 | all | 136 | 17 | 9 | 86 | 0 | 24 |
+| repeat | shuffled | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat | shuffled | 3 | order | 24 | 7 | 0 | 17 | 0 | 0 |
+| repeat | shuffled | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| repeat | shuffled | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| repeat | shuffled | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat | shuffled | 3 | lookup | 20 | 0 | 9 | 8 | 0 | 3 |
+| repeat | shuffled | 3 | game | 21 | 0 | 0 | 5 | 0 | 16 |
+| repeat | shuffled | 3 | all | 136 | 7 | 9 | 101 | 0 | 19 |
+| repeat | random | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat | random | 3 | order | 24 | 15 | 0 | 9 | 0 | 0 |
+| repeat | random | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| repeat | random | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| repeat | random | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat | random | 3 | lookup | 20 | 0 | 9 | 8 | 0 | 3 |
+| repeat | random | 3 | game | 21 | 0 | 0 | 0 | 0 | 21 |
+| repeat | random | 3 | all | 136 | 15 | 9 | 88 | 0 | 24 |
+| repeat | content | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat | content | 3 | order | 24 | 16 | 0 | 8 | 0 | 0 |
+| repeat | content | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| repeat | content | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| repeat | content | 3 | reading | 24 | 1 | 0 | 22 | 1 | 0 |
+| repeat | content | 3 | lookup | 20 | 0 | 9 | 7 | 0 | 4 |
+| repeat | content | 3 | game | 21 | 0 | 0 | 0 | 4 | 17 |
+| repeat | content | 3 | all | 136 | 17 | 9 | 84 | 5 | 21 |
 
 **What does the compressed model retain on CPU?** [Protocol](ACTIVATIONS.md#what-does-the-compressed-model-retain-on-cpu).
 
@@ -107938,6 +108099,33 @@ On the teacher training prefixes, before editing the student had 263 of 408 desi
 Verified 2,304 direct requests and the unedited 3,429,006,336-parameter text export against the original source. Each CPU worker verifies the embedded tokenizer on all possible observations before the first request. Only complete wordings with a verified resource measurement enter the tables. Scores are cumulative within each panel. The GPU comparison includes a change in runtime. The CPU BF16 control uses the same runtime as Q4_K_M.
 
 Peak is the server process’s resident high-water mark. Startup measures time to server readiness, before tokenizer verification. Generation includes the first inference, prompt processing, local requests and decoding with prompt caching disabled. The CPU shares physical memory with the GPU campaign.
+
+| Panel | File | Wording | File bytes | Peak bytes | Startup seconds | Calls | Tokens | Generation seconds |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| initial | Q4_K_M | replication | 2146507680 | 5487112192 | 1.78 | 356 | 1609 | 758.9 |
+
+| Panel and file | Forms | Calls | Tokens | Limit | Seconds | Right | Teacher right | Kept | Lost | Pairs | Teacher pairs | Kept | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| initial Q4_K_M | 1 | 356 | 1609 | 16 | 758.9 | 158 | 284 | 133 | 151 | 30 | 142 | 30 | 112 |
+
+| Panel | Forms | File | Reference | Both | Gained | Lost | Net | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| initial | 1 | Q4_K_M | GPU original | 24 | 6 | 2 | 4 | -1 | 10 |
+
+| Panel and file | Forms | Skill | Teacher pairs | Kept | Wrong move | Wrong answer | Limit | Other format |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| initial Q4_K_M | 1 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial Q4_K_M | 1 | order | 24 | 21 | 0 | 3 | 0 | 0 |
+| initial Q4_K_M | 1 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial Q4_K_M | 1 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| initial Q4_K_M | 1 | reading | 24 | 6 | 0 | 9 | 9 | 0 |
+| initial Q4_K_M | 1 | lookup | 23 | 3 | 0 | 6 | 0 | 14 |
+| initial Q4_K_M | 1 | game | 23 | 0 | 0 | 0 | 5 | 18 |
+| initial Q4_K_M | 1 | all | 142 | 30 | 0 | 66 | 14 | 32 |
+
+| Panel | File | Forms | Strict teacher pairs kept | Parsed pairs kept | Parsed teacher pairs lost |
+|---|---|---:|---:|---:|---:|
+| initial | Q4_K_M | 1 | 30 | 41 | 101 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

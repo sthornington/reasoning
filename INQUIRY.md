@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[One weight edit helped the 3B play a game when a parser read its final move.](#can-the-last-projection-learn-complete-teacher-replies)** With both models using the same parser, the edit lifted retention across all skills from 19 to 31 teacher pairs and from 26 to 34 on separate problems. Under strict scoring the repeat stayed at 17 of 136. The edit changed no file size.
+
 **[Rounding the down projections erased all 26 original successes.](#which-decisions-survive-compression)** Each of four settings with four-bit down projections lost every original pair and earned zero follow-up calls. With the same precision on the gate and up projections alone the student kept 21 original pairs and earned 78 calls. This first-wording result points to a specific part of the model to protect.
 
 **[A live fallback retained 24 of the teacher’s 134 successes.](#can-a-short-reply-rescue-an-unfinished-decision)** Across three wordings the original 3B kept all ten pairs it solved with ordinary deliberation and added 14. Twelve gains came from ordering. The fallback took 21% longer overall and still missed every complete lookup and game pair under strict scoring. Reading a final game command separately raised retention to 33. These gains used unchanged weights.
@@ -3212,6 +3214,26 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### Can the last projection learn complete teacher replies?
+
+**The gain depended on how the game accepted a move.** We changed 576 columns in the 3B model’s last feed-forward layer using 336 replies from the 120B teacher. The fit covered both actions and when to stop. We installed each saved edit, generated responses on two separate problem sets and verified restoration of the original model. Each pair required both versions to succeed across three phrasings.
+
+| Teacher pairs retained | Initial strict out of 134 | Repeat strict out of 136 | Initial with parser | Repeat with parser |
+|---|---:|---:|---:|---:|
+| Original 3B | 9 | 17 | 19 | 26 |
+| Complete teacher replies | 12 | 17 | 31 | 34 |
+| Replies shuffled within skill and turn | 5 | 7 | 20 | 23 |
+| Random columns | 9 | 15 | 21 | 26 |
+| Content without a requested increase in stopping | 13 | 17 | 25 | 26 |
+
+The strict score on the repeat hides three gains and three losses. With the [same parser](#can-a-tool-read-the-decision-the-model-already-made) on all models, the full edit gained 16 teacher pairs and lost four on the initial set. On the repeat it gained 13 and lost five. The descriptive paired 95% intervals for net change were +2 to +23 and −1 to +16. The repeat remains inconclusive against the original.
+
+**What changed in the game?** The edit earned all 144 second turns on both sets. It solved zero full game pairs under strict scoring. With the parser it retained 19 of 20 teacher game pairs on the first set and 17 of 21 on the repeat, up from ten and nine. The parser accepted 72 and 59 extra commands respectively, all correct for this edit. The shuffled fit also retained 15 and 16 game pairs with the parser. Learning the format alone may account for much of the gain. Neither original nor fully edited model retained any complete lookup pairs.
+
+On training prefixes, the edit raised the count of teacher tokens ranked first from 263 to 320 of 408 and desired stops from 316 to 331 of 336. The teacher answer preference rose on all 48 separate diagnostic pairs. The unchanged strict repeat score limits what those internal improvements establish. Both panels had known original scores. This experiment leaves deployment size unchanged.
+
+[Protocol](ACTIVATIONS.md#can-the-last-projection-learn-complete-teacher-replies) · [Aggregate measurements and paired comparisons](reports/cognition.md#can-the-last-projection-learn-complete-teacher-replies)
+
 ### Can a tool read the decision the model already made?
 
 **Some of the apparent game failure came from how the model returned its move.** The task asks the model to pick a scanner, observe a signal, then send exactly one letter to choose an exit. The original 3B often gave the exit at the end of a longer reply. We tested an adapter that accepts the last word if it is the only standalone legal command in a finished reply. It never sees the correct answer or the teacher's action. All scanner and lookup openings stay unchanged.
@@ -3233,7 +3255,7 @@ The same rule applied to the teacher changed neither score. Parsing did nothing 
 
 **Live fallback, first wording only.** The 3B model reserved 24 of 768 tokens for a direct retry. It earned 68 second turns, 48 in the game and 20 in lookup. It kept 61 of the teacher's 142 pairs under strict scoring, including one lookup pair and zero game pairs. Parsing raised that to 78, including 17 teacher game pairs. Three of 288 opening replies differed from replay, all in lookup. Generation took 473.3 seconds. The single-wording result overstated how often the improvement survived rephrasing.
 
-**Next weight test.** The earlier edit used the relative preference between two final answers. The [complete-response experiment](ACTIVATIONS.md#can-the-last-projection-learn-complete-teacher-replies) also trains opening actions and stops, comparing each desired token with its strongest rival in the vocabulary. The shuffled control keeps the same distribution of commands and teaches the same response format. If it works as well as the teacher fit, that weakens the case for reasoning transfer.
+The [complete-response edit](#can-the-last-projection-learn-complete-teacher-replies) tests how much of this interface gain depends on training with the right teacher response for each request.
 
 [Interface protocol](ACTIVATIONS.md#can-a-tool-read-the-decision-the-model-already-made) · [Strict and parsed scores](reports/cognition.md#can-a-tool-read-the-decision-the-model-already-made)
 
@@ -3271,7 +3293,15 @@ We had seen the unedited model’s baseline results on this panel. The repeat us
 
 ### What does the compressed model retain on CPU?
 
+**First wording only.** The 2.15 GB Q4_K_M file retained 30 of 142 teacher pairs. Of those, 21 were ordering, six reading and three lookup. It kept 24 of the 26 successes of the original GPU run and gained six. The paired interval for net change spans −1 to +10. Changing runtime and precision together prevents attributing the difference to compression. The matched CPU BF16 reference and remaining wordings are pending.
+
+The server peaked at 5.49 GB resident memory and took 758.9 seconds for 356 calls, including 68 earned follow-ups. Startup took another 1.78 seconds. The GB10 CPU shared the machine with the GPU experiment.
+
 The unedited 3B text model fits in a 2.15 GB Q4_K_M file, down from 6.87 GB in BF16. Both contain 3.43 billion parameters. We verified the original token sequences for all 2,304 possible requests across two panels. The [CPU test](ACTIVATIONS.md#what-does-the-compressed-model-retain-on-cpu) compares both files in the same runtime on the GB10 and records resident memory and generation time. Only finished wordings enter the [aggregate tables](reports/cognition.md#what-does-the-compressed-model-retain-on-cpu).
+
+### Can sorting the down projection preserve decisions at four bits?
+
+The four-bit collapse may depend on which weights have to share a scale. We switched from grouping outputs to grouping inputs. Within the new groups we compare natural and random order with sorting by column magnitude, activation energy or sensitivity to a changed answer. The [grouping test](ACTIVATIONS.md#can-sorting-the-down-projection-preserve-decisions-at-four-bits) restores the original channel order on load and repeats all five files on independent problems. Every file has the same 2.03 GB weight budget.
 
 ### Can isolated rounding predict which matrices need precision?
 

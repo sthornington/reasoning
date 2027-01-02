@@ -76,6 +76,7 @@ def output_trials(assessment):
     initial = fit.checked()
     done = run.checked() if run.DONE.exists() else None
     stats, margins, totals, details, changes = [], [], [], [], []
+    paired_parser = []
     for arm in fit.ARMS:
         entry = initial["arms"][arm]
         actual = done["edits"][arm]["training"] if done else ("pending", "pending")
@@ -105,6 +106,15 @@ def output_trials(assessment):
             cohort = run.cohort(panel)
             teacher = {s: cohort.reference(s).checked(b.LONG) for s in b.FORMS}
             goal = prior.outcomes(teacher, b.FORMS, q.N)[1]
+
+            def parsed(items, sample=cohort):
+                responses = {
+                    s: actions.replay(sample.panel(s), items[s]) for s in b.FORMS
+                }
+                return prior.outcomes(responses, b.FORMS, q.N)[1]
+
+            parsed_goal = parsed(teacher)
+            after = {}
             groups = {}
             for key in ("original", *fit.ARMS):
                 values = {
@@ -119,11 +129,15 @@ def output_trials(assessment):
                 totals.append(row(panel)[:-1] + a)
                 details.extend(row(panel)[:-1] + v for v in d)
                 groups[key] = prior.outcomes(values, b.FORMS, q.N)[1] & goal
+                after[key] = parsed(values) & parsed_goal
             for key in ("original", fit.SHUFFLE, fit.RANDOM, fit.WORDS):
                 changes.append(
                     row(
                         panel, key, *prior.difference(groups[key], groups[fit.FIT], q.N)
                     )
+                )
+                paired_parser.append(
+                    row(panel, key, *prior.difference(after[key], after[fit.FIT], q.N))
                 )
     return [
         f"**Can the last projection learn complete teacher replies?** [Protocol](ACTIVATIONS.md#{ANCHOR}).",
@@ -140,6 +154,11 @@ def output_trials(assessment):
         *table("Set/Intervention/Group/Pairs/Mean margin change/Positive", margins, 3),
         *table(TOTAL, totals, 2),
         *table("Panel/Complete relative to/Both/Gained/Lost/Net/Low/High", changes, 2),
+        *table(
+            "Panel/Complete relative to with identical final action parsing/Both/Gained/Lost/Net/Low/High",
+            paired_parser,
+            2,
+        ),
         *table(
             "Panel/Model/Forms/Skill/Teacher pairs/Kept/Wrong move/Wrong answer/Limit/Other format",
             details,

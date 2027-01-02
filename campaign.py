@@ -693,6 +693,7 @@ def sequence_jobs():
                             import dense_reasoning_close as close_reasoning
                             import dense_reasoning_components as precision_components
                             import dense_reasoning_drift as matrix_effects
+                            import dense_reasoning_group as grouped_projections
                             import dense_reasoning_live as live_reserve_policy
                             import dense_reasoning_matrix as matrix_files
                             import dense_reasoning_mixed as adaptive_precision
@@ -2851,7 +2852,10 @@ def sequence_jobs():
                                             yield response_change.job()
                                             yield matrix_effects.job()
                                             yield from matrix_files.jobs()
+                                            grouping_experiments = list(grouped_projections.jobs())
+                                            yield from grouping_experiments[:len(grouped_projections.ARMS)]
                                             yield from repeat_packed.jobs()
+                                            yield from grouping_experiments[len(grouped_projections.ARMS):]
                                             yield from device_trials.jobs()
                                             yield live_reserve_policy.job()
                                             yield close_reasoning.job()

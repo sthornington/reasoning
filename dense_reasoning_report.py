@@ -6,6 +6,7 @@ import dense_reasoning_budget as b
 import dense_reasoning_close as close
 import dense_reasoning_component_report as components
 import dense_reasoning_cpu_report as on_cpu
+import dense_reasoning_group_report as grouped
 import dense_reasoning_live as live
 import dense_reasoning_matrix_report as matrix_report
 import dense_reasoning_native as native
@@ -64,6 +65,7 @@ def milestones():
     yield from components.milestones()
     yield from on_cpu.milestones()
     yield from matrix_report.milestones()
+    yield from grouped.milestones()
     yield files.r.DONE
     yield restore.DONE
     for mode in b.ref.MODES:
@@ -342,6 +344,7 @@ def report():
         *full_reply.report(assessment),
         *on_cpu.report(assessment),
         *matrix_report.report(assessment),
+        *grouped.report(assessment),
     ]
 
 
