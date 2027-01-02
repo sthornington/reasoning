@@ -912,6 +912,8 @@ def sequence_jobs():
                             import dense_three_absorb_trial as deeper_cuts
                             import dense_three_action_cross as action_cross
                             import dense_three_action_exit_replay as action_exits
+                            import dense_three_action_exit_serve as action_mentors
+                            import dense_three_action_exit_teacher as exit_teacher
                             import dense_three_action_fields as action_fields
                             import dense_three_action_port as action_port
                             import dense_three_action_prefix_trial as action_depth
@@ -2796,7 +2798,13 @@ def sequence_jobs():
                                             order_trials = list(order_receipts.jobs())
                                             yield from order_trials[:-2]
                                             yield replay_actions[-1]
-                                            yield from action_exits.jobs()
+                                            exits = list(action_exits.jobs())
+                                            # The teacher needs the locked questions, not the CPU traces.
+                                            yield exits[0]
+                                            teacher_job = next(j for j in exits if j.key == "portable-exit-teacher")
+                                            yield exit_teacher.shared(teacher_job)
+                                            yield from (j for j in exits[1:] if j.key != "portable-exit-teacher")
+                                            yield from action_mentors.jobs()
                                             balance_trials = list(balance_receipts.jobs())
                                             yield from balance_trials[:-2]
                                             yield inspect_receipts.job()

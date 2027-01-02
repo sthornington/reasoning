@@ -97190,65 +97190,81 @@ Within the teacher’s repeated successes, kept and missing count student outcom
 | CPU 15 | original | rephrased | direct | 249 | 68 | 181 | 0 | 0 | 81 | 7 | 74 | 0 | 0 |
 | CPU 15 | original | rephrased | deliberating | 279 | 115 | 164 | 0 | 0 | 139 | 10 | 129 | 0 | 0 |
 | CPU 15 | original | third | direct | 221 | 34 | 187 | 0 | 0 | 57 | 1 | 56 | 0 | 0 |
+| CPU 15 | original | third | deliberating | 268 | 91 | 177 | 0 | 0 | 134 | 8 | 126 | 0 | 0 |
 | CPU 15 | original | both | direct | 232 | 52 | 180 | 0 | 0 | 66 | 3 | 63 | 0 | 0 |
 | CPU 15 | original | both | deliberating | 276 | 103 | 173 | 0 | 0 | 138 | 6 | 132 | 0 | 0 |
 | CPU 15 | original | all | direct | 209 | 19 | 190 | 0 | 0 | 48 | 0 | 48 | 0 | 0 |
+| CPU 15 | original | all | deliberating | 258 | 68 | 190 | 0 | 0 | 129 | 1 | 128 | 0 | 0 |
 | CPU 15 | pool | replication | direct | 234 | 117 | 117 | 68 | 17 | 68 | 15 | 53 | 11 | 2 |
 | CPU 15 | pool | replication | deliberating | 286 | 145 | 141 | 65 | 49 | 143 | 28 | 115 | 22 | 10 |
 | CPU 15 | pool | rephrased | direct | 249 | 101 | 148 | 60 | 27 | 81 | 7 | 74 | 6 | 6 |
 | CPU 15 | pool | rephrased | deliberating | 279 | 131 | 148 | 53 | 37 | 139 | 21 | 118 | 20 | 9 |
 | CPU 15 | pool | third | direct | 221 | 78 | 143 | 63 | 19 | 57 | 0 | 57 | 0 | 1 |
+| CPU 15 | pool | third | deliberating | 268 | 95 | 173 | 61 | 57 | 134 | 10 | 124 | 9 | 7 |
 | CPU 15 | pool | both | direct | 232 | 75 | 157 | 46 | 23 | 66 | 3 | 63 | 2 | 2 |
 | CPU 15 | pool | both | deliberating | 276 | 99 | 177 | 43 | 47 | 138 | 9 | 129 | 8 | 5 |
 | CPU 15 | pool | all | direct | 209 | 43 | 166 | 36 | 12 | 48 | 0 | 48 | 0 | 0 |
+| CPU 15 | pool | all | deliberating | 258 | 56 | 202 | 37 | 49 | 129 | 4 | 125 | 4 | 1 |
 | CPU 15 | project | replication | direct | 234 | 128 | 106 | 81 | 19 | 68 | 16 | 52 | 13 | 3 |
 | CPU 15 | project | replication | deliberating | 286 | 146 | 140 | 66 | 49 | 143 | 30 | 113 | 26 | 12 |
 | CPU 15 | project | rephrased | direct | 249 | 121 | 128 | 74 | 21 | 81 | 13 | 68 | 10 | 4 |
 | CPU 15 | project | rephrased | deliberating | 279 | 127 | 152 | 51 | 39 | 139 | 16 | 123 | 13 | 7 |
 | CPU 15 | project | third | direct | 221 | 89 | 132 | 73 | 18 | 57 | 3 | 54 | 2 | 0 |
+| CPU 15 | project | third | deliberating | 268 | 111 | 157 | 74 | 54 | 134 | 17 | 117 | 14 | 5 |
 | CPU 15 | project | both | direct | 232 | 83 | 149 | 50 | 19 | 66 | 7 | 59 | 5 | 1 |
 | CPU 15 | project | both | deliberating | 276 | 83 | 193 | 33 | 53 | 138 | 8 | 130 | 6 | 4 |
 | CPU 15 | project | all | direct | 209 | 38 | 171 | 30 | 11 | 48 | 0 | 48 | 0 | 0 |
+| CPU 15 | project | all | deliberating | 258 | 54 | 204 | 33 | 47 | 129 | 1 | 128 | 1 | 1 |
 | CPU 15 | shuffled | replication | direct | 234 | 111 | 123 | 72 | 27 | 68 | 12 | 56 | 11 | 5 |
 | CPU 15 | shuffled | replication | deliberating | 286 | 138 | 148 | 71 | 62 | 143 | 20 | 123 | 19 | 15 |
 | CPU 15 | shuffled | rephrased | direct | 249 | 80 | 169 | 54 | 42 | 81 | 1 | 80 | 1 | 7 |
 | CPU 15 | shuffled | rephrased | deliberating | 279 | 113 | 166 | 56 | 58 | 139 | 6 | 133 | 6 | 10 |
 | CPU 15 | shuffled | third | direct | 221 | 77 | 144 | 62 | 19 | 57 | 2 | 55 | 2 | 1 |
+| CPU 15 | shuffled | third | deliberating | 268 | 104 | 164 | 61 | 48 | 134 | 9 | 125 | 9 | 8 |
 | CPU 15 | shuffled | both | direct | 232 | 50 | 182 | 35 | 37 | 66 | 0 | 66 | 0 | 3 |
 | CPU 15 | shuffled | both | deliberating | 276 | 68 | 208 | 36 | 71 | 138 | 0 | 138 | 0 | 6 |
 | CPU 15 | shuffled | all | direct | 209 | 37 | 172 | 31 | 13 | 48 | 0 | 48 | 0 | 0 |
+| CPU 15 | shuffled | all | deliberating | 258 | 50 | 208 | 31 | 49 | 129 | 0 | 129 | 0 | 1 |
 | GPU 11 | original | replication | direct | 234 | 119 | 115 | 0 | 0 | 68 | 18 | 50 | 0 | 0 |
 | GPU 11 | original | replication | deliberating | 286 | 153 | 133 | 0 | 0 | 143 | 35 | 108 | 0 | 0 |
 | GPU 11 | original | rephrased | direct | 249 | 88 | 161 | 0 | 0 | 81 | 10 | 71 | 0 | 0 |
 | GPU 11 | original | rephrased | deliberating | 279 | 128 | 151 | 0 | 0 | 139 | 18 | 121 | 0 | 0 |
 | GPU 11 | original | third | direct | 221 | 51 | 170 | 0 | 0 | 57 | 0 | 57 | 0 | 0 |
+| GPU 11 | original | third | deliberating | 268 | 81 | 187 | 0 | 0 | 134 | 10 | 124 | 0 | 0 |
 | GPU 11 | original | both | direct | 232 | 72 | 160 | 0 | 0 | 66 | 8 | 58 | 0 | 0 |
 | GPU 11 | original | both | deliberating | 276 | 101 | 175 | 0 | 0 | 138 | 12 | 126 | 0 | 0 |
 | GPU 11 | original | all | direct | 209 | 31 | 178 | 0 | 0 | 48 | 0 | 48 | 0 | 0 |
+| GPU 11 | original | all | deliberating | 258 | 53 | 205 | 0 | 0 | 129 | 3 | 126 | 0 | 0 |
 | GPU 11 | pool | replication | direct | 234 | 117 | 117 | 12 | 14 | 68 | 19 | 49 | 4 | 3 |
 | GPU 11 | pool | replication | deliberating | 286 | 149 | 137 | 14 | 18 | 143 | 33 | 110 | 6 | 8 |
 | GPU 11 | pool | rephrased | direct | 249 | 91 | 158 | 13 | 10 | 81 | 12 | 69 | 4 | 2 |
 | GPU 11 | pool | rephrased | deliberating | 279 | 123 | 156 | 10 | 15 | 139 | 20 | 119 | 6 | 4 |
 | GPU 11 | pool | third | direct | 221 | 79 | 142 | 32 | 4 | 57 | 0 | 57 | 0 | 0 |
+| GPU 11 | pool | third | deliberating | 268 | 92 | 176 | 33 | 22 | 134 | 9 | 125 | 5 | 6 |
 | GPU 11 | pool | both | direct | 232 | 63 | 169 | 4 | 13 | 66 | 7 | 59 | 1 | 2 |
 | GPU 11 | pool | both | deliberating | 276 | 88 | 188 | 5 | 18 | 138 | 11 | 127 | 1 | 2 |
 | GPU 11 | pool | all | direct | 209 | 34 | 175 | 8 | 5 | 48 | 0 | 48 | 0 | 0 |
+| GPU 11 | pool | all | deliberating | 258 | 45 | 213 | 8 | 16 | 129 | 1 | 128 | 0 | 2 |
 | GPU 11 | project | replication | direct | 234 | 131 | 103 | 26 | 14 | 68 | 19 | 49 | 4 | 3 |
 | GPU 11 | project | replication | deliberating | 286 | 155 | 131 | 21 | 19 | 143 | 36 | 107 | 9 | 8 |
 | GPU 11 | project | rephrased | direct | 249 | 117 | 132 | 39 | 10 | 81 | 11 | 70 | 3 | 2 |
 | GPU 11 | project | rephrased | deliberating | 279 | 123 | 156 | 17 | 22 | 139 | 14 | 125 | 5 | 9 |
 | GPU 11 | project | third | direct | 221 | 76 | 145 | 29 | 4 | 57 | 1 | 56 | 1 | 0 |
+| GPU 11 | project | third | deliberating | 268 | 100 | 168 | 33 | 14 | 134 | 11 | 123 | 7 | 6 |
 | GPU 11 | project | both | direct | 232 | 77 | 155 | 17 | 12 | 66 | 8 | 58 | 1 | 1 |
 | GPU 11 | project | both | deliberating | 276 | 83 | 193 | 7 | 25 | 138 | 9 | 129 | 2 | 5 |
 | GPU 11 | project | all | direct | 209 | 38 | 171 | 13 | 6 | 48 | 0 | 48 | 0 | 0 |
+| GPU 11 | project | all | deliberating | 258 | 54 | 204 | 15 | 14 | 129 | 2 | 127 | 1 | 2 |
 | GPU 11 | shuffled | replication | direct | 234 | 105 | 129 | 37 | 51 | 68 | 6 | 62 | 5 | 17 |
 | GPU 11 | shuffled | replication | deliberating | 286 | 131 | 155 | 34 | 56 | 143 | 22 | 121 | 11 | 24 |
 | GPU 11 | shuffled | rephrased | direct | 249 | 92 | 157 | 50 | 46 | 81 | 6 | 75 | 5 | 9 |
 | GPU 11 | shuffled | rephrased | deliberating | 279 | 123 | 156 | 55 | 60 | 139 | 9 | 130 | 7 | 16 |
 | GPU 11 | shuffled | third | direct | 221 | 67 | 154 | 32 | 16 | 57 | 1 | 56 | 1 | 0 |
+| GPU 11 | shuffled | third | deliberating | 268 | 94 | 174 | 42 | 29 | 134 | 2 | 132 | 2 | 10 |
 | GPU 11 | shuffled | both | direct | 232 | 51 | 181 | 23 | 44 | 66 | 2 | 64 | 2 | 8 |
 | GPU 11 | shuffled | both | deliberating | 276 | 74 | 202 | 29 | 56 | 138 | 3 | 135 | 3 | 12 |
 | GPU 11 | shuffled | all | direct | 209 | 30 | 179 | 18 | 19 | 48 | 0 | 48 | 0 | 0 |
+| GPU 11 | shuffled | all | deliberating | 258 | 49 | 209 | 27 | 31 | 129 | 0 | 129 | 0 | 3 |
 
 | Backend | Weights | Form | Skill | Right | Kept | Missing | Gained | Lost | Pairs | Kept | Missing | Gained | Lost |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -97259,6 +97275,13 @@ Within the teacher’s repeated successes, kept and missing count student outcom
 | CPU 15 | original | both | reading | 48 | 27 | 21 | 0 | 0 | 24 | 5 | 19 | 0 | 0 |
 | CPU 15 | original | both | lookup | 42 | 3 | 39 | 0 | 0 | 21 | 0 | 21 | 0 | 0 |
 | CPU 15 | original | both | game | 42 | 9 | 33 | 0 | 0 | 21 | 0 | 21 | 0 | 0 |
+| CPU 15 | original | all | arithmetic | 48 | 24 | 24 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
+| CPU 15 | original | all | order | 48 | 12 | 36 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
+| CPU 15 | original | all | riddle | 48 | 23 | 25 | 0 | 0 | 24 | 1 | 23 | 0 | 0 |
+| CPU 15 | original | all | grid | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| CPU 15 | original | all | reading | 48 | 4 | 44 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
+| CPU 15 | original | all | lookup | 34 | 1 | 33 | 0 | 0 | 17 | 0 | 17 | 0 | 0 |
+| CPU 15 | original | all | game | 32 | 4 | 28 | 0 | 0 | 16 | 0 | 16 | 0 | 0 |
 | CPU 15 | pool | both | arithmetic | 48 | 21 | 27 | 9 | 12 | 24 | 2 | 22 | 2 | 0 |
 | CPU 15 | pool | both | order | 48 | 15 | 33 | 8 | 9 | 24 | 0 | 24 | 0 | 0 |
 | CPU 15 | pool | both | riddle | 48 | 24 | 24 | 9 | 9 | 24 | 4 | 20 | 4 | 1 |
@@ -97266,6 +97289,13 @@ Within the teacher’s repeated successes, kept and missing count student outcom
 | CPU 15 | pool | both | reading | 48 | 26 | 22 | 5 | 6 | 24 | 3 | 21 | 2 | 4 |
 | CPU 15 | pool | both | lookup | 42 | 6 | 36 | 5 | 2 | 21 | 0 | 21 | 0 | 0 |
 | CPU 15 | pool | both | game | 42 | 7 | 35 | 7 | 9 | 21 | 0 | 21 | 0 | 0 |
+| CPU 15 | pool | all | arithmetic | 48 | 13 | 35 | 9 | 20 | 24 | 1 | 23 | 1 | 0 |
+| CPU 15 | pool | all | order | 48 | 13 | 35 | 8 | 7 | 24 | 0 | 24 | 0 | 0 |
+| CPU 15 | pool | all | riddle | 48 | 19 | 29 | 9 | 13 | 24 | 3 | 21 | 3 | 1 |
+| CPU 15 | pool | all | grid | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| CPU 15 | pool | all | reading | 48 | 9 | 39 | 9 | 4 | 24 | 0 | 24 | 0 | 0 |
+| CPU 15 | pool | all | lookup | 34 | 0 | 34 | 0 | 1 | 17 | 0 | 17 | 0 | 0 |
+| CPU 15 | pool | all | game | 32 | 2 | 30 | 2 | 4 | 16 | 0 | 16 | 0 | 0 |
 | CPU 15 | project | both | arithmetic | 48 | 12 | 36 | 0 | 12 | 24 | 0 | 24 | 0 | 0 |
 | CPU 15 | project | both | order | 48 | 16 | 32 | 7 | 7 | 24 | 1 | 23 | 1 | 0 |
 | CPU 15 | project | both | riddle | 48 | 13 | 35 | 8 | 19 | 24 | 0 | 24 | 0 | 1 |
@@ -97273,6 +97303,13 @@ Within the teacher’s repeated successes, kept and missing count student outcom
 | CPU 15 | project | both | reading | 48 | 27 | 21 | 5 | 5 | 24 | 4 | 20 | 2 | 3 |
 | CPU 15 | project | both | lookup | 42 | 9 | 33 | 7 | 1 | 21 | 3 | 18 | 3 | 0 |
 | CPU 15 | project | both | game | 42 | 6 | 36 | 6 | 9 | 21 | 0 | 21 | 0 | 0 |
+| CPU 15 | project | all | arithmetic | 48 | 10 | 38 | 0 | 14 | 24 | 0 | 24 | 0 | 0 |
+| CPU 15 | project | all | order | 48 | 12 | 36 | 6 | 6 | 24 | 0 | 24 | 0 | 0 |
+| CPU 15 | project | all | riddle | 48 | 12 | 36 | 8 | 19 | 24 | 0 | 24 | 0 | 1 |
+| CPU 15 | project | all | grid | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| CPU 15 | project | all | reading | 48 | 15 | 33 | 15 | 4 | 24 | 0 | 24 | 0 | 0 |
+| CPU 15 | project | all | lookup | 34 | 2 | 32 | 1 | 0 | 17 | 1 | 16 | 1 | 0 |
+| CPU 15 | project | all | game | 32 | 3 | 29 | 3 | 4 | 16 | 0 | 16 | 0 | 0 |
 | CPU 15 | shuffled | both | arithmetic | 48 | 15 | 33 | 3 | 12 | 24 | 0 | 24 | 0 | 0 |
 | CPU 15 | shuffled | both | order | 48 | 12 | 36 | 4 | 8 | 24 | 0 | 24 | 0 | 0 |
 | CPU 15 | shuffled | both | riddle | 48 | 17 | 31 | 12 | 19 | 24 | 0 | 24 | 0 | 1 |
@@ -97280,6 +97317,13 @@ Within the teacher’s repeated successes, kept and missing count student outcom
 | CPU 15 | shuffled | both | reading | 48 | 11 | 37 | 5 | 21 | 24 | 0 | 24 | 0 | 5 |
 | CPU 15 | shuffled | both | lookup | 42 | 6 | 36 | 5 | 2 | 21 | 0 | 21 | 0 | 0 |
 | CPU 15 | shuffled | both | game | 42 | 7 | 35 | 7 | 9 | 21 | 0 | 21 | 0 | 0 |
+| CPU 15 | shuffled | all | arithmetic | 48 | 13 | 35 | 1 | 12 | 24 | 0 | 24 | 0 | 0 |
+| CPU 15 | shuffled | all | order | 48 | 9 | 39 | 4 | 7 | 24 | 0 | 24 | 0 | 0 |
+| CPU 15 | shuffled | all | riddle | 48 | 14 | 34 | 12 | 21 | 24 | 0 | 24 | 0 | 1 |
+| CPU 15 | shuffled | all | grid | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| CPU 15 | shuffled | all | reading | 48 | 11 | 37 | 11 | 4 | 24 | 0 | 24 | 0 | 0 |
+| CPU 15 | shuffled | all | lookup | 34 | 1 | 33 | 1 | 1 | 17 | 0 | 17 | 0 | 0 |
+| CPU 15 | shuffled | all | game | 32 | 2 | 30 | 2 | 4 | 16 | 0 | 16 | 0 | 0 |
 | GPU 11 | original | both | arithmetic | 48 | 14 | 34 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
 | GPU 11 | original | both | order | 48 | 15 | 33 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
 | GPU 11 | original | both | riddle | 48 | 28 | 20 | 0 | 0 | 24 | 5 | 19 | 0 | 0 |
@@ -97287,6 +97331,13 @@ Within the teacher’s repeated successes, kept and missing count student outcom
 | GPU 11 | original | both | reading | 48 | 26 | 22 | 0 | 0 | 24 | 4 | 20 | 0 | 0 |
 | GPU 11 | original | both | lookup | 42 | 9 | 33 | 0 | 0 | 21 | 2 | 19 | 0 | 0 |
 | GPU 11 | original | both | game | 42 | 9 | 33 | 0 | 0 | 21 | 1 | 20 | 0 | 0 |
+| GPU 11 | original | all | arithmetic | 48 | 11 | 37 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
+| GPU 11 | original | all | order | 48 | 8 | 40 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
+| GPU 11 | original | all | riddle | 48 | 22 | 26 | 0 | 0 | 24 | 3 | 21 | 0 | 0 |
+| GPU 11 | original | all | grid | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| GPU 11 | original | all | reading | 48 | 11 | 37 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
+| GPU 11 | original | all | lookup | 34 | 1 | 33 | 0 | 0 | 17 | 0 | 17 | 0 | 0 |
+| GPU 11 | original | all | game | 32 | 0 | 32 | 0 | 0 | 16 | 0 | 16 | 0 | 0 |
 | GPU 11 | pool | both | arithmetic | 48 | 13 | 35 | 0 | 1 | 24 | 0 | 24 | 0 | 0 |
 | GPU 11 | pool | both | order | 48 | 14 | 34 | 2 | 3 | 24 | 1 | 23 | 1 | 0 |
 | GPU 11 | pool | both | riddle | 48 | 22 | 26 | 2 | 8 | 24 | 4 | 20 | 0 | 1 |
@@ -97294,6 +97345,13 @@ Within the teacher’s repeated successes, kept and missing count student outcom
 | GPU 11 | pool | both | reading | 48 | 27 | 21 | 1 | 0 | 24 | 4 | 20 | 0 | 0 |
 | GPU 11 | pool | both | lookup | 42 | 3 | 39 | 0 | 6 | 21 | 1 | 20 | 0 | 1 |
 | GPU 11 | pool | both | game | 42 | 9 | 33 | 0 | 0 | 21 | 1 | 20 | 0 | 0 |
+| GPU 11 | pool | all | arithmetic | 48 | 5 | 43 | 0 | 6 | 24 | 0 | 24 | 0 | 0 |
+| GPU 11 | pool | all | order | 48 | 10 | 38 | 4 | 2 | 24 | 0 | 24 | 0 | 0 |
+| GPU 11 | pool | all | riddle | 48 | 16 | 32 | 1 | 7 | 24 | 1 | 23 | 0 | 2 |
+| GPU 11 | pool | all | grid | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| GPU 11 | pool | all | reading | 48 | 14 | 34 | 3 | 0 | 24 | 0 | 24 | 0 | 0 |
+| GPU 11 | pool | all | lookup | 34 | 0 | 34 | 0 | 1 | 17 | 0 | 17 | 0 | 0 |
+| GPU 11 | pool | all | game | 32 | 0 | 32 | 0 | 0 | 16 | 0 | 16 | 0 | 0 |
 | GPU 11 | project | both | arithmetic | 48 | 12 | 36 | 0 | 2 | 24 | 0 | 24 | 0 | 0 |
 | GPU 11 | project | both | order | 48 | 13 | 35 | 2 | 4 | 24 | 0 | 24 | 0 | 0 |
 | GPU 11 | project | both | riddle | 48 | 16 | 32 | 2 | 14 | 24 | 2 | 22 | 1 | 4 |
@@ -97301,6 +97359,13 @@ Within the teacher’s repeated successes, kept and missing count student outcom
 | GPU 11 | project | both | reading | 48 | 27 | 21 | 1 | 0 | 24 | 5 | 19 | 1 | 0 |
 | GPU 11 | project | both | lookup | 42 | 5 | 37 | 1 | 5 | 21 | 1 | 20 | 0 | 1 |
 | GPU 11 | project | both | game | 42 | 10 | 32 | 1 | 0 | 21 | 1 | 20 | 0 | 0 |
+| GPU 11 | project | all | arithmetic | 48 | 11 | 37 | 2 | 2 | 24 | 0 | 24 | 0 | 0 |
+| GPU 11 | project | all | order | 48 | 8 | 40 | 3 | 3 | 24 | 0 | 24 | 0 | 0 |
+| GPU 11 | project | all | riddle | 48 | 16 | 32 | 2 | 8 | 24 | 2 | 22 | 1 | 2 |
+| GPU 11 | project | all | grid | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| GPU 11 | project | all | reading | 48 | 16 | 32 | 5 | 0 | 24 | 0 | 24 | 0 | 0 |
+| GPU 11 | project | all | lookup | 34 | 0 | 34 | 0 | 1 | 17 | 0 | 17 | 0 | 0 |
+| GPU 11 | project | all | game | 32 | 3 | 29 | 3 | 0 | 16 | 0 | 16 | 0 | 0 |
 | GPU 11 | shuffled | both | arithmetic | 48 | 16 | 32 | 2 | 0 | 24 | 0 | 24 | 0 | 0 |
 | GPU 11 | shuffled | both | order | 48 | 10 | 38 | 8 | 13 | 24 | 0 | 24 | 0 | 0 |
 | GPU 11 | shuffled | both | riddle | 48 | 16 | 32 | 3 | 15 | 24 | 0 | 24 | 0 | 5 |
@@ -97308,6 +97373,13 @@ Within the teacher’s repeated successes, kept and missing count student outcom
 | GPU 11 | shuffled | both | reading | 48 | 14 | 34 | 3 | 15 | 24 | 0 | 24 | 0 | 4 |
 | GPU 11 | shuffled | both | lookup | 42 | 6 | 36 | 4 | 7 | 21 | 1 | 20 | 1 | 2 |
 | GPU 11 | shuffled | both | game | 42 | 12 | 30 | 9 | 6 | 21 | 2 | 19 | 2 | 1 |
+| GPU 11 | shuffled | all | arithmetic | 48 | 16 | 32 | 5 | 0 | 24 | 0 | 24 | 0 | 0 |
+| GPU 11 | shuffled | all | order | 48 | 5 | 43 | 4 | 7 | 24 | 0 | 24 | 0 | 0 |
+| GPU 11 | shuffled | all | riddle | 48 | 13 | 35 | 3 | 12 | 24 | 0 | 24 | 0 | 3 |
+| GPU 11 | shuffled | all | grid | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| GPU 11 | shuffled | all | reading | 48 | 11 | 37 | 11 | 11 | 24 | 0 | 24 | 0 | 0 |
+| GPU 11 | shuffled | all | lookup | 34 | 1 | 33 | 1 | 1 | 17 | 0 | 17 | 0 | 0 |
+| GPU 11 | shuffled | all | game | 32 | 3 | 29 | 3 | 0 | 16 | 0 | 16 | 0 | 0 |
 
 **Can the shortened model generate an unseen code and use it?** [Protocol](ACTIVATIONS.md#can-the-shortened-model-generate-an-unseen-code-and-use-it).
 
@@ -99190,6 +99262,14 @@ Exploratory diagnosis of the earlier replication. Start with pairs the 120B teac
 | direct | lookup | 3 | 2 | 0 | 0 | 0 |
 | direct | game | 24 | 11 | 0 | 0 | 0 |
 | direct | all | 48 | 23 | 0 | 0 | 0 |
+| deliberating | arithmetic | 24 | 14 | 0 | 0 | 0 |
+| deliberating | order | 24 | 4 | 0 | 0 | 0 |
+| deliberating | riddle | 24 | 14 | 3 | 3 | 3 |
+| deliberating | grid | 0 | 0 | 0 | 0 | 0 |
+| deliberating | reading | 24 | 19 | 0 | 0 | 0 |
+| deliberating | lookup | 17 | 14 | 0 | 0 | 0 |
+| deliberating | game | 16 | 8 | 0 | 0 | 0 |
+| deliberating | all | 129 | 73 | 3 | 3 | 3 |
 
 Single uses the original 324 deliberating teacher decisions. Pooled, oriented and random-sign use the same 993 usable teacher actions across three earlier panels. Seven skill columns count complete pairs. A pair requires correct responses to both changes in every listed phrasing. Gains and losses use the indicated reference student. The 95% intervals on net changes resample 1,000 sets of whole family indices with all skills together. The three-family pilot gives very limited uncertainty information.
 
@@ -99293,6 +99373,1094 @@ For each CPU pilot request, recompute all nine scores directly from the saved in
 | 4 | single | 96 | 96 | 0 | 4.76e-08 |
 | 7 | single | 96 | 96 | 0 | 2.35e-14 |
 | 9 | single | 96 | 96 | 0 | 8.27e-08 |
+
+Exchange the indicated components of paired normalized states in the pooled fit. Oriented follows consistently changed teacher decisions. Random-sign changes their signs independently. Complement exchanges everything outside the oriented directions. Correct counts both final actions before exchange. Flipped counts complete reversals among them. Moved counts all pairs with both margins moving toward the other action. These are offline final-turn interventions.
+
+| Form | Depth | Component | Skill | Correct | Flipped | Moved |
+|---|---|---|---|---:|---:|---:|
+| replication | 4 | oriented | arithmetic | 11 | 9 | 16 |
+| replication | 4 | oriented | order | 2 | 1 | 14 |
+| replication | 4 | oriented | riddle | 6 | 5 | 16 |
+| replication | 4 | oriented | grid | 0 | 0 | 11 |
+| replication | 4 | oriented | reading | 2 | 1 | 11 |
+| replication | 4 | oriented | lookup | 1 | 1 | 13 |
+| replication | 4 | oriented | game | 6 | 6 | 12 |
+| replication | 4 | random-sign | arithmetic | 11 | 0 | 15 |
+| replication | 4 | random-sign | order | 2 | 1 | 10 |
+| replication | 4 | random-sign | riddle | 6 | 0 | 8 |
+| replication | 4 | random-sign | grid | 0 | 0 | 10 |
+| replication | 4 | random-sign | reading | 2 | 0 | 8 |
+| replication | 4 | random-sign | lookup | 1 | 0 | 11 |
+| replication | 4 | random-sign | game | 6 | 0 | 14 |
+| replication | 4 | complement | arithmetic | 11 | 0 | 10 |
+| replication | 4 | complement | order | 2 | 1 | 11 |
+| replication | 4 | complement | riddle | 6 | 1 | 12 |
+| replication | 4 | complement | grid | 0 | 0 | 9 |
+| replication | 4 | complement | reading | 2 | 1 | 15 |
+| replication | 4 | complement | lookup | 1 | 0 | 10 |
+| replication | 4 | complement | game | 6 | 0 | 12 |
+| replication | 7 | oriented | arithmetic | 11 | 9 | 16 |
+| replication | 7 | oriented | order | 1 | 1 | 11 |
+| replication | 7 | oriented | riddle | 6 | 6 | 17 |
+| replication | 7 | oriented | grid | 0 | 0 | 11 |
+| replication | 7 | oriented | reading | 8 | 7 | 20 |
+| replication | 7 | oriented | lookup | 5 | 3 | 22 |
+| replication | 7 | oriented | game | 7 | 6 | 14 |
+| replication | 7 | random-sign | arithmetic | 11 | 0 | 15 |
+| replication | 7 | random-sign | order | 1 | 0 | 10 |
+| replication | 7 | random-sign | riddle | 6 | 0 | 9 |
+| replication | 7 | random-sign | grid | 0 | 0 | 9 |
+| replication | 7 | random-sign | reading | 8 | 0 | 15 |
+| replication | 7 | random-sign | lookup | 5 | 0 | 14 |
+| replication | 7 | random-sign | game | 7 | 2 | 13 |
+| replication | 7 | complement | arithmetic | 11 | 0 | 17 |
+| replication | 7 | complement | order | 1 | 0 | 12 |
+| replication | 7 | complement | riddle | 6 | 0 | 9 |
+| replication | 7 | complement | grid | 0 | 0 | 11 |
+| replication | 7 | complement | reading | 8 | 0 | 14 |
+| replication | 7 | complement | lookup | 5 | 1 | 12 |
+| replication | 7 | complement | game | 7 | 1 | 11 |
+| replication | 9 | oriented | arithmetic | 10 | 7 | 20 |
+| replication | 9 | oriented | order | 2 | 1 | 13 |
+| replication | 9 | oriented | riddle | 5 | 4 | 17 |
+| replication | 9 | oriented | grid | 0 | 0 | 12 |
+| replication | 9 | oriented | reading | 12 | 7 | 20 |
+| replication | 9 | oriented | lookup | 10 | 5 | 22 |
+| replication | 9 | oriented | game | 7 | 6 | 14 |
+| replication | 9 | random-sign | arithmetic | 10 | 0 | 17 |
+| replication | 9 | random-sign | order | 2 | 1 | 11 |
+| replication | 9 | random-sign | riddle | 5 | 0 | 8 |
+| replication | 9 | random-sign | grid | 0 | 0 | 9 |
+| replication | 9 | random-sign | reading | 12 | 0 | 16 |
+| replication | 9 | random-sign | lookup | 10 | 0 | 13 |
+| replication | 9 | random-sign | game | 7 | 0 | 13 |
+| replication | 9 | complement | arithmetic | 10 | 0 | 18 |
+| replication | 9 | complement | order | 2 | 1 | 11 |
+| replication | 9 | complement | riddle | 5 | 0 | 12 |
+| replication | 9 | complement | grid | 0 | 0 | 11 |
+| replication | 9 | complement | reading | 12 | 1 | 16 |
+| replication | 9 | complement | lookup | 10 | 1 | 15 |
+| replication | 9 | complement | game | 7 | 1 | 12 |
+| replication | 11 | oriented | arithmetic | 11 | 8 | 20 |
+| replication | 11 | oriented | order | 3 | 2 | 13 |
+| replication | 11 | oriented | riddle | 7 | 5 | 17 |
+| replication | 11 | oriented | grid | 0 | 0 | 10 |
+| replication | 11 | oriented | reading | 14 | 10 | 22 |
+| replication | 11 | oriented | lookup | 9 | 6 | 21 |
+| replication | 11 | oriented | game | 9 | 7 | 14 |
+| replication | 11 | random-sign | arithmetic | 11 | 0 | 19 |
+| replication | 11 | random-sign | order | 3 | 1 | 11 |
+| replication | 11 | random-sign | riddle | 7 | 0 | 5 |
+| replication | 11 | random-sign | grid | 0 | 0 | 7 |
+| replication | 11 | random-sign | reading | 14 | 0 | 18 |
+| replication | 11 | random-sign | lookup | 9 | 0 | 15 |
+| replication | 11 | random-sign | game | 9 | 0 | 13 |
+| replication | 11 | complement | arithmetic | 11 | 0 | 18 |
+| replication | 11 | complement | order | 3 | 1 | 12 |
+| replication | 11 | complement | riddle | 7 | 0 | 11 |
+| replication | 11 | complement | grid | 0 | 0 | 12 |
+| replication | 11 | complement | reading | 14 | 1 | 14 |
+| replication | 11 | complement | lookup | 9 | 0 | 13 |
+| replication | 11 | complement | game | 9 | 1 | 14 |
+| rephrased | 4 | oriented | arithmetic | 10 | 6 | 15 |
+| rephrased | 4 | oriented | order | 6 | 4 | 15 |
+| rephrased | 4 | oriented | riddle | 6 | 4 | 15 |
+| rephrased | 4 | oriented | grid | 0 | 0 | 14 |
+| rephrased | 4 | oriented | reading | 2 | 1 | 17 |
+| rephrased | 4 | oriented | lookup | 1 | 0 | 13 |
+| rephrased | 4 | oriented | game | 9 | 7 | 14 |
+| rephrased | 4 | random-sign | arithmetic | 10 | 0 | 15 |
+| rephrased | 4 | random-sign | order | 6 | 0 | 10 |
+| rephrased | 4 | random-sign | riddle | 6 | 1 | 10 |
+| rephrased | 4 | random-sign | grid | 0 | 0 | 11 |
+| rephrased | 4 | random-sign | reading | 2 | 1 | 13 |
+| rephrased | 4 | random-sign | lookup | 1 | 0 | 11 |
+| rephrased | 4 | random-sign | game | 9 | 0 | 17 |
+| rephrased | 4 | complement | arithmetic | 10 | 1 | 15 |
+| rephrased | 4 | complement | order | 6 | 0 | 11 |
+| rephrased | 4 | complement | riddle | 6 | 1 | 10 |
+| rephrased | 4 | complement | grid | 0 | 0 | 12 |
+| rephrased | 4 | complement | reading | 2 | 0 | 11 |
+| rephrased | 4 | complement | lookup | 1 | 0 | 13 |
+| rephrased | 4 | complement | game | 9 | 1 | 13 |
+| rephrased | 7 | oriented | arithmetic | 12 | 10 | 17 |
+| rephrased | 7 | oriented | order | 4 | 1 | 14 |
+| rephrased | 7 | oriented | riddle | 9 | 6 | 18 |
+| rephrased | 7 | oriented | grid | 0 | 0 | 9 |
+| rephrased | 7 | oriented | reading | 9 | 6 | 18 |
+| rephrased | 7 | oriented | lookup | 2 | 1 | 16 |
+| rephrased | 7 | oriented | game | 12 | 12 | 16 |
+| rephrased | 7 | random-sign | arithmetic | 12 | 0 | 16 |
+| rephrased | 7 | random-sign | order | 4 | 0 | 11 |
+| rephrased | 7 | random-sign | riddle | 9 | 0 | 9 |
+| rephrased | 7 | random-sign | grid | 0 | 0 | 12 |
+| rephrased | 7 | random-sign | reading | 9 | 1 | 14 |
+| rephrased | 7 | random-sign | lookup | 2 | 0 | 13 |
+| rephrased | 7 | random-sign | game | 12 | 1 | 15 |
+| rephrased | 7 | complement | arithmetic | 12 | 2 | 9 |
+| rephrased | 7 | complement | order | 4 | 2 | 12 |
+| rephrased | 7 | complement | riddle | 9 | 1 | 14 |
+| rephrased | 7 | complement | grid | 0 | 0 | 13 |
+| rephrased | 7 | complement | reading | 9 | 3 | 12 |
+| rephrased | 7 | complement | lookup | 2 | 0 | 10 |
+| rephrased | 7 | complement | game | 12 | 0 | 8 |
+| rephrased | 9 | oriented | arithmetic | 8 | 7 | 20 |
+| rephrased | 9 | oriented | order | 6 | 2 | 14 |
+| rephrased | 9 | oriented | riddle | 6 | 4 | 18 |
+| rephrased | 9 | oriented | grid | 0 | 0 | 11 |
+| rephrased | 9 | oriented | reading | 7 | 6 | 21 |
+| rephrased | 9 | oriented | lookup | 5 | 4 | 20 |
+| rephrased | 9 | oriented | game | 12 | 12 | 16 |
+| rephrased | 9 | random-sign | arithmetic | 8 | 0 | 18 |
+| rephrased | 9 | random-sign | order | 6 | 0 | 11 |
+| rephrased | 9 | random-sign | riddle | 6 | 0 | 9 |
+| rephrased | 9 | random-sign | grid | 0 | 0 | 11 |
+| rephrased | 9 | random-sign | reading | 7 | 0 | 14 |
+| rephrased | 9 | random-sign | lookup | 5 | 0 | 18 |
+| rephrased | 9 | random-sign | game | 12 | 0 | 16 |
+| rephrased | 9 | complement | arithmetic | 8 | 0 | 10 |
+| rephrased | 9 | complement | order | 6 | 2 | 13 |
+| rephrased | 9 | complement | riddle | 6 | 0 | 13 |
+| rephrased | 9 | complement | grid | 0 | 0 | 12 |
+| rephrased | 9 | complement | reading | 7 | 0 | 15 |
+| rephrased | 9 | complement | lookup | 5 | 0 | 12 |
+| rephrased | 9 | complement | game | 12 | 0 | 8 |
+| rephrased | 11 | oriented | arithmetic | 11 | 10 | 21 |
+| rephrased | 11 | oriented | order | 2 | 0 | 13 |
+| rephrased | 11 | oriented | riddle | 6 | 3 | 17 |
+| rephrased | 11 | oriented | grid | 0 | 0 | 11 |
+| rephrased | 11 | oriented | reading | 11 | 7 | 21 |
+| rephrased | 11 | oriented | lookup | 6 | 5 | 21 |
+| rephrased | 11 | oriented | game | 14 | 12 | 17 |
+| rephrased | 11 | random-sign | arithmetic | 11 | 0 | 16 |
+| rephrased | 11 | random-sign | order | 2 | 0 | 11 |
+| rephrased | 11 | random-sign | riddle | 6 | 0 | 8 |
+| rephrased | 11 | random-sign | grid | 0 | 0 | 11 |
+| rephrased | 11 | random-sign | reading | 11 | 0 | 17 |
+| rephrased | 11 | random-sign | lookup | 6 | 0 | 18 |
+| rephrased | 11 | random-sign | game | 14 | 0 | 16 |
+| rephrased | 11 | complement | arithmetic | 11 | 0 | 10 |
+| rephrased | 11 | complement | order | 2 | 0 | 14 |
+| rephrased | 11 | complement | riddle | 6 | 0 | 13 |
+| rephrased | 11 | complement | grid | 0 | 0 | 14 |
+| rephrased | 11 | complement | reading | 11 | 2 | 15 |
+| rephrased | 11 | complement | lookup | 6 | 0 | 12 |
+| rephrased | 11 | complement | game | 14 | 1 | 10 |
+| third | 4 | oriented | arithmetic | 0 | 0 | 11 |
+| third | 4 | oriented | order | 9 | 7 | 12 |
+| third | 4 | oriented | riddle | 5 | 3 | 15 |
+| third | 4 | oriented | grid | 0 | 0 | 13 |
+| third | 4 | oriented | reading | 0 | 0 | 12 |
+| third | 4 | oriented | lookup | 1 | 1 | 7 |
+| third | 4 | oriented | game | 0 | 0 | 12 |
+| third | 4 | random-sign | arithmetic | 0 | 0 | 7 |
+| third | 4 | random-sign | order | 9 | 0 | 14 |
+| third | 4 | random-sign | riddle | 5 | 0 | 12 |
+| third | 4 | random-sign | grid | 0 | 0 | 14 |
+| third | 4 | random-sign | reading | 0 | 0 | 13 |
+| third | 4 | random-sign | lookup | 1 | 0 | 9 |
+| third | 4 | random-sign | game | 0 | 0 | 16 |
+| third | 4 | complement | arithmetic | 0 | 0 | 12 |
+| third | 4 | complement | order | 9 | 1 | 10 |
+| third | 4 | complement | riddle | 5 | 0 | 11 |
+| third | 4 | complement | grid | 0 | 0 | 12 |
+| third | 4 | complement | reading | 0 | 0 | 12 |
+| third | 4 | complement | lookup | 1 | 0 | 14 |
+| third | 4 | complement | game | 0 | 0 | 12 |
+| third | 7 | oriented | arithmetic | 0 | 0 | 7 |
+| third | 7 | oriented | order | 10 | 8 | 13 |
+| third | 7 | oriented | riddle | 4 | 3 | 14 |
+| third | 7 | oriented | grid | 0 | 0 | 14 |
+| third | 7 | oriented | reading | 1 | 0 | 19 |
+| third | 7 | oriented | lookup | 0 | 0 | 17 |
+| third | 7 | oriented | game | 7 | 6 | 13 |
+| third | 7 | random-sign | arithmetic | 0 | 0 | 9 |
+| third | 7 | random-sign | order | 10 | 0 | 9 |
+| third | 7 | random-sign | riddle | 4 | 0 | 7 |
+| third | 7 | random-sign | grid | 0 | 0 | 12 |
+| third | 7 | random-sign | reading | 1 | 0 | 15 |
+| third | 7 | random-sign | lookup | 0 | 0 | 16 |
+| third | 7 | random-sign | game | 7 | 3 | 13 |
+| third | 7 | complement | arithmetic | 0 | 0 | 20 |
+| third | 7 | complement | order | 10 | 0 | 12 |
+| third | 7 | complement | riddle | 4 | 0 | 12 |
+| third | 7 | complement | grid | 0 | 0 | 9 |
+| third | 7 | complement | reading | 1 | 0 | 14 |
+| third | 7 | complement | lookup | 0 | 0 | 15 |
+| third | 7 | complement | game | 7 | 1 | 10 |
+| third | 9 | oriented | arithmetic | 6 | 2 | 14 |
+| third | 9 | oriented | order | 8 | 4 | 13 |
+| third | 9 | oriented | riddle | 8 | 4 | 15 |
+| third | 9 | oriented | grid | 0 | 0 | 16 |
+| third | 9 | oriented | reading | 0 | 0 | 21 |
+| third | 9 | oriented | lookup | 0 | 0 | 18 |
+| third | 9 | oriented | game | 7 | 6 | 13 |
+| third | 9 | random-sign | arithmetic | 6 | 0 | 12 |
+| third | 9 | random-sign | order | 8 | 0 | 8 |
+| third | 9 | random-sign | riddle | 8 | 0 | 8 |
+| third | 9 | random-sign | grid | 0 | 0 | 11 |
+| third | 9 | random-sign | reading | 0 | 0 | 16 |
+| third | 9 | random-sign | lookup | 0 | 0 | 19 |
+| third | 9 | random-sign | game | 7 | 1 | 12 |
+| third | 9 | complement | arithmetic | 6 | 1 | 18 |
+| third | 9 | complement | order | 8 | 1 | 15 |
+| third | 9 | complement | riddle | 8 | 1 | 12 |
+| third | 9 | complement | grid | 0 | 0 | 9 |
+| third | 9 | complement | reading | 0 | 0 | 17 |
+| third | 9 | complement | lookup | 0 | 0 | 20 |
+| third | 9 | complement | game | 7 | 1 | 11 |
+| third | 11 | oriented | arithmetic | 0 | 0 | 22 |
+| third | 11 | oriented | order | 8 | 4 | 11 |
+| third | 11 | oriented | riddle | 4 | 2 | 16 |
+| third | 11 | oriented | grid | 0 | 0 | 14 |
+| third | 11 | oriented | reading | 2 | 2 | 21 |
+| third | 11 | oriented | lookup | 5 | 3 | 20 |
+| third | 11 | oriented | game | 5 | 5 | 13 |
+| third | 11 | random-sign | arithmetic | 0 | 0 | 17 |
+| third | 11 | random-sign | order | 8 | 0 | 9 |
+| third | 11 | random-sign | riddle | 4 | 0 | 9 |
+| third | 11 | random-sign | grid | 0 | 0 | 10 |
+| third | 11 | random-sign | reading | 2 | 0 | 17 |
+| third | 11 | random-sign | lookup | 5 | 0 | 18 |
+| third | 11 | random-sign | game | 5 | 0 | 12 |
+| third | 11 | complement | arithmetic | 0 | 0 | 17 |
+| third | 11 | complement | order | 8 | 1 | 17 |
+| third | 11 | complement | riddle | 4 | 0 | 12 |
+| third | 11 | complement | grid | 0 | 0 | 11 |
+| third | 11 | complement | reading | 2 | 0 | 13 |
+| third | 11 | complement | lookup | 5 | 0 | 17 |
+| third | 11 | complement | game | 5 | 0 | 11 |
+
+Replay from stored CPU states of the 11-block export. Earlier exits use only the specified prefix’s terminal state. The replay compares all three phrasings on 24 fresh families per skill.
+
+| Run | Depth | Fit | Right | Pairs | Arithmetic | Order | Riddle | Grid | Reading | Lookup | Game |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| replay | 4 | single | 60 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replay | 4 | pooled | 77 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| replay | 4 | oriented | 86 | 3 | 0 | 1 | 2 | 0 | 0 | 0 | 0 |
+| replay | 4 | random-sign | 73 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replay | 7 | single | 88 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| replay | 7 | pooled | 99 | 4 | 0 | 0 | 2 | 0 | 1 | 0 | 1 |
+| replay | 7 | oriented | 96 | 7 | 0 | 0 | 3 | 0 | 0 | 0 | 4 |
+| replay | 7 | random-sign | 105 | 5 | 0 | 0 | 3 | 0 | 1 | 0 | 1 |
+| replay | 9 | single | 77 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replay | 9 | pooled | 100 | 5 | 2 | 0 | 2 | 0 | 0 | 0 | 1 |
+| replay | 9 | oriented | 87 | 4 | 0 | 0 | 2 | 0 | 0 | 0 | 2 |
+| replay | 9 | random-sign | 82 | 3 | 0 | 0 | 2 | 0 | 0 | 0 | 1 |
+| replay | 11 | single | 51 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| replay | 11 | pooled | 108 | 8 | 0 | 0 | 3 | 0 | 2 | 1 | 2 |
+| replay | 11 | oriented | 102 | 8 | 0 | 1 | 2 | 0 | 3 | 0 | 2 |
+| replay | 11 | random-sign | 111 | 8 | 0 | 1 | 2 | 0 | 3 | 0 | 2 |
+
+| Run | Depth | Fit | Base depth | Base fit | Kept | Gained | Lost | Net | Low | High |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| replay | 4 | single | 11 | single | 0 | 0 | 1 | -1 | -3 | 0 |
+| replay | 4 | pooled | 11 | pooled | 0 | 1 | 8 | -7 | -12 | -2 |
+| replay | 4 | oriented | 11 | oriented | 0 | 3 | 8 | -5 | -11 | 1 |
+| replay | 4 | oriented | 4 | pooled | 1 | 2 | 0 | 2 | 0 | 5 |
+| replay | 4 | random-sign | 11 | random-sign | 0 | 0 | 8 | -8 | -14 | -3 |
+| replay | 4 | random-sign | 4 | pooled | 0 | 0 | 1 | -1 | -3 | 0 |
+| replay | 7 | single | 11 | single | 0 | 1 | 1 | 0 | -3 | 3 |
+| replay | 7 | pooled | 11 | pooled | 1 | 3 | 7 | -4 | -11 | 3 |
+| replay | 7 | oriented | 11 | oriented | 2 | 5 | 6 | -1 | -7 | 5 |
+| replay | 7 | oriented | 7 | pooled | 3 | 4 | 1 | 3 | -1 | 7 |
+| replay | 7 | random-sign | 11 | random-sign | 2 | 3 | 6 | -3 | -10 | 3 |
+| replay | 7 | random-sign | 7 | pooled | 3 | 2 | 1 | 1 | -2 | 4 |
+| replay | 9 | single | 11 | single | 0 | 0 | 1 | -1 | -3 | 0 |
+| replay | 9 | pooled | 11 | pooled | 3 | 2 | 5 | -3 | -6 | 0 |
+| replay | 9 | oriented | 11 | oriented | 3 | 1 | 5 | -4 | -8 | 0 |
+| replay | 9 | oriented | 9 | pooled | 3 | 1 | 2 | -1 | -5 | 2 |
+| replay | 9 | random-sign | 11 | random-sign | 2 | 1 | 6 | -5 | -11 | 0 |
+| replay | 9 | random-sign | 9 | pooled | 3 | 0 | 2 | -2 | -5 | 0 |
+| replay | 11 | oriented | 11 | pooled | 4 | 4 | 4 | 0 | -5 | 6 |
+| replay | 11 | random-sign | 11 | pooled | 6 | 2 | 2 | 0 | -6 | 4 |
+
+| Run | Depth | Fit | Teacher | Right | Kept | Lost | Pairs | Kept | Lost | Extra pairs |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| replay | 4 | single | direct | 210 | 38 | 172 | 49 | 0 | 49 | 0 |
+| replay | 4 | pooled | direct | 210 | 44 | 166 | 49 | 0 | 49 | 1 |
+| replay | 4 | oriented | direct | 210 | 53 | 157 | 49 | 1 | 48 | 2 |
+| replay | 4 | random-sign | direct | 210 | 40 | 170 | 49 | 0 | 49 | 0 |
+| replay | 7 | single | direct | 210 | 48 | 162 | 49 | 1 | 48 | 0 |
+| replay | 7 | pooled | direct | 210 | 60 | 150 | 49 | 2 | 47 | 2 |
+| replay | 7 | oriented | direct | 210 | 56 | 154 | 49 | 4 | 45 | 3 |
+| replay | 7 | random-sign | direct | 210 | 60 | 150 | 49 | 1 | 48 | 4 |
+| replay | 9 | single | direct | 210 | 34 | 176 | 49 | 0 | 49 | 0 |
+| replay | 9 | pooled | direct | 210 | 53 | 157 | 49 | 1 | 48 | 4 |
+| replay | 9 | oriented | direct | 210 | 48 | 162 | 49 | 2 | 47 | 2 |
+| replay | 9 | random-sign | direct | 210 | 41 | 169 | 49 | 1 | 48 | 2 |
+| replay | 11 | single | direct | 210 | 35 | 175 | 49 | 0 | 49 | 1 |
+| replay | 11 | pooled | direct | 210 | 58 | 152 | 49 | 2 | 47 | 6 |
+| replay | 11 | oriented | direct | 210 | 59 | 151 | 49 | 3 | 46 | 5 |
+| replay | 11 | random-sign | direct | 210 | 59 | 151 | 49 | 3 | 46 | 5 |
+
+| Run | Depth | Fit | Teacher | Skill | Pairs | Kept | Lost |
+|---|---|---|---|---|---:|---:|---:|
+| replay | 4 | single | direct | arithmetic | 0 | 0 | 0 |
+| replay | 4 | single | direct | order | 10 | 0 | 10 |
+| replay | 4 | single | direct | riddle | 0 | 0 | 0 |
+| replay | 4 | single | direct | grid | 1 | 0 | 1 |
+| replay | 4 | single | direct | reading | 7 | 0 | 7 |
+| replay | 4 | single | direct | lookup | 7 | 0 | 7 |
+| replay | 4 | single | direct | game | 24 | 0 | 24 |
+| replay | 4 | pooled | direct | arithmetic | 0 | 0 | 0 |
+| replay | 4 | pooled | direct | order | 10 | 0 | 10 |
+| replay | 4 | pooled | direct | riddle | 0 | 0 | 0 |
+| replay | 4 | pooled | direct | grid | 1 | 0 | 1 |
+| replay | 4 | pooled | direct | reading | 7 | 0 | 7 |
+| replay | 4 | pooled | direct | lookup | 7 | 0 | 7 |
+| replay | 4 | pooled | direct | game | 24 | 0 | 24 |
+| replay | 4 | oriented | direct | arithmetic | 0 | 0 | 0 |
+| replay | 4 | oriented | direct | order | 10 | 1 | 9 |
+| replay | 4 | oriented | direct | riddle | 0 | 0 | 0 |
+| replay | 4 | oriented | direct | grid | 1 | 0 | 1 |
+| replay | 4 | oriented | direct | reading | 7 | 0 | 7 |
+| replay | 4 | oriented | direct | lookup | 7 | 0 | 7 |
+| replay | 4 | oriented | direct | game | 24 | 0 | 24 |
+| replay | 4 | random-sign | direct | arithmetic | 0 | 0 | 0 |
+| replay | 4 | random-sign | direct | order | 10 | 0 | 10 |
+| replay | 4 | random-sign | direct | riddle | 0 | 0 | 0 |
+| replay | 4 | random-sign | direct | grid | 1 | 0 | 1 |
+| replay | 4 | random-sign | direct | reading | 7 | 0 | 7 |
+| replay | 4 | random-sign | direct | lookup | 7 | 0 | 7 |
+| replay | 4 | random-sign | direct | game | 24 | 0 | 24 |
+| replay | 7 | single | direct | arithmetic | 0 | 0 | 0 |
+| replay | 7 | single | direct | order | 10 | 0 | 10 |
+| replay | 7 | single | direct | riddle | 0 | 0 | 0 |
+| replay | 7 | single | direct | grid | 1 | 0 | 1 |
+| replay | 7 | single | direct | reading | 7 | 1 | 6 |
+| replay | 7 | single | direct | lookup | 7 | 0 | 7 |
+| replay | 7 | single | direct | game | 24 | 0 | 24 |
+| replay | 7 | pooled | direct | arithmetic | 0 | 0 | 0 |
+| replay | 7 | pooled | direct | order | 10 | 0 | 10 |
+| replay | 7 | pooled | direct | riddle | 0 | 0 | 0 |
+| replay | 7 | pooled | direct | grid | 1 | 0 | 1 |
+| replay | 7 | pooled | direct | reading | 7 | 1 | 6 |
+| replay | 7 | pooled | direct | lookup | 7 | 0 | 7 |
+| replay | 7 | pooled | direct | game | 24 | 1 | 23 |
+| replay | 7 | oriented | direct | arithmetic | 0 | 0 | 0 |
+| replay | 7 | oriented | direct | order | 10 | 0 | 10 |
+| replay | 7 | oriented | direct | riddle | 0 | 0 | 0 |
+| replay | 7 | oriented | direct | grid | 1 | 0 | 1 |
+| replay | 7 | oriented | direct | reading | 7 | 0 | 7 |
+| replay | 7 | oriented | direct | lookup | 7 | 0 | 7 |
+| replay | 7 | oriented | direct | game | 24 | 4 | 20 |
+| replay | 7 | random-sign | direct | arithmetic | 0 | 0 | 0 |
+| replay | 7 | random-sign | direct | order | 10 | 0 | 10 |
+| replay | 7 | random-sign | direct | riddle | 0 | 0 | 0 |
+| replay | 7 | random-sign | direct | grid | 1 | 0 | 1 |
+| replay | 7 | random-sign | direct | reading | 7 | 0 | 7 |
+| replay | 7 | random-sign | direct | lookup | 7 | 0 | 7 |
+| replay | 7 | random-sign | direct | game | 24 | 1 | 23 |
+| replay | 9 | single | direct | arithmetic | 0 | 0 | 0 |
+| replay | 9 | single | direct | order | 10 | 0 | 10 |
+| replay | 9 | single | direct | riddle | 0 | 0 | 0 |
+| replay | 9 | single | direct | grid | 1 | 0 | 1 |
+| replay | 9 | single | direct | reading | 7 | 0 | 7 |
+| replay | 9 | single | direct | lookup | 7 | 0 | 7 |
+| replay | 9 | single | direct | game | 24 | 0 | 24 |
+| replay | 9 | pooled | direct | arithmetic | 0 | 0 | 0 |
+| replay | 9 | pooled | direct | order | 10 | 0 | 10 |
+| replay | 9 | pooled | direct | riddle | 0 | 0 | 0 |
+| replay | 9 | pooled | direct | grid | 1 | 0 | 1 |
+| replay | 9 | pooled | direct | reading | 7 | 0 | 7 |
+| replay | 9 | pooled | direct | lookup | 7 | 0 | 7 |
+| replay | 9 | pooled | direct | game | 24 | 1 | 23 |
+| replay | 9 | oriented | direct | arithmetic | 0 | 0 | 0 |
+| replay | 9 | oriented | direct | order | 10 | 0 | 10 |
+| replay | 9 | oriented | direct | riddle | 0 | 0 | 0 |
+| replay | 9 | oriented | direct | grid | 1 | 0 | 1 |
+| replay | 9 | oriented | direct | reading | 7 | 0 | 7 |
+| replay | 9 | oriented | direct | lookup | 7 | 0 | 7 |
+| replay | 9 | oriented | direct | game | 24 | 2 | 22 |
+| replay | 9 | random-sign | direct | arithmetic | 0 | 0 | 0 |
+| replay | 9 | random-sign | direct | order | 10 | 0 | 10 |
+| replay | 9 | random-sign | direct | riddle | 0 | 0 | 0 |
+| replay | 9 | random-sign | direct | grid | 1 | 0 | 1 |
+| replay | 9 | random-sign | direct | reading | 7 | 0 | 7 |
+| replay | 9 | random-sign | direct | lookup | 7 | 0 | 7 |
+| replay | 9 | random-sign | direct | game | 24 | 1 | 23 |
+| replay | 11 | single | direct | arithmetic | 0 | 0 | 0 |
+| replay | 11 | single | direct | order | 10 | 0 | 10 |
+| replay | 11 | single | direct | riddle | 0 | 0 | 0 |
+| replay | 11 | single | direct | grid | 1 | 0 | 1 |
+| replay | 11 | single | direct | reading | 7 | 0 | 7 |
+| replay | 11 | single | direct | lookup | 7 | 0 | 7 |
+| replay | 11 | single | direct | game | 24 | 0 | 24 |
+| replay | 11 | pooled | direct | arithmetic | 0 | 0 | 0 |
+| replay | 11 | pooled | direct | order | 10 | 0 | 10 |
+| replay | 11 | pooled | direct | riddle | 0 | 0 | 0 |
+| replay | 11 | pooled | direct | grid | 1 | 0 | 1 |
+| replay | 11 | pooled | direct | reading | 7 | 0 | 7 |
+| replay | 11 | pooled | direct | lookup | 7 | 0 | 7 |
+| replay | 11 | pooled | direct | game | 24 | 2 | 22 |
+| replay | 11 | oriented | direct | arithmetic | 0 | 0 | 0 |
+| replay | 11 | oriented | direct | order | 10 | 1 | 9 |
+| replay | 11 | oriented | direct | riddle | 0 | 0 | 0 |
+| replay | 11 | oriented | direct | grid | 1 | 0 | 1 |
+| replay | 11 | oriented | direct | reading | 7 | 0 | 7 |
+| replay | 11 | oriented | direct | lookup | 7 | 0 | 7 |
+| replay | 11 | oriented | direct | game | 24 | 2 | 22 |
+| replay | 11 | random-sign | direct | arithmetic | 0 | 0 | 0 |
+| replay | 11 | random-sign | direct | order | 10 | 1 | 9 |
+| replay | 11 | random-sign | direct | riddle | 0 | 0 | 0 |
+| replay | 11 | random-sign | direct | grid | 1 | 0 | 1 |
+| replay | 11 | random-sign | direct | reading | 7 | 0 | 7 |
+| replay | 11 | random-sign | direct | lookup | 7 | 0 | 7 |
+| replay | 11 | random-sign | direct | game | 24 | 2 | 22 |
+
+**Can the smaller student learn from the decisions of its deeper version?** [Protocol](ACTIVATIONS.md#can-the-smaller-student-learn-from-the-decisions-of-its-deeper-version).
+
+<a id="can-the-smaller-student-learn-from-the-decisions-of-its-deeper-version"></a>
+
+Train on 993 earlier teacher actions. Predict each family with that family removed from training across all skills and phrasings, using six folds. The table measures agreement with the teacher on those omitted actions. Self and deep mix equal parts of the teacher target and the withheld predictions from the same depth or 11 blocks respectively. Shuffled reassigns deeper predictions within fold, skill, wording and turn type. 1 of 993 stayed in place. Pooled uses only the original teacher targets.
+
+| Depth | Actions | Agreements | Arithmetic | Order | Riddle | Grid | Reading | Lookup | Game |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 993 | 430 | 106 | 69 | 89 | 3 | 7 | 45 | 111 |
+| 7 | 993 | 473 | 106 | 70 | 92 | 3 | 23 | 63 | 116 |
+| 9 | 993 | 513 | 105 | 70 | 91 | 3 | 50 | 73 | 121 |
+| 11 | 993 | 506 | 110 | 69 | 91 | 2 | 50 | 67 | 117 |
+
+The primary test compares the seven-block deep fit with pooled and self on pairs the deliberating 120B teacher completes across all three new phrasings. Comparisons with the teacher appear once that budget finishes. Intervals resample 1,000 sets of family indices with all skills together and report the middle 95% of net changes. The CPU subset has just four indices.
+
+<a id="do-the-three-response-directions-carry-the-decision-in-the-weights"></a>
+
+**Do the three response directions carry the decision in the weights?** [Protocol](ACTIVATIONS.md#do-the-three-response-directions-carry-the-decision-in-the-weights).
+
+We chose this experiment after seeing the first phrasing. Drop removes three teacher-aligned directions from the pooled action weights. Reverse flips their sign. Only keeps just those components. Random removes three random-sign directions. Norm scales that control to the same size as drop, so it can overshoot removal. Repair fits a correction within the three directions. Random-repair fits the same correction within the control directions. All preserve the mean training scores and use the same number of bytes. The table measures the Frobenius norm of each weight change without the intercept. Scale is norm divided by random.
+
+| Depth | Drop | Random | Norm | Reverse | Only | Repair | Random-repair | Scale |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 28.1117 | 6.9313 | 28.1117 | 56.2234 | 42.8382 | 2.4052 | 0.6676 | 4.056 |
+| 7 | 34.4477 | 11.5642 | 34.4477 | 68.8954 | 49.2044 | 0.9112 | 0.7023 | 2.979 |
+| 9 | 39.3812 | 14.7953 | 39.3812 | 78.7624 | 50.7443 | 1.4149 | 0.7246 | 2.662 |
+| 11 | 41.9689 | 15.4327 | 41.9689 | 83.9378 | 52.3780 | 1.1490 | 0.4951 | 2.719 |
+
+Exchange the component of the pooled final state along each indicated subspace. Totals count 3 phrasings of the same 168 pairs, including final turns reached only with help. Flipped means both correct actions switched to their counterpart. Moved counts all pairs with both margins moving toward the alternate choice.
+
+| Depth | Component | Both right | Flipped | Moved |
+|---|---|---:|---:|---:|
+| 4 | oriented | 77 | 56 | 278 |
+| 4 | random-sign | 77 | 3 | 248 |
+| 4 | complement | 77 | 7 | 247 |
+| 7 | oriented | 108 | 85 | 316 |
+| 7 | random-sign | 108 | 7 | 256 |
+| 7 | complement | 108 | 11 | 256 |
+| 9 | oriented | 119 | 81 | 348 |
+| 9 | random-sign | 119 | 2 | 270 |
+| 9 | complement | 119 | 10 | 280 |
+| 11 | oriented | 127 | 91 | 355 |
+| 11 | random-sign | 127 | 1 | 277 |
+| 11 | complement | 127 | 7 | 280 |
+
+Replay uses independent decisions from saved activations. Each phrasing column counts complete pairs for that wording. Right counts individual decisions and Pairs requires both decisions across every available phrasing, including first actions to earn observations. The seven skill columns split those pairs. Direction, Cross, Pick and Finish use the same diagnostic as the earlier panel. Only Finish measures complete success. Rollback reproduced the original scores exactly.
+
+| Run | Depth | Fit | replication | rephrased | third | Right | Pairs | Arithmetic | Order | Riddle | Grid | Reading | Lookup | Game |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| replay | 4 | single | 27 | 21 | 11 | 60 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replay | 4 | pooled | 28 | 30 | 14 | 77 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| replay | 4 | oriented | 28 | 33 | 21 | 86 | 3 | 0 | 1 | 2 | 0 | 0 | 0 | 0 |
+| replay | 4 | random-sign | 24 | 27 | 14 | 73 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replay | 7 | single | 38 | 13 | 10 | 88 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| replay | 7 | pooled | 37 | 45 | 17 | 99 | 4 | 0 | 0 | 2 | 0 | 1 | 0 | 1 |
+| replay | 7 | oriented | 42 | 42 | 17 | 96 | 7 | 0 | 0 | 3 | 0 | 0 | 0 | 4 |
+| replay | 7 | random-sign | 39 | 41 | 22 | 105 | 5 | 0 | 0 | 3 | 0 | 1 | 0 | 1 |
+| replay | 9 | single | 44 | 16 | 5 | 77 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replay | 9 | pooled | 43 | 38 | 26 | 100 | 5 | 2 | 0 | 2 | 0 | 0 | 0 | 1 |
+| replay | 9 | oriented | 51 | 44 | 19 | 87 | 4 | 0 | 0 | 2 | 0 | 0 | 0 | 2 |
+| replay | 9 | random-sign | 42 | 43 | 21 | 82 | 3 | 0 | 0 | 2 | 0 | 0 | 0 | 1 |
+| replay | 11 | single | 49 | 20 | 12 | 51 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| replay | 11 | pooled | 51 | 43 | 18 | 108 | 8 | 0 | 0 | 3 | 0 | 2 | 1 | 2 |
+| replay | 11 | oriented | 51 | 42 | 18 | 102 | 8 | 0 | 1 | 2 | 0 | 3 | 0 | 2 |
+| replay | 11 | random-sign | 48 | 42 | 21 | 111 | 8 | 0 | 1 | 2 | 0 | 3 | 0 | 2 |
+| replay | 4 | self | 22 | 29 | 11 | 76 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replay | 4 | deep | 27 | 30 | 13 | 77 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| replay | 4 | shuffled | 24 | 24 | 15 | 78 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| replay | 4 | drop | 6 | 1 | 1 | 75 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replay | 4 | random | 17 | 11 | 5 | 74 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replay | 4 | norm | 8 | 5 | 0 | 67 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replay | 4 | reverse | 4 | 0 | 4 | 81 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replay | 4 | only | 7 | 8 | 2 | 66 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| replay | 4 | repair | 28 | 26 | 14 | 77 | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
+| replay | 4 | random-repair | 29 | 31 | 14 | 78 | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
+| replay | 7 | self | 32 | 37 | 17 | 100 | 4 | 0 | 0 | 2 | 0 | 1 | 0 | 1 |
+| replay | 7 | deep | 31 | 39 | 15 | 97 | 3 | 0 | 0 | 2 | 0 | 0 | 0 | 1 |
+| replay | 7 | shuffled | 36 | 32 | 14 | 99 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| replay | 7 | drop | 3 | 1 | 4 | 55 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replay | 7 | random | 24 | 26 | 17 | 88 | 4 | 1 | 2 | 1 | 0 | 0 | 0 | 0 |
+| replay | 7 | norm | 18 | 16 | 12 | 87 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replay | 7 | reverse | 1 | 0 | 1 | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replay | 7 | only | 1 | 6 | 1 | 51 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replay | 7 | repair | 38 | 41 | 17 | 98 | 4 | 0 | 0 | 2 | 0 | 0 | 0 | 2 |
+| replay | 7 | random-repair | 36 | 42 | 17 | 101 | 4 | 0 | 0 | 2 | 0 | 1 | 0 | 1 |
+| replay | 9 | self | 36 | 38 | 19 | 102 | 3 | 0 | 0 | 2 | 0 | 0 | 0 | 1 |
+| replay | 9 | deep | 41 | 39 | 21 | 102 | 4 | 0 | 1 | 2 | 0 | 0 | 0 | 1 |
+| replay | 9 | shuffled | 42 | 41 | 17 | 104 | 4 | 0 | 0 | 3 | 0 | 0 | 0 | 1 |
+| replay | 9 | drop | 2 | 0 | 1 | 89 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replay | 9 | random | 23 | 28 | 20 | 113 | 10 | 1 | 6 | 3 | 0 | 0 | 0 | 0 |
+| replay | 9 | norm | 18 | 26 | 16 | 111 | 13 | 0 | 9 | 4 | 0 | 0 | 0 | 0 |
+| replay | 9 | reverse | 1 | 1 | 1 | 41 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replay | 9 | only | 2 | 3 | 1 | 50 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replay | 9 | repair | 44 | 40 | 25 | 100 | 7 | 2 | 0 | 3 | 0 | 0 | 0 | 2 |
+| replay | 9 | random-repair | 43 | 39 | 24 | 100 | 5 | 2 | 0 | 2 | 0 | 0 | 0 | 1 |
+| replay | 11 | drop | 3 | 3 | 1 | 79 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replay | 11 | random | 25 | 24 | 12 | 105 | 6 | 0 | 5 | 1 | 0 | 0 | 0 | 0 |
+| replay | 11 | norm | 17 | 15 | 9 | 108 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 |
+| replay | 11 | reverse | 3 | 1 | 1 | 61 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replay | 11 | only | 4 | 2 | 2 | 51 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| replay | 11 | repair | 46 | 41 | 18 | 104 | 6 | 0 | 0 | 3 | 0 | 2 | 0 | 1 |
+| replay | 11 | random-repair | 49 | 42 | 17 | 106 | 7 | 0 | 0 | 3 | 0 | 2 | 0 | 2 |
+
+| Run | Depth | Fit | Kept from pooled | Gained | Lost | Net | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| replay | 4 | single | 0 | 0 | 1 | -1 | -3 | 0 |
+| replay | 4 | oriented | 1 | 2 | 0 | 2 | 0 | 5 |
+| replay | 4 | random-sign | 0 | 0 | 1 | -1 | -3 | 0 |
+| replay | 7 | single | 0 | 1 | 4 | -3 | -7 | 1 |
+| replay | 7 | oriented | 3 | 4 | 1 | 3 | -1 | 7 |
+| replay | 7 | random-sign | 3 | 2 | 1 | 1 | -2 | 4 |
+| replay | 9 | single | 0 | 0 | 5 | -5 | -10 | -1 |
+| replay | 9 | oriented | 3 | 1 | 2 | -1 | -5 | 2 |
+| replay | 9 | random-sign | 3 | 0 | 2 | -2 | -5 | 0 |
+| replay | 11 | single | 0 | 1 | 8 | -7 | -13 | -1 |
+| replay | 11 | oriented | 4 | 4 | 4 | 0 | -5 | 6 |
+| replay | 11 | random-sign | 6 | 2 | 2 | 0 | -6 | 4 |
+| replay | 4 | self | 0 | 0 | 1 | -1 | -3 | 0 |
+| replay | 4 | deep | 0 | 1 | 1 | 0 | -3 | 3 |
+| replay | 4 | shuffled | 1 | 0 | 0 | 0 | 0 | 0 |
+| replay | 4 | drop | 0 | 0 | 1 | -1 | -3 | 0 |
+| replay | 4 | random | 0 | 0 | 1 | -1 | -3 | 0 |
+| replay | 4 | norm | 0 | 0 | 1 | -1 | -3 | 0 |
+| replay | 4 | reverse | 0 | 0 | 1 | -1 | -3 | 0 |
+| replay | 4 | only | 0 | 1 | 1 | 0 | -3 | 3 |
+| replay | 4 | repair | 1 | 1 | 0 | 1 | 0 | 3 |
+| replay | 4 | random-repair | 1 | 1 | 0 | 1 | 0 | 3 |
+| replay | 7 | self | 4 | 0 | 0 | 0 | 0 | 0 |
+| replay | 7 | deep | 3 | 0 | 1 | -1 | -3 | 0 |
+| replay | 7 | shuffled | 2 | 0 | 2 | -2 | -5 | 0 |
+| replay | 7 | drop | 0 | 0 | 4 | -4 | -8 | -1 |
+| replay | 7 | random | 1 | 3 | 3 | 0 | -5 | 6 |
+| replay | 7 | norm | 0 | 0 | 4 | -4 | -8 | -1 |
+| replay | 7 | reverse | 0 | 0 | 4 | -4 | -8 | -1 |
+| replay | 7 | only | 0 | 0 | 4 | -4 | -8 | -1 |
+| replay | 7 | repair | 3 | 1 | 1 | 0 | -3 | 3 |
+| replay | 7 | random-repair | 4 | 0 | 0 | 0 | 0 | 0 |
+| replay | 9 | self | 1 | 2 | 4 | -2 | -8 | 3 |
+| replay | 9 | deep | 1 | 3 | 4 | -1 | -7 | 4 |
+| replay | 9 | shuffled | 2 | 2 | 3 | -1 | -7 | 4 |
+| replay | 9 | drop | 0 | 0 | 5 | -5 | -10 | -1 |
+| replay | 9 | random | 1 | 9 | 4 | 5 | -3 | 13 |
+| replay | 9 | norm | 1 | 12 | 4 | 8 | 0 | 17 |
+| replay | 9 | reverse | 0 | 0 | 5 | -5 | -10 | -1 |
+| replay | 9 | only | 0 | 0 | 5 | -5 | -10 | -1 |
+| replay | 9 | repair | 5 | 2 | 0 | 2 | 0 | 5 |
+| replay | 9 | random-repair | 5 | 0 | 0 | 0 | 0 | 0 |
+| replay | 11 | drop | 0 | 0 | 8 | -8 | -14 | -3 |
+| replay | 11 | random | 1 | 5 | 7 | -2 | -9 | 4 |
+| replay | 11 | norm | 0 | 8 | 8 | 0 | -7 | 7 |
+| replay | 11 | reverse | 0 | 0 | 8 | -8 | -14 | -3 |
+| replay | 11 | only | 0 | 0 | 8 | -8 | -14 | -3 |
+| replay | 11 | repair | 6 | 0 | 2 | -2 | -5 | 0 |
+| replay | 11 | random-repair | 7 | 0 | 1 | -1 | -3 | 0 |
+
+| Depth | Fit | Direction | Cross | Pick | Finish |
+|---|---|---:|---:|---:|---:|
+| 4 | single | 41 | 0 | 0 | 0 |
+| 4 | pooled | 53 | 1 | 1 | 1 |
+| 4 | oriented | 52 | 3 | 3 | 3 |
+| 4 | random-sign | 45 | 1 | 1 | 0 |
+| 7 | single | 71 | 1 | 1 | 1 |
+| 7 | pooled | 73 | 6 | 6 | 4 |
+| 7 | oriented | 75 | 8 | 8 | 7 |
+| 7 | random-sign | 66 | 7 | 7 | 5 |
+| 9 | single | 82 | 0 | 0 | 0 |
+| 9 | pooled | 78 | 7 | 7 | 5 |
+| 9 | oriented | 84 | 7 | 6 | 4 |
+| 9 | random-sign | 75 | 6 | 5 | 3 |
+| 11 | single | 92 | 2 | 2 | 1 |
+| 11 | pooled | 90 | 11 | 11 | 8 |
+| 11 | oriented | 93 | 11 | 11 | 8 |
+| 11 | random-sign | 84 | 11 | 11 | 8 |
+| 4 | self | 45 | 0 | 0 | 0 |
+| 4 | deep | 45 | 2 | 2 | 1 |
+| 4 | shuffled | 54 | 1 | 1 | 1 |
+| 4 | drop | 30 | 0 | 0 | 0 |
+| 4 | random | 58 | 0 | 0 | 0 |
+| 4 | norm | 50 | 0 | 0 | 0 |
+| 4 | reverse | 27 | 0 | 0 | 0 |
+| 4 | only | 49 | 1 | 1 | 1 |
+| 4 | repair | 50 | 2 | 2 | 2 |
+| 4 | random-repair | 53 | 2 | 2 | 2 |
+| 7 | self | 62 | 6 | 6 | 4 |
+| 7 | deep | 62 | 5 | 5 | 3 |
+| 7 | shuffled | 70 | 5 | 5 | 2 |
+| 7 | drop | 28 | 0 | 0 | 0 |
+| 7 | random | 82 | 4 | 4 | 4 |
+| 7 | norm | 75 | 0 | 0 | 0 |
+| 7 | reverse | 22 | 0 | 0 | 0 |
+| 7 | only | 60 | 0 | 0 | 0 |
+| 7 | repair | 73 | 6 | 6 | 4 |
+| 7 | random-repair | 72 | 6 | 6 | 4 |
+| 9 | self | 73 | 6 | 6 | 3 |
+| 9 | deep | 75 | 7 | 7 | 4 |
+| 9 | shuffled | 82 | 6 | 6 | 4 |
+| 9 | drop | 35 | 0 | 0 | 0 |
+| 9 | random | 91 | 10 | 10 | 10 |
+| 9 | norm | 89 | 13 | 13 | 13 |
+| 9 | reverse | 20 | 0 | 0 | 0 |
+| 9 | only | 77 | 0 | 0 | 0 |
+| 9 | repair | 78 | 9 | 9 | 7 |
+| 9 | random-repair | 78 | 7 | 7 | 5 |
+| 11 | drop | 35 | 0 | 0 | 0 |
+| 11 | random | 93 | 6 | 6 | 6 |
+| 11 | norm | 86 | 8 | 8 | 8 |
+| 11 | reverse | 24 | 0 | 0 | 0 |
+| 11 | only | 89 | 1 | 0 | 0 |
+| 11 | repair | 89 | 8 | 8 | 6 |
+| 11 | random-repair | 89 | 9 | 9 | 7 |
+
+| Run | Depth | Fit | Teacher | Right | Kept | Lost | Pairs | Kept | Lost | Extra pairs |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| replay | 4 | single | direct | 210 | 38 | 172 | 49 | 0 | 49 | 0 |
+| replay | 4 | pooled | direct | 210 | 44 | 166 | 49 | 0 | 49 | 1 |
+| replay | 4 | oriented | direct | 210 | 53 | 157 | 49 | 1 | 48 | 2 |
+| replay | 4 | random-sign | direct | 210 | 40 | 170 | 49 | 0 | 49 | 0 |
+| replay | 7 | single | direct | 210 | 48 | 162 | 49 | 1 | 48 | 0 |
+| replay | 7 | pooled | direct | 210 | 60 | 150 | 49 | 2 | 47 | 2 |
+| replay | 7 | oriented | direct | 210 | 56 | 154 | 49 | 4 | 45 | 3 |
+| replay | 7 | random-sign | direct | 210 | 60 | 150 | 49 | 1 | 48 | 4 |
+| replay | 9 | single | direct | 210 | 34 | 176 | 49 | 0 | 49 | 0 |
+| replay | 9 | pooled | direct | 210 | 53 | 157 | 49 | 1 | 48 | 4 |
+| replay | 9 | oriented | direct | 210 | 48 | 162 | 49 | 2 | 47 | 2 |
+| replay | 9 | random-sign | direct | 210 | 41 | 169 | 49 | 1 | 48 | 2 |
+| replay | 11 | single | direct | 210 | 35 | 175 | 49 | 0 | 49 | 1 |
+| replay | 11 | pooled | direct | 210 | 58 | 152 | 49 | 2 | 47 | 6 |
+| replay | 11 | oriented | direct | 210 | 59 | 151 | 49 | 3 | 46 | 5 |
+| replay | 11 | random-sign | direct | 210 | 59 | 151 | 49 | 3 | 46 | 5 |
+| replay | 4 | self | direct | 210 | 44 | 166 | 49 | 0 | 49 | 0 |
+| replay | 4 | deep | direct | 210 | 47 | 163 | 49 | 1 | 48 | 0 |
+| replay | 4 | shuffled | direct | 210 | 47 | 163 | 49 | 0 | 49 | 1 |
+| replay | 4 | drop | direct | 210 | 51 | 159 | 49 | 0 | 49 | 0 |
+| replay | 4 | random | direct | 210 | 43 | 167 | 49 | 0 | 49 | 0 |
+| replay | 4 | norm | direct | 210 | 36 | 174 | 49 | 0 | 49 | 0 |
+| replay | 4 | reverse | direct | 210 | 53 | 157 | 49 | 0 | 49 | 0 |
+| replay | 4 | only | direct | 210 | 25 | 185 | 49 | 1 | 48 | 0 |
+| replay | 4 | repair | direct | 210 | 43 | 167 | 49 | 1 | 48 | 1 |
+| replay | 4 | random-repair | direct | 210 | 45 | 165 | 49 | 1 | 48 | 1 |
+| replay | 7 | self | direct | 210 | 59 | 151 | 49 | 2 | 47 | 2 |
+| replay | 7 | deep | direct | 210 | 57 | 153 | 49 | 1 | 48 | 2 |
+| replay | 7 | shuffled | direct | 210 | 60 | 150 | 49 | 0 | 49 | 2 |
+| replay | 7 | drop | direct | 210 | 23 | 187 | 49 | 0 | 49 | 0 |
+| replay | 7 | random | direct | 210 | 53 | 157 | 49 | 1 | 48 | 3 |
+| replay | 7 | norm | direct | 210 | 36 | 174 | 49 | 0 | 49 | 0 |
+| replay | 7 | reverse | direct | 210 | 17 | 193 | 49 | 0 | 49 | 0 |
+| replay | 7 | only | direct | 210 | 23 | 187 | 49 | 0 | 49 | 0 |
+| replay | 7 | repair | direct | 210 | 59 | 151 | 49 | 2 | 47 | 2 |
+| replay | 7 | random-repair | direct | 210 | 61 | 149 | 49 | 2 | 47 | 2 |
+| replay | 9 | self | direct | 210 | 54 | 156 | 49 | 1 | 48 | 2 |
+| replay | 9 | deep | direct | 210 | 56 | 154 | 49 | 2 | 47 | 2 |
+| replay | 9 | shuffled | direct | 210 | 56 | 154 | 49 | 1 | 48 | 3 |
+| replay | 9 | drop | direct | 210 | 61 | 149 | 49 | 0 | 49 | 0 |
+| replay | 9 | random | direct | 210 | 47 | 163 | 49 | 4 | 45 | 6 |
+| replay | 9 | norm | direct | 210 | 36 | 174 | 49 | 7 | 42 | 6 |
+| replay | 9 | reverse | direct | 210 | 38 | 172 | 49 | 0 | 49 | 0 |
+| replay | 9 | only | direct | 210 | 12 | 198 | 49 | 0 | 49 | 0 |
+| replay | 9 | repair | direct | 210 | 53 | 157 | 49 | 2 | 47 | 5 |
+| replay | 9 | random-repair | direct | 210 | 53 | 157 | 49 | 1 | 48 | 4 |
+| replay | 11 | drop | direct | 210 | 69 | 141 | 49 | 0 | 49 | 0 |
+| replay | 11 | random | direct | 210 | 68 | 142 | 49 | 4 | 45 | 2 |
+| replay | 11 | norm | direct | 210 | 73 | 137 | 49 | 6 | 43 | 2 |
+| replay | 11 | reverse | direct | 210 | 58 | 152 | 49 | 0 | 49 | 0 |
+| replay | 11 | only | direct | 210 | 12 | 198 | 49 | 0 | 49 | 0 |
+| replay | 11 | repair | direct | 210 | 54 | 156 | 49 | 1 | 48 | 5 |
+| replay | 11 | random-repair | direct | 210 | 57 | 153 | 49 | 2 | 47 | 5 |
+
+| Run | Depth | Teacher | Deep compared with | Kept | Gained | Lost | Net | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| replay | 4 | direct | pooled | 0 | 1 | 0 | 1 | 0 | 3 |
+| replay | 4 | direct | self | 0 | 1 | 0 | 1 | 0 | 3 |
+| replay | 4 | direct | shuffled | 0 | 1 | 0 | 1 | 0 | 3 |
+| replay | 7 | direct | pooled | 1 | 0 | 1 | -1 | -3 | 0 |
+| replay | 7 | direct | self | 1 | 0 | 1 | -1 | -3 | 0 |
+| replay | 7 | direct | shuffled | 0 | 1 | 0 | 1 | 0 | 3 |
+| replay | 9 | direct | pooled | 1 | 1 | 0 | 1 | 0 | 3 |
+| replay | 9 | direct | self | 1 | 1 | 0 | 1 | 0 | 3 |
+| replay | 9 | direct | shuffled | 1 | 1 | 0 | 1 | 0 | 3 |
+
+| Run | Depth | Fit | Teacher | Skill | Teacher pairs | Kept | Lost |
+|---|---|---|---|---|---:|---:|---:|
+| replay | 4 | single | direct | arithmetic | 0 | 0 | 0 |
+| replay | 4 | single | direct | order | 10 | 0 | 10 |
+| replay | 4 | single | direct | riddle | 0 | 0 | 0 |
+| replay | 4 | single | direct | grid | 1 | 0 | 1 |
+| replay | 4 | single | direct | reading | 7 | 0 | 7 |
+| replay | 4 | single | direct | lookup | 7 | 0 | 7 |
+| replay | 4 | single | direct | game | 24 | 0 | 24 |
+| replay | 4 | pooled | direct | arithmetic | 0 | 0 | 0 |
+| replay | 4 | pooled | direct | order | 10 | 0 | 10 |
+| replay | 4 | pooled | direct | riddle | 0 | 0 | 0 |
+| replay | 4 | pooled | direct | grid | 1 | 0 | 1 |
+| replay | 4 | pooled | direct | reading | 7 | 0 | 7 |
+| replay | 4 | pooled | direct | lookup | 7 | 0 | 7 |
+| replay | 4 | pooled | direct | game | 24 | 0 | 24 |
+| replay | 4 | oriented | direct | arithmetic | 0 | 0 | 0 |
+| replay | 4 | oriented | direct | order | 10 | 1 | 9 |
+| replay | 4 | oriented | direct | riddle | 0 | 0 | 0 |
+| replay | 4 | oriented | direct | grid | 1 | 0 | 1 |
+| replay | 4 | oriented | direct | reading | 7 | 0 | 7 |
+| replay | 4 | oriented | direct | lookup | 7 | 0 | 7 |
+| replay | 4 | oriented | direct | game | 24 | 0 | 24 |
+| replay | 4 | random-sign | direct | arithmetic | 0 | 0 | 0 |
+| replay | 4 | random-sign | direct | order | 10 | 0 | 10 |
+| replay | 4 | random-sign | direct | riddle | 0 | 0 | 0 |
+| replay | 4 | random-sign | direct | grid | 1 | 0 | 1 |
+| replay | 4 | random-sign | direct | reading | 7 | 0 | 7 |
+| replay | 4 | random-sign | direct | lookup | 7 | 0 | 7 |
+| replay | 4 | random-sign | direct | game | 24 | 0 | 24 |
+| replay | 7 | single | direct | arithmetic | 0 | 0 | 0 |
+| replay | 7 | single | direct | order | 10 | 0 | 10 |
+| replay | 7 | single | direct | riddle | 0 | 0 | 0 |
+| replay | 7 | single | direct | grid | 1 | 0 | 1 |
+| replay | 7 | single | direct | reading | 7 | 1 | 6 |
+| replay | 7 | single | direct | lookup | 7 | 0 | 7 |
+| replay | 7 | single | direct | game | 24 | 0 | 24 |
+| replay | 7 | pooled | direct | arithmetic | 0 | 0 | 0 |
+| replay | 7 | pooled | direct | order | 10 | 0 | 10 |
+| replay | 7 | pooled | direct | riddle | 0 | 0 | 0 |
+| replay | 7 | pooled | direct | grid | 1 | 0 | 1 |
+| replay | 7 | pooled | direct | reading | 7 | 1 | 6 |
+| replay | 7 | pooled | direct | lookup | 7 | 0 | 7 |
+| replay | 7 | pooled | direct | game | 24 | 1 | 23 |
+| replay | 7 | oriented | direct | arithmetic | 0 | 0 | 0 |
+| replay | 7 | oriented | direct | order | 10 | 0 | 10 |
+| replay | 7 | oriented | direct | riddle | 0 | 0 | 0 |
+| replay | 7 | oriented | direct | grid | 1 | 0 | 1 |
+| replay | 7 | oriented | direct | reading | 7 | 0 | 7 |
+| replay | 7 | oriented | direct | lookup | 7 | 0 | 7 |
+| replay | 7 | oriented | direct | game | 24 | 4 | 20 |
+| replay | 7 | random-sign | direct | arithmetic | 0 | 0 | 0 |
+| replay | 7 | random-sign | direct | order | 10 | 0 | 10 |
+| replay | 7 | random-sign | direct | riddle | 0 | 0 | 0 |
+| replay | 7 | random-sign | direct | grid | 1 | 0 | 1 |
+| replay | 7 | random-sign | direct | reading | 7 | 0 | 7 |
+| replay | 7 | random-sign | direct | lookup | 7 | 0 | 7 |
+| replay | 7 | random-sign | direct | game | 24 | 1 | 23 |
+| replay | 9 | single | direct | arithmetic | 0 | 0 | 0 |
+| replay | 9 | single | direct | order | 10 | 0 | 10 |
+| replay | 9 | single | direct | riddle | 0 | 0 | 0 |
+| replay | 9 | single | direct | grid | 1 | 0 | 1 |
+| replay | 9 | single | direct | reading | 7 | 0 | 7 |
+| replay | 9 | single | direct | lookup | 7 | 0 | 7 |
+| replay | 9 | single | direct | game | 24 | 0 | 24 |
+| replay | 9 | pooled | direct | arithmetic | 0 | 0 | 0 |
+| replay | 9 | pooled | direct | order | 10 | 0 | 10 |
+| replay | 9 | pooled | direct | riddle | 0 | 0 | 0 |
+| replay | 9 | pooled | direct | grid | 1 | 0 | 1 |
+| replay | 9 | pooled | direct | reading | 7 | 0 | 7 |
+| replay | 9 | pooled | direct | lookup | 7 | 0 | 7 |
+| replay | 9 | pooled | direct | game | 24 | 1 | 23 |
+| replay | 9 | oriented | direct | arithmetic | 0 | 0 | 0 |
+| replay | 9 | oriented | direct | order | 10 | 0 | 10 |
+| replay | 9 | oriented | direct | riddle | 0 | 0 | 0 |
+| replay | 9 | oriented | direct | grid | 1 | 0 | 1 |
+| replay | 9 | oriented | direct | reading | 7 | 0 | 7 |
+| replay | 9 | oriented | direct | lookup | 7 | 0 | 7 |
+| replay | 9 | oriented | direct | game | 24 | 2 | 22 |
+| replay | 9 | random-sign | direct | arithmetic | 0 | 0 | 0 |
+| replay | 9 | random-sign | direct | order | 10 | 0 | 10 |
+| replay | 9 | random-sign | direct | riddle | 0 | 0 | 0 |
+| replay | 9 | random-sign | direct | grid | 1 | 0 | 1 |
+| replay | 9 | random-sign | direct | reading | 7 | 0 | 7 |
+| replay | 9 | random-sign | direct | lookup | 7 | 0 | 7 |
+| replay | 9 | random-sign | direct | game | 24 | 1 | 23 |
+| replay | 11 | single | direct | arithmetic | 0 | 0 | 0 |
+| replay | 11 | single | direct | order | 10 | 0 | 10 |
+| replay | 11 | single | direct | riddle | 0 | 0 | 0 |
+| replay | 11 | single | direct | grid | 1 | 0 | 1 |
+| replay | 11 | single | direct | reading | 7 | 0 | 7 |
+| replay | 11 | single | direct | lookup | 7 | 0 | 7 |
+| replay | 11 | single | direct | game | 24 | 0 | 24 |
+| replay | 11 | pooled | direct | arithmetic | 0 | 0 | 0 |
+| replay | 11 | pooled | direct | order | 10 | 0 | 10 |
+| replay | 11 | pooled | direct | riddle | 0 | 0 | 0 |
+| replay | 11 | pooled | direct | grid | 1 | 0 | 1 |
+| replay | 11 | pooled | direct | reading | 7 | 0 | 7 |
+| replay | 11 | pooled | direct | lookup | 7 | 0 | 7 |
+| replay | 11 | pooled | direct | game | 24 | 2 | 22 |
+| replay | 11 | oriented | direct | arithmetic | 0 | 0 | 0 |
+| replay | 11 | oriented | direct | order | 10 | 1 | 9 |
+| replay | 11 | oriented | direct | riddle | 0 | 0 | 0 |
+| replay | 11 | oriented | direct | grid | 1 | 0 | 1 |
+| replay | 11 | oriented | direct | reading | 7 | 0 | 7 |
+| replay | 11 | oriented | direct | lookup | 7 | 0 | 7 |
+| replay | 11 | oriented | direct | game | 24 | 2 | 22 |
+| replay | 11 | random-sign | direct | arithmetic | 0 | 0 | 0 |
+| replay | 11 | random-sign | direct | order | 10 | 1 | 9 |
+| replay | 11 | random-sign | direct | riddle | 0 | 0 | 0 |
+| replay | 11 | random-sign | direct | grid | 1 | 0 | 1 |
+| replay | 11 | random-sign | direct | reading | 7 | 0 | 7 |
+| replay | 11 | random-sign | direct | lookup | 7 | 0 | 7 |
+| replay | 11 | random-sign | direct | game | 24 | 2 | 22 |
+| replay | 4 | self | direct | arithmetic | 0 | 0 | 0 |
+| replay | 4 | self | direct | order | 10 | 0 | 10 |
+| replay | 4 | self | direct | riddle | 0 | 0 | 0 |
+| replay | 4 | self | direct | grid | 1 | 0 | 1 |
+| replay | 4 | self | direct | reading | 7 | 0 | 7 |
+| replay | 4 | self | direct | lookup | 7 | 0 | 7 |
+| replay | 4 | self | direct | game | 24 | 0 | 24 |
+| replay | 4 | deep | direct | arithmetic | 0 | 0 | 0 |
+| replay | 4 | deep | direct | order | 10 | 1 | 9 |
+| replay | 4 | deep | direct | riddle | 0 | 0 | 0 |
+| replay | 4 | deep | direct | grid | 1 | 0 | 1 |
+| replay | 4 | deep | direct | reading | 7 | 0 | 7 |
+| replay | 4 | deep | direct | lookup | 7 | 0 | 7 |
+| replay | 4 | deep | direct | game | 24 | 0 | 24 |
+| replay | 4 | shuffled | direct | arithmetic | 0 | 0 | 0 |
+| replay | 4 | shuffled | direct | order | 10 | 0 | 10 |
+| replay | 4 | shuffled | direct | riddle | 0 | 0 | 0 |
+| replay | 4 | shuffled | direct | grid | 1 | 0 | 1 |
+| replay | 4 | shuffled | direct | reading | 7 | 0 | 7 |
+| replay | 4 | shuffled | direct | lookup | 7 | 0 | 7 |
+| replay | 4 | shuffled | direct | game | 24 | 0 | 24 |
+| replay | 4 | drop | direct | arithmetic | 0 | 0 | 0 |
+| replay | 4 | drop | direct | order | 10 | 0 | 10 |
+| replay | 4 | drop | direct | riddle | 0 | 0 | 0 |
+| replay | 4 | drop | direct | grid | 1 | 0 | 1 |
+| replay | 4 | drop | direct | reading | 7 | 0 | 7 |
+| replay | 4 | drop | direct | lookup | 7 | 0 | 7 |
+| replay | 4 | drop | direct | game | 24 | 0 | 24 |
+| replay | 4 | random | direct | arithmetic | 0 | 0 | 0 |
+| replay | 4 | random | direct | order | 10 | 0 | 10 |
+| replay | 4 | random | direct | riddle | 0 | 0 | 0 |
+| replay | 4 | random | direct | grid | 1 | 0 | 1 |
+| replay | 4 | random | direct | reading | 7 | 0 | 7 |
+| replay | 4 | random | direct | lookup | 7 | 0 | 7 |
+| replay | 4 | random | direct | game | 24 | 0 | 24 |
+| replay | 4 | norm | direct | arithmetic | 0 | 0 | 0 |
+| replay | 4 | norm | direct | order | 10 | 0 | 10 |
+| replay | 4 | norm | direct | riddle | 0 | 0 | 0 |
+| replay | 4 | norm | direct | grid | 1 | 0 | 1 |
+| replay | 4 | norm | direct | reading | 7 | 0 | 7 |
+| replay | 4 | norm | direct | lookup | 7 | 0 | 7 |
+| replay | 4 | norm | direct | game | 24 | 0 | 24 |
+| replay | 4 | reverse | direct | arithmetic | 0 | 0 | 0 |
+| replay | 4 | reverse | direct | order | 10 | 0 | 10 |
+| replay | 4 | reverse | direct | riddle | 0 | 0 | 0 |
+| replay | 4 | reverse | direct | grid | 1 | 0 | 1 |
+| replay | 4 | reverse | direct | reading | 7 | 0 | 7 |
+| replay | 4 | reverse | direct | lookup | 7 | 0 | 7 |
+| replay | 4 | reverse | direct | game | 24 | 0 | 24 |
+| replay | 4 | only | direct | arithmetic | 0 | 0 | 0 |
+| replay | 4 | only | direct | order | 10 | 1 | 9 |
+| replay | 4 | only | direct | riddle | 0 | 0 | 0 |
+| replay | 4 | only | direct | grid | 1 | 0 | 1 |
+| replay | 4 | only | direct | reading | 7 | 0 | 7 |
+| replay | 4 | only | direct | lookup | 7 | 0 | 7 |
+| replay | 4 | only | direct | game | 24 | 0 | 24 |
+| replay | 4 | repair | direct | arithmetic | 0 | 0 | 0 |
+| replay | 4 | repair | direct | order | 10 | 1 | 9 |
+| replay | 4 | repair | direct | riddle | 0 | 0 | 0 |
+| replay | 4 | repair | direct | grid | 1 | 0 | 1 |
+| replay | 4 | repair | direct | reading | 7 | 0 | 7 |
+| replay | 4 | repair | direct | lookup | 7 | 0 | 7 |
+| replay | 4 | repair | direct | game | 24 | 0 | 24 |
+| replay | 4 | random-repair | direct | arithmetic | 0 | 0 | 0 |
+| replay | 4 | random-repair | direct | order | 10 | 1 | 9 |
+| replay | 4 | random-repair | direct | riddle | 0 | 0 | 0 |
+| replay | 4 | random-repair | direct | grid | 1 | 0 | 1 |
+| replay | 4 | random-repair | direct | reading | 7 | 0 | 7 |
+| replay | 4 | random-repair | direct | lookup | 7 | 0 | 7 |
+| replay | 4 | random-repair | direct | game | 24 | 0 | 24 |
+| replay | 7 | self | direct | arithmetic | 0 | 0 | 0 |
+| replay | 7 | self | direct | order | 10 | 0 | 10 |
+| replay | 7 | self | direct | riddle | 0 | 0 | 0 |
+| replay | 7 | self | direct | grid | 1 | 0 | 1 |
+| replay | 7 | self | direct | reading | 7 | 1 | 6 |
+| replay | 7 | self | direct | lookup | 7 | 0 | 7 |
+| replay | 7 | self | direct | game | 24 | 1 | 23 |
+| replay | 7 | deep | direct | arithmetic | 0 | 0 | 0 |
+| replay | 7 | deep | direct | order | 10 | 0 | 10 |
+| replay | 7 | deep | direct | riddle | 0 | 0 | 0 |
+| replay | 7 | deep | direct | grid | 1 | 0 | 1 |
+| replay | 7 | deep | direct | reading | 7 | 0 | 7 |
+| replay | 7 | deep | direct | lookup | 7 | 0 | 7 |
+| replay | 7 | deep | direct | game | 24 | 1 | 23 |
+| replay | 7 | shuffled | direct | arithmetic | 0 | 0 | 0 |
+| replay | 7 | shuffled | direct | order | 10 | 0 | 10 |
+| replay | 7 | shuffled | direct | riddle | 0 | 0 | 0 |
+| replay | 7 | shuffled | direct | grid | 1 | 0 | 1 |
+| replay | 7 | shuffled | direct | reading | 7 | 0 | 7 |
+| replay | 7 | shuffled | direct | lookup | 7 | 0 | 7 |
+| replay | 7 | shuffled | direct | game | 24 | 0 | 24 |
+| replay | 7 | drop | direct | arithmetic | 0 | 0 | 0 |
+| replay | 7 | drop | direct | order | 10 | 0 | 10 |
+| replay | 7 | drop | direct | riddle | 0 | 0 | 0 |
+| replay | 7 | drop | direct | grid | 1 | 0 | 1 |
+| replay | 7 | drop | direct | reading | 7 | 0 | 7 |
+| replay | 7 | drop | direct | lookup | 7 | 0 | 7 |
+| replay | 7 | drop | direct | game | 24 | 0 | 24 |
+| replay | 7 | random | direct | arithmetic | 0 | 0 | 0 |
+| replay | 7 | random | direct | order | 10 | 1 | 9 |
+| replay | 7 | random | direct | riddle | 0 | 0 | 0 |
+| replay | 7 | random | direct | grid | 1 | 0 | 1 |
+| replay | 7 | random | direct | reading | 7 | 0 | 7 |
+| replay | 7 | random | direct | lookup | 7 | 0 | 7 |
+| replay | 7 | random | direct | game | 24 | 0 | 24 |
+| replay | 7 | norm | direct | arithmetic | 0 | 0 | 0 |
+| replay | 7 | norm | direct | order | 10 | 0 | 10 |
+| replay | 7 | norm | direct | riddle | 0 | 0 | 0 |
+| replay | 7 | norm | direct | grid | 1 | 0 | 1 |
+| replay | 7 | norm | direct | reading | 7 | 0 | 7 |
+| replay | 7 | norm | direct | lookup | 7 | 0 | 7 |
+| replay | 7 | norm | direct | game | 24 | 0 | 24 |
+| replay | 7 | reverse | direct | arithmetic | 0 | 0 | 0 |
+| replay | 7 | reverse | direct | order | 10 | 0 | 10 |
+| replay | 7 | reverse | direct | riddle | 0 | 0 | 0 |
+| replay | 7 | reverse | direct | grid | 1 | 0 | 1 |
+| replay | 7 | reverse | direct | reading | 7 | 0 | 7 |
+| replay | 7 | reverse | direct | lookup | 7 | 0 | 7 |
+| replay | 7 | reverse | direct | game | 24 | 0 | 24 |
+| replay | 7 | only | direct | arithmetic | 0 | 0 | 0 |
+| replay | 7 | only | direct | order | 10 | 0 | 10 |
+| replay | 7 | only | direct | riddle | 0 | 0 | 0 |
+| replay | 7 | only | direct | grid | 1 | 0 | 1 |
+| replay | 7 | only | direct | reading | 7 | 0 | 7 |
+| replay | 7 | only | direct | lookup | 7 | 0 | 7 |
+| replay | 7 | only | direct | game | 24 | 0 | 24 |
+| replay | 7 | repair | direct | arithmetic | 0 | 0 | 0 |
+| replay | 7 | repair | direct | order | 10 | 0 | 10 |
+| replay | 7 | repair | direct | riddle | 0 | 0 | 0 |
+| replay | 7 | repair | direct | grid | 1 | 0 | 1 |
+| replay | 7 | repair | direct | reading | 7 | 0 | 7 |
+| replay | 7 | repair | direct | lookup | 7 | 0 | 7 |
+| replay | 7 | repair | direct | game | 24 | 2 | 22 |
+| replay | 7 | random-repair | direct | arithmetic | 0 | 0 | 0 |
+| replay | 7 | random-repair | direct | order | 10 | 0 | 10 |
+| replay | 7 | random-repair | direct | riddle | 0 | 0 | 0 |
+| replay | 7 | random-repair | direct | grid | 1 | 0 | 1 |
+| replay | 7 | random-repair | direct | reading | 7 | 1 | 6 |
+| replay | 7 | random-repair | direct | lookup | 7 | 0 | 7 |
+| replay | 7 | random-repair | direct | game | 24 | 1 | 23 |
+| replay | 9 | self | direct | arithmetic | 0 | 0 | 0 |
+| replay | 9 | self | direct | order | 10 | 0 | 10 |
+| replay | 9 | self | direct | riddle | 0 | 0 | 0 |
+| replay | 9 | self | direct | grid | 1 | 0 | 1 |
+| replay | 9 | self | direct | reading | 7 | 0 | 7 |
+| replay | 9 | self | direct | lookup | 7 | 0 | 7 |
+| replay | 9 | self | direct | game | 24 | 1 | 23 |
+| replay | 9 | deep | direct | arithmetic | 0 | 0 | 0 |
+| replay | 9 | deep | direct | order | 10 | 1 | 9 |
+| replay | 9 | deep | direct | riddle | 0 | 0 | 0 |
+| replay | 9 | deep | direct | grid | 1 | 0 | 1 |
+| replay | 9 | deep | direct | reading | 7 | 0 | 7 |
+| replay | 9 | deep | direct | lookup | 7 | 0 | 7 |
+| replay | 9 | deep | direct | game | 24 | 1 | 23 |
+| replay | 9 | shuffled | direct | arithmetic | 0 | 0 | 0 |
+| replay | 9 | shuffled | direct | order | 10 | 0 | 10 |
+| replay | 9 | shuffled | direct | riddle | 0 | 0 | 0 |
+| replay | 9 | shuffled | direct | grid | 1 | 0 | 1 |
+| replay | 9 | shuffled | direct | reading | 7 | 0 | 7 |
+| replay | 9 | shuffled | direct | lookup | 7 | 0 | 7 |
+| replay | 9 | shuffled | direct | game | 24 | 1 | 23 |
+| replay | 9 | drop | direct | arithmetic | 0 | 0 | 0 |
+| replay | 9 | drop | direct | order | 10 | 0 | 10 |
+| replay | 9 | drop | direct | riddle | 0 | 0 | 0 |
+| replay | 9 | drop | direct | grid | 1 | 0 | 1 |
+| replay | 9 | drop | direct | reading | 7 | 0 | 7 |
+| replay | 9 | drop | direct | lookup | 7 | 0 | 7 |
+| replay | 9 | drop | direct | game | 24 | 0 | 24 |
+| replay | 9 | random | direct | arithmetic | 0 | 0 | 0 |
+| replay | 9 | random | direct | order | 10 | 4 | 6 |
+| replay | 9 | random | direct | riddle | 0 | 0 | 0 |
+| replay | 9 | random | direct | grid | 1 | 0 | 1 |
+| replay | 9 | random | direct | reading | 7 | 0 | 7 |
+| replay | 9 | random | direct | lookup | 7 | 0 | 7 |
+| replay | 9 | random | direct | game | 24 | 0 | 24 |
+| replay | 9 | norm | direct | arithmetic | 0 | 0 | 0 |
+| replay | 9 | norm | direct | order | 10 | 7 | 3 |
+| replay | 9 | norm | direct | riddle | 0 | 0 | 0 |
+| replay | 9 | norm | direct | grid | 1 | 0 | 1 |
+| replay | 9 | norm | direct | reading | 7 | 0 | 7 |
+| replay | 9 | norm | direct | lookup | 7 | 0 | 7 |
+| replay | 9 | norm | direct | game | 24 | 0 | 24 |
+| replay | 9 | reverse | direct | arithmetic | 0 | 0 | 0 |
+| replay | 9 | reverse | direct | order | 10 | 0 | 10 |
+| replay | 9 | reverse | direct | riddle | 0 | 0 | 0 |
+| replay | 9 | reverse | direct | grid | 1 | 0 | 1 |
+| replay | 9 | reverse | direct | reading | 7 | 0 | 7 |
+| replay | 9 | reverse | direct | lookup | 7 | 0 | 7 |
+| replay | 9 | reverse | direct | game | 24 | 0 | 24 |
+| replay | 9 | only | direct | arithmetic | 0 | 0 | 0 |
+| replay | 9 | only | direct | order | 10 | 0 | 10 |
+| replay | 9 | only | direct | riddle | 0 | 0 | 0 |
+| replay | 9 | only | direct | grid | 1 | 0 | 1 |
+| replay | 9 | only | direct | reading | 7 | 0 | 7 |
+| replay | 9 | only | direct | lookup | 7 | 0 | 7 |
+| replay | 9 | only | direct | game | 24 | 0 | 24 |
+| replay | 9 | repair | direct | arithmetic | 0 | 0 | 0 |
+| replay | 9 | repair | direct | order | 10 | 0 | 10 |
+| replay | 9 | repair | direct | riddle | 0 | 0 | 0 |
+| replay | 9 | repair | direct | grid | 1 | 0 | 1 |
+| replay | 9 | repair | direct | reading | 7 | 0 | 7 |
+| replay | 9 | repair | direct | lookup | 7 | 0 | 7 |
+| replay | 9 | repair | direct | game | 24 | 2 | 22 |
+| replay | 9 | random-repair | direct | arithmetic | 0 | 0 | 0 |
+| replay | 9 | random-repair | direct | order | 10 | 0 | 10 |
+| replay | 9 | random-repair | direct | riddle | 0 | 0 | 0 |
+| replay | 9 | random-repair | direct | grid | 1 | 0 | 1 |
+| replay | 9 | random-repair | direct | reading | 7 | 0 | 7 |
+| replay | 9 | random-repair | direct | lookup | 7 | 0 | 7 |
+| replay | 9 | random-repair | direct | game | 24 | 1 | 23 |
+| replay | 11 | drop | direct | arithmetic | 0 | 0 | 0 |
+| replay | 11 | drop | direct | order | 10 | 0 | 10 |
+| replay | 11 | drop | direct | riddle | 0 | 0 | 0 |
+| replay | 11 | drop | direct | grid | 1 | 0 | 1 |
+| replay | 11 | drop | direct | reading | 7 | 0 | 7 |
+| replay | 11 | drop | direct | lookup | 7 | 0 | 7 |
+| replay | 11 | drop | direct | game | 24 | 0 | 24 |
+| replay | 11 | random | direct | arithmetic | 0 | 0 | 0 |
+| replay | 11 | random | direct | order | 10 | 4 | 6 |
+| replay | 11 | random | direct | riddle | 0 | 0 | 0 |
+| replay | 11 | random | direct | grid | 1 | 0 | 1 |
+| replay | 11 | random | direct | reading | 7 | 0 | 7 |
+| replay | 11 | random | direct | lookup | 7 | 0 | 7 |
+| replay | 11 | random | direct | game | 24 | 0 | 24 |
+| replay | 11 | norm | direct | arithmetic | 0 | 0 | 0 |
+| replay | 11 | norm | direct | order | 10 | 6 | 4 |
+| replay | 11 | norm | direct | riddle | 0 | 0 | 0 |
+| replay | 11 | norm | direct | grid | 1 | 0 | 1 |
+| replay | 11 | norm | direct | reading | 7 | 0 | 7 |
+| replay | 11 | norm | direct | lookup | 7 | 0 | 7 |
+| replay | 11 | norm | direct | game | 24 | 0 | 24 |
+| replay | 11 | reverse | direct | arithmetic | 0 | 0 | 0 |
+| replay | 11 | reverse | direct | order | 10 | 0 | 10 |
+| replay | 11 | reverse | direct | riddle | 0 | 0 | 0 |
+| replay | 11 | reverse | direct | grid | 1 | 0 | 1 |
+| replay | 11 | reverse | direct | reading | 7 | 0 | 7 |
+| replay | 11 | reverse | direct | lookup | 7 | 0 | 7 |
+| replay | 11 | reverse | direct | game | 24 | 0 | 24 |
+| replay | 11 | only | direct | arithmetic | 0 | 0 | 0 |
+| replay | 11 | only | direct | order | 10 | 0 | 10 |
+| replay | 11 | only | direct | riddle | 0 | 0 | 0 |
+| replay | 11 | only | direct | grid | 1 | 0 | 1 |
+| replay | 11 | only | direct | reading | 7 | 0 | 7 |
+| replay | 11 | only | direct | lookup | 7 | 0 | 7 |
+| replay | 11 | only | direct | game | 24 | 0 | 24 |
+| replay | 11 | repair | direct | arithmetic | 0 | 0 | 0 |
+| replay | 11 | repair | direct | order | 10 | 0 | 10 |
+| replay | 11 | repair | direct | riddle | 0 | 0 | 0 |
+| replay | 11 | repair | direct | grid | 1 | 0 | 1 |
+| replay | 11 | repair | direct | reading | 7 | 0 | 7 |
+| replay | 11 | repair | direct | lookup | 7 | 0 | 7 |
+| replay | 11 | repair | direct | game | 24 | 1 | 23 |
+| replay | 11 | random-repair | direct | arithmetic | 0 | 0 | 0 |
+| replay | 11 | random-repair | direct | order | 10 | 0 | 10 |
+| replay | 11 | random-repair | direct | riddle | 0 | 0 | 0 |
+| replay | 11 | random-repair | direct | grid | 1 | 0 | 1 |
+| replay | 11 | random-repair | direct | reading | 7 | 0 | 7 |
+| replay | 11 | random-repair | direct | lookup | 7 | 0 | 7 |
+| replay | 11 | random-repair | direct | game | 24 | 2 | 22 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

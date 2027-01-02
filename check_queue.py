@@ -6,6 +6,7 @@ import json
 import stat
 import subprocess
 import time
+from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
 
@@ -13,6 +14,23 @@ ROOT = Path(".local/results/inquiry")
 LAB = Path(".local/core/teacher_transfer")
 STATE = Path(".local/queue-check.json")
 TIMER = "reason-watch.timer"
+REPORT_LOCK = Path(".local/teacher-pages.lock")
+
+
+@contextmanager
+def report_slot():
+    """Skip one build if a teacher is loading, serving, or near the host floor."""
+    from memory_watch import FLOOR, GIB, available
+
+    REPORT_LOCK.parent.mkdir(parents=True, exist_ok=True)
+    with REPORT_LOCK.open("a") as handle:
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            yield False
+            return
+        # Also covers workers that started before the lock was introduced.
+        yield available() >= FLOOR + 2 * GIB
 
 
 def file_time(path, *, include_empty=False):
@@ -307,18 +325,27 @@ def main(until):
         tmp = STATE.with_suffix(".tmp")
         tmp.write_text(json.dumps(record))
         tmp.replace(STATE)
-        # Only completed and revalidated comparisons may change the aggregate.
-        # Keep the last verified tables visible if a report cannot be refreshed.
-        try:
-            refresh = subprocess.run(
-                ["python3", "-B", "interaction_refresh.py"], timeout=300, check=False
+        # Keep monitoring and dispatch independent of the much larger page build.
+        with report_slot() as ready:
+            if ready:
+                try:
+                    refresh = subprocess.run(
+                        ["python3", "-B", "interaction_refresh.py"],
+                        timeout=300,
+                        check=False,
+                    )
+                    if refresh.returncode:
+                        print("Interaction report needs review", flush=True)
+                except subprocess.TimeoutExpired:
+                    print("Interaction refresh exceeded five minutes", flush=True)
+        # The publisher reacquires the lock in case the teacher started meanwhile.
+        if ready:
+            subprocess.run(["python3", "publish.py"], check=True)
+        else:
+            print(
+                "Deferred report until a later queue check to protect shared RAM",
+                flush=True,
             )
-            if refresh.returncode:
-                print("Interaction report needs review", flush=True)
-        except subprocess.TimeoutExpired:
-            print("Interaction refresh exceeded five minutes", flush=True)
-        # Rebuild the site from the same aggregate sources used by run-pages.
-        subprocess.run(["python3", "publish.py"], check=True)
     if until is not None and now + 600 >= until:
         subprocess.run(["systemctl", "--user", "stop", "--no-block", TIMER], check=True)
 

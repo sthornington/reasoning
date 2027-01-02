@@ -945,4 +945,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    from check_queue import report_slot
+
+    with report_slot() as ready:
+        if ready:
+            main()
+        else:
+            print("Deferred LAN build until a later queue check to protect shared RAM")

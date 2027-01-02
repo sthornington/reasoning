@@ -1,5 +1,6 @@
 """Recovery for CPU checks must not depend on the GPU job producing output."""
 
+import json
 import os
 import unittest
 from pathlib import Path
@@ -12,6 +13,40 @@ from memory_watch import GIB
 
 
 class QueueTests(unittest.TestCase):
+    def test_report_slot_excludes_concurrent_and_low_memory_builds(self):
+        with (
+            TemporaryDirectory() as tmp,
+            patch.object(q, "REPORT_LOCK", Path(tmp) / "teacher-pages.lock"),
+            patch("memory_watch.available", return_value=26 * GIB) as available,
+        ):
+            with q.report_slot() as ready:
+                self.assertTrue(ready)
+                with q.report_slot() as concurrent:
+                    self.assertFalse(concurrent)
+            available.return_value = 26 * GIB - 1
+            with q.report_slot() as ready:
+                self.assertFalse(ready)
+
+    def test_dispatch_still_recorded_when_teacher_owns_memory(self):
+        with (
+            TemporaryDirectory() as tmp,
+            patch.object(q, "STATE", Path(tmp) / "queue.json"),
+            patch.object(q, "REPORT_LOCK", Path(tmp) / "teacher-pages.lock"),
+            patch.object(q, "inspect", return_value={"running": ["campaign"]}),
+            patch("memory_watch.available", return_value=25 * GIB) as available,
+            patch.object(q.subprocess, "run") as runner,
+        ):
+            q.main(None)
+            self.assertEqual(json.loads(q.STATE.read_text()), {"running": ["campaign"]})
+            runner.assert_not_called()
+            available.return_value = 30 * GIB
+            runner.return_value.returncode = 0
+            q.main(None)
+            self.assertEqual(
+                [call.args[0][-1] for call in runner.call_args_list],
+                ["interaction_refresh.py", "publish.py"],
+            )
+
     def test_partial_becomes_final_during_scan(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)

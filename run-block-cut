@@ -504,7 +504,7 @@ elif [[ "${1:-}" == "--action-backends" || "${1:-}" == "--action-port" || "${1:-
     fi
 elif [[ "${1:-}" == "--action-exit" ]]; then
     case "${2:-}" in
-        dense_three_action_exit_fit.py|dense_three_action_exit_replay.py) script="$2" ;;
+        dense_three_action_exit_fit.py|dense_three_action_exit_replay.py|dense_three_action_exit_mentor.py|dense_three_action_exit_transfer.py|dense_three_action_exit_surgery.py) script="$2" ;;
         *) exit 2 ;;
     esac
     mounts=(-v "$HOME/.cache/reasoning/models:/models:ro")

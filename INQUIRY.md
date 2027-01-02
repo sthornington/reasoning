@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[Removing three directions erased every consistent pair at four depths.](#what-do-the-three-directions-in-the-action-weights-do)** Keeping those directions alone failed too. At nine blocks a small correction preserved all five consistent pairs and added two. We need another test to know whether that gain repeats.
+
 **[We cut the action model from 336.25 MB to 237.54 MB.](#how-much-does-the-four-block-model-retain)** The smaller file ran in less than half the time. In a seven-skill pilot it kept seven of the deliberating teacher’s 36 repeatable decisions and none of its 18 complete pairs.
 
 **[Correcting a position bias raised consistent answers from one family to 12 of 24.](#can-a-key-weight-edit-remove-the-first-position-bias)** The gain depended on asking the question first. Across all layouts the 336.5 MB student lost six answers. On a separate [seven-skill comparison](#did-matching-the-two-machines-preserve-more-reasoning), none of eight compact policies kept any of the 48 pairs the 120B teacher solved under all three phrasings.
@@ -3186,6 +3188,25 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### What do the three directions in the action weights do?
+
+**They help the student change its mind when the evidence changes.** We found three directions by comparing earlier examples where the teacher changed its action. We then exchanged those components between the two final states of each new problem. At nine blocks this reversed both choices in 81 of 119 cases where both were initially correct. Exchanging three directions learned with randomized signs did that twice. Swapping everything outside the three directions did it ten times. These counts include repeated wordings and final turns supplied for diagnosis.
+
+**We tested the weights separately.** We removed the same three directions from each of the nine action rows, adjusting the intercepts to keep the average training scores unchanged. We replayed the saved states one request at a time. A complete pair requires both answers, any actions needed to get evidence, and the same success across three phrasings. We saw the first phrasing before choosing these edits. All columns below score the same 168 pairs.
+
+| Blocks | Pooled training | Remove three directions | Keep only those three | Correct errors along those three | Correct errors along three control directions |
+|---|---:|---:|---:|---:|---:|
+| 4 | 1 | 0 | 1 | 2 | 2 |
+| 7 | 4 | 0 | 0 | 4 | 4 |
+| 9 | 5 | 0 | 0 | 7 | 5 |
+| 11 | 8 | 0 | 0 | 6 | 7 |
+
+The four-block model solved a different pair when it kept just the three directions. Across all depths that edit retained zero of the original successes. At nine blocks the correction kept five and gained two. The 95% interval for the net gain runs from zero to five pairs. It lost two at eleven blocks. A control edit of the same size as removal reached 13 pairs at nine blocks, but lost four of the starting five. Its 13 successes were nine ordering problems and four riddles. The total hides a shift between skills.
+
+**Can the 11-block student teach the seven-block one?** We withheld entire problem families when making predictions for training. Mixing deeper predictions with the 120B labels gave three consistent pairs, all already among the four solved with the labels alone. Self-training gave four and shuffled predictions gave two. Of the 49 pairs the short-budget teacher solved consistently, direct training kept two and the deeper predictions kept one. The longer teacher comparison uses a separate budget.
+
+**Where is the failure?** The nine-block model moved its preference for the two alternatives in the right direction on 78 pairs across every phrasing. Only seven changed the preferred answer enough to get both sides right and only five also earned the observations they needed. [The detailed results](reports/cognition.md#can-the-smaller-student-learn-from-the-decisions-of-its-deeper-version) separate these stages and track every lost teacher success by skill. These are nine-action tests with fixed local tools. The edits change no file sizes. [The weight intervention protocol](ACTIVATIONS.md#do-the-three-response-directions-carry-the-decision-in-the-weights) specifies the controls and rollback.
+
 ### How much does the four-block model retain?
 
 **The 237.5 MB file ran in 26.7 seconds. It lost four of the 11 teacher successes retained by the 336.2 MB file and the only pair it got right.** We tested arithmetic, ordering, riddles, grid rules, reading, choosing a register and a two-move game. Each skill contributed three pairs. A success had to survive a change in wording. A pair additionally required the model to solve both versions of the problem when the answer changed. The deliberating 120B teacher solved 36 of the 42 decisions and 18 of the 21 pairs.
@@ -3451,7 +3472,7 @@ We froze the 324 teacher decisions and fitted the action layer six ways. Each ve
 
 Pooling gave the highest GPU count. It picked up five teacher pairs and lost two that the original fit retained. On CPU it picked up ten and lost all six earlier pairs. The gain on one set of problems came with losses on others. With so few retained pairs and several fits compared, the small lead needs an [independent replication](ACTIVATIONS.md#does-pooled-action-training-repeat-on-new-problems). We then froze the weights and added a third wording to every problem.
 
-**The early lead faded on new problems.** Among 168 new pairs, the 11-block GPU model solved 13 in both of the first two wordings with the original decision layer and 11 with pooling. Requiring all three wordings left three and one respectively. On the 15-block CPU replay, pooling moved the counts from six to nine and from one to four. These are [student results on all pairs](reports/cognition.md#does-pooled-action-training-repeat-on-new-problems). The short-budget 120B teacher solved 66 pairs under the first two descriptions. With the original weights the 11-block GPU model kept eight of those pairs, and pooling kept seven. Requiring all three descriptions left 48 teacher pairs and zero retained by any of the eight compact variants. With deliberation the teacher solved 138 pairs under the first two descriptions. The original GPU policy retained 12 and pooling retained 11. The third description is scored separately.
+**The early lead faded on new problems.** Among 168 new pairs, the 11-block GPU model solved 13 in both of the first two wordings with the original decision layer and 11 with pooling. Requiring all three wordings left three and one respectively. On the 15-block CPU replay, pooling moved the counts from six to nine and from one to four. These are [student results on all pairs](reports/cognition.md#does-pooled-action-training-repeat-on-new-problems). The short-budget 120B teacher solved 66 pairs under the first two descriptions. With the original weights the 11-block GPU model kept eight of those pairs, and pooling kept seven. Requiring all three descriptions left 48 teacher pairs and zero retained by any of the eight compact variants. With deliberation the teacher solved 138 pairs under the first two descriptions. The original GPU policy retained 12 and pooling retained 11. Across all three descriptions the deliberating teacher solved 129 pairs. The original 11-block GPU policy kept three, all riddles. Pooling kept one. The original policy shifted preference in the right direction on 73 of the 129, but only three shifts were sufficient to select both correct answers.
 
 On the 336 MB model, pooling kept one lookup pair and two game pairs under both wordings. That is still a severe shortfall for interactive reasoning. Removing all differences between devices improved agreement in training and reduced the number of teacher pairs retained on both tests.
 
