@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[A two-row weight edit recovered 50 of 58 truncated catalog keys.](#why-did-the-student-stop-in-the-middle-of-a-key)** The student finished 18 searches, up from 13, while making more unnecessary lookups. On two-tool tasks it started 80 of 96 correctly and completed none.
+**[Changing 64 weights let the 491 MB student complete 25 two-tool tasks, up from zero.](#can-the-student-use-its-first-result-to-make-a-second-request)** It kept all 18 earlier search successes and reached 46 of 192. It still failed every pair requiring two complete answers to opposite questions.
 
 ## How the student reached 712.7 MB
+
+**[A two-row weight edit recovered 50 of 58 truncated catalog keys.](#why-did-the-student-stop-in-the-middle-of-a-key)** The student finished 18 searches, up from 13, while making more unnecessary lookups. On two-tool tasks it started 80 of 96 correctly and completed none.
 
 **[Five replacement rows raised the 491 MB student from 774 to 1,195 correct answers.](#can-a-few-rows-repair-the-damage)** It still missed 217 decisions the 120B teacher got right. We measured where a change of premise reached the internal score and where it failed to change the answer.
 
@@ -3151,6 +3153,42 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Can the student use its first result to make a second request?
+
+**Changing 64 weights let the 491 MB student make both correct calls in 80 of 96 tasks, up from zero.** It completed 25 of those tasks with a correct decision and both supporting numbers. None of the 48 pairs got two complete answers when the question reversed the comparison.
+
+**Why the student lost the date.** After the first catalog lookup, the input contains the subject in the question, the student's own command and the returned card. A small learned projection uses similarities to the question's subject to locate a date. The student uses that position both to decide if another record is missing and to copy the search key. In all 80 histories with the right first call, the original projection missed the target date. In 64 it pointed four or five tokens before the returned date.
+
+We hid two positions of the previous command from that projection alone. Removing the name window recovered 67 correct second requests. Removing the verb recovered one. Forcing the web tool recovered none. A shortcut that always took the last date scored 80 because these cards appeared last. To test the learned approach, we moved the requested card between first, middle and last in synthetic training and validation.
+
+**We trained the weights on separate names.** Each training example contained three cards. We made a matched copy with the prior lookup immediately before the requested card. On 108 held-out histories containing commands, the old projection located 16 dates. Training only on the matched copies recovered 108, including all 36 in each record position. The [deployed edits](reports/cognition.md#does-the-students-own-command-divert-its-date-lookup) used the same decoder and 490,910,352 bytes. They received no date filters or hints about where to look.
+
+| Training for the 64 coefficients | Both calls correct of 96 | Two-tool tasks completed of 96 | All searches completed of 192 |
+|---|---:|---:|---:|
+| Original | 0 | 0 | 18 |
+| Cards alone | 7 | 3 | 23 |
+| Cards with and without the command | 61 | 18 | 38 |
+| Cards with the command | 80 | 25 | 46 |
+| Incorrect card as a control | 0 | 0 | 13 |
+
+**The command-only fit retained all 18 earlier search successes.** Its 25 two-tool successes covered 17 of 24 subjects across the panels. On the 48 reading controls, it still answered ten correctly without a lookup and made 14 unnecessary lookups. Time for 240 sessions including repeats rose from 20.63 to 24.23 seconds as more sessions continued to later rounds. Restoring the original weights reproduced the original histories.
+
+**The gap to the 120B teacher is wider than the totals suggest.** On the same 24-token budget per action, the student completed 46 searches and the teacher 47. Only ten successes overlapped. At 768 tokens per action the teacher completed 188 and the student retained 45 of them. These frozen sessions are the same development panels used to diagnose the problem. New tasks are needed to check transfer.
+
+### Did the student notice that the comparison reversed?
+
+**The student's comparison direction stayed negative in all 80 final replies.** The same observation can support “at least” and contradict “below.” On 38 pairs the student retrieved the right records for both questions. It returned the same verdict on 34 pairs and repeated the entire answer on 31. It supplied both numbers correctly on both sides of 19 pairs. Only three pairs got both verdicts right, and none got two complete answers.
+
+The [activation trace](reports/cognition.md#why-did-opposite-questions-receive-the-same-decision) separates the measurement comparison from the instruction about which way to compare. The direction never changed sign across the 38 pairs. The score difference between the two numbers changed sign nine times despite the observation staying fixed. A change in the output alone would have been misleading.
+
+We tried reading the threshold at the first decimal and the measurement at the last available decimal for the decision token. The number comparison then stayed on the same side in all 38 pairs. So did the verdict. Recomputing direction around the relocated threshold still produced no sign reversals. The next weight experiment should change how the student reads the comparison words and check that changing these words leaves the numerical comparison alone.
+
+### Did the first reasoning repair generalize?
+
+**The five replacement rows helped under new wording and hurt on a different task.** On the original 1,536 questions they raised accuracy from 774 to 1,195 correct. On the same decisions reworded they raised it from 743 to 1,111. On 1,152 different single-record questions they lowered it from 562 to 535. The edited model lost 206 answers shared with the teacher and gained 177 others the teacher solved. [Reasoning transfer tables](reports/cognition.md#do-two-weak-row-edits-work-together).
+
+The later two-row edit for truncated keys and the 64-weight date edit each left all 1,536 original reasoning replies unchanged. That check covers one wording of this comparison test. It cannot establish preservation of reasoning across tasks.
 
 ### Why did the student stop in the middle of a key?
 

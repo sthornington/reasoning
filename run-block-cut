@@ -493,6 +493,11 @@ elif [[ "${1:-}" == "--alphabet-fit" ]]; then
     script=dense_three_alphabet_fit.py
     ram=2900m
     shift
+elif [[ "${1:-}" == "--catalog-contact-fit" ]]; then
+    script=dense_three_receipt_fit.py
+    ram=2600m
+    workers=1
+    shift
 elif [[ "${1:-}" == "--catalog-stop-fit" ]]; then
     script=dense_three_key_stop_fit.py
     ram=3100m

@@ -105,6 +105,8 @@ import dense_three_prompt_report as prompt_history
 import dense_three_quartet_report as matched_slopes
 import dense_three_readapt_report as new_readers
 import dense_three_recast_report as recast
+import dense_three_receipt_decision_report as receipt_decisions
+import dense_three_receipt_report as receipts
 import dense_three_refold_report as refold
 import dense_three_reinstate_report as block_tests
 import dense_three_relearn_report as relearn
@@ -299,6 +301,8 @@ def milestones():
     yield from coupled.milestones()
     yield from stopping.milestones()
     yield from key_repair.milestones()
+    yield from receipts.milestones()
+    yield from receipt_decisions.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -685,4 +689,6 @@ def report():
         *coupled.report(),
         *stopping.report(),
         *key_repair.report(),
+        *receipts.report(),
+        *receipt_decisions.report(),
     ]

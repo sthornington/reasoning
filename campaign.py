@@ -918,6 +918,7 @@ def sequence_jobs():
                             import dense_three_address_tools as address_evidence
                             import dense_three_address_trace as address_trace
                             import dense_three_address_trial as address_trial
+                            import dense_three_after_catalog as after_catalog
                             import dense_three_alphabet_trial as alphabet
                             import dense_three_answer_layout as answer_layout
                             import dense_three_answer_steps as answer_steps
@@ -1083,6 +1084,10 @@ def sequence_jobs():
                             import dense_three_recast as recast
                             import dense_three_recast_capture as recast_capture
                             import dense_three_recast_trial as recast_trial
+                            import dense_three_receipt_capture as receipt_capture
+                            import dense_three_receipt_decision as receipt_decision
+                            import dense_three_receipt_fit as receipt_fit
+                            import dense_three_receipt_trial as receipt_trial
                             import dense_three_record_order as record_order
                             import dense_three_refold as refold
                             import dense_three_refold_trace as refold_trace
@@ -2643,7 +2648,13 @@ def sequence_jobs():
                                                 yield from treatments[:3]
                                                 later_controls.extend(treatments[3:])
                                                 later_controls.extend(original[1:])
+                                            yield from after_catalog.jobs()
+                                            yield from receipt_capture.jobs()
+                                            yield receipt_fit.job()
                                             yield from key_repair.jobs(key_repair.LOGIC)
+                                            yield from receipt_trial.jobs(receipt_trial.TOOLS)
+                                            yield from receipt_decision.jobs()
+                                            yield from receipt_trial.jobs(receipt_trial.LOGIC)
                                             yield from later_controls
                                             yield from subject_tests[9:18]
                                             yield polarity_teacher.job()

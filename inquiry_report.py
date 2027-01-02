@@ -341,7 +341,7 @@ def versions(root):
     return {file: file.stat().st_mtime_ns for file in paths}
 
 
-def save_refresh(root, initial, pages):
+def save_refresh(root, initial, pages, *, verified_through=None):
     # A refresh can take minutes. Discard an old rendering if a new program
     # or a manually verified checkpoint arrived while it was being computed.
     if initial != versions(root):
@@ -350,6 +350,10 @@ def save_refresh(root, initial, pages):
         target = root / "reports" / (name + ".md")
         temporary = target.with_suffix(".md.partial")
         temporary.write_text(content)
+        if verified_through is not None:
+            import os
+
+            os.utime(temporary, ns=(temporary.stat().st_atime_ns, verified_through))
         temporary.replace(target)
 
 

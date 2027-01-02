@@ -152,6 +152,8 @@ class RefreshTests(TestCase):
             coupled=SimpleNamespace(milestones=list, report=list),
             stopping=SimpleNamespace(milestones=list, report=list),
             key_repair=SimpleNamespace(milestones=list, report=list),
+            receipts=SimpleNamespace(milestones=list, report=list),
+            receipt_decisions=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],
@@ -199,6 +201,26 @@ class RefreshTests(TestCase):
     def test_loss_of_a_measurement_fails_closed(self):
         self.items[-1].report.return_value = ["depth", ""]
         self.assertRaises(ValueError, r.recent, self.previous, {"depth.json"})
+
+    def test_concurrent_results_stay_eligible(self):
+        before = {"old": 10}
+        self.assertEqual(r.pending_boundary(before, {**before, "new": 40}, 30), 30)
+        self.assertEqual(r.pending_boundary(before, {**before, "new": 30}, 30), 29)
+        for invalid in ({}, {"old": 99}):
+            self.assertRaises(ValueError, r.pending_boundary, before, invalid, 30)
+
+    def test_verified_timestamp_survives_atomic_rename(self):
+        import inquiry_report
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "reports").mkdir()
+            path = root / "reports/cognition.md"
+            inquiry_report.save_refresh(
+                root, {}, {"cognition": "safe"}, verified_through=1234567890
+            )
+            self.assertEqual(path.stat().st_mtime_ns, 1234567890)
+            self.assertEqual(path.read_text(), "safe")
 
     def test_later_study_does_not_refresh_earlier_ones(self):
         self.assertEqual(r.recent(self.previous, {"depth.json"}), self.previous)

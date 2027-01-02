@@ -1,5 +1,6 @@
 """Refresh only finished interaction comparisons during the ten-minute queue check."""
 
+import time
 from pathlib import Path
 
 import dense_scale_carry_report as carry
@@ -90,6 +91,43 @@ def render(previous, lines):
     if len(start) != 1 or len(end) != 1:
         raise ValueError("Ambiguous interaction report")
     return numerical_refresh.replace(previous, lines, start[0], end[0])
+
+
+def checked_section(module):
+    from importlib import import_module
+
+    from route_revision import report_identifiers
+
+    with report_identifiers():
+        return import_module(module).report()
+
+
+def section_rows(sections):
+    # The deployment studies independently replay large chains of checks.
+    # Use fresh interpreter processes with independent configuration guards.
+    if (
+        len(sections) > 1
+        and sections[0]
+        in (
+            three.frozen_transfer,
+            three.ffn_exchange,
+            three.independent_transfer,
+            three.coupled,
+            three.stopping,
+            three.key_repair,
+            three.receipts,
+        )
+        and all(hasattr(s, "__name__") for s in sections)
+    ):
+        from concurrent.futures import ProcessPoolExecutor
+        from multiprocessing import get_context
+
+        with ProcessPoolExecutor(
+            max_workers=4, mp_context=get_context("spawn")
+        ) as pool:
+            outputs = pool.map(checked_section, [s.__name__ for s in sections])
+            return [line for rows in outputs for line in rows]
+    return [line for section in sections for line in section.report()]
 
 
 def recent(previous, changed):
@@ -231,6 +269,8 @@ def recent(previous, changed):
         three.coupled,
         three.stopping,
         three.key_repair,
+        three.receipts,
+        three.receipt_decisions,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):
@@ -247,7 +287,7 @@ def recent(previous, changed):
         if len(start) > 1:
             return None
         if start:
-            rows = [line for section in suffix[index:] for line in section.report()]
+            rows = section_rows(suffix[index:])
             return numerical_refresh.replace(previous, rows, start[0], end[0])
     return None
 
@@ -268,6 +308,15 @@ def catch_up(text, captures, retries=3):
     return None
 
 
+def pending_boundary(verified, current, start):
+    """Keep later arrivals eligible next time. Reject changes to verified inputs."""
+    if verified == current:
+        return None
+    if not verified.items() <= current.items():
+        raise ValueError("Interaction inputs changed during verification")
+    return min(start, min(current[p] for p in current.keys() - verified.keys()) - 1)
+
+
 def update(root):
     import inquiry_report
     from route_revision import report_identifiers
@@ -277,6 +326,7 @@ def update(root):
         return
     initial = inquiry_report.versions(root)
     with report_identifiers():
+        started = time.time_ns()
         captures = snapshot()
         changed = {p for p, v in captures.items() if v > initial[path]}
         if not changed:
@@ -313,13 +363,13 @@ def update(root):
                     + inherit_report.report()
                 ),
             )
-        finished = catch_up(after, captures)
-        if finished is None:
-            print("A new interaction result arrived. Retrying on the next check.")
-            return
-        after, captures = finished
+        # Long verifications can span several training jobs. Record the time
+        # covered rather than chasing new markers until the timer runs out.
+        boundary = pending_boundary(captures, snapshot(), started)
     if text != after:
-        inquiry_report.save_refresh(root, initial, {"cognition": after})
+        inquiry_report.save_refresh(
+            root, initial, {"cognition": after}, verified_through=boundary or started
+        )
         print("Updated verified interaction results", len(captures), flush=True)
 
 
