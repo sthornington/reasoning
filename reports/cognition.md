@@ -91315,11 +91315,22 @@ The body and adapter have 1,102,855,424 parameters. Only the base comparison row
 | late | 2817 | 881556 | 515101332 |
 | shuffle | 2817 | 881556 | 515101332 |
 
+The reference and rollback reproduced the earlier Factor run. Initial traces and continuations following identical openings agreed. Each half contains 384 questions, with 384 matched pairs, 96 groups of eight and 48 sets in both orders. Exact requires decision, evidence and termination. Time covers generation including repeat checks. RSS measures peak host process memory.
+
+| Write | Plain signs | Negated signs | Sign pairs | Plain exact | Negated exact | Exact pairs | Groups | Family 1 | Family 2 | Both orders | Seconds | RSS MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| factor | 320 | 312 | 304 | 293 | 283 | 266 | 48 | 30 | 18 | 21 | 40.48 | 819.8 |
+| early | 268 | 270 | 264 | 242 | 242 | 229 | 32 | 0 | 32 | 14 | 40.78 | 819.8 |
+| plain | 268 | 270 | 264 | 242 | 242 | 229 | 32 | 0 | 32 | 14 | 41.73 | 819.8 |
+| sample | 268 | 270 | 264 | 242 | 242 | 229 | 32 | 0 | 32 | 14 | 40.89 | 819.7 |
+| late | 352 | 306 | 300 | 325 | 276 | 259 | 45 | 35 | 10 | 19 | 41.15 | 819.8 |
+| shuffle | 188 | 194 | 4 | 162 | 164 | 0 | 0 | 0 | 0 | 0 | 41.25 | 819.8 |
+
 **Can a fixed decision module survive a smaller backbone?** [Protocol](ACTIVATIONS.md#can-a-fixed-decision-module-survive-a-smaller-backbone).
 
 <a id="can-a-fixed-decision-module-survive-a-smaller-backbone"></a>
 
-The decision module trained on plain80 is frozen. The only change between sizes is the backbone and its adapter. The original panel repeats earlier questions. Price uses new names, two new topics and matched paraphrases. Original results are preliminary, rollback pending. Price results are preliminary, rollback pending.
+The decision module trained on plain80 is frozen. The only change between sizes is the backbone and its adapter. The original panel repeats earlier questions. Price uses new names, two new topics and matched paraphrases. Original results are preliminary, rollback pending. Price results are rollback verified.
 
 Exact requires both supporting values, a correct decision and a clean stop. Each of 384 pairs changes only negation. All eight crosses direction, negation and measurement. Both orders requires all sixteen answers for a subject and wording family.
 
@@ -91337,6 +91348,8 @@ Exact requires both supporting values, a correct decision and a clean stop. Each
 | Price | plain106 | factor | 481 | 222 | 31 | 13 |
 | Price | plain80 | teacher | 408 | 177 | 11 | 5 |
 | Price | plain106 | teacher | 474 | 216 | 28 | 12 |
+| Price | plain80 | arbitrary | 247 | 6 | 0 | 0 |
+| Price | plain106 | arbitrary | 323 | 35 | 0 | 0 |
 
 Compression changes from plain80 to plain106. Kept counts answers right at both sizes. Lost counts previous successes missed on the smaller body. Net intervals use the middle 95% of 1,000 paired subject resamples within topic.
 
@@ -91348,6 +91361,7 @@ Compression changes from plain80 to plain106. Kept counts answers right at both 
 | Price | labels | 237 | 82 | 80 | 2 | -29 | 39 |
 | Price | factor | 381 | 100 | 47 | 53 | 12 | 102 |
 | Price | teacher | 359 | 115 | 49 | 66 | 29 | 115 |
+| Price | arbitrary | 163 | 160 | 84 | 76 | 36 | 122 |
 
 Exploratory breakdown by what changes between questions. Except for Answers, each unit needs both complete replies. A lost decision has at least one wrong or absent opening verdict on the smaller body. Other losses retain every opening but fail on the supporting details or termination. Gains use the same classification on the larger body. Net intervals resample subjects separately for each row.
 
@@ -91380,6 +91394,11 @@ Exploratory breakdown by what changes between questions. Except for Answers, eac
 | Price | teacher | Negation | 384 | 177 | 216 | 9 | 17 | 61 | 4 | 39 | 15 | 67 |
 | Price | teacher | Order | 384 | 201 | 224 | 15 | 17 | 52 | 3 | 23 | -1 | 51 |
 | Price | teacher | Paraphrase | 384 | 75 | 145 | 20 | 3 | 93 | 0 | 70 | 48 | 93 |
+| Price | arbitrary | Answers | 768 | 247 | 323 | 75 | 9 | 159 | 1 | 76 | 36 | 122 |
+| Price | arbitrary | Measurement | 384 | 115 | 145 | 36 | 9 | 74 | 1 | 30 | 8 | 54 |
+| Price | arbitrary | Negation | 384 | 6 | 35 | 6 | 0 | 35 | 0 | 29 | 12 | 48 |
+| Price | arbitrary | Order | 384 | 123 | 152 | 38 | 8 | 75 | 0 | 29 | 7 | 54 |
+| Price | arbitrary | Paraphrase | 384 | 62 | 77 | 38 | 2 | 55 | 0 | 15 | -15 | 44 |
 
 Changing the decision weights within a fixed size, relative to the single labels projection. Arbitrary is a matched two-projection control.
 
@@ -91393,6 +91412,8 @@ Changing the decision weights within a fixed size, relative to the single labels
 | Price | plain106 | factor | 213 | 268 | 106 | 162 | 130 | 193 |
 | Price | plain80 | teacher | 189 | 219 | 128 | 91 | 60 | 123 |
 | Price | plain106 | teacher | 217 | 257 | 102 | 155 | 124 | 185 |
+| Price | plain80 | arbitrary | 126 | 121 | 191 | -70 | -99 | -42 |
+| Price | plain106 | arbitrary | 96 | 227 | 223 | 4 | -28 | 32 |
 
 The 384 price comparisons appear once with higher or lower and once with north or south. Both requires the two complete answers. Perfect requires all 32 variations for a subject.
 
@@ -91404,6 +91425,8 @@ The 384 price comparisons appear once with higher or lower and once with north o
 | plain106 | factor | 315 | 166 | 160 | 155 | 6 | 0 |
 | plain80 | teacher | 231 | 177 | 75 | 156 | 102 | 0 |
 | plain106 | teacher | 308 | 166 | 145 | 163 | 21 | 0 |
+| plain80 | arbitrary | 112 | 135 | 62 | 50 | 73 | 0 |
+| plain106 | arbitrary | 155 | 168 | 77 | 78 | 91 | 0 |
 
 Parameter counts cover the body with its adapter. File bytes also include the external decision module. Native generation time includes 32 repeat checks. Peak process memory excludes separate device allocations.
 
@@ -91421,6 +91444,8 @@ Parameter counts cover the body with its adapter. File bytes also include the ex
 | Price | plain106 | factor | 1046616320 | 490912468 | 40.97 | 797.1 |
 | Price | plain80 | teacher | 1102855424 | 515092180 | 44.50 | 820.2 |
 | Price | plain106 | teacher | 1046616320 | 490912468 | 40.36 | 797.1 |
+| Price | plain80 | arbitrary | 1102855424 | 515092180 | 42.66 | 819.7 |
+| Price | plain106 | arbitrary | 1046616320 | 490912468 | 39.04 | 796.6 |
 
 **Which equal-size feed-forward swaps recover a comparison?** [Protocol](ACTIVATIONS.md#which-equal-size-feed-forward-swaps-recover-a-comparison).
 
@@ -91503,10 +91528,12 @@ Only the stored intercept of the original smaller body’s single projection cha
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Original | labels | 378 | 239 | 38 | 239 | 0 | 0 | 0 | 0 | 0 | 38.09 | 796.5 |
 | Original | recenter | 386 | 242 | 46 | 224 | 18 | 15 | 3 | -13 | 19 | 37.63 | 796.8 |
+| Original | opposite | 396 | 253 | 25 | 226 | 27 | 13 | 14 | -7 | 34 | 37.71 | 796.9 |
 | Price | labels | 335 | 319 | 78 | 319 | 0 | 0 | 0 | 0 | 0 | 39.18 | 796.7 |
 | Price | recenter | 311 | 298 | 83 | 271 | 27 | 48 | -21 | -42 | -2 | 39.08 | 796.7 |
+| Price | opposite | 335 | 319 | 50 | 286 | 33 | 33 | 0 | -18 | 16 | 38.86 | 796.7 |
 
-Original rollback pending. Price rollback pending.
+Original rollback verified. Price rollback verified.
 
 **What did a smaller backbone keep on independent tasks?** [Protocol](ACTIVATIONS.md#what-did-a-smaller-backbone-keep-on-independent-tasks).
 
@@ -91622,6 +91649,201 @@ Each family has 384 individual answers per wording, scored against the direct te
 | replica | selected | inventory | 107 | 206 | 52 | 154 | 138 | 5 | 198 | 31 |
 | replica | selected | order | 184 | 380 | 182 | 198 | 153 | 45 | 155 | 45 |
 | replica | selected | route | 187 | 263 | 118 | 145 | 133 | 13 | 179 | 20 |
+
+**Do two weak row edits work together?** [Protocol](ACTIVATIONS.md#do-two-weak-row-edits-work-together).
+
+<a id="do-two-weak-row-edits-work-together"></a>
+
+The 515 MB and 491 MB bodies start with the same comparison. The rows numbered 0 through 4 represent question direction, answer coding, mean evidence, record choice and evidence difference. The score multiplies direction by coding and by the sum of mean evidence and the product of choice and difference. We replace listed rows with the corresponding 491 MB projections previously trained to reproduce the 540 MB model. All other weights remain unchanged.
+
+Training replay counts agreement in sign with the 515 MB student on four views of 1,536 training prompts. Error is the root mean square difference in score. Labels is the unedited 491 MB baseline. Pair is the best two-row combination by training agreement and control is the runner-up. These training results select the edits. They cannot measure generalization.
+
+| Edit | Rows | Coefficients | Original | Rephrased | New request | New facts | Agreement | Error |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| labels | none | 0 | 780 | 792 | 781 | 771 | 3124 | 4.5253 |
+| rule | 0 | 2816 | 767 | 769 | 767 | 764 | 3067 | 2.5876 |
+| – | 1 | 2816 | 780 | 794 | 781 | 776 | 3131 | 8.8809 |
+| mean | 2 | 2816 | 753 | 734 | 782 | 801 | 3070 | 1.0791 |
+| – | 3 | 2816 | 780 | 792 | 781 | 771 | 3124 | 4.8859 |
+| – | 4 | 2816 | 780 | 792 | 781 | 771 | 3124 | 4.7214 |
+| – | 01 | 5632 | 767 | 767 | 767 | 769 | 3070 | 4.8343 |
+| pair | 02 | 5632 | 1250 | 1111 | 1216 | 1178 | 4755 | 0.6917 |
+| – | 03 | 5632 | 767 | 769 | 767 | 764 | 3067 | 2.7395 |
+| – | 04 | 5632 | 767 | 769 | 767 | 764 | 3067 | 2.6969 |
+| – | 12 | 5632 | 753 | 742 | 786 | 822 | 3103 | 1.7046 |
+| – | 13 | 5632 | 780 | 794 | 781 | 776 | 3131 | 9.5408 |
+| – | 14 | 5632 | 780 | 794 | 781 | 776 | 3131 | 9.2223 |
+| – | 23 | 5632 | 776 | 891 | 788 | 822 | 3277 | 1.1196 |
+| control | 24 | 5632 | 786 | 892 | 777 | 846 | 3301 | 0.9163 |
+| – | 34 | 5632 | 780 | 792 | 781 | 771 | 3124 | 4.7201 |
+| – | 012 | 8448 | 1250 | 1119 | 1220 | 1223 | 4812 | 0.7968 |
+| – | 013 | 8448 | 767 | 767 | 767 | 769 | 3070 | 5.1364 |
+| – | 014 | 8448 | 767 | 767 | 767 | 769 | 3070 | 5.0496 |
+| – | 023 | 8448 | 1407 | 1302 | 1386 | 1203 | 5298 | 0.6144 |
+| three | 024 | 8448 | 1439 | 1377 | 1443 | 1323 | 5582 | 0.5696 |
+| – | 034 | 8448 | 767 | 769 | 767 | 764 | 3067 | 2.6849 |
+| – | 123 | 8448 | 774 | 905 | 794 | 863 | 3336 | 1.8194 |
+| – | 124 | 8448 | 784 | 906 | 783 | 885 | 3358 | 1.3516 |
+| – | 134 | 8448 | 780 | 794 | 781 | 776 | 3131 | 9.2286 |
+| – | 234 | 8448 | 787 | 893 | 780 | 848 | 3308 | 0.9302 |
+| – | 0123 | 11264 | 1409 | 1320 | 1392 | 1284 | 5405 | 0.5955 |
+| – | 0124 | 11264 | 1441 | 1391 | 1449 | 1402 | 5683 | 0.3779 |
+| – | 0134 | 11264 | 767 | 767 | 767 | 769 | 3070 | 5.0369 |
+| four | 0234 | 11264 | 1530 | 1512 | 1526 | 1451 | 6019 | 0.5182 |
+| – | 1234 | 11264 | 785 | 909 | 788 | 889 | 3371 | 1.4261 |
+| full | 01234 | 14080 | 1532 | 1532 | 1534 | 1532 | 6130 | 0.2175 |
+
+replica rollback pending. tools rollback pending.
+
+Each wording contains 1,536 unaided replies on 32 worlds. Yes counts signals favoring the affirmative answer after accounting for the answer code. Changed counts replies differing from the predicted symbol. Invalid counts replies outside the requested code. Signal and Signal pairs count correct internal decisions. For the 768 pairs requiring reversal, Ordered counts scores moving in the right direction, even if both stay on one side of zero. Shift is the mean signed change toward the right answer. Noise is the mean absolute change on 768 irrelevant edges. Output and Pairs require generated answers.
+
+| Wording | Edit | Yes | Changed | Invalid | Signal | Signal pairs | Ordered | Shift | Noise | Output | Pairs |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| replica | 515 MB | 791 | 45 | 36 | 1267 | 499 | 758 | 1.0287 | 0.2912 | 1239 | 482 |
+| replica | labels | 1484 | 13 | 7 | 778 | 22 | 423 | 0.1137 | 0.5429 | 774 | 20 |
+| replica | pair | 771 | 121 | 96 | 989 | 230 | 728 | 0.3642 | 0.1853 | 931 | 185 |
+| replica | full | 768 | 20 | 18 | 1206 | 438 | 761 | 1.0441 | 0.3011 | 1195 | 427 |
+| replica | rule | 796 | 5 | 2 | 770 | 12 | 532 | 0.2112 | 0.3833 | 772 | 15 |
+| replica | mean | 773 | 110 | 79 | 747 | 113 | 405 | 0.2211 | 0.3455 | 728 | 102 |
+| replica | control | 661 | 107 | 64 | 789 | 155 | 402 | 0.2241 | 0.3335 | 764 | 149 |
+
+Kept and Missed refer to successes of the indicated 120B teacher. Shared lost and Teacher gains compare retention with the unedited 491 MB file. Lost and Gained use all successes of that file. Flip and stable require both sides of a relevant or irrelevant change. Both requires the two kinds of pairs in both question directions. All also requires all three answer codes. Both wordings requires the same successes in both.
+
+| Wording | Teacher | Unit | Edit | Right | Teacher right | Kept | Missed | Shared lost | Teacher gains | Lost | Gained |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| replica | direct | answer | labels | 774 | 1233 | 591 | 642 | 0 | 0 | 0 | 0 |
+| replica | direct | answer | pair | 931 | 1233 | 810 | 423 | 188 | 407 | 297 | 454 |
+| replica | direct | answer | full | 1195 | 1233 | 1016 | 217 | 109 | 534 | 174 | 595 |
+| replica | direct | answer | rule | 772 | 1233 | 719 | 514 | 203 | 331 | 372 | 370 |
+| replica | direct | answer | mean | 728 | 1233 | 603 | 630 | 317 | 329 | 399 | 353 |
+| replica | direct | answer | control | 764 | 1233 | 659 | 574 | 319 | 387 | 428 | 418 |
+| replica | direct | flip | labels | 20 | 494 | 11 | 483 | 0 | 0 | 0 | 0 |
+| replica | direct | flip | pair | 185 | 494 | 121 | 373 | 9 | 119 | 17 | 182 |
+| replica | direct | flip | full | 427 | 494 | 293 | 201 | 2 | 284 | 5 | 412 |
+| replica | direct | flip | rule | 15 | 494 | 7 | 487 | 7 | 3 | 16 | 11 |
+| replica | direct | flip | mean | 102 | 494 | 86 | 408 | 11 | 86 | 17 | 99 |
+| replica | direct | flip | control | 149 | 494 | 136 | 358 | 11 | 136 | 19 | 148 |
+| replica | direct | stable | labels | 374 | 604 | 279 | 325 | 0 | 0 | 0 | 0 |
+| replica | direct | stable | pair | 405 | 604 | 352 | 252 | 109 | 182 | 171 | 202 |
+| replica | direct | stable | full | 558 | 604 | 468 | 136 | 67 | 256 | 106 | 290 |
+| replica | direct | stable | rule | 376 | 604 | 350 | 254 | 93 | 164 | 180 | 182 |
+| replica | direct | stable | mean | 308 | 604 | 256 | 348 | 168 | 145 | 220 | 154 |
+| replica | direct | stable | control | 325 | 604 | 285 | 319 | 173 | 179 | 238 | 189 |
+| replica | direct | both | labels | 0 | 185 | 0 | 185 | 0 | 0 | 0 | 0 |
+| replica | direct | both | pair | 26 | 185 | 11 | 174 | 0 | 11 | 0 | 26 |
+| replica | direct | both | full | 141 | 185 | 55 | 130 | 0 | 55 | 0 | 141 |
+| replica | direct | both | rule | 0 | 185 | 0 | 185 | 0 | 0 | 0 | 0 |
+| replica | direct | both | mean | 0 | 185 | 0 | 185 | 0 | 0 | 0 | 0 |
+| replica | direct | both | control | 1 | 185 | 0 | 185 | 0 | 0 | 0 | 1 |
+| replica | direct | all | labels | 0 | 57 | 0 | 57 | 0 | 0 | 0 | 0 |
+| replica | direct | all | pair | 2 | 57 | 1 | 56 | 0 | 1 | 0 | 2 |
+| replica | direct | all | full | 31 | 57 | 8 | 49 | 0 | 8 | 0 | 31 |
+| replica | direct | all | rule | 0 | 57 | 0 | 57 | 0 | 0 | 0 | 0 |
+| replica | direct | all | mean | 0 | 57 | 0 | 57 | 0 | 0 | 0 | 0 |
+| replica | direct | all | control | 0 | 57 | 0 | 57 | 0 | 0 | 0 | 0 |
+
+Direct comparison with the 515 MB student. Shared counts successes of both the larger student and the direct 120B teacher. Retained counts those same successes after compression. Additional counts new teacher successes missed by the larger student.
+
+| Wording | Unit | Family | Edit | 515 MB | 491 MB | Lost | Gained | Shared | Retained | Additional |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| replica | answer | parcel | labels | 325 | 192 | 158 | 25 | 325 | 167 | 25 |
+| replica | answer | parcel | pair | 325 | 257 | 84 | 16 | 325 | 241 | 16 |
+| replica | answer | parcel | full | 325 | 286 | 52 | 13 | 325 | 273 | 13 |
+| replica | answer | parcel | rule | 325 | 192 | 190 | 57 | 325 | 135 | 57 |
+| replica | answer | parcel | mean | 325 | 189 | 161 | 25 | 325 | 164 | 25 |
+| replica | answer | parcel | control | 325 | 189 | 166 | 30 | 325 | 159 | 30 |
+| replica | answer | inventory | labels | 274 | 193 | 130 | 49 | 185 | 90 | 6 |
+| replica | answer | inventory | pair | 274 | 207 | 82 | 15 | 185 | 154 | 7 |
+| replica | answer | inventory | full | 274 | 242 | 48 | 16 | 185 | 168 | 10 |
+| replica | answer | inventory | rule | 274 | 189 | 95 | 10 | 185 | 162 | 9 |
+| replica | answer | inventory | mean | 274 | 184 | 137 | 47 | 185 | 90 | 5 |
+| replica | answer | inventory | control | 274 | 181 | 139 | 46 | 185 | 95 | 6 |
+| replica | answer | order | labels | 294 | 200 | 123 | 29 | 290 | 167 | 29 |
+| replica | answer | order | pair | 294 | 207 | 138 | 51 | 290 | 152 | 51 |
+| replica | answer | order | full | 294 | 300 | 57 | 63 | 290 | 233 | 63 |
+| replica | answer | order | rule | 294 | 195 | 140 | 41 | 290 | 154 | 41 |
+| replica | answer | order | mean | 294 | 182 | 172 | 60 | 290 | 122 | 60 |
+| replica | answer | order | control | 294 | 204 | 150 | 60 | 290 | 144 | 60 |
+| replica | answer | route | labels | 346 | 189 | 172 | 15 | 238 | 98 | 9 |
+| replica | answer | route | pair | 346 | 260 | 104 | 18 | 238 | 175 | 14 |
+| replica | answer | route | full | 346 | 367 | 10 | 31 | 238 | 233 | 23 |
+| replica | answer | route | rule | 346 | 196 | 168 | 18 | 238 | 147 | 14 |
+| replica | answer | route | mean | 346 | 173 | 190 | 17 | 238 | 127 | 10 |
+| replica | answer | route | control | 346 | 190 | 178 | 22 | 238 | 151 | 14 |
+| replica | answer | all | labels | 1239 | 774 | 583 | 118 | 1038 | 522 | 69 |
+| replica | answer | all | pair | 1239 | 931 | 408 | 100 | 1038 | 722 | 88 |
+| replica | answer | all | full | 1239 | 1195 | 167 | 123 | 1038 | 907 | 109 |
+| replica | answer | all | rule | 1239 | 772 | 593 | 126 | 1038 | 598 | 121 |
+| replica | answer | all | mean | 1239 | 728 | 660 | 149 | 1038 | 503 | 100 |
+| replica | answer | all | control | 1239 | 764 | 633 | 158 | 1038 | 549 | 110 |
+| replica | flip | all | labels | 482 | 20 | 472 | 10 | 329 | 5 | 6 |
+| replica | flip | all | pair | 482 | 185 | 322 | 25 | 329 | 101 | 20 |
+| replica | flip | all | full | 482 | 427 | 143 | 88 | 329 | 231 | 62 |
+| replica | flip | all | rule | 482 | 15 | 474 | 7 | 329 | 3 | 4 |
+| replica | flip | all | mean | 482 | 102 | 392 | 12 | 329 | 77 | 9 |
+| replica | flip | all | control | 482 | 149 | 361 | 28 | 329 | 114 | 22 |
+| replica | stable | all | labels | 580 | 374 | 276 | 70 | 476 | 236 | 43 |
+| replica | stable | all | pair | 580 | 405 | 231 | 56 | 476 | 302 | 50 |
+| replica | stable | all | full | 580 | 558 | 94 | 72 | 476 | 402 | 66 |
+| replica | stable | all | rule | 580 | 376 | 287 | 83 | 476 | 270 | 80 |
+| replica | stable | all | mean | 580 | 308 | 354 | 82 | 476 | 196 | 60 |
+| replica | stable | all | control | 580 | 325 | 336 | 81 | 476 | 223 | 62 |
+| replica | both | all | labels | 159 | 0 | 159 | 0 | 67 | 0 | 0 |
+| replica | both | all | pair | 159 | 26 | 141 | 8 | 67 | 4 | 7 |
+| replica | both | all | full | 159 | 141 | 62 | 44 | 67 | 35 | 20 |
+| replica | both | all | rule | 159 | 0 | 159 | 0 | 67 | 0 | 0 |
+| replica | both | all | mean | 159 | 0 | 159 | 0 | 67 | 0 | 0 |
+| replica | both | all | control | 159 | 1 | 158 | 0 | 67 | 0 | 0 |
+| replica | all | all | labels | 36 | 0 | 36 | 0 | 13 | 0 | 0 |
+| replica | all | all | pair | 36 | 2 | 35 | 1 | 13 | 0 | 1 |
+| replica | all | all | full | 36 | 31 | 17 | 12 | 13 | 5 | 3 |
+| replica | all | all | rule | 36 | 0 | 36 | 0 | 13 | 0 | 0 |
+| replica | all | all | mean | 36 | 0 | 36 | 0 | 13 | 0 | 0 |
+| replica | all | all | control | 36 | 0 | 36 | 0 | 13 | 0 | 0 |
+
+Interaction in retained teacher successes equals pair plus baseline minus both single edits. Intervals are exploratory 95% percentiles of 2,000 resamples of worlds within family.
+
+| Wording | Teacher | Unit | Interaction | Low | High |
+|---|---|---|---:|---:|---:|
+| replica | direct | answer | 79 | 21 | 138 |
+| replica | direct | flip | 39 | 13 | 65 |
+| replica | direct | stable | 25 | 0 | 51 |
+| replica | direct | both | 11 | 4 | 19 |
+| replica | direct | all | 1 | 0 | 3 |
+
+Parameters include the body and adapter. Bytes include the decision module too. Device counts logged CUDA buffers and peak RSS measures host process memory. Timings include repeated requests. The two memory numbers can overlap on this machine.
+
+| Wording | Edit | Parameters | Bytes | Device MiB | Peak RSS MiB | ms per reply |
+|---|---|---:|---:|---:|---:|---:|
+| replica | labels | 1046616320 | 490910352 | 736.4 | 796.7 | 13.83 |
+| replica | pair | 1046616320 | 490910352 | 736.4 | 796.7 | 13.38 |
+| replica | full | 1046616320 | 490910352 | 736.4 | 796.7 | 14.03 |
+| replica | rule | 1046616320 | 490910352 | 736.4 | 796.8 | 13.94 |
+| replica | mean | 1046616320 | 490910352 | 736.4 | 796.8 | 13.72 |
+| replica | control | 1046616320 | 490910352 | 736.4 | 796.8 | 13.66 |
+
+Autonomous lookups on frozen sources. Of 240 sessions, 192 require a search and 48 supply all records. Minimal requires both the correct sequence and a grounded answer. Unneeded counts reading controls with an extra request. The students and direct teacher get 24 tokens per action. The deliberating teacher gets 768.
+
+| Edit | First | Sufficient | Grounded | Minimal | Reading | Unneeded | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| labels | 86 | 40 | 13 | 13 | 10 | 4 | 15.10 |
+| pair | 86 | 40 | 13 | 13 | 10 | 4 | 15.35 |
+| full | 86 | 40 | 13 | 13 | 10 | 4 | 15.41 |
+
+| Edit | Teacher | Task | Right | Teacher right | Kept | Missed | Shared lost | Teacher gains | Lost | Gained |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| labels | direct | search | 13 | 47 | 2 | 45 | 0 | 0 | 0 | 0 |
+| labels | direct | reading | 10 | 33 | 8 | 25 | 0 | 0 | 0 | 0 |
+| labels | deliberating | search | 13 | 188 | 13 | 175 | 0 | 0 | 0 | 0 |
+| labels | deliberating | reading | 10 | 48 | 10 | 38 | 0 | 0 | 0 | 0 |
+| pair | direct | search | 13 | 47 | 2 | 45 | 0 | 0 | 0 | 0 |
+| pair | direct | reading | 10 | 33 | 8 | 25 | 0 | 0 | 0 | 0 |
+| pair | deliberating | search | 13 | 188 | 13 | 175 | 0 | 0 | 0 | 0 |
+| pair | deliberating | reading | 10 | 48 | 10 | 38 | 0 | 0 | 0 | 0 |
+| full | direct | search | 13 | 47 | 2 | 45 | 0 | 0 | 0 | 0 |
+| full | direct | reading | 10 | 33 | 8 | 25 | 0 | 0 | 0 | 0 |
+| full | deliberating | search | 13 | 188 | 13 | 175 | 0 | 0 | 0 | 0 |
+| full | deliberating | reading | 10 | 48 | 10 | 38 | 0 | 0 | 0 | 0 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

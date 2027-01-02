@@ -149,6 +149,7 @@ class RefreshTests(TestCase):
             frozen_transfer=SimpleNamespace(milestones=list, report=list),
             ffn_exchange=SimpleNamespace(milestones=list, report=list),
             independent_transfer=SimpleNamespace(milestones=list, report=list),
+            coupled=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],
@@ -179,6 +180,19 @@ class RefreshTests(TestCase):
         self.assertIsNone(r.recent("no anchor", {"depth.json"}))
         for section in self.items:
             section.report.assert_not_called()
+
+    def test_catch_up_newly_finished_only(self):
+        before = {"cover.json": 10}
+        after = {**before, "inventory.json": 15}
+        with patch.object(r, "snapshot", side_effect=[after, after]):
+            text, markers = r.catch_up(self.previous, before)
+        self.assertIn("| inventory |", text)
+        self.assertEqual(markers, after)
+        for unstable in ({}, {"cover.json": 20}, {**before, "unknown": 1}):
+            with patch.object(r, "snapshot", return_value=unstable):
+                self.assertIsNone(r.catch_up(self.previous, before))
+        with patch.object(r, "snapshot", return_value=after):
+            self.assertIsNone(r.catch_up(self.previous, before, retries=0))
 
     def test_loss_of_a_measurement_fails_closed(self):
         self.items[-1].report.return_value = ["depth", ""]

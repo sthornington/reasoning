@@ -228,6 +228,7 @@ def recent(previous, changed):
         three.frozen_transfer,
         three.ffn_exchange,
         three.independent_transfer,
+        three.coupled,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):
@@ -246,6 +247,22 @@ def recent(previous, changed):
         if start:
             rows = [line for section in suffix[index:] for line in section.report()]
             return numerical_refresh.replace(previous, rows, start[0], end[0])
+    return None
+
+
+def catch_up(text, captures, retries=3):
+    """Incorporate newly finished runs without rescoring an unchanged prefix."""
+    for attempt in range(retries + 1):
+        current = snapshot()
+        if captures == current:
+            return text, current
+        # A modified or removed marker invalidates the in-process cached reads.
+        if attempt == retries or not captures.items() <= current.items():
+            break
+        text = recent(text, current.keys() - captures.keys())
+        if text is None:
+            break
+        captures = current
     return None
 
 
@@ -294,9 +311,11 @@ def update(root):
                     + inherit_report.report()
                 ),
             )
-        if captures != snapshot():
+        finished = catch_up(after, captures)
+        if finished is None:
             print("A new interaction result arrived. Retrying on the next check.")
             return
+        after, captures = finished
     if text != after:
         inquiry_report.save_refresh(root, initial, {"cognition": after})
         print("Updated verified interaction results", len(captures), flush=True)

@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Cutting 24 MB took the student from 482 correct pairs to 20 when a premise changed the answer.](#what-did-the-24-mb-cut-cost)** Two weight swaps raised that to 48 and lowered total accuracy. On independent tool tasks, 58 of 61 lost opening requests ended partway through the right lookup key.
+**[Five replacement rows raised the 491 MB student from 774 to 1,195 correct answers.](#can-a-few-rows-repair-the-damage)** It still missed 217 decisions the 120B teacher got right. We measured where a change of premise reached the internal score and where it failed to change the answer.
 
 ## How the student reached 712.7 MB
+
+**[Cutting 24 MB took the student from 482 correct pairs to 20 when a premise changed the answer.](#what-did-the-24-mb-cut-cost)** Two weight swaps raised that to 48 and lowered total accuracy. On independent tool tasks, 58 of 61 lost opening requests ended partway through the right lookup key.
 
 **[The same cut raised the teacher-guided student’s score by 66 on prices and lowered it by 147 on wind and optics.](#did-the-gains-survive-a-change-of-subject)** A smaller file that performs better on one set of questions still loses hundreds of earlier successes on another. [The swap test](#did-the-swap-ranking-replicate) points to a small correction worth testing.
 
@@ -3148,6 +3150,36 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### Can a few rows repair the damage?
+
+**Replacing five rows raised the 491 MB student from 774 to 1,195 correct answers.** The model now solved 427 pairs where changing a premise should reverse the answer, up from 20. The 515 MB student solved 482. Each version of the smaller file still takes 490,910,352 bytes.
+
+We kept the compressed network and the tool machinery fixed. The five rows translate the student's internal state into a decision. We had previously fitted replacement rows on separate training questions by matching activations from a 540 MB model. This time we [screened all 32 combinations](reports/cognition.md#do-two-weak-row-edits-work-together) against the 515 MB student before generating answers. No teacher, answer key or paired prompt is supplied at inference.
+
+| Model | Correct of 1,536 | Reversal pairs of 768 | Teacher answers retained of 1,233 | Teacher reversal pairs retained of 494 |
+|---|---:|---:|---:|---:|
+| 515 MB | 1,239 | 482 | 1,038 | 329 |
+| 491 MB with unchanged rows | 774 | 20 | 591 | 11 |
+| Replace direction alone | 772 | 15 | 719 | 7 |
+| Replace mean evidence alone | 728 | 102 | 603 | 86 |
+| Replace direction and mean evidence | 931 | 185 | 810 | 121 |
+| Replace mean evidence and the contrast between records | 764 | 149 | 659 | 136 |
+| Replace all five | 1,195 | 427 | 1,016 | 293 |
+
+**The two rows helped together.** Each lowered total accuracy on its own. The training replay predicted the same pattern. On the evaluation questions, changing direction alone raised the number of correct teacher answers retained by 128 and changing mean evidence alone raised it by 12. Together they gained 219. The difference of 79 beyond the sum of the two effects had an exploratory 95% interval of 21 to 138. For teacher reversal pairs the difference was 39, with an interval of 13 to 65. These intervals resample whole worlds. The [second wording, single-record tasks and restoration tests](ACTIVATIONS.md#do-two-weak-row-edits-work-together) are still pending.
+
+**The ranking depended on the target.** The runner-up pair retained 659 teacher answers against 810 for the selected pair. But it retained 136 of the teacher’s reversal pairs against 121 for the selected pair. Ranking by average sign agreement can still select the wrong repair for a specific reasoning skill.
+
+**Where the gain came from.** Before repair, the internal decision favored “yes” on 1,484 of 1,536 balanced questions. Changing the relevant premise moved the score in the right direction on 423 of 768 pairs. The leading two-row edit raised that to 728, but only 230 pairs put both scores on the correct side of the decision threshold. Only 185 produced both correct replies. With all five rows the corresponding counts rose to 761, 438 and 427.
+
+**Which successes survived?** The teacher and the 515 MB student originally agreed on 1,038 correct answers. The five-row repair kept 907 of those, lost 131 and added 109 other teacher successes. The two students differed by just 44 correct answers in total. The smaller student actually lost 167 and gained 123. Routes and ordering improved overall while inventory and parcel comparisons declined.
+
+**Comparison with previous work.** The [earlier 491 MB student with its own answer-format repair](reports/cognition.md#can-the-smaller-student-learn-which-alphabet-to-use) reached 1,205 on this wording. Its internal comparison scores matched the five-row version exactly. The earlier version completed zero of 192 searches and zero of 48 supplied-record readings. These comparisons are on familiar development tasks. The questions use 32 underlying worlds with different answer codes, premises and instructions.
+
+**What happened to tool use?** The 491 MB model completed 13 of 192 searches and 10 of 48 supplied-record readings with the original, two-row and five-row versions. We verified that the generated tool histories and replies matched across all three. The direct teacher completed 47 searches and 33 readings with the same 24-token budget per action. With 768 tokens it completed 188 and 48. The repairs leave tool use well below the target.
+
+Each edited model has 1,046,616,320 body and adapter parameters. The independent 1,536-question runs logged 736.4 MiB of CUDA buffers and 796.7 MiB peak process memory. Those figures can overlap on the GB10. Including repeated questions, mean latency was 13.83 ms per answer for the baseline, 13.38 ms for the pair and 14.03 ms for all five. These are single timings.
+
 ### What did the 24 MB cut cost?
 
 **The smaller student lost 583 previously correct answers and gained 118.** We kept the decision weights fixed across the two deployments. The independent [reasoning and tool tests](reports/cognition.md#what-did-a-smaller-backbone-keep-on-independent-tasks) also include the smaller student with two feed-forward groups exchanged in blocks 3 and 9. These are preliminary results from one wording. Matched controls, rollbacks and other wordings are queued.
@@ -3177,7 +3209,7 @@ Even perfect copying would leave another question open. On the 96 searches requi
 
 ### Did correcting the average score help generated answers?
 
-**The calibration gain did not generalize reliably.** Changing one stored intercept by 0.2805 raised the 491 MB student from 239 to 242 complete replies on wind and optics. The estimated 95% interval for the change ran from −13 to +19. On prices it went from 319 to 298, losing 48 correct answers and gaining 27. The interval ran from −42 to −2. Both tests use 768 supplied histories. The [control and rollback tests](reports/cognition.md#which-equal-size-feed-forward-swaps-recover-a-comparison) are pending.
+**The calibration gain did not generalize reliably.** Changing one stored intercept by 0.2805 raised the 491 MB student from 239 to 242 complete replies on wind and optics. The estimated 95% interval for the change ran from −13 to +19. On prices it went from 319 to 298, losing 48 correct answers and gaining 27. The interval ran from −42 to −2. Both tests use 768 supplied histories. The [opposite correction](reports/cognition.md#which-equal-size-feed-forward-swaps-recover-a-comparison) gained 14 replies on wind and optics and broke even on prices. Both intervals included zero. Restoring the original file reproduced the previous answers on both tests.
 
 ### Did the gains survive a change of subject?
 
@@ -3192,7 +3224,7 @@ Even perfect copying would leave another question open. On the 96 searches requi
 | Prices, two labels | 428 | 481 | 381 | 100 | 47 | +53 [+12, +102] |
 | Prices, teacher confidence | 408 | 474 | 359 | 115 | 49 | +66 [+29, +115] |
 
-The single projection’s price change is inconclusive. For the other two modules, the intervals exclude zero in opposite directions across tests. On wind and optics the teacher-guided version retained 316 of the 547 answers the larger student solved. Of the 231 losses, 143 had a wrong or missing verdict and 88 kept the verdict but failed on the rest of the reply. Complete negation pairs fell from 246 to 160. Here teacher guidance describes how we trained the module. All retention counts compare students. Direct teacher comparisons and rollback on the smaller file are pending.
+The single projection’s price change is inconclusive. For the other two modules, the intervals exclude zero in opposite directions across tests. On wind and optics the teacher-guided version retained 316 of the 547 answers the larger student solved. Of the 231 losses, 143 had a wrong or missing verdict and 88 kept the verdict but failed on the rest of the reply. Complete negation pairs fell from 246 to 160. Here teacher guidance describes how we trained the module. All retention counts compare students. Restoring the original weights reproduced the price results at both sizes. The wind and optics rollback and direct teacher comparisons remain pending.
 
 ### Did the swap ranking replicate?
 

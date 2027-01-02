@@ -1060,6 +1060,7 @@ def sequence_jobs():
                             import dense_three_operator_trial as depth_operator
                             import dense_three_order_distill as order_distill
                             import dense_three_order_teacher as order_teacher
+                            import dense_three_pair_trial as coupled_rows
                             import dense_three_phase_trial as phase_trial
                             import dense_three_plane_capture as readout_capture
                             import dense_three_plane_trial as residual_repair
@@ -2611,9 +2612,27 @@ def sequence_jobs():
                                             operator_tests = list(depth_operator.jobs(new_states.CUTS[0]))
                                             yield from operator_tests[:7]
                                             yield from intercept_tests[4:]
+                                            yield coupled_rows.w.job()
+                                            paired_rows = list(coupled_rows.jobs(ffn_exchange.LOGIC[0]))
+                                            paired_tools = list(coupled_rows.jobs(ffn_exchange.TOOL))
+                                            yield from paired_rows[:3]
+                                            yield from paired_tools[:3]
+                                            yield from paired_rows[3:6]
                                             yield from paired_sizes[6:]
                                             yield from recut[3:]
+                                            yield from paired_rows[6:]
                                             yield from independent_logic[2:]
+                                            yield from paired_tools[3:]
+                                            later_controls = []
+                                            for test in ffn_exchange.LOGIC[1:]:
+                                                original = list(ffn_exchange.jobs(test))
+                                                treatments = list(coupled_rows.jobs(test))
+                                                yield original[0]
+                                                yield ffn_source.job(test)
+                                                yield from treatments[:3]
+                                                later_controls.extend(treatments[3:])
+                                                later_controls.extend(original[1:])
+                                            yield from later_controls
                                             yield from subject_tests[9:18]
                                             yield polarity_teacher.job()
                                             yield from independent_search[2:]
@@ -2626,9 +2645,6 @@ def sequence_jobs():
                                             yield frozen_transfer.fresh.teacher_job()
                                             for module in ffn_exchange.WRITES[1:]:
                                                 yield from ffn_exchange.jobs(ffn_exchange.TASK, module)
-                                            for test in ffn_exchange.LOGIC[1:]:
-                                                yield from ffn_exchange.jobs(test)
-                                                yield ffn_source.job(test)
                                             yield subject_generate.reference()
                                             field_jobs = list(subject_generate.jobs(new_states.CUTS[0]))
                                             yield from field_jobs[:14]
