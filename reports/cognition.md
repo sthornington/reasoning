@@ -107551,6 +107551,40 @@ Adaptive splits also allow four bits. Balanced gives the two normalized errors e
 | balanced | 31075 | 177466 | 31075 | 0.4324 | 0.5385 | 26 | 26 |
 | random | 31075 | 177466 | 31075 | 2.1804 | 1.4422 | 0 | 0 |
 
+Component interventions in the direct 3B model on one wording. E1 changes the tied token table to six bits. A1 changes attention to five. Original, uniform and sensitive identify the feed-forward layers. Original keeps BF16. Uniform uses four bits. Sensitive uses the original five and three split on all three projections. Every version runs in BF16. The three endpoints must reproduce independent generations and the original must recover after restoration.
+
+| Model | Forms | Calls | Tokens | Limit | Seconds | Right | Teacher right | Kept | Lost | Pairs | Teacher pairs | Kept | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| e0-a0-original | 1 | 352 | 1405 | 8 | 8.9 | 154 | 284 | 130 | 154 | 26 | 142 | 26 | 116 |
+| e0-a0-uniform | 1 | 288 | 3644 | 135 | 10.5 | 72 | 284 | 48 | 236 | 0 | 142 | 0 | 142 |
+| e0-a0-sensitive | 1 | 288 | 3894 | 142 | 9.3 | 54 | 284 | 30 | 254 | 2 | 142 | 2 | 140 |
+| e0-a1-original | 1 | 382 | 1435 | 12 | 9.2 | 160 | 284 | 135 | 149 | 28 | 142 | 28 | 114 |
+| e0-a1-uniform | 1 | 288 | 3430 | 123 | 10.6 | 78 | 284 | 54 | 230 | 1 | 142 | 1 | 141 |
+| e0-a1-sensitive | 1 | 288 | 3955 | 144 | 10.2 | 49 | 284 | 28 | 256 | 2 | 142 | 2 | 140 |
+| e1-a0-original | 1 | 356 | 1389 | 8 | 8.8 | 156 | 284 | 132 | 152 | 28 | 142 | 28 | 114 |
+| e1-a0-uniform | 1 | 288 | 3772 | 143 | 12.4 | 69 | 284 | 45 | 239 | 0 | 142 | 0 | 142 |
+| e1-a0-sensitive | 1 | 288 | 3886 | 142 | 9.2 | 53 | 284 | 29 | 255 | 1 | 142 | 1 | 141 |
+| e1-a1-original | 1 | 382 | 1508 | 16 | 9.2 | 158 | 284 | 133 | 151 | 27 | 142 | 27 | 115 |
+| e1-a1-uniform | 1 | 288 | 3577 | 130 | 10.6 | 74 | 284 | 50 | 234 | 0 | 142 | 0 | 142 |
+| e1-a1-sensitive | 1 | 288 | 3958 | 145 | 10.2 | 49 | 284 | 28 | 256 | 2 | 142 | 2 | 140 |
+
+Mean preference for changing teacher choices in logit units and pairs with positive preference out of 24 on each diagnostic set.
+
+| Model | First | Second | First positive | Second positive |
+|---|---:|---:|---:|---:|
+| e0-a0-original | 0.78276 | 0.81284 | 18 | 19 |
+| e0-a0-uniform | 0.48075 | 0.38149 | 17 | 16 |
+| e0-a0-sensitive | 0.39755 | 0.40723 | 17 | 19 |
+| e0-a1-original | 0.80705 | 0.78940 | 17 | 19 |
+| e0-a1-uniform | 0.47097 | 0.36247 | 17 | 16 |
+| e0-a1-sensitive | 0.38729 | 0.39147 | 17 | 18 |
+| e1-a0-original | 0.77144 | 0.81120 | 18 | 19 |
+| e1-a0-uniform | 0.46740 | 0.37106 | 17 | 16 |
+| e1-a0-sensitive | 0.38329 | 0.39399 | 18 | 19 |
+| e1-a1-original | 0.80455 | 0.77772 | 17 | 19 |
+| e1-a1-uniform | 0.46075 | 0.36201 | 16 | 15 |
+| e1-a1-sensitive | 0.36671 | 0.38355 | 16 | 19 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

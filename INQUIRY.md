@@ -3238,7 +3238,16 @@ We had seen the unedited model’s baseline results on this panel. A separate re
 
 Each number is relative to four bits. The balanced rule left 177,466 columns at four bits, moved 31,075 to five and paid for them by moving 31,075 to three. That cut the two estimated errors by 57% and 46% at unchanged weight size. Both improved in every layer. This finding is about calibration error. It gives no credit toward the reasoning goal until the independently loaded model makes better decisions.
 
-We are also crossing changes to the token table, attention and feed-forward layers to locate where correct answers disappear. A weak result for a packed model alone cannot tell us which component caused it.
+**The severe loss came from rounding the feed-forward layers.** We tested all twelve combinations on the first wording. The unmodified 3B model kept 26 of 142 teacher pairs. Changing only the tied token table to six bits kept all 26 and gained two. Five-bit attention alone gained three and lost one. Rounding all three feed-forward matrices in every layer to four bits, with everything else unchanged, lost all 26.
+
+| Teacher pairs kept out of 142 | Original feed-forward | Uniform four bits | Sensitivity split, five and three bits |
+|---|---:|---:|---:|
+| Original token table and attention | 26 | 0 | 2 |
+| Five-bit attention only | 28 | 1 | 2 |
+| Six-bit token table only | 28 | 0 | 1 |
+| Both changes | 27 | 0 | 2 |
+
+With the original feed-forward weights, the student earned 64 to 94 follow-up requests. All eight variants with rounded feed-forward weights earned zero. Between 123 and 145 of their 288 opening requests reached the token cap, compared with six to ten for the other variants. This identifies a problem with these particular rounding rules and budget. It leaves open which feed-forward projection is most vulnerable and whether a better codec can protect it. All three endpoint checks and the rollback passed. These were in-memory interventions on one wording.
 
 [Methods and controls](ACTIVATIONS.md#can-we-move-bits-to-the-columns-that-need-them) · [Calibration and completed tests](reports/cognition.md#can-we-move-bits-to-the-columns-that-need-them)
 
