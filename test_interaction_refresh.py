@@ -174,6 +174,7 @@ class RefreshTests(TestCase):
             exit_mentor=SimpleNamespace(milestones=list, report=list),
             response_sort=SimpleNamespace(milestones=list, report=list),
             response_support=SimpleNamespace(milestones=list, report=list),
+            four_operands=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

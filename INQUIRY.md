@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[In activation replay the nine-block student kept eight of the 120B teacher’s 136 successes.](#does-the-student-use-all-four-numbers)** On a separate arithmetic test the latest edit raised complete pairs from 12 to 46. Only five of 192 changes that required a different answer were solved consistently.
+
 **[Learning which answers are allowed recovered five pairs on one set and eight on another.](#can-the-student-learn-which-answers-are-allowed)** The edit preserved every YES versus NO preference. Compared with the original student before amplification, it still lost two successful pairs on the first set and six on the second.
 
 **[Sorting found directions that reliably changed answers. Amplifying them lost ten of eleven successes.](#does-amplifying-the-response-to-a-changed-premise-help)** On new problems the nine-block student picked up five riddles, leaving six consistent pairs. Its smaller correction retained seven of the eleven and added two.
@@ -3192,6 +3194,29 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### Does the student use all four numbers?
+
+**The 120B teacher solved 136 of 168 paired problems on the first seven-skill set. The nine-block student with learned action availability kept only eight in activation replay.** We wanted to know whether those included a reliable calculation. The arithmetic questions in that test changed the number of objects removed. A shortcut based on that number could succeed.
+
+We changed one number at a time in a question about whether two starting piles still contain enough objects after a removal. The four numbers are the two starting counts, the removal and the minimum required. Each family has 16 combinations. We tested 16 new families under three wordings. Each pair needs both answers correct in all three wordings.
+
+We used saved activations to estimate how each quantity affected the decision. Training the YES and NO rows on synthetic arithmetic examples gave extra weight to getting those effects right. At test time each question stands alone. This edit saves no bytes.
+
+| Nine-block policy | Switch for a starting count or minimum, out of 144 | Switch for removal, out of 48 | Stay correct, out of 320 | All pairs, out of 512 |
+|---|---:|---:|---:|---:|
+| Original pooled model | 3 | 1 | 87 | 91 |
+| Earlier three-direction repair with learned availability | 3 | 1 | 95 | 99 |
+| Amplified with learned availability, the starting point | 1 | 0 | 11 | 12 |
+| Edit using all four numbers | 4 | 1 | 41 | 46 |
+| Edit using removal alone | 1 | 1 | 11 | 13 |
+| Edit with shuffled roles | 3 | 0 | 23 | 26 |
+
+**Thirty of the 34 additional pairs came from cases where the answer should stay the same.** On the primary test of 144 switches, the edit gained three over its starting point. The 95% interval across families runs from zero to seven. Against shuffled roles the gain was one, with an interval from four fewer to seven more. No policy solved a whole family.
+
+**The model still responds backward to removal on average.** Taking more objects away should favor NO. It favored YES on average in all three wordings both before and after the edit. After the edit, the score moved in the right direction on only 54, 52 and 63 of the 128 changes in the three wordings. That points to a problem with how the model uses the role of a number.
+
+**Training protection did not reliably carry over.** The update changed scores on 849 other training requests by less than 0.0000002. On the three seven-skill tests the edited model went from nine complete pairs to nine, from 14 to eight and from six to eight. Even on the first set it lost four old successes and added four others. The [protocol](ACTIVATIONS.md#does-the-arithmetic-response-follow-all-four-quantities) and [full results](reports/cognition.md#does-the-arithmetic-response-follow-all-four-quantities) distinguish activation replay, independent model runs and teacher comparisons.
+
 ### Can the student learn which answers are allowed?
 
 **The student sometimes preferred the right answer over its opposite and still chose UNKNOWN.** This happened on arithmetic questions that required YES or NO. We saw it after [amplifying a response in the weights](#does-amplifying-the-response-to-a-changed-premise-help). That suggested a test of how the model follows the answer instructions.
@@ -3214,7 +3239,9 @@ Each set contains 168 paired problems. Each success requires both correct decisi
 
 The edit kept every pair that amplification alone solved. Against the original pooled model, it kept three of five on set A and five of eleven on set B. The net changes were four pairs with a 95% interval from zero to eight, and three with an interval from a loss of seven to a gain of eleven. On set A, the edited student kept only one of the 49 pairs the short-budget teacher solved under all three wordings.
 
-The [reserved test](ACTIVATIONS.md#can-the-weights-learn-which-actions-are-available) uses a further 1,152 requests that differ from all 4,608 earlier requests. The same six instruction and turn combinations recur. [Detailed results](reports/cognition.md#can-the-weights-learn-which-actions-are-available) track both teacher budgets and performance on each skill as the runs finish.
+**With time to deliberate, the 120B teacher solved 136 of the 168 pairs on set A.** The pooled student kept four of those successes. The amplified student with learned availability kept eight and lost 128. It retained three arithmetic pairs, three riddles, one reading and one lookup. It lost all 24 of the teacher’s ordering pairs and all 21 games. The teacher solved no grid pairs. Even supplying the list of actions directly kept only nine of the 136.
+
+**On the [reserved test](ACTIVATIONS.md#can-the-weights-learn-which-actions-are-available), learning availability improved the amplified model from four pairs to six.** Giving the list directly raised this to nine. The original pooled model solved seven. Against those seven the learned edit kept two, lost five and added four. The 95% interval for the net change runs from six fewer to four more. Choices outside the allowed set fell from 103 to 14 on the amplified model. Its YES versus NO preferences stayed unchanged on all 1,152 new requests. The same six instruction and turn combinations recur. [Detailed results](reports/cognition.md#can-the-weights-learn-which-actions-are-available) track both teacher budgets and performance on each skill as the runs finish.
 
 ### Does amplifying the response to a changed premise help?
 
@@ -3260,9 +3287,20 @@ In the earlier [seven-block deployment check](reports/cognition.md#can-the-small
 
 The four-block model solved a different pair when it kept just the three directions. Across all depths that edit retained zero of the original successes. At nine blocks the correction kept five and gained two. The 95% interval for the net gain runs from zero to five pairs. It lost two at eleven blocks. A control edit of the same size as removal reached 13 pairs at nine blocks, but lost four of the starting five. Its 13 successes were nine ordering problems and four riddles. The total hides a shift between skills.
 
-**Can the 11-block student teach the seven-block one?** We withheld entire problem families when making predictions for training. Mixing deeper predictions with the 120B labels gave three consistent pairs, all already among the four solved with the labels alone. Self-training gave four and shuffled predictions gave two. Of the 49 pairs the short-budget teacher solved consistently, direct training kept two and the deeper predictions kept one. The longer teacher comparison uses a separate budget.
+**Can the 11-block student teach the seven-block one?** We withheld entire problem families when making predictions for training. Mixing deeper predictions with the 120B labels gave three consistent pairs, all already among the four solved with the labels alone. Self-training gave four and shuffled predictions gave two. Of the 49 pairs the short-budget teacher solved consistently, direct training kept two and the deeper predictions kept one. When the 120B teacher had time to deliberate, it solved 136 pairs. Direct training and self-training each kept three. The deeper predictions and their shuffled control each kept two.
 
 **Where is the failure?** The nine-block model moved its preference for the two alternatives in the right direction on 78 pairs across every phrasing. Only seven changed the preferred answer enough to get both sides right and only five also earned the observations they needed. [The detailed results](reports/cognition.md#can-the-smaller-student-learn-from-the-decisions-of-its-deeper-version) separate these stages and track every lost teacher success by skill. These are nine-action tests with fixed local tools. The edits change no file sizes. [The weight intervention protocol](ACTIVATIONS.md#do-the-three-response-directions-carry-the-decision-in-the-weights) specifies the controls and rollback.
+
+**How did the exported models do on the full GPU test?** On the same 168 pairs, the deployed nine-block pooled model kept three of the 120B teacher’s 136 successes. The same weights evaluated on saved CPU activations kept four. The 11-block model kept seven in replay and just two in deployment. Treat replay as a screening test. We have yet to isolate the cause of these differences.
+
+| Blocks | Parameters | Size in MB | Peak host memory in MiB | ms per request | Teacher pairs kept | Lost |
+|---|---:|---:|---:|---:|---:|---:|
+| 11 | 709,591,049 | 336.25 | 746.2 | 5.6 | 2 | 134 |
+| 9 | 650,447,881 | 306.93 | 745.6 | 4.8 | 3 | 133 |
+| 7 | 595,613,705 | 279.07 | 691.8 | 4.2 | 2 | 134 |
+| 4 | 513,397,257 | 237.54 | 743.4 | 3.1 | 2 | 134 |
+
+These are [pooled nine-action models](reports/cognition.md#how-early-can-a-teacher-decision-survive-a-physical-cut) using the same training labels. Timings include repeat checks across 1,152 possible requests. The memory measure covers the host process. All retained teacher pairs were riddles. Smaller exports reduced file size and time per request while leaving the reasoning gap wide.
 
 ### How much does the four-block model retain?
 

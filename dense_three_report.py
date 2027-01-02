@@ -57,6 +57,7 @@ import dense_three_evidence_report as evidence_axes
 import dense_three_evidence_trial_report as evidence_reader
 import dense_three_exchange_report as ffn_exchange
 import dense_three_exchange_scores as independent_transfer
+import dense_three_factorial_arithmetic_report as four_operands
 import dense_three_factorial_report as factorial_study
 import dense_three_fifth_report as fifth
 import dense_three_finish_report as finish
@@ -343,6 +344,7 @@ def milestones():
     yield from exit_mentor.milestones()
     yield from response_sort.milestones()
     yield from response_support.milestones()
+    yield from four_operands.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -751,4 +753,5 @@ def report():
         *exit_mentor.report(),
         *response_sort.report(),
         *response_support.report(),
+        *four_operands.report(),
     ]

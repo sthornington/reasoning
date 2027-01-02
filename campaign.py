@@ -1012,6 +1012,7 @@ def sequence_jobs():
                             import dense_three_exchange_repeat as ffn_repeat
                             import dense_three_exchange_source as ffn_source
                             import dense_three_exchange_trial as ffn_exchange
+                            import dense_three_factorial_serve as arithmetic_trials
                             import dense_three_factorial_trial as factorial_trial
                             import dense_three_fifth_tools as fifth_actions
                             import dense_three_fifth_trial as fifth
@@ -2811,6 +2812,7 @@ def sequence_jobs():
                                             yield from (trial for trial in response_order if trial.key != "portable-exit-sort-teacher")
                                             yield from (trial for trial in response_order if trial.key == "portable-exit-sort-teacher")
                                             yield from available_actions.jobs()
+                                            yield from arithmetic_trials.jobs()
                                             balance_trials = list(balance_receipts.jobs())
                                             yield from balance_trials[:-2]
                                             yield inspect_receipts.job()
