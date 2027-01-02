@@ -3,6 +3,7 @@
 import random
 
 import dense_reasoning_budget as b
+import dense_reasoning_choice_report as choice
 import dense_reasoning_close as close
 import dense_reasoning_component_report as components
 import dense_reasoning_cpu_report as on_cpu
@@ -69,6 +70,7 @@ def milestones():
     yield from matrix_report.milestones()
     yield from grouped.milestones()
     yield from lattice.milestones()
+    yield from choice.milestones()
     yield swap_report.analysis.DONE
     yield files.r.DONE
     yield restore.DONE
@@ -352,6 +354,7 @@ def report():
         *lattice.report(assessment),
         *swap_report.report(),
         *lattice.training_report(assessment),
+        *choice.report(assessment),
     ]
 
 

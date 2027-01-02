@@ -690,6 +690,10 @@ def sequence_jobs():
                             import dense_ready_trial
                             import dense_reason_order
                             import dense_reasoning_budget as reasoning_budget
+                            import dense_reasoning_choice as decision_updates
+                            import dense_reasoning_choice_game as decision_game
+                            import dense_reasoning_choice_swap as decision_swaps
+                            import dense_reasoning_choice_trace as deployed_choices
                             import dense_reasoning_close as close_reasoning
                             import dense_reasoning_components as precision_components
                             import dense_reasoning_drift as matrix_effects
@@ -2873,6 +2877,17 @@ def sequence_jobs():
                                             grouping_experiments = list(grouped_projections.jobs())
                                             yield from grouping_experiments[:len(grouped_projections.ARMS)]
                                             yield from reconstructed[1:4]
+                                            yield deployed_choices.job()
+                                            decision_trials = iter(decision_updates.jobs())
+                                            yield next(decision_trials)
+                                            for intervention in decision_swaps.jobs():
+                                                for _ in decision_updates.TREATMENTS:
+                                                    for _panel in decision_updates.e.test.PANELS:
+                                                        yield next(decision_trials)
+                                                yield intervention
+                                                if intervention.key == "reasoning-choice-swap-consistent":
+                                                    yield from decision_game.students()
+                                            yield decision_game.teacher()
                                             yield from integer_edits[4:]
                                             yield from reconstructed[4:]
                                             yield from repeat_packed.jobs()
