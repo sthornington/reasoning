@@ -82,6 +82,7 @@ import dense_three_key_lock_report as key_lock
 import dense_three_key_report as key_transfer
 import dense_three_key_stop_outcomes as key_repair
 import dense_three_key_stop_report as stopping
+import dense_three_lexicon_report as lexicon_cuts
 import dense_three_local_report as local_skip
 import dense_three_local_rule_report as local_rule
 import dense_three_locator_report as locations
@@ -347,6 +348,7 @@ def milestones():
     yield from response_support.milestones()
     yield from four_operands.milestones()
     yield from device_motion.milestones()
+    yield from lexicon_cuts.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -757,4 +759,5 @@ def report():
         *response_support.report(),
         *four_operands.report(),
         *device_motion.report(),
+        *lexicon_cuts.report(),
     ]

@@ -1050,6 +1050,9 @@ def sequence_jobs():
                             import dense_three_key_stop_trial as key_repair
                             import dense_three_key_trace as key_trace
                             import dense_three_key_trial as key_trial
+                            import dense_three_lexicon_alphabet as alphabet_trials
+                            import dense_three_lexicon_export as local_actions
+                            import dense_three_lexicon_serve as lexicon_trials
                             import dense_three_local_rule_trial as inequality
                             import dense_three_local_trial as local_skip
                             import dense_three_locator as locator
@@ -2813,7 +2816,18 @@ def sequence_jobs():
                                             yield from (trial for trial in response_order if trial.key != "portable-exit-sort-teacher")
                                             yield from (trial for trial in response_order if trial.key == "portable-exit-sort-teacher")
                                             yield from device_trials.jobs()
-                                            yield from available_actions.jobs()
+                                            available_runs = list(available_actions.jobs())
+                                            yield from available_runs[:-1]
+                                            yield from lexicon_trials.jobs()
+                                            yield from alphabet_trials.jobs()
+                                            for export_depth in local_actions.v.DEPTHS:
+                                                yield Work(
+                                                    f"portable-alphabet-package-{export_depth}",
+                                                    local_actions.marker(export_depth),
+                                                    ("flock", ".local/lexicon.lock", "python3", "-Bu", local_actions.SCRIPT.name, str(export_depth)),
+                                                    (local_actions.v.marker(local_actions.v.CPU, export_depth, len(local_actions.v.ORDER)-1),),
+                                                )
+                                            yield available_runs[-1]
                                             yield from arithmetic_trials.jobs()
                                             balance_trials = list(balance_receipts.jobs())
                                             yield from balance_trials[:-2]

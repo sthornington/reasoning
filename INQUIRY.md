@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[A 20.4% smaller file reproduced every score on 96 CPU requests.](#can-we-shrink-the-token-table-without-changing-the-answer)** The 244.47 MB model preserved tokenization on 3,456 evaluation requests. It also preserved the original model’s failure to solve any of the teacher’s 12 complete pilot pairs. Mixed-script inputs became much longer.
+
 **[A weight edit recovered 42 and 51 cross-device agreements on two sets.](#can-the-same-weights-make-the-same-decision-on-two-devices)** The predicted nine-block decisions kept all seven previously solved pairs and added three. Against the 120B teacher on the first set the edit still lost 131 of 136 successes.
 
 **[In activation replay the nine-block student kept eight of the 120B teacher’s 136 successes.](#does-the-student-use-all-four-numbers)** On a separate arithmetic test the latest edit raised complete pairs from 12 to 46. Only five of 192 changes that required a different answer were solved consistently.
@@ -3196,6 +3198,34 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### Can we shrink the token table without changing the answer?
+
+**The 244.47 MB export reproduced every score from the 306.93 MB model on a 96-request CPU pilot.** We kept the symbols for all bytes, every control token and every token that the original tokenizer could construct from ASCII text. For this alphabet, every possible merge of two pieces still exists in the same relative order. This preserves words absent from the training data. The independent file stores the reduced vocabulary, merge rules, selected embedding rows, nine transformer blocks, adapter and action weights.
+
+All three sets of 1,152 evaluation requests kept the same token sequences after mapping the new IDs back to the original vocabulary. In contrast, keeping the first 81,984 tokens by ID reproduced only 558, 528 and 570 sequences. The mapping checks which original weight rows the new file uses. Inference needs no separate mapping file.
+
+| Nine-block model | Parameters | File MB | Peak host MiB | CPU seconds | Same action out of 96 |
+|---|---:|---:|---:|---:|---:|
+| Full vocabulary, 131,072 rows | 650,447,881 | 306.93 | 536.1 | 48.45 | 96 |
+| ASCII coverage, 81,984 rows | 512,216,073 | 244.47 | 460.5 | 48.74 | 96 |
+| First 81,984 rows | 512,216,073 | 244.30 | 458.0 | 48.87 | 81 |
+| Tokens activated in training, 4,096 rows | 292,883,465 | 145.58 | 334.9 | 46.96 | 81 |
+| First 4,096 rows | 292,883,465 | 145.57 | 340.7 | 68.27 | 31 |
+
+The pilot covers two problem families per skill in three wordings. Timings include repeat checks and exclude loading. Each is one run on a shared machine. The 4,096-row comparison had its own full-vocabulary reference at 536.3 MiB and 48.21 seconds.
+
+**Why did the 145.58 MB file lose decisions?** We took 261 tokens observed in the earlier training inputs. Keeping all ways of building them, plus every control and byte symbol, required 2,464 rows. We filled the remaining slots in vocabulary order. On each evaluation set the first two wordings kept their input sequences. All 384 requests in the third changed. On the CPU pilot this smaller model reproduced all nine scores exactly on 64 unchanged inputs. Among 32 retokenized inputs it changed 15 actions. It kept four of the original seven correct decisions and added none.
+
+**Preserving an already weak student is the limit of this result.** The deliberating 120B teacher solved 12 of the 14 pilot pairs under all three wordings. The original nine-block student solved zero and the 244.47 MB file reproduced those same decisions. The original and compressed students both have a fixed nine-action interface. This experiment tests input processing and cannot establish that a smaller vocabulary preserves open-ended generation.
+
+**The cost outside ASCII is substantial.** On six mixed-script samples, input length rose from 94 to 349 tokens. Six English technical samples stayed at 93. All samples still decoded to the original bytes. Long sequences can consume the context budget sooner.
+
+**The same selection worked at four blocks.** With ASCII coverage the model went from 237.54 to 175.07 MB. Peak host memory fell from 465.5 to 388.4 MiB and the 96 requests took 24.44 seconds, down from 25.64. Every score matched. Keeping just 4,096 rows reduced the file to 76.19 MB and changed 14 decisions. It gained two correct decisions and lost two. It solved one of the teacher’s 12 pairs, a riddle.
+
+**Both ASCII models ran independently on the Linux ARM64 CPU.** Including the executable, libraries and wrapper brought the nine-block package to 252.76 MB and the four-block package to 183.36 MB. Each reproduced all nine scores on all 96 requests without loading the original model or the teacher. These sizes exclude system libraries and Python. We have yet to test a Mac build.
+
+[Selection and controls](ACTIVATIONS.md#how-much-of-the-token-table-does-the-action-model-need) · [All measurements](reports/cognition.md#how-much-of-the-token-table-does-the-action-model-need) · [Alphabet test](reports/cognition.md#can-token-pruning-preserve-unfamiliar-ascii-inputs)
+
 ### Can the same weights make the same decision on two devices?
 
 **Matching the devices is easier than matching the teacher.** The original nine-block GPU model chose a different action from the CPU replay on 337 of 1,152 requests on set A and 340 on set B. Every token ID matched. Both paths used the same nine action rows. The CPU replay reads a stored state from the longer model’s prefix. The GPU model is physically cut after nine blocks.
@@ -3228,6 +3258,8 @@ The edited rows are predictions from recorded GPU scores. The margin between the
 | Block eight, reversed change | 0 | 4 | 32 |
 
 We ranked all eight indirect sites by score error before selecting blocks eight and two for [replication](ACTIVATIONS.md#where-does-the-cpu-decision-diverge-from-the-gpu-decision). Copying the ninth state supplied the answer to the action layer directly. Its perfect agreement serves only as a check. The eighth state can carry a difference introduced elsewhere. The separate weight edit above has no access to another model at inference.
+
+**The effect repeated on 96 more requests.** The unmodified CPU and GPU choices agreed 75 times. Replacing the state after block eight resolved 17 disagreements and broke five agreements, raising the total to 87. Reversing the displacement fixed none and broke 17, leaving 58. Both interventions after block two left 75 agreements. These requests were separate from the first 48 and came from the training panel. They help locate a difference between devices and earn no reasoning credit.
 
 [Read the paired trial](ACTIVATIONS.md#can-a-change-in-the-action-weights-correct-device-differences-on-new-inputs) · [Inspect the differences and the teacher losses](reports/cognition.md#can-a-change-in-the-action-weights-correct-device-differences-on-new-inputs)
 

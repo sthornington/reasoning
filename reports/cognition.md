@@ -105507,6 +105507,12 @@ The original CPU state and GPU donor have the same prompt tokens. We replace jus
 | discovery | 8 | reversed | 48 | 0.98759 | 36 | 32 | 0 | 4 | 1.6906 |
 | discovery | 9 | matched | 48 | 0.98823 | 36 | 48 | 12 | 0 | direct |
 | discovery | 9 | reversed | 48 | 0.98823 | 36 | 29 | 0 | 7 | direct |
+| replication | 2 | matched | 96 | 0.99981 | 75 | 75 | 4 | 4 | -0.0299 |
+| replication | 2 | reversed | 96 | 0.99981 | 75 | 75 | 2 | 2 | -0.0299 |
+| replication | 8 | matched | 96 | 0.98890 | 75 | 87 | 17 | 5 | 1.6513 |
+| replication | 8 | reversed | 96 | 0.98890 | 75 | 58 | 0 | 17 | 1.6513 |
+| replication | 9 | matched | 96 | 0.98949 | 75 | 96 | 21 | 0 | direct |
+| replication | 9 | reversed | 96 | 0.98949 | 75 | 59 | 0 | 16 | direct |
 
 **Can a change in the action weights correct device differences on new inputs?** [Protocol](ACTIVATIONS.md#can-a-change-in-the-action-weights-correct-device-differences-on-new-inputs).
 
@@ -105784,6 +105790,379 @@ Overlap with the deliberating 120B teacher. Extra pairs are outside the teacher 
 | Exploration A | 11 | opposite | reading | 24 | 0 | 24 |
 | Exploration A | 11 | opposite | lookup | 20 | 0 | 20 |
 | Exploration A | 11 | opposite | game | 21 | 0 | 21 |
+
+**How much of the token table does the action model need?** [Protocol](ACTIVATIONS.md#how-much-of-the-token-table-does-the-action-model-need).
+
+<a id="how-much-of-the-token-table-does-the-action-model-need"></a>
+
+Choose token rows activated by training inputs and recursively retain their original merge inputs. Add the lowest unused IDs to reach 4,096 rows. Prefix keeps the first 4,096 rows. All variants retain the control and byte symbols. A shared token embedding has 2,816 coefficients stored in 1,210 bytes. Both vocabulary experiments use the nine-action interface. They cannot establish that free-text generation survived.
+
+Nine-block export including the adapter, native tokenizer and nine action rows. All runs read the same text bytes. A native tokenizer round trip had to return every byte. Same means the input was split into identical tokens after mapping the compact IDs back to their original vocabulary. That mapping is used only for analysis. Long counts inputs at or above the 488-token limit in this runner.
+
+| Selection | Rows | Parameters | Bytes |
+|---|---:|---:|---:|
+| original | 131072 | 650447881 | 306934184 |
+| prefix | 4096 | 292883465 | 145573448 |
+| activated | 4096 | 292883465 | 145582344 |
+
+| Selection | Set | Requests | Same | Original tokens | New tokens | Longest | Long |
+|---|---|---:|---:|---:|---:|---:|---:|
+| original | training | 1152 | 1152 | 98809 | 98809 | 133 | 0 |
+| original | diagnosis | 1152 | 1152 | 98661 | 98661 | 134 | 0 |
+| original | independent | 1152 | 1152 | 98805 | 98805 | 134 | 0 |
+| original | reserved | 1152 | 1152 | 98844 | 98844 | 134 | 0 |
+| original | technical | 6 | 6 | 93 | 93 | 18 | 0 |
+| original | mixed | 6 | 6 | 94 | 94 | 25 | 0 |
+| prefix | training | 1152 | 0 | 98809 | 148628 | 213 | 0 |
+| prefix | diagnosis | 1152 | 0 | 98661 | 148611 | 216 | 0 |
+| prefix | independent | 1152 | 0 | 98805 | 148797 | 216 | 0 |
+| prefix | reserved | 1152 | 0 | 98844 | 148821 | 216 | 0 |
+| prefix | technical | 6 | 0 | 93 | 187 | 40 | 0 |
+| prefix | mixed | 6 | 0 | 94 | 184 | 43 | 0 |
+| activated | training | 1152 | 1152 | 98809 | 98809 | 133 | 0 |
+| activated | diagnosis | 1152 | 768 | 98661 | 101445 | 146 | 0 |
+| activated | independent | 1152 | 768 | 98805 | 101589 | 146 | 0 |
+| activated | reserved | 1152 | 768 | 98844 | 101628 | 146 | 0 |
+| activated | technical | 6 | 0 | 93 | 188 | 42 | 0 |
+| activated | mixed | 6 | 0 | 94 | 190 | 45 | 0 |
+
+Unchanged sequences by wording, out of 384 each. The last wording introduces new language. The two short prose samples are independent tokenization checks and do not earn task credit.
+
+| Selection | Set | First | Second | Third |
+|---|---|---:|---:|---:|
+| original | diagnosis | 384 | 384 | 384 |
+| original | independent | 384 | 384 | 384 |
+| original | reserved | 384 | 384 | 384 |
+| prefix | diagnosis | 0 | 0 | 0 |
+| prefix | independent | 0 | 0 | 0 |
+| prefix | reserved | 0 | 0 | 0 |
+| activated | diagnosis | 384 | 384 | 0 |
+| activated | independent | 384 | 384 | 0 |
+| activated | reserved | 384 | 384 | 0 |
+
+**CPU, 9 blocks.** The first 2 families per skill give 28 decisions and 14 pairs on set A. Each requires all three wordings. The files were loaded independently, and restoration reproduced the original scores. Seconds include repeat checks and exclude model setup. Peak RSS measures the host process. Each timing is a single run.
+
+| Selection | Parameters | Bytes | Requests | Seconds | ms per request | Peak RSS MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| original | 650447881 | 306934184 | 96 | 48.212 | 502.21 | 536.3 |
+| activated | 292883465 | 145582344 | 96 | 46.960 | 489.16 | 334.9 |
+| prefix | 292883465 | 145573448 | 96 | 68.269 | 711.14 | 340.7 |
+| restore | 650447881 | 306934184 | 96 | 48.464 | 504.84 | 536.3 |
+
+Same choice includes every possible request. Exact scores requires matching all nine values. Changes in task performance below count only earned actions.
+
+| Selection | Inputs | Requests | Same choice | Changed | Exact scores | Max error |
+|---|---|---:|---:|---:|---:|---:|
+| original | unchanged | 96 | 96 | 0 | 96 | 0 |
+| original | retokenized | 0 | 0 | 0 | 0 | 0 |
+| activated | unchanged | 64 | 64 | 0 | 64 | 0 |
+| activated | retokenized | 32 | 17 | 15 | 0 | 0.4894 |
+| prefix | unchanged | 0 | 0 | 0 | 0 | 0 |
+| prefix | retokenized | 96 | 31 | 65 | 0 | 1.08 |
+| restore | unchanged | 96 | 96 | 0 | 96 | 0 |
+| restore | retokenized | 0 | 0 | 0 | 0 | 0 |
+
+| Selection | Right | Gained | Lost | Pairs | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|
+| original | 7 | 0 | 0 | 0 | 0 | 0 |
+| activated | 4 | 0 | 3 | 0 | 0 | 0 |
+| prefix | 3 | 1 | 5 | 0 | 0 | 0 |
+| restore | 7 | 0 | 0 | 0 | 0 | 0 |
+
+| Selection | Teacher right | Kept | Lost | Teacher pairs | Kept | Lost | Extra pairs |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| original | 24 | 5 | 19 | 12 | 0 | 12 | 0 |
+| activated | 24 | 2 | 22 | 12 | 0 | 12 | 0 |
+| prefix | 24 | 3 | 21 | 12 | 0 | 12 | 0 |
+| restore | 24 | 5 | 19 | 12 | 0 | 12 | 0 |
+
+| Selection | Skill | Teacher pairs | Kept | Lost |
+|---|---|---:|---:|---:|
+| original | arithmetic | 2 | 0 | 2 |
+| original | order | 2 | 0 | 2 |
+| original | riddle | 2 | 0 | 2 |
+| original | grid | 0 | 0 | 0 |
+| original | reading | 2 | 0 | 2 |
+| original | lookup | 2 | 0 | 2 |
+| original | game | 2 | 0 | 2 |
+| activated | arithmetic | 2 | 0 | 2 |
+| activated | order | 2 | 0 | 2 |
+| activated | riddle | 2 | 0 | 2 |
+| activated | grid | 0 | 0 | 0 |
+| activated | reading | 2 | 0 | 2 |
+| activated | lookup | 2 | 0 | 2 |
+| activated | game | 2 | 0 | 2 |
+| prefix | arithmetic | 2 | 0 | 2 |
+| prefix | order | 2 | 0 | 2 |
+| prefix | riddle | 2 | 0 | 2 |
+| prefix | grid | 0 | 0 | 0 |
+| prefix | reading | 2 | 0 | 2 |
+| prefix | lookup | 2 | 0 | 2 |
+| prefix | game | 2 | 0 | 2 |
+| restore | arithmetic | 2 | 0 | 2 |
+| restore | order | 2 | 0 | 2 |
+| restore | riddle | 2 | 0 | 2 |
+| restore | grid | 0 | 0 | 0 |
+| restore | reading | 2 | 0 | 2 |
+| restore | lookup | 2 | 0 | 2 |
+| restore | game | 2 | 0 | 2 |
+
+**CPU, 4 blocks.** The first 2 families per skill give 28 decisions and 14 pairs on set A. Each requires all three wordings. The files were loaded independently, and restoration reproduced the original scores. Seconds include repeat checks and exclude model setup. Peak RSS measures the host process. Each timing is a single run.
+
+| Selection | Parameters | Bytes | Requests | Seconds | ms per request | Peak RSS MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| original | 513397257 | 237541000 | 96 | 26.531 | 276.36 | 465.7 |
+| activated | 155832841 | 76189160 | 96 | 24.126 | 251.32 | 294.7 |
+| prefix | 155832841 | 76180264 | 96 | 34.089 | 355.09 | 294.7 |
+| restore | 513397257 | 237541000 | 96 | 26.178 | 272.68 | 465.7 |
+
+Same choice includes every possible request. Exact scores requires matching all nine values. Changes in task performance below count only earned actions.
+
+| Selection | Inputs | Requests | Same choice | Changed | Exact scores | Max error |
+|---|---|---:|---:|---:|---:|---:|
+| original | unchanged | 96 | 96 | 0 | 96 | 0 |
+| original | retokenized | 0 | 0 | 0 | 0 | 0 |
+| activated | unchanged | 64 | 64 | 0 | 64 | 0 |
+| activated | retokenized | 32 | 18 | 14 | 0 | 0.3441 |
+| prefix | unchanged | 0 | 0 | 0 | 0 | 0 |
+| prefix | retokenized | 96 | 22 | 74 | 0 | 0.8266 |
+| restore | unchanged | 96 | 96 | 0 | 96 | 0 |
+| restore | retokenized | 0 | 0 | 0 | 0 | 0 |
+
+| Selection | Right | Gained | Lost | Pairs | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|
+| original | 7 | 0 | 0 | 0 | 0 | 0 |
+| activated | 7 | 2 | 2 | 1 | 1 | 0 |
+| prefix | 6 | 5 | 6 | 0 | 0 | 0 |
+| restore | 7 | 0 | 0 | 0 | 0 | 0 |
+
+| Selection | Teacher right | Kept | Lost | Teacher pairs | Kept | Lost | Extra pairs |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| original | 24 | 5 | 19 | 12 | 0 | 12 | 0 |
+| activated | 24 | 5 | 19 | 12 | 1 | 11 | 0 |
+| prefix | 24 | 6 | 18 | 12 | 0 | 12 | 0 |
+| restore | 24 | 5 | 19 | 12 | 0 | 12 | 0 |
+
+| Selection | Skill | Teacher pairs | Kept | Lost |
+|---|---|---:|---:|---:|
+| original | arithmetic | 2 | 0 | 2 |
+| original | order | 2 | 0 | 2 |
+| original | riddle | 2 | 0 | 2 |
+| original | grid | 0 | 0 | 0 |
+| original | reading | 2 | 0 | 2 |
+| original | lookup | 2 | 0 | 2 |
+| original | game | 2 | 0 | 2 |
+| activated | arithmetic | 2 | 0 | 2 |
+| activated | order | 2 | 0 | 2 |
+| activated | riddle | 2 | 1 | 1 |
+| activated | grid | 0 | 0 | 0 |
+| activated | reading | 2 | 0 | 2 |
+| activated | lookup | 2 | 0 | 2 |
+| activated | game | 2 | 0 | 2 |
+| prefix | arithmetic | 2 | 0 | 2 |
+| prefix | order | 2 | 0 | 2 |
+| prefix | riddle | 2 | 0 | 2 |
+| prefix | grid | 0 | 0 | 0 |
+| prefix | reading | 2 | 0 | 2 |
+| prefix | lookup | 2 | 0 | 2 |
+| prefix | game | 2 | 0 | 2 |
+| restore | arithmetic | 2 | 0 | 2 |
+| restore | order | 2 | 0 | 2 |
+| restore | riddle | 2 | 0 | 2 |
+| restore | grid | 0 | 0 | 0 |
+| restore | reading | 2 | 0 | 2 |
+| restore | lookup | 2 | 0 | 2 |
+| restore | game | 2 | 0 | 2 |
+
+**Can token pruning preserve unfamiliar ASCII inputs?** [Protocol](ACTIVATIONS.md#can-token-pruning-preserve-unfamiliar-ascii-inputs).
+
+<a id="can-token-pruning-preserve-unfamiliar-ascii-inputs"></a>
+
+Keep all 81,984 rows needed for ASCII tokenization and byte coverage. Prefix keeps the first 81,984 instead. The alphabet rule is independent of the frequency of individual tokens. The same inputs are reused for this follow-up.
+
+Nine-block export including the adapter, native tokenizer and nine action rows. All runs read the same text bytes. A native tokenizer round trip had to return every byte. Same means the input was split into identical tokens after mapping the compact IDs back to their original vocabulary. That mapping is used only for analysis. Long counts inputs at or above the 488-token limit in this runner.
+
+| Selection | Rows | Parameters | Bytes |
+|---|---:|---:|---:|
+| original | 131072 | 650447881 | 306934184 |
+| prefix | 81984 | 512216073 | 244303112 |
+| ascii | 81984 | 512216073 | 244465832 |
+
+| Selection | Set | Requests | Same | Original tokens | New tokens | Longest | Long |
+|---|---|---:|---:|---:|---:|---:|---:|
+| original | training | 1152 | 1152 | 98809 | 98809 | 133 | 0 |
+| original | diagnosis | 1152 | 1152 | 98661 | 98661 | 134 | 0 |
+| original | independent | 1152 | 1152 | 98805 | 98805 | 134 | 0 |
+| original | reserved | 1152 | 1152 | 98844 | 98844 | 134 | 0 |
+| original | technical | 6 | 6 | 93 | 93 | 18 | 0 |
+| original | mixed | 6 | 6 | 94 | 94 | 25 | 0 |
+| prefix | training | 1152 | 654 | 98809 | 100603 | 138 | 0 |
+| prefix | diagnosis | 1152 | 558 | 98661 | 100608 | 139 | 0 |
+| prefix | independent | 1152 | 528 | 98805 | 100773 | 139 | 0 |
+| prefix | reserved | 1152 | 570 | 98844 | 100767 | 139 | 0 |
+| prefix | technical | 6 | 3 | 93 | 98 | 20 | 0 |
+| prefix | mixed | 6 | 1 | 94 | 102 | 28 | 0 |
+| ascii | training | 1152 | 1152 | 98809 | 98809 | 133 | 0 |
+| ascii | diagnosis | 1152 | 1152 | 98661 | 98661 | 134 | 0 |
+| ascii | independent | 1152 | 1152 | 98805 | 98805 | 134 | 0 |
+| ascii | reserved | 1152 | 1152 | 98844 | 98844 | 134 | 0 |
+| ascii | technical | 6 | 6 | 93 | 93 | 18 | 0 |
+| ascii | mixed | 6 | 0 | 94 | 349 | 82 | 0 |
+
+Unchanged sequences by wording, out of 384 each. The last wording introduces new language. The two short prose samples are independent tokenization checks and do not earn task credit.
+
+| Selection | Set | First | Second | Third |
+|---|---|---:|---:|---:|
+| original | diagnosis | 384 | 384 | 384 |
+| original | independent | 384 | 384 | 384 |
+| original | reserved | 384 | 384 | 384 |
+| prefix | diagnosis | 216 | 216 | 126 |
+| prefix | independent | 206 | 206 | 116 |
+| prefix | reserved | 220 | 220 | 130 |
+| ascii | diagnosis | 384 | 384 | 384 |
+| ascii | independent | 384 | 384 | 384 |
+| ascii | reserved | 384 | 384 | 384 |
+
+**CPU, 9 blocks.** The first 2 families per skill give 28 decisions and 14 pairs on set A. Each requires all three wordings. The files were loaded independently, and restoration reproduced the original scores. Seconds include repeat checks and exclude model setup. Peak RSS measures the host process. Each timing is a single run.
+
+| Selection | Parameters | Bytes | Requests | Seconds | ms per request | Peak RSS MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| original | 650447881 | 306934184 | 96 | 48.446 | 504.64 | 536.1 |
+| ascii | 512216073 | 244465832 | 96 | 48.744 | 507.75 | 460.5 |
+| prefix | 512216073 | 244303112 | 96 | 48.870 | 509.07 | 458.0 |
+| restore | 650447881 | 306934184 | 96 | 48.283 | 502.95 | 536.5 |
+
+Same choice includes every possible request. Exact scores requires matching all nine values. Changes in task performance below count only earned actions.
+
+| Selection | Inputs | Requests | Same choice | Changed | Exact scores | Max error |
+|---|---|---:|---:|---:|---:|---:|
+| original | unchanged | 96 | 96 | 0 | 96 | 0 |
+| original | retokenized | 0 | 0 | 0 | 0 | 0 |
+| ascii | unchanged | 96 | 96 | 0 | 96 | 0 |
+| ascii | retokenized | 0 | 0 | 0 | 0 | 0 |
+| prefix | unchanged | 46 | 46 | 0 | 46 | 0 |
+| prefix | retokenized | 50 | 35 | 15 | 0 | 0.5417 |
+| restore | unchanged | 96 | 96 | 0 | 96 | 0 |
+| restore | retokenized | 0 | 0 | 0 | 0 | 0 |
+
+| Selection | Right | Gained | Lost | Pairs | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|
+| original | 7 | 0 | 0 | 0 | 0 | 0 |
+| ascii | 7 | 0 | 0 | 0 | 0 | 0 |
+| prefix | 7 | 1 | 1 | 0 | 0 | 0 |
+| restore | 7 | 0 | 0 | 0 | 0 | 0 |
+
+| Selection | Teacher right | Kept | Lost | Teacher pairs | Kept | Lost | Extra pairs |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| original | 24 | 5 | 19 | 12 | 0 | 12 | 0 |
+| ascii | 24 | 5 | 19 | 12 | 0 | 12 | 0 |
+| prefix | 24 | 5 | 19 | 12 | 0 | 12 | 0 |
+| restore | 24 | 5 | 19 | 12 | 0 | 12 | 0 |
+
+| Selection | Skill | Teacher pairs | Kept | Lost |
+|---|---|---:|---:|---:|
+| original | arithmetic | 2 | 0 | 2 |
+| original | order | 2 | 0 | 2 |
+| original | riddle | 2 | 0 | 2 |
+| original | grid | 0 | 0 | 0 |
+| original | reading | 2 | 0 | 2 |
+| original | lookup | 2 | 0 | 2 |
+| original | game | 2 | 0 | 2 |
+| ascii | arithmetic | 2 | 0 | 2 |
+| ascii | order | 2 | 0 | 2 |
+| ascii | riddle | 2 | 0 | 2 |
+| ascii | grid | 0 | 0 | 0 |
+| ascii | reading | 2 | 0 | 2 |
+| ascii | lookup | 2 | 0 | 2 |
+| ascii | game | 2 | 0 | 2 |
+| prefix | arithmetic | 2 | 0 | 2 |
+| prefix | order | 2 | 0 | 2 |
+| prefix | riddle | 2 | 0 | 2 |
+| prefix | grid | 0 | 0 | 0 |
+| prefix | reading | 2 | 0 | 2 |
+| prefix | lookup | 2 | 0 | 2 |
+| prefix | game | 2 | 0 | 2 |
+| restore | arithmetic | 2 | 0 | 2 |
+| restore | order | 2 | 0 | 2 |
+| restore | riddle | 2 | 0 | 2 |
+| restore | grid | 0 | 0 | 0 |
+| restore | reading | 2 | 0 | 2 |
+| restore | lookup | 2 | 0 | 2 |
+| restore | game | 2 | 0 | 2 |
+
+**CPU, 4 blocks.** The first 2 families per skill give 28 decisions and 14 pairs on set A. Each requires all three wordings. The files were loaded independently, and restoration reproduced the original scores. Seconds include repeat checks and exclude model setup. Peak RSS measures the host process. Each timing is a single run.
+
+| Selection | Parameters | Bytes | Requests | Seconds | ms per request | Peak RSS MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| original | 513397257 | 237541000 | 96 | 25.641 | 267.10 | 465.5 |
+| ascii | 375165449 | 175072648 | 96 | 24.440 | 254.58 | 388.4 |
+| prefix | 375165449 | 174909928 | 96 | 25.346 | 264.02 | 385.8 |
+| restore | 513397257 | 237541000 | 96 | 26.061 | 271.47 | 465.6 |
+
+Same choice includes every possible request. Exact scores requires matching all nine values. Changes in task performance below count only earned actions.
+
+| Selection | Inputs | Requests | Same choice | Changed | Exact scores | Max error |
+|---|---|---:|---:|---:|---:|---:|
+| original | unchanged | 96 | 96 | 0 | 96 | 0 |
+| original | retokenized | 0 | 0 | 0 | 0 | 0 |
+| ascii | unchanged | 96 | 96 | 0 | 96 | 0 |
+| ascii | retokenized | 0 | 0 | 0 | 0 | 0 |
+| prefix | unchanged | 46 | 46 | 0 | 46 | 0 |
+| prefix | retokenized | 50 | 29 | 21 | 0 | 0.4914 |
+| restore | unchanged | 96 | 96 | 0 | 96 | 0 |
+| restore | retokenized | 0 | 0 | 0 | 0 | 0 |
+
+| Selection | Right | Gained | Lost | Pairs | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|
+| original | 7 | 0 | 0 | 0 | 0 | 0 |
+| ascii | 7 | 0 | 0 | 0 | 0 | 0 |
+| prefix | 6 | 0 | 1 | 0 | 0 | 0 |
+| restore | 7 | 0 | 0 | 0 | 0 | 0 |
+
+| Selection | Teacher right | Kept | Lost | Teacher pairs | Kept | Lost | Extra pairs |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| original | 24 | 5 | 19 | 12 | 0 | 12 | 0 |
+| ascii | 24 | 5 | 19 | 12 | 0 | 12 | 0 |
+| prefix | 24 | 4 | 20 | 12 | 0 | 12 | 0 |
+| restore | 24 | 5 | 19 | 12 | 0 | 12 | 0 |
+
+| Selection | Skill | Teacher pairs | Kept | Lost |
+|---|---|---:|---:|---:|
+| original | arithmetic | 2 | 0 | 2 |
+| original | order | 2 | 0 | 2 |
+| original | riddle | 2 | 0 | 2 |
+| original | grid | 0 | 0 | 0 |
+| original | reading | 2 | 0 | 2 |
+| original | lookup | 2 | 0 | 2 |
+| original | game | 2 | 0 | 2 |
+| ascii | arithmetic | 2 | 0 | 2 |
+| ascii | order | 2 | 0 | 2 |
+| ascii | riddle | 2 | 0 | 2 |
+| ascii | grid | 0 | 0 | 0 |
+| ascii | reading | 2 | 0 | 2 |
+| ascii | lookup | 2 | 0 | 2 |
+| ascii | game | 2 | 0 | 2 |
+| prefix | arithmetic | 2 | 0 | 2 |
+| prefix | order | 2 | 0 | 2 |
+| prefix | riddle | 2 | 0 | 2 |
+| prefix | grid | 0 | 0 | 0 |
+| prefix | reading | 2 | 0 | 2 |
+| prefix | lookup | 2 | 0 | 2 |
+| prefix | game | 2 | 0 | 2 |
+| restore | arithmetic | 2 | 0 | 2 |
+| restore | order | 2 | 0 | 2 |
+| restore | riddle | 2 | 0 | 2 |
+| restore | grid | 0 | 0 | 0 |
+| restore | reading | 2 | 0 | 2 |
+| restore | lookup | 2 | 0 | 2 |
+| restore | game | 2 | 0 | 2 |
+
+The independent Linux ARM64 CPU package includes its own executable, action weights, tokenizer, model, adapter, Python wrapper, llama.cpp and GGML libraries. Sizes exclude the system Python interpreter, operating system and system libraries. The CPU runner processes the same 96 pilot requests after the source model context has closed. Exact counts matching actions and all nine scores.
+
+| Blocks | Model bytes | Runtime bytes | Package bytes | Exact |
+|---|---:|---:|---:|---:|
+| 9 | 244465832 | 8290113 | 252755945 | 96 |
+| 4 | 175072648 | 8290113 | 183362761 | 96 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
