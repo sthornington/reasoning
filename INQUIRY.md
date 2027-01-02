@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[Learning which answers are allowed recovered five pairs on one set and eight on another.](#can-the-student-learn-which-answers-are-allowed)** The edit preserved every YES versus NO preference. Compared with the original student before amplification, it still lost two successful pairs on the first set and six on the second.
+
 **[Sorting found directions that reliably changed answers. Amplifying them lost ten of eleven successes.](#does-amplifying-the-response-to-a-changed-premise-help)** On new problems the nine-block student picked up five riddles, leaving six consistent pairs. Its smaller correction retained seven of the eleven and added two.
 
 **[Removing three directions erased every consistent pair at four depths.](#what-do-the-three-directions-in-the-action-weights-do)** Keeping those directions alone failed too. At nine blocks a small correction preserved all five consistent pairs and added two. We need another test to know whether that gain repeats.
@@ -3190,6 +3192,30 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### Can the student learn which answers are allowed?
+
+**The student sometimes preferred the right answer over its opposite and still chose UNKNOWN.** This happened on arithmetic questions that required YES or NO. We saw it after [amplifying a response in the weights](#does-amplifying-the-response-to-a-changed-premise-help). That suggested a test of how the model follows the answer instructions.
+
+We took 993 earlier actions from the deliberating 120B teacher and grouped them by the instruction and whether the model had received a tool or game result. Each example in a group got the same list of actions that appeared anywhere in that group. We trained nine scores to predict availability and added them to the nine existing action rows. This keeps the nine-block file the same size. For comparison, the external rule restricts choices by looking up the list for the exact instruction and turn.
+
+Each set contains 168 paired problems. Each success requires both correct decisions under all three descriptions, including any actions needed to obtain evidence. We used both sets to diagnose the failure, so these results are exploratory.
+
+| Nine-block student | Set A | Set B |
+|---|---:|---:|
+| Original pooled model | 5 | 11 |
+| Amplified model | 4 | 6 |
+| Amplified with learned availability | 9 | 14 |
+| Amplified with shuffled availability | 3 | 6 |
+| Amplified with the external rule | 10 | 17 |
+| Earlier three-direction correction | 7 | 9 |
+| Correction with learned availability | 7 | 13 |
+
+**The edit prevented many choices outside the observed action set.** On the amplified model these fell from 113 to 13 on set A and from 99 to 13 on set B across 1,152 possible requests per set. Comparing YES with NO directly, the preferred answer stayed the same on every request. The improvement shows that a better understanding of the answer format can expose a preference already present in the model.
+
+The edit kept every pair that amplification alone solved. Against the original pooled model, it kept three of five on set A and five of eleven on set B. The net changes were four pairs with a 95% interval from zero to eight, and three with an interval from a loss of seven to a gain of eleven. On set A, the edited student kept only one of the 49 pairs the short-budget teacher solved under all three wordings.
+
+The [reserved test](ACTIVATIONS.md#can-the-weights-learn-which-actions-are-available) uses a further 1,152 requests that differ from all 4,608 earlier requests. The same six instruction and turn combinations recur. [Detailed results](reports/cognition.md#can-the-weights-learn-which-actions-are-available) track both teacher budgets and performance on each skill as the runs finish.
+
 ### Does amplifying the response to a changed premise help?
 
 **We ranked directions in the student’s internal state.** A high rank means the direction responds strongly when a premise changes under two phrasings, compared with how much it varies across the training requests in general. We used the 138 earlier pairs where the 120B teacher consistently changed its decision. We wrote the change into the nine action rows of each model, preserving average scores on the training set. At inference each request stands alone.
@@ -3215,7 +3241,9 @@ At nine blocks, the gain kept just one of the original eleven pairs and added fi
 
 The [sorting protocol](ACTIVATIONS.md#can-sorting-by-a-repeatable-response-preserve-a-decision-across-wording-changes) fixes the nine-block model as the main comparison. [The detailed results](reports/cognition.md#can-sorting-by-a-repeatable-response-preserve-a-decision-across-wording-changes) separate teacher retention from total correct pairs. The independent 120B comparison is queued. These student scores use saved activations and a fixed action set. None of these edits reduces model size by itself.
 
-**How accurate is replay?** In the earlier [seven-block deployment check](reports/cognition.md#can-the-smaller-student-learn-from-the-decisions-of-its-deeper-version), all 1,728 actions matched the reopened files across nine sets of weights. Only one variant finished a single pair consistently on this small pilot of 28 pairs. The comparison gives us a cheaper way to test edits confined to this action layer.
+**How accurate is replay?** The independent nine-block CPU pilot matched all 768 predicted actions across the pooled, amplified, shuffled and corrected versions. Each file totaled 306.93 MB and 650,447,881 parameters. Across 192 requests with repeat checks, the four runs took 98.4 to 99.7 seconds and used 536.8 to 537.2 MiB of peak host memory. Reopening the pooled version restored its scores. This pilot predates the availability edit.
+
+In the earlier [seven-block deployment check](reports/cognition.md#can-the-smaller-student-learn-from-the-decisions-of-its-deeper-version), all 1,728 actions matched the reopened files across nine sets of weights. Only one variant finished a single pair consistently on this small pilot of 28 pairs. The comparison gives us a cheaper way to test edits confined to this action layer.
 
 ### What do the three directions in the action weights do?
 
