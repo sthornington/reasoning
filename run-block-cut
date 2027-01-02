@@ -493,6 +493,11 @@ elif [[ "${1:-}" == "--alphabet-fit" ]]; then
     script=dense_three_alphabet_fit.py
     ram=2900m
     shift
+elif [[ "${1:-}" == "--unit-fit" ]]; then
+    script=dense_three_unit_fit.py
+    mounts=(-v "$HOME/.cache/reasoning/models:/models:ro")
+    ram=3100m
+    shift
 elif [[ "${1:-}" == "--catalog-contact-fit" ]]; then
     script=dense_three_receipt_fit.py
     ram=2600m

@@ -142,6 +142,7 @@ import dense_three_translate_report as translate
 import dense_three_transport_report as transport_study
 import dense_three_trial as t
 import dense_three_twin_report as twin_study
+import dense_three_unit_report as unit_transfer
 import dense_three_verdict_report as verdict
 import dense_three_verdict_write_report as verdict_writes
 import dense_three_weather_report as weather_study
@@ -303,6 +304,7 @@ def milestones():
     yield from key_repair.milestones()
     yield from receipts.milestones()
     yield from receipt_decisions.milestones()
+    yield from unit_transfer.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -691,4 +693,5 @@ def report():
         *key_repair.report(),
         *receipts.report(),
         *receipt_decisions.report(),
+        *unit_transfer.report(),
     ]

@@ -91700,6 +91700,21 @@ Each wording contains 1,536 unaided decisions on the same 32 worlds. Flip pairs 
 | reword | base | direct | stable | 342 | 608 | 286 | 322 | 189 | 115 | 250 | 142 |
 | reword | base | direct | both | 0 | 175 | 0 | 175 | 47 | 0 | 87 | 0 |
 | reword | base | direct | all | 0 | 47 | 0 | 47 | 2 | 0 | 10 | 0 |
+| reword | selected | direct | answer | 534 | 1249 | 434 | 815 | 498 | 112 | 594 | 139 |
+| reword | selected | direct | flip | 15 | 499 | 12 | 487 | 231 | 9 | 331 | 9 |
+| reword | selected | direct | stable | 249 | 608 | 198 | 410 | 226 | 64 | 280 | 79 |
+| reword | selected | direct | both | 0 | 175 | 0 | 175 | 47 | 0 | 87 | 0 |
+| reword | selected | direct | all | 0 | 47 | 0 | 47 | 2 | 0 | 10 | 0 |
+| reword | matched | direct | answer | 680 | 1249 | 569 | 680 | 433 | 182 | 538 | 229 |
+| reword | matched | direct | flip | 9 | 499 | 9 | 490 | 231 | 6 | 334 | 6 |
+| reword | matched | direct | stable | 321 | 608 | 263 | 345 | 199 | 102 | 257 | 128 |
+| reword | matched | direct | both | 0 | 175 | 0 | 175 | 47 | 0 | 87 | 0 |
+| reword | matched | direct | all | 0 | 47 | 0 | 47 | 2 | 0 | 10 | 0 |
+| reword | adverse | direct | answer | 727 | 1249 | 617 | 632 | 388 | 185 | 495 | 233 |
+| reword | adverse | direct | flip | 28 | 499 | 21 | 478 | 219 | 6 | 317 | 8 |
+| reword | adverse | direct | stable | 339 | 608 | 281 | 327 | 185 | 106 | 243 | 132 |
+| reword | adverse | direct | both | 0 | 175 | 0 | 175 | 47 | 0 | 87 | 0 |
+| reword | adverse | direct | all | 0 | 47 | 0 | 47 | 2 | 0 | 10 | 0 |
 | Both wordings | plain80 | direct | answer | 872 | 1202 | 712 | 490 | 0 | 0 | 0 | 0 |
 | Both wordings | plain80 | direct | flip | 254 | 478 | 179 | 299 | 0 | 0 | 0 | 0 |
 | Both wordings | plain80 | direct | stable | 377 | 585 | 296 | 289 | 0 | 0 | 0 | 0 |
@@ -91710,6 +91725,21 @@ Each wording contains 1,536 unaided decisions on the same 32 worlds. Flip pairs 
 | Both wordings | base | direct | stable | 268 | 585 | 223 | 362 | 179 | 106 | 240 | 131 |
 | Both wordings | base | direct | both | 0 | 172 | 0 | 172 | 22 | 0 | 52 | 0 |
 | Both wordings | base | direct | all | 0 | 44 | 0 | 44 | 0 | 0 | 4 | 0 |
+| Both wordings | selected | direct | answer | 170 | 1202 | 135 | 1067 | 620 | 43 | 753 | 51 |
+| Both wordings | selected | direct | flip | 4 | 478 | 4 | 474 | 178 | 3 | 253 | 3 |
+| Both wordings | selected | direct | stable | 64 | 585 | 48 | 537 | 268 | 20 | 338 | 25 |
+| Both wordings | selected | direct | both | 0 | 172 | 0 | 172 | 22 | 0 | 52 | 0 |
+| Both wordings | selected | direct | all | 0 | 44 | 0 | 44 | 0 | 0 | 4 | 0 |
+| Both wordings | matched | direct | answer | 649 | 1202 | 512 | 690 | 397 | 197 | 494 | 271 |
+| Both wordings | matched | direct | flip | 1 | 478 | 1 | 477 | 179 | 1 | 254 | 1 |
+| Both wordings | matched | direct | stable | 311 | 585 | 243 | 342 | 168 | 115 | 221 | 155 |
+| Both wordings | matched | direct | both | 0 | 172 | 0 | 172 | 22 | 0 | 52 | 0 |
+| Both wordings | matched | direct | all | 0 | 44 | 0 | 44 | 0 | 0 | 4 | 0 |
+| Both wordings | adverse | direct | answer | 417 | 1202 | 361 | 841 | 499 | 148 | 643 | 188 |
+| Both wordings | adverse | direct | flip | 0 | 478 | 0 | 478 | 179 | 0 | 254 | 0 |
+| Both wordings | adverse | direct | stable | 188 | 585 | 162 | 423 | 218 | 84 | 293 | 104 |
+| Both wordings | adverse | direct | both | 0 | 172 | 0 | 172 | 22 | 0 | 52 | 0 |
+| Both wordings | adverse | direct | all | 0 | 44 | 0 | 44 | 0 | 0 | 4 | 0 |
 
 Each family has 384 individual answers per wording, scored against the direct teacher.
 
@@ -91743,6 +91773,18 @@ Each family has 384 individual answers per wording, scored against the direct te
 | reword | base | inventory | 169 | 216 | 99 | 117 | 69 | 43 | 106 | 90 |
 | reword | base | order | 197 | 378 | 191 | 187 | 154 | 47 | 154 | 47 |
 | reword | base | route | 185 | 274 | 145 | 129 | 91 | 45 | 156 | 50 |
+| reword | selected | parcel | 79 | 381 | 76 | 305 | 149 | 19 | 149 | 19 |
+| reword | selected | inventory | 85 | 216 | 41 | 175 | 104 | 20 | 145 | 45 |
+| reword | selected | order | 186 | 378 | 185 | 193 | 144 | 31 | 149 | 31 |
+| reword | selected | route | 184 | 274 | 132 | 142 | 101 | 42 | 151 | 44 |
+| reword | matched | parcel | 175 | 381 | 174 | 207 | 105 | 73 | 107 | 73 |
+| reword | matched | inventory | 147 | 216 | 90 | 126 | 72 | 37 | 115 | 77 |
+| reword | matched | order | 194 | 378 | 194 | 184 | 141 | 37 | 147 | 37 |
+| reword | matched | route | 164 | 274 | 111 | 163 | 115 | 35 | 169 | 42 |
+| reword | adverse | parcel | 195 | 381 | 192 | 189 | 91 | 77 | 91 | 77 |
+| reword | adverse | inventory | 175 | 216 | 108 | 108 | 63 | 46 | 102 | 92 |
+| reword | adverse | order | 189 | 378 | 185 | 193 | 147 | 34 | 149 | 34 |
+| reword | adverse | route | 168 | 274 | 132 | 142 | 87 | 28 | 153 | 30 |
 | Both wordings | plain80 | parcel | 203 | 381 | 200 | 181 | 0 | 0 | 0 | 0 |
 | Both wordings | plain80 | inventory | 155 | 188 | 106 | 82 | 0 | 0 | 0 | 0 |
 | Both wordings | plain80 | order | 250 | 376 | 244 | 132 | 0 | 0 | 0 | 0 |
@@ -91751,6 +91793,18 @@ Each family has 384 individual answers per wording, scored against the direct te
 | Both wordings | base | inventory | 113 | 188 | 57 | 131 | 74 | 25 | 113 | 71 |
 | Both wordings | base | order | 187 | 376 | 179 | 197 | 123 | 58 | 123 | 60 |
 | Both wordings | base | route | 83 | 257 | 55 | 202 | 133 | 26 | 211 | 30 |
+| Both wordings | selected | parcel | 46 | 381 | 45 | 336 | 172 | 17 | 174 | 17 |
+| Both wordings | selected | inventory | 19 | 188 | 10 | 178 | 101 | 5 | 149 | 13 |
+| Both wordings | selected | order | 64 | 376 | 63 | 313 | 197 | 16 | 202 | 16 |
+| Both wordings | selected | route | 41 | 257 | 17 | 240 | 150 | 5 | 228 | 5 |
+| Both wordings | matched | parcel | 154 | 381 | 154 | 227 | 116 | 70 | 119 | 70 |
+| Both wordings | matched | inventory | 147 | 188 | 74 | 114 | 67 | 35 | 102 | 94 |
+| Both wordings | matched | order | 185 | 376 | 185 | 191 | 111 | 52 | 117 | 52 |
+| Both wordings | matched | route | 163 | 257 | 99 | 158 | 103 | 40 | 156 | 55 |
+| Both wordings | adverse | parcel | 121 | 381 | 118 | 263 | 150 | 68 | 150 | 68 |
+| Both wordings | adverse | inventory | 70 | 188 | 33 | 155 | 93 | 20 | 141 | 56 |
+| Both wordings | adverse | order | 159 | 376 | 159 | 217 | 128 | 43 | 134 | 43 |
+| Both wordings | adverse | route | 67 | 257 | 51 | 206 | 128 | 17 | 218 | 21 |
 
 Independent 1,152-answer replication scored against the direct teacher.
 
@@ -91808,7 +91862,7 @@ Training replay counts agreement in sign with the 515 MB student on four views o
 | – | 1234 | 11264 | 785 | 909 | 788 | 889 | 3371 | 1.4261 |
 | full | 01234 | 14080 | 1532 | 1532 | 1534 | 1532 | 6130 | 0.2175 |
 
-replica rollback verified. reword rollback pending. replication rollback pending. tools rollback verified.
+replica rollback verified. reword rollback verified. replication rollback pending. tools rollback verified.
 
 Each wording contains 1,536 unaided replies on 32 worlds. Yes counts signals favoring the affirmative answer after accounting for the answer code. Changed counts replies differing from the predicted symbol. Invalid counts replies outside the requested code. Signal and Signal pairs count correct internal decisions. For the 768 pairs requiring reversal, Ordered counts scores moving in the right direction, even if both stay on one side of zero. Shift is the mean signed change toward the right answer. Noise is the mean absolute change on 768 irrelevant edges. Output and Pairs require generated answers.
 
@@ -92414,7 +92468,7 @@ On 12 held-out synthetic name families, Plain right and Receipt right each cover
 | receipt | 102 | 108 | 102 | 36 | 36 | 36 |
 | foil | 6 | 3 | 0 | 2 | 0 | 1 |
 
-tools rollback verified. replica rollback pending.
+tools rollback verified. replica rollback verified.
 
 Autonomous requests and answers on 192 searches plus 48 supplied-record controls. Sufficient means both required records or the one missing record were retrieved. Grounded needs a correct decision, card and value. Minimal also requires exactly the necessary requests in order. Unneeded counts reading controls with a lookup. Seconds cover generation on all 240 histories including repeats.
 
@@ -92518,6 +92572,11 @@ Unaided control on the first wording of 1,536 reasoning decisions. Identical cou
 | receipt | direct | stable | 1536 | 558 | 604 | 468 | 136 | 0 | 0 | 0 | 0 | 21.98 | 796.7 |
 | receipt | direct | both | 1536 | 141 | 185 | 55 | 130 | 0 | 0 | 0 | 0 | 21.98 | 796.7 |
 | receipt | direct | all | 1536 | 31 | 57 | 8 | 49 | 0 | 0 | 0 | 0 | 21.98 | 796.7 |
+| foil | direct | answer | 1536 | 1195 | 1233 | 1016 | 217 | 0 | 0 | 0 | 0 | 22.07 | 796.9 |
+| foil | direct | flip | 1536 | 427 | 494 | 293 | 201 | 0 | 0 | 0 | 0 | 22.07 | 796.9 |
+| foil | direct | stable | 1536 | 558 | 604 | 468 | 136 | 0 | 0 | 0 | 0 | 22.07 | 796.9 |
+| foil | direct | both | 1536 | 141 | 185 | 55 | 130 | 0 | 0 | 0 | 0 | 22.07 | 796.9 |
+| foil | direct | all | 1536 | 31 | 57 | 8 | 49 | 0 | 0 | 0 | 0 | 22.07 | 796.9 |
 
 **Why did opposite questions receive the same decision?** [Protocol](ACTIVATIONS.md#why-did-opposite-questions-receive-the-same-decision).
 
@@ -92545,6 +92604,271 @@ Right counts correct first tokens out of 80. Fields counts parseable replies wit
 | numbers | 42 | 47 | 25 | 38 | 31 | 0 | 19 | 0 |
 | high | 38 | 47 | 22 | 38 | 31 | 0 | 19 | 0 |
 | low | 42 | 47 | 25 | 38 | 31 | 0 | 19 | 0 |
+
+**Can the student separate the comparison words from the number?** [Protocol](ACTIVATIONS.md#can-the-student-separate-the-comparison-words-from-the-number).
+
+<a id="can-the-student-separate-the-comparison-words-from-the-number"></a>
+
+The 491 MB student uses 490,910,352 bytes throughout. tools rollback pending. replica rollback pending.
+
+The position edit changes 176 of the 2,816 coefficients scoring candidate thresholds. Words replaces the 529 coefficients that read the comparison relative to a threshold. Joint combines the two. Intent and Answer use the same position edit and learn direction from the 120B teacher. Bare trains the direction on the 192 histories without an intervening unit word. Reverse negates the Joint direction. Receipt is the unmodified reference.
+
+The teacher's Intent signal agreed with the direction labels in 96 of 96 training groups. Its Answer signal agreed in 96. Every group supplies the same signed contrast to both sides with opposite signs for the two instructions.
+
+The offline reconstruction reproduced the original threshold positions and direction scores. Each direction fit sees annotated training positions. Scoring always uses predicted positions. Located and Direction count correct individual positions and directions. Joint groups requires both on all four histories. The two splits contain 384 and 192 histories.
+
+| Edit | Split | Located | Direction | Joint groups |
+|---|---|---:|---:|---:|
+| receipt | training | 302 | 174 | 8 |
+| receipt | held | 111 | 95 | 0 |
+| position | training | 380 | 200 | 9 |
+| position | held | 188 | 92 | 0 |
+| words | training | 302 | 337 | 65 |
+| words | held | 111 | 100 | 0 |
+| joint | training | 380 | 382 | 94 |
+| joint | held | 188 | 96 | 0 |
+| intent | training | 380 | 382 | 94 |
+| intent | held | 188 | 96 | 0 |
+| answer | training | 380 | 382 | 94 |
+| answer | held | 188 | 96 | 1 |
+| bare | training | 380 | 306 | 58 |
+| bare | held | 188 | 112 | 8 |
+| reverse | training | 380 | 2 | 0 |
+| reverse | held | 188 | 96 | 0 |
+
+Reconstructed direction scores at the predicted threshold. Each pair keeps the evidence fixed and reverses the instruction. Ordered counts pairs where the upper comparison has a higher direction score. Separated requires a positive score for the upper comparison and a negative score for the lower one. Means are internal scores. This diagnostic supplies no information to the decoder.
+
+| Edit | Words | Pairs | Ordered | Separated | Both positive | Both negative | Upper mean | Lower mean |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| receipt | familiar | 48 | 34 | 0 | 0 | 48 | -1.9837 | -2.3056 |
+| receipt | novel | 48 | 21 | 2 | 6 | 37 | -1.3968 | -1.2479 |
+| position | familiar | 48 | 44 | 0 | 2 | 44 | -1.0411 | -1.5457 |
+| position | novel | 48 | 10 | 0 | 24 | 22 | -0.1389 | 0.1961 |
+| words | familiar | 48 | 32 | 6 | 34 | 7 | 1.4839 | 0.3606 |
+| words | novel | 48 | 12 | 2 | 37 | 6 | 0.5417 | 0.7663 |
+| joint | familiar | 48 | 48 | 0 | 48 | 0 | 2.0953 | 0.5218 |
+| joint | novel | 48 | 4 | 0 | 48 | 0 | 0.6942 | 1.1140 |
+| intent | familiar | 48 | 48 | 0 | 48 | 0 | 0.5713 | 0.1768 |
+| intent | novel | 48 | 4 | 0 | 48 | 0 | 0.2908 | 0.3526 |
+| answer | familiar | 48 | 48 | 2 | 46 | 0 | 1.3387 | 0.3346 |
+| answer | novel | 48 | 4 | 0 | 46 | 0 | 0.3809 | 0.6325 |
+| bare | familiar | 48 | 48 | 16 | 32 | 0 | 1.1892 | 0.3734 |
+| bare | novel | 48 | 2 | 0 | 48 | 0 | 0.6602 | 0.8740 |
+| reverse | familiar | 48 | 0 | 0 | 0 | 48 | -2.0953 | -0.5218 |
+| reverse | novel | 48 | 44 | 0 | 0 | 48 | -0.6942 | -1.1140 |
+
+New supplied histories on 12 held subjects. All participants receive the same recorded evidence with no calls remaining. The direct teacher and students have 24 reply tokens. The longer teacher comparison is pending. Verdict requires the correct first word. Complete also requires the correct card, value and stop. Instruction pairs reverse the comparison while fixing the evidence. Observation pairs change only the measured value. Four requires all four combinations. There are 192 histories, 96 pairs of each kind and 48 groups of four.
+
+| Edit | Verdict | Complete | Instruction pairs | Observation pairs | Four verdicts | Four complete |
+|---|---:|---:|---:|---:|---:|---:|
+| 120B | 144 | 144 | 48 | 48 | 0 | 0 |
+| receipt | 100 | 61 | 6 | 18 | 0 | 0 |
+| position | 99 | 57 | 0 | 23 | 0 | 0 |
+| words | 92 | 53 | 3 | 15 | 0 | 0 |
+| joint | 96 | 54 | 0 | 22 | 0 | 0 |
+| intent | 96 | 54 | 0 | 22 | 0 | 0 |
+| answer | 94 | 52 | 0 | 21 | 0 | 0 |
+| bare | 106 | 64 | 4 | 26 | 1 | 0 |
+| reverse | 97 | 57 | 0 | 22 | 0 | 0 |
+
+Each row below covers 48 histories and 12 groups. Familiar uses at least and less than. Novel uses no smaller than and smaller than. Unit places magnitude immediately before the threshold. Neither novel phrase appears in this experiment's training histories.
+
+| Edit | Words | Layout | Verdict | Complete | Four verdicts | Four complete |
+|---|---|---|---:|---:|---:|---:|
+| 120B | familiar | plain | 36 | 36 | 0 | 0 |
+| 120B | familiar | unit | 36 | 36 | 0 | 0 |
+| 120B | novel | plain | 36 | 36 | 0 | 0 |
+| 120B | novel | unit | 36 | 36 | 0 | 0 |
+| receipt | familiar | plain | 29 | 14 | 0 | 0 |
+| receipt | familiar | unit | 26 | 18 | 0 | 0 |
+| receipt | novel | plain | 22 | 14 | 0 | 0 |
+| receipt | novel | unit | 23 | 15 | 0 | 0 |
+| position | familiar | plain | 29 | 14 | 0 | 0 |
+| position | familiar | unit | 24 | 14 | 0 | 0 |
+| position | novel | plain | 22 | 14 | 0 | 0 |
+| position | novel | unit | 24 | 15 | 0 | 0 |
+| words | familiar | plain | 19 | 5 | 0 | 0 |
+| words | familiar | unit | 24 | 16 | 0 | 0 |
+| words | novel | plain | 26 | 17 | 0 | 0 |
+| words | novel | unit | 23 | 15 | 0 | 0 |
+| joint | familiar | plain | 19 | 5 | 0 | 0 |
+| joint | familiar | unit | 25 | 15 | 0 | 0 |
+| joint | novel | plain | 26 | 17 | 0 | 0 |
+| joint | novel | unit | 26 | 17 | 0 | 0 |
+| intent | familiar | plain | 19 | 5 | 0 | 0 |
+| intent | familiar | unit | 25 | 15 | 0 | 0 |
+| intent | novel | plain | 26 | 17 | 0 | 0 |
+| intent | novel | unit | 26 | 17 | 0 | 0 |
+| answer | familiar | plain | 19 | 5 | 0 | 0 |
+| answer | familiar | unit | 25 | 15 | 0 | 0 |
+| answer | novel | plain | 26 | 17 | 0 | 0 |
+| answer | novel | unit | 24 | 15 | 0 | 0 |
+| bare | familiar | plain | 29 | 15 | 1 | 0 |
+| bare | familiar | unit | 25 | 15 | 0 | 0 |
+| bare | novel | plain | 26 | 17 | 0 | 0 |
+| bare | novel | unit | 26 | 17 | 0 | 0 |
+| reverse | familiar | plain | 29 | 14 | 0 | 0 |
+| reverse | familiar | unit | 24 | 14 | 0 | 0 |
+| reverse | novel | plain | 22 | 14 | 0 | 0 |
+| reverse | novel | unit | 22 | 15 | 0 | 0 |
+
+Complete answers out of 48 in each condition. Upper asks for a value above the threshold. Lower asks for one below. Low and High indicate the actual observation. There are no ties.
+
+| Edit | Upper low | Upper high | Lower low | Lower high |
+|---|---:|---:|---:|---:|
+| 120B | 48 | 48 | 0 | 48 |
+| receipt | 9 | 5 | 25 | 22 |
+| position | 8 | 9 | 22 | 18 |
+| words | 19 | 18 | 9 | 7 |
+| joint | 28 | 26 | 0 | 0 |
+| intent | 28 | 26 | 0 | 0 |
+| answer | 27 | 25 | 0 | 0 |
+| bare | 28 | 26 | 5 | 5 |
+| reverse | 0 | 0 | 31 | 26 |
+
+Direct teacher retention on the same histories. Shared lost and Teacher gains compare against Receipt within the teacher successes. Lost and Gained count all changes in success. Timing and peak process memory include repeated cases. The unmodified file reproduced every original reply at rollback.
+
+| Edit | Unit | Right | Teacher right | Kept | Missed | Shared lost | Teacher gains | Lost | Gained |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| receipt | verdict | 100 | 144 | 68 | 76 | 0 | 0 | 0 | 0 |
+| receipt | complete | 61 | 144 | 36 | 108 | 0 | 0 | 0 | 0 |
+| receipt | four | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| position | verdict | 99 | 144 | 67 | 77 | 13 | 12 | 17 | 16 |
+| position | complete | 57 | 144 | 35 | 109 | 9 | 8 | 13 | 9 |
+| position | four | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| words | verdict | 92 | 144 | 82 | 62 | 32 | 46 | 55 | 47 |
+| words | complete | 53 | 144 | 44 | 100 | 17 | 25 | 33 | 25 |
+| words | four | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| joint | verdict | 96 | 144 | 95 | 49 | 37 | 64 | 69 | 65 |
+| joint | complete | 54 | 144 | 54 | 90 | 22 | 40 | 47 | 40 |
+| joint | four | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| intent | verdict | 96 | 144 | 95 | 49 | 37 | 64 | 69 | 65 |
+| intent | complete | 54 | 144 | 54 | 90 | 22 | 40 | 47 | 40 |
+| intent | four | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| answer | verdict | 94 | 144 | 94 | 50 | 36 | 62 | 68 | 62 |
+| answer | complete | 52 | 144 | 52 | 92 | 22 | 38 | 47 | 38 |
+| answer | four | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| bare | verdict | 106 | 144 | 99 | 45 | 31 | 62 | 56 | 62 |
+| bare | complete | 64 | 144 | 59 | 85 | 17 | 40 | 37 | 40 |
+| bare | four | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| reverse | verdict | 97 | 144 | 50 | 94 | 29 | 11 | 29 | 26 |
+| reverse | complete | 57 | 144 | 26 | 118 | 14 | 4 | 14 | 10 |
+| reverse | four | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+| Edit | Seconds | RSS MiB |
+|---|---:|---:|
+| receipt | 11.35 | 797.0 |
+| position | 11.29 | 796.8 |
+| words | 11.31 | 796.8 |
+| joint | 11.36 | 796.9 |
+| intent | 11.37 | 796.9 |
+| answer | 11.18 | 797.0 |
+| bare | 11.25 | 796.6 |
+| reverse | 11.17 | 797.0 |
+
+After inspecting the held scores, change the final bias of Joint by minus one (Lower) or plus one (Raise). These use the deployment file with a single float changed. Both runs reproduced every token predicted from the original and sign-reversed replies. Restoring the bias reproduced the original replies.
+
+Best cut is a separate retrospective maximum per column over all non-tied thresholds of the reconstructed direction scores. Either branch gives each history whichever of its two possible continuations succeeds. Both bounds use evaluation answers. Neither earns independent credit. Instruction and Observation require both members of a pair. Each subgroup contains 96 histories and 24 groups of four.
+
+| Words | Metric | Condition | Right | Instruction | Observation | Four |
+|---|---|---|---:|---:|---:|---:|
+| all | verdict | joint | 96 | 5 | 26 | 0 |
+| all | verdict | lower | 104 | 35 | 30 | 7 |
+| all | verdict | raise | 96 | 5 | 26 | 0 |
+| all | verdict | best cut | 111 | 37 | 33 | 7 |
+| all | verdict | either branch | 191 | 95 | 95 | 47 |
+| all | complete | joint | 54 | 0 | 22 | 0 |
+| all | complete | lower | 66 | 19 | 24 | 5 |
+| all | complete | raise | 54 | 0 | 22 | 0 |
+| all | complete | best cut | 75 | 19 | 28 | 5 |
+| all | complete | either branch | 111 | 48 | 44 | 17 |
+| familiar | verdict | joint | 44 | 1 | 8 | 0 |
+| familiar | verdict | lower | 68 | 31 | 20 | 7 |
+| familiar | verdict | raise | 44 | 1 | 8 | 0 |
+| familiar | verdict | best cut | 68 | 31 | 20 | 7 |
+| familiar | verdict | either branch | 95 | 47 | 47 | 23 |
+| familiar | complete | joint | 20 | 0 | 6 | 0 |
+| familiar | complete | lower | 48 | 19 | 16 | 5 |
+| familiar | complete | raise | 20 | 0 | 6 | 0 |
+| familiar | complete | best cut | 48 | 19 | 16 | 5 |
+| familiar | complete | either branch | 48 | 19 | 16 | 5 |
+| novel | verdict | joint | 52 | 4 | 18 | 0 |
+| novel | verdict | lower | 36 | 4 | 10 | 0 |
+| novel | verdict | raise | 52 | 4 | 18 | 0 |
+| novel | verdict | best cut | 52 | 6 | 18 | 0 |
+| novel | verdict | either branch | 96 | 48 | 48 | 24 |
+| novel | complete | joint | 34 | 0 | 16 | 0 |
+| novel | complete | lower | 18 | 0 | 8 | 0 |
+| novel | complete | raise | 34 | 0 | 16 | 0 |
+| novel | complete | best cut | 34 | 0 | 16 | 0 |
+| novel | complete | either branch | 63 | 29 | 28 | 12 |
+
+Autonomous requests and answers on 192 searches plus 48 supplied-record controls. Sufficient means both required records or the one missing record were retrieved. Grounded needs a correct decision, card and value. Minimal also requires exactly the necessary requests in order. Unneeded counts reading controls with a lookup. Seconds cover generation on all 240 histories including repeats.
+
+| Map | First | Sufficient | Grounded | Minimal | Reading | Unneeded | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| receipt | 139 | 139 | 46 | 46 | 10 | 14 | 25.13 |
+| position | 139 | 139 | 47 | 47 | 13 | 14 | 25.00 |
+| words | 139 | 139 | 61 | 61 | 13 | 14 | 25.00 |
+| joint | 139 | 139 | 57 | 57 | 11 | 14 | 24.92 |
+
+| Map | Need | Count | First | Sufficient | Minimal | Lost | Gained |
+|---|---|---:|---:|---:|---:|---:|---:|
+| receipt | catalog | 48 | 39 | 39 | 17 | 0 | 0 |
+| receipt | web | 48 | 20 | 20 | 4 | 0 | 0 |
+| receipt | both | 96 | 80 | 80 | 25 | 0 | 0 |
+| position | catalog | 48 | 39 | 39 | 16 | 4 | 3 |
+| position | web | 48 | 20 | 20 | 4 | 0 | 0 |
+| position | both | 96 | 80 | 80 | 27 | 4 | 6 |
+| words | catalog | 48 | 39 | 39 | 22 | 2 | 7 |
+| words | web | 48 | 20 | 20 | 5 | 1 | 2 |
+| words | both | 96 | 80 | 80 | 34 | 3 | 12 |
+| joint | catalog | 48 | 39 | 39 | 20 | 4 | 7 |
+| joint | web | 48 | 20 | 20 | 5 | 1 | 2 |
+| joint | both | 96 | 80 | 80 | 32 | 5 | 12 |
+
+On the 96 two-tool tasks, Ordered counts both exact calls in order. Formatted requires a parseable answer afterward. Decision, Card and Value count each correct field among formatted replies. All requires all three.
+
+| Map | Ordered | Formatted | Decision | Card | Value | All |
+|---|---:|---:|---:|---:|---:|---:|
+| receipt | 80 | 69 | 37 | 64 | 50 | 25 |
+| position | 80 | 69 | 39 | 64 | 50 | 27 |
+| words | 80 | 69 | 41 | 64 | 50 | 34 |
+| joint | 80 | 69 | 38 | 64 | 50 | 32 |
+
+Each two-tool panel has 12 subjects and 24 pairs with opposite correct decisions. Sufficient and Minimal count individual tasks. Paired retrieval requires all necessary records on both sides. Paired success requires both grounded decisions with minimal calls. Subjects counts distinct subjects with at least one success.
+
+| Map | Panel | Sufficient | Paired retrieval | Minimal | Paired success | Subjects |
+|---|---|---:|---:|---:|---:|---:|
+| receipt | Search A | 38 | 17 | 9 | 0 | 7 |
+| receipt | Search B | 42 | 21 | 16 | 0 | 10 |
+| position | Search A | 38 | 17 | 11 | 2 | 7 |
+| position | Search B | 42 | 21 | 16 | 0 | 10 |
+| words | Search A | 38 | 17 | 10 | 0 | 7 |
+| words | Search B | 42 | 21 | 24 | 10 | 8 |
+| joint | Search A | 38 | 17 | 8 | 0 | 5 |
+| joint | Search B | 42 | 21 | 24 | 10 | 8 |
+
+Overlap with the 120B teacher's successes at 24 tokens per action for Direct and 768 for Deliberating. Students have 24. Shared lost and Teacher gains are changes within teacher successes. Lost and Gained compare all successes to Before.
+
+| Map | Teacher | Task | Right | Teacher right | Kept | Missed | Shared lost | Teacher gains | Lost | Gained |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| receipt | direct | search | 46 | 47 | 10 | 37 | 0 | 0 | 0 | 0 |
+| receipt | direct | reading | 10 | 33 | 8 | 25 | 0 | 0 | 0 | 0 |
+| receipt | deliberating | search | 46 | 188 | 45 | 143 | 0 | 0 | 0 | 0 |
+| receipt | deliberating | reading | 10 | 48 | 10 | 38 | 0 | 0 | 0 | 0 |
+| position | direct | search | 47 | 47 | 7 | 40 | 3 | 0 | 8 | 9 |
+| position | direct | reading | 13 | 33 | 7 | 26 | 2 | 1 | 2 | 5 |
+| position | deliberating | search | 47 | 188 | 46 | 142 | 8 | 9 | 8 | 9 |
+| position | deliberating | reading | 13 | 48 | 13 | 35 | 2 | 5 | 2 | 5 |
+| words | direct | search | 61 | 47 | 11 | 36 | 1 | 2 | 6 | 21 |
+| words | direct | reading | 13 | 33 | 10 | 23 | 0 | 2 | 0 | 3 |
+| words | deliberating | search | 61 | 188 | 61 | 127 | 5 | 21 | 6 | 21 |
+| words | deliberating | reading | 13 | 48 | 13 | 35 | 0 | 3 | 0 | 3 |
+| joint | direct | search | 57 | 47 | 9 | 38 | 3 | 2 | 10 | 21 |
+| joint | direct | reading | 11 | 33 | 8 | 25 | 3 | 3 | 3 | 4 |
+| joint | deliberating | search | 57 | 188 | 57 | 131 | 9 | 21 | 10 | 21 |
+| joint | deliberating | reading | 11 | 48 | 11 | 37 | 3 | 4 | 3 | 4 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

@@ -1060,6 +1060,7 @@ def sequence_jobs():
                             import dense_three_offset_trial as premise_offset
                             import dense_three_opening as three_opening
                             import dense_three_operation_time as operation_time
+                            import dense_three_operator_context as unit_panel
                             import dense_three_operator_trial as depth_operator
                             import dense_three_order_distill as order_distill
                             import dense_three_order_teacher as order_teacher
@@ -1165,6 +1166,11 @@ def sequence_jobs():
                             import dense_three_transport as transport_signals
                             import dense_three_trial as three_trial
                             import dense_three_twin_trial as twins
+                            import dense_three_unit_bias as unit_bias
+                            import dense_three_unit_capture as unit_capture
+                            import dense_three_unit_fit as unit_fit
+                            import dense_three_unit_reason as unit_reason
+                            import dense_three_unit_trial as unit_trial
                             import dense_three_verdict_trace as decision_trace
                             import dense_three_verdict_trial as decision_trial
                             import dense_three_weather_replay as weather_replay
@@ -2655,6 +2661,16 @@ def sequence_jobs():
                                             yield from receipt_trial.jobs(receipt_trial.TOOLS)
                                             yield from receipt_decision.jobs()
                                             yield from receipt_trial.jobs(receipt_trial.LOGIC)
+                                            yield unit_panel.job()
+                                            yield from unit_capture.jobs()
+                                            yield unit_fit.job()
+                                            yield unit_trial.held_job()
+                                            yield unit_bias.job()
+                                            unit_search = list(unit_trial.jobs(unit_trial.TOOLS))
+                                            yield from unit_search[:6]
+                                            yield unit_reason.job()
+                                            yield from unit_search[6:]
+                                            yield from unit_trial.jobs(unit_trial.LOGIC)
                                             yield from later_controls
                                             yield from subject_tests[9:18]
                                             yield polarity_teacher.job()

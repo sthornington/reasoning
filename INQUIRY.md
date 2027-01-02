@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Changing 64 weights let the 491 MB student complete 25 two-tool tasks, up from zero.](#can-the-student-use-its-first-result-to-make-a-second-request)** It kept all 18 earlier search successes and reached 46 of 192. It still failed every pair requiring two complete answers to opposite questions.
+**[The 491 MB student completed 61 of 192 searches, up from 46.](#why-did-the-student-find-the-number-and-still-miss-the-comparison)** The 120B teacher completed 188. The same edit hurt performance on new questions with the evidence supplied.
 
 ## How the student reached 712.7 MB
+
+**[Changing 64 weights let the 491 MB student complete 25 two-tool tasks, up from zero.](#can-the-student-use-its-first-result-to-make-a-second-request)** It kept all 18 earlier search successes and reached 46 of 192. It still failed every pair requiring two complete answers to opposite questions.
 
 **[A two-row weight edit recovered 50 of 58 truncated catalog keys.](#why-did-the-student-stop-in-the-middle-of-a-key)** The student finished 18 searches, up from 13, while making more unnecessary lookups. On two-tool tasks it started 80 of 96 correctly and completed none.
 
@@ -3153,6 +3155,22 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Why did the student find the number and still miss the comparison?
+
+**The 491 MB student went from 46 to 61 complete searches on the 192 development tasks.** We replaced 529 weights that interpret the comparison near the threshold. The student retrieved sufficient evidence in 139 tasks before and after the change. It gained 21 complete answers and lost six. It finished 34 of 96 two-tool tasks, up from 25. Both answers were correct on 10 of 48 pairs with opposite questions. All ten came from the second panel.
+
+The deliberating 120B teacher completed 188 searches. The edit retained 61 of those successes, up from 45. It lost five shared successes and gained 21. We keep testing on this panel to diagnose changes. The gain needs independent replication.
+
+**A separate test exposed the weakness.** We gave both models two records upfront on 192 new questions. For each group we reversed the instruction and moved the measurement across a fixed threshold. A complete answer needed the decision, the right card, its value and a clean stop. The same 529-weight edit fell from 61 to 53 complete answers here. It lost 33 and gained 25. With a 24-token reply the teacher reached 144 but missed every case asking whether a low measurement fell below the threshold. Neither completed all four answers in any group.
+
+**Finding a threshold and interpreting it are separate problems.** Changing 176 other weights raised correct threshold locations from 111 to 188 of 192. Combining both edits gave the right comparison direction on 382 of 384 training histories and just 96 of 192 new histories. Learning from the teacher’s confidence or its stated intent yielded 52 and 54 complete answers respectively. Using the known direction yielded 54.
+
+For “at least” versus “less than”, the combined edit ranked the directions correctly on all 48 pairs. Both scores were positive every time, so the model used the same direction for each question. With “no smaller than” versus “smaller than”, it ranked only four pairs correctly. The model lost the distinction before it chose a side of the decision boundary.
+
+**One weight can recover some of the familiar comparisons.** After seeing the results we lowered the final bias by one. On familiar wording complete answers rose from 20 to 48 of 96. On the other wording they fell from 34 to 18 of 96. Restoring the bias reproduced every original reply. Even choosing the best single cutoff in hindsight could complete only five of 48 groups. Picking the better of the two possible continuations separately for every question could complete 17. These are diagnostic limits for this edit. They show that the model also needs help returning the correct supporting evidence.
+
+[Measurements and controls](reports/cognition.md#can-the-student-separate-the-comparison-words-from-the-number) · [Intervention protocol](ACTIVATIONS.md#can-the-student-separate-the-comparison-words-from-the-number)
 
 ### Can the student use its first result to make a second request?
 
