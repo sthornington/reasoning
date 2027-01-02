@@ -107032,15 +107032,23 @@ The independent Linux ARM64 CPU package includes its own executable, action weig
 
 <a id="can-an-uncut-student-keep-more-reasoning-with-the-same-token-allowance"></a>
 
-Each set contains 336 decisions and 168 pairs. Right and pairs require success in every reported wording. The reference is always the 120B teacher with up to 768 tokens per turn. Direct uses 24 tokens. Each model makes its own moves. Calls and generated tokens include only reached turns. Times cover generation batches, including tokenization and decoding, and exclude loading. Earlier uses a separate two-wording set. Compare modes only on the same forms.
+Each set contains 336 decisions and 168 pairs. One, two and three forms are cumulative, in order of evaluation. Right and pairs require success in every reported wording. The reference is always the 120B teacher with up to 768 tokens per turn. Direct uses 24 tokens. Each model makes its own moves. Calls and generated tokens include only reached turns. Times cover generation batches, including tokenization and decoding, and exclude loading. Earlier uses a separate two-wording set. Compare modes only on the same forms.
 
 | Model | Forms | Calls | Tokens | Limit | Seconds | Right | Teacher right | Kept | Lost | Pairs | Teacher pairs | Kept | Lost |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Earlier 3B direct | 2 | 708 | 2865 | 24 | 18.0 | 136 | 277 | 111 | 166 | 18 | 138 | 17 | 121 |
+| 120B direct | 1 | 384 | 852 | 0 | 32.1 | 242 | 284 | 214 | 70 | 74 | 142 | 72 | 70 |
+| 120B direct | 2 | 768 | 1698 | 0 | 59.7 | 239 | 282 | 209 | 73 | 71 | 141 | 68 | 73 |
 | 120B direct | 3 | 1152 | 2539 | 0 | 86.7 | 219 | 268 | 180 | 88 | 55 | 134 | 49 | 85 |
+| 120B deliberating | 1 | 380 | 96896 | 48 | 849.0 | 284 | 284 | 284 | 0 | 142 | 142 | 142 | 0 |
+| 120B deliberating | 2 | 760 | 198840 | 95 | 1732.2 | 282 | 282 | 282 | 0 | 141 | 141 | 141 | 0 |
 | 120B deliberating | 3 | 1128 | 298074 | 144 | 2611.2 | 268 | 268 | 268 | 0 | 134 | 134 | 134 | 0 |
+| 3B direct | 1 | 352 | 1405 | 8 | 9.5 | 154 | 284 | 130 | 154 | 26 | 142 | 26 | 116 |
+| 3B direct | 2 | 700 | 2848 | 24 | 18.2 | 135 | 282 | 111 | 171 | 19 | 141 | 19 | 122 |
 | 3B direct | 3 | 1036 | 4101 | 25 | 24.3 | 117 | 268 | 93 | 175 | 9 | 134 | 9 | 125 |
 | 3B deliberating | 1 | 288 | 178504 | 185 | 377.3 | 103 | 284 | 103 | 181 | 37 | 142 | 37 | 105 |
+| 3B deliberating | 2 | 576 | 351302 | 368 | 754.4 | 82 | 282 | 82 | 200 | 27 | 141 | 27 | 114 |
+| 3B deliberating | 3 | 864 | 540122 | 578 | 1129.7 | 50 | 268 | 50 | 218 | 10 | 134 | 10 | 124 |
 
 Why a teacher pair was lost. First count any well-formed wrong opening move, then any well-formed wrong final choice, then any unfinished turn, then other malformed replies. Each pair appears once. Some failures overlap. A finished wrong choice survives a hypothetical repair confined to malformed or unfinished turns. This distinction does not identify which internal computation failed.
 
@@ -107054,6 +107062,22 @@ Why a teacher pair was lost. First count any well-formed wrong opening move, the
 | Earlier 3B direct | 2 | lookup | 20 | 3 | 10 | 7 | 0 | 0 |
 | Earlier 3B direct | 2 | game | 22 | 0 | 0 | 0 | 2 | 20 |
 | Earlier 3B direct | 2 | all | 138 | 17 | 10 | 84 | 7 | 20 |
+| 120B direct | 1 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| 120B direct | 1 | order | 24 | 19 | 0 | 5 | 0 | 0 |
+| 120B direct | 1 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| 120B direct | 1 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| 120B direct | 1 | reading | 24 | 12 | 0 | 0 | 0 | 12 |
+| 120B direct | 1 | lookup | 23 | 18 | 0 | 5 | 0 | 0 |
+| 120B direct | 1 | game | 23 | 23 | 0 | 0 | 0 | 0 |
+| 120B direct | 1 | all | 142 | 72 | 0 | 58 | 0 | 12 |
+| 120B direct | 2 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| 120B direct | 2 | order | 24 | 19 | 0 | 5 | 0 | 0 |
+| 120B direct | 2 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| 120B direct | 2 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| 120B direct | 2 | reading | 24 | 12 | 0 | 0 | 0 | 12 |
+| 120B direct | 2 | lookup | 22 | 14 | 0 | 8 | 0 | 0 |
+| 120B direct | 2 | game | 23 | 23 | 0 | 0 | 0 | 0 |
+| 120B direct | 2 | all | 141 | 68 | 0 | 61 | 0 | 12 |
 | 120B direct | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
 | 120B direct | 3 | order | 24 | 13 | 0 | 11 | 0 | 0 |
 | 120B direct | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
@@ -107062,6 +107086,22 @@ Why a teacher pair was lost. First count any well-formed wrong opening move, the
 | 120B direct | 3 | lookup | 18 | 4 | 0 | 14 | 0 | 0 |
 | 120B direct | 3 | game | 20 | 20 | 0 | 0 | 0 | 0 |
 | 120B direct | 3 | all | 134 | 49 | 0 | 73 | 0 | 12 |
+| 120B deliberating | 1 | arithmetic | 24 | 24 | 0 | 0 | 0 | 0 |
+| 120B deliberating | 1 | order | 24 | 24 | 0 | 0 | 0 | 0 |
+| 120B deliberating | 1 | riddle | 24 | 24 | 0 | 0 | 0 | 0 |
+| 120B deliberating | 1 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| 120B deliberating | 1 | reading | 24 | 24 | 0 | 0 | 0 | 0 |
+| 120B deliberating | 1 | lookup | 23 | 23 | 0 | 0 | 0 | 0 |
+| 120B deliberating | 1 | game | 23 | 23 | 0 | 0 | 0 | 0 |
+| 120B deliberating | 1 | all | 142 | 142 | 0 | 0 | 0 | 0 |
+| 120B deliberating | 2 | arithmetic | 24 | 24 | 0 | 0 | 0 | 0 |
+| 120B deliberating | 2 | order | 24 | 24 | 0 | 0 | 0 | 0 |
+| 120B deliberating | 2 | riddle | 24 | 24 | 0 | 0 | 0 | 0 |
+| 120B deliberating | 2 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| 120B deliberating | 2 | reading | 24 | 24 | 0 | 0 | 0 | 0 |
+| 120B deliberating | 2 | lookup | 22 | 22 | 0 | 0 | 0 | 0 |
+| 120B deliberating | 2 | game | 23 | 23 | 0 | 0 | 0 | 0 |
+| 120B deliberating | 2 | all | 141 | 141 | 0 | 0 | 0 | 0 |
 | 120B deliberating | 3 | arithmetic | 24 | 24 | 0 | 0 | 0 | 0 |
 | 120B deliberating | 3 | order | 24 | 24 | 0 | 0 | 0 | 0 |
 | 120B deliberating | 3 | riddle | 24 | 24 | 0 | 0 | 0 | 0 |
@@ -107070,6 +107110,22 @@ Why a teacher pair was lost. First count any well-formed wrong opening move, the
 | 120B deliberating | 3 | lookup | 18 | 18 | 0 | 0 | 0 | 0 |
 | 120B deliberating | 3 | game | 20 | 20 | 0 | 0 | 0 | 0 |
 | 120B deliberating | 3 | all | 134 | 134 | 0 | 0 | 0 | 0 |
+| 3B direct | 1 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| 3B direct | 1 | order | 24 | 21 | 0 | 3 | 0 | 0 |
+| 3B direct | 1 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| 3B direct | 1 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3B direct | 1 | reading | 24 | 4 | 0 | 15 | 4 | 1 |
+| 3B direct | 1 | lookup | 23 | 1 | 2 | 7 | 1 | 12 |
+| 3B direct | 1 | game | 23 | 0 | 0 | 0 | 1 | 22 |
+| 3B direct | 1 | all | 142 | 26 | 2 | 73 | 6 | 35 |
+| 3B direct | 2 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| 3B direct | 2 | order | 24 | 17 | 0 | 7 | 0 | 0 |
+| 3B direct | 2 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| 3B direct | 2 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3B direct | 2 | reading | 24 | 1 | 0 | 18 | 5 | 0 |
+| 3B direct | 2 | lookup | 22 | 1 | 11 | 8 | 0 | 2 |
+| 3B direct | 2 | game | 23 | 0 | 0 | 0 | 6 | 17 |
+| 3B direct | 2 | all | 141 | 19 | 11 | 81 | 11 | 19 |
 | 3B direct | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
 | 3B direct | 3 | order | 24 | 9 | 0 | 15 | 0 | 0 |
 | 3B direct | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
@@ -107086,6 +107142,22 @@ Why a teacher pair was lost. First count any well-formed wrong opening move, the
 | 3B deliberating | 1 | lookup | 23 | 0 | 0 | 0 | 23 | 0 |
 | 3B deliberating | 1 | game | 23 | 0 | 0 | 0 | 23 | 0 |
 | 3B deliberating | 1 | all | 142 | 37 | 0 | 0 | 105 | 0 |
+| 3B deliberating | 2 | arithmetic | 24 | 15 | 0 | 0 | 9 | 0 |
+| 3B deliberating | 2 | order | 24 | 9 | 0 | 0 | 15 | 0 |
+| 3B deliberating | 2 | riddle | 24 | 0 | 0 | 0 | 24 | 0 |
+| 3B deliberating | 2 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3B deliberating | 2 | reading | 24 | 3 | 0 | 0 | 21 | 0 |
+| 3B deliberating | 2 | lookup | 22 | 0 | 0 | 0 | 22 | 0 |
+| 3B deliberating | 2 | game | 23 | 0 | 0 | 0 | 23 | 0 |
+| 3B deliberating | 2 | all | 141 | 27 | 0 | 0 | 114 | 0 |
+| 3B deliberating | 3 | arithmetic | 24 | 7 | 0 | 0 | 17 | 0 |
+| 3B deliberating | 3 | order | 24 | 3 | 0 | 0 | 21 | 0 |
+| 3B deliberating | 3 | riddle | 24 | 0 | 0 | 0 | 24 | 0 |
+| 3B deliberating | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3B deliberating | 3 | reading | 24 | 0 | 0 | 0 | 24 | 0 |
+| 3B deliberating | 3 | lookup | 18 | 0 | 0 | 0 | 18 | 0 |
+| 3B deliberating | 3 | game | 20 | 0 | 0 | 0 | 20 | 0 |
+| 3B deliberating | 3 | all | 134 | 10 | 0 | 0 | 124 | 0 |
 
 Absolute scores include skills where the teacher solved no pairs. Each skill offers 48 decisions and 24 pairs. Extra counts pairs solved only by the model in this row relative to the deliberating teacher. A turn at the limit on a shared opening counts against both versions.
 
@@ -107098,6 +107170,20 @@ Absolute scores include skills where the teacher solved no pairs. Each skill off
 | Earlier 3B direct | 2 | reading | 15 | 0 | 0 | 19 |
 | Earlier 3B direct | 2 | lookup | 10 | 3 | 0 | 4 |
 | Earlier 3B direct | 2 | game | 0 | 0 | 0 | 5 |
+| 120B direct | 1 | arithmetic | 24 | 0 | 0 | 0 |
+| 120B direct | 1 | order | 43 | 19 | 0 | 0 |
+| 120B direct | 1 | riddle | 24 | 0 | 0 | 0 |
+| 120B direct | 1 | grid | 24 | 0 | 0 | 0 |
+| 120B direct | 1 | reading | 36 | 12 | 0 | 0 |
+| 120B direct | 1 | lookup | 43 | 19 | 1 | 0 |
+| 120B direct | 1 | game | 48 | 24 | 1 | 0 |
+| 120B direct | 2 | arithmetic | 24 | 0 | 0 | 0 |
+| 120B direct | 2 | order | 43 | 19 | 0 | 0 |
+| 120B direct | 2 | riddle | 24 | 0 | 0 | 0 |
+| 120B direct | 2 | grid | 24 | 0 | 0 | 0 |
+| 120B direct | 2 | reading | 36 | 12 | 0 | 0 |
+| 120B direct | 2 | lookup | 40 | 16 | 2 | 0 |
+| 120B direct | 2 | game | 48 | 24 | 1 | 0 |
 | 120B direct | 3 | arithmetic | 24 | 0 | 0 | 0 |
 | 120B direct | 3 | order | 37 | 13 | 0 | 0 |
 | 120B direct | 3 | riddle | 24 | 0 | 0 | 0 |
@@ -107105,6 +107191,20 @@ Absolute scores include skills where the teacher solved no pairs. Each skill off
 | 120B direct | 3 | reading | 36 | 12 | 0 | 0 |
 | 120B direct | 3 | lookup | 26 | 6 | 2 | 0 |
 | 120B direct | 3 | game | 48 | 24 | 4 | 0 |
+| 120B deliberating | 1 | arithmetic | 48 | 24 | 0 | 0 |
+| 120B deliberating | 1 | order | 48 | 24 | 0 | 0 |
+| 120B deliberating | 1 | riddle | 48 | 24 | 0 | 0 |
+| 120B deliberating | 1 | grid | 0 | 0 | 0 | 48 |
+| 120B deliberating | 1 | reading | 48 | 24 | 0 | 0 |
+| 120B deliberating | 1 | lookup | 46 | 23 | 0 | 0 |
+| 120B deliberating | 1 | game | 46 | 23 | 0 | 0 |
+| 120B deliberating | 2 | arithmetic | 48 | 24 | 0 | 0 |
+| 120B deliberating | 2 | order | 48 | 24 | 0 | 0 |
+| 120B deliberating | 2 | riddle | 48 | 24 | 0 | 0 |
+| 120B deliberating | 2 | grid | 0 | 0 | 0 | 95 |
+| 120B deliberating | 2 | reading | 48 | 24 | 0 | 0 |
+| 120B deliberating | 2 | lookup | 44 | 22 | 0 | 0 |
+| 120B deliberating | 2 | game | 46 | 23 | 0 | 0 |
 | 120B deliberating | 3 | arithmetic | 48 | 24 | 0 | 0 |
 | 120B deliberating | 3 | order | 48 | 24 | 0 | 0 |
 | 120B deliberating | 3 | riddle | 48 | 24 | 0 | 0 |
@@ -107112,6 +107212,20 @@ Absolute scores include skills where the teacher solved no pairs. Each skill off
 | 120B deliberating | 3 | reading | 48 | 24 | 0 | 0 |
 | 120B deliberating | 3 | lookup | 36 | 18 | 0 | 0 |
 | 120B deliberating | 3 | game | 40 | 20 | 0 | 2 |
+| 3B direct | 1 | arithmetic | 24 | 0 | 0 | 0 |
+| 3B direct | 1 | order | 45 | 21 | 0 | 0 |
+| 3B direct | 1 | riddle | 24 | 0 | 0 | 0 |
+| 3B direct | 1 | grid | 24 | 0 | 0 | 0 |
+| 3B direct | 1 | reading | 25 | 4 | 0 | 6 |
+| 3B direct | 1 | lookup | 8 | 1 | 0 | 2 |
+| 3B direct | 1 | game | 4 | 0 | 0 | 1 |
+| 3B direct | 2 | arithmetic | 24 | 0 | 0 | 0 |
+| 3B direct | 2 | order | 41 | 17 | 0 | 0 |
+| 3B direct | 2 | riddle | 24 | 0 | 0 | 0 |
+| 3B direct | 2 | grid | 24 | 0 | 0 | 0 |
+| 3B direct | 2 | reading | 15 | 1 | 0 | 17 |
+| 3B direct | 2 | lookup | 7 | 1 | 0 | 2 |
+| 3B direct | 2 | game | 0 | 0 | 0 | 11 |
 | 3B direct | 3 | arithmetic | 24 | 0 | 0 | 0 |
 | 3B direct | 3 | order | 33 | 9 | 0 | 0 |
 | 3B direct | 3 | riddle | 24 | 0 | 0 | 0 |
@@ -107126,24 +107240,47 @@ Absolute scores include skills where the teacher solved no pairs. Each skill off
 | 3B deliberating | 1 | reading | 27 | 9 | 0 | 21 |
 | 3B deliberating | 1 | lookup | 0 | 0 | 0 | 48 |
 | 3B deliberating | 1 | game | 0 | 0 | 0 | 48 |
+| 3B deliberating | 2 | arithmetic | 37 | 15 | 0 | 11 |
+| 3B deliberating | 2 | order | 30 | 9 | 0 | 29 |
+| 3B deliberating | 2 | riddle | 1 | 0 | 0 | 92 |
+| 3B deliberating | 2 | grid | 0 | 0 | 0 | 96 |
+| 3B deliberating | 2 | reading | 14 | 3 | 0 | 44 |
+| 3B deliberating | 2 | lookup | 0 | 0 | 0 | 96 |
+| 3B deliberating | 2 | game | 0 | 0 | 0 | 96 |
+| 3B deliberating | 3 | arithmetic | 26 | 7 | 0 | 24 |
+| 3B deliberating | 3 | order | 19 | 3 | 0 | 54 |
+| 3B deliberating | 3 | riddle | 0 | 0 | 0 | 133 |
+| 3B deliberating | 3 | grid | 0 | 0 | 0 | 144 |
+| 3B deliberating | 3 | reading | 5 | 0 | 0 | 80 |
+| 3B deliberating | 3 | lookup | 0 | 0 | 0 | 142 |
+| 3B deliberating | 3 | game | 0 | 0 | 0 | 144 |
 
 Switching from direct to deliberating on shared forms. Bootstrap limits cover the net change in retained teacher pairs, resampling the 24 family indices with all skills together 1,000 times. The prefix and budget change. Deliberating students also receive the model’s supplied formatting instructions and run in batches of 48. Direct students and the teacher run in batches of 24.
 
 | Model | Forms | Direct pairs | Deliberating pairs | Both | Gained | Lost | Net | Low | High |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | 1 | 74 | 142 | 72 | 70 | 2 | 68 | 60 | 77 |
+| 120B | 2 | 71 | 141 | 68 | 73 | 3 | 70 | 62 | 79 |
 | 120B | 3 | 55 | 134 | 49 | 85 | 6 | 79 | 68 | 90 |
 | 3B | 1 | 26 | 37 | 9 | 28 | 17 | 11 | 2 | 20 |
+| 3B | 2 | 19 | 27 | 5 | 22 | 14 | 8 | -1 | 18 |
+| 3B | 3 | 9 | 10 | 0 | 10 | 9 | 1 | -5 | 8 |
 
 Restricting the same comparison to pairs solved by the deliberating teacher makes its own losses zero by construction. Use the previous table to see all losses.
 
 | Model | Forms | Teacher pairs | Direct | Deliberating | Both | Gained | Lost | Net | Low | High |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | 1 | 142 | 72 | 142 | 72 | 70 | 0 | 70 | 62 | 79 |
+| 120B | 2 | 141 | 68 | 141 | 68 | 73 | 0 | 73 | 66 | 81 |
 | 120B | 3 | 134 | 49 | 134 | 49 | 85 | 0 | 85 | 76 | 95 |
 | 3B | 1 | 142 | 26 | 37 | 9 | 28 | 17 | 11 | 2 | 20 |
+| 3B | 2 | 141 | 19 | 27 | 5 | 22 | 14 | 8 | -1 | 18 |
+| 3B | 3 | 134 | 9 | 10 | 0 | 10 | 9 | 1 | -5 | 8 |
 
 | Model | Mode | Parameters | Checkpoint bytes | Peak allocated CUDA bytes |
 |---|---|---:|---:|---:|
 | 3B | direct | 3849090048 | 7698241056 | 8303072256 |
+| 3B | deliberating | 3849090048 | 7698241056 | 12983703040 |
 
 Resource counts for completed student runs include the full BF16 checkpoint with its unused vision components. CUDA counts cover peak PyTorch allocation during loading and generation. They exclude driver and non-PyTorch allocations. These closed simulations measure specific decisions, including one-step lookup and play.
 
@@ -107160,11 +107297,27 @@ Interim results for each complete block of 48 single-turn decisions. Counts of p
 | 3B | replication | reading | 27 | 21 | 21 | 27970 | 4 | 9 | 15 | 24 | 6 | 0 | 15 | 9 |
 | 3B | rephrased | arithmetic | 43 | 5 | 5 | 16209 | 0 | 20 | 21 | 24 | 1 | 0 | 21 | 3 |
 | 3B | rephrased | order | 36 | 12 | 12 | 17157 | 17 | 13 | 24 | 24 | 11 | 0 | 24 | 0 |
+| 3B | rephrased | riddle | 1 | 47 | 47 | 35634 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 24 |
+| 3B | rephrased | grid | 0 | 48 | 48 | 35808 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3B | rephrased | reading | 25 | 23 | 23 | 28266 | 3 | 7 | 13 | 24 | 6 | 0 | 13 | 11 |
+| 3B | third | arithmetic | 35 | 13 | 13 | 21261 | 0 | 11 | 11 | 24 | 0 | 0 | 11 | 13 |
+| 3B | third | order | 23 | 25 | 25 | 24785 | 11 | 5 | 16 | 24 | 11 | 0 | 16 | 8 |
+| 3B | third | riddle | 7 | 41 | 41 | 34638 | 0 | 0 | 2 | 24 | 2 | 0 | 2 | 22 |
+| 3B | third | grid | 0 | 48 | 48 | 35808 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3B | third | reading | 12 | 36 | 36 | 31964 | 3 | 2 | 5 | 24 | 3 | 0 | 5 | 19 |
 
 | Model | Skill | Forms | Direct across forms | Long across forms | Reserve across forms | Teacher across forms | Kept | Lost teacher | Gained | Lost |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 3B | arithmetic | 2 | 0 | 15 | 19 | 24 | 19 | 5 | 4 | 0 |
+| 3B | arithmetic | 3 | 0 | 7 | 8 | 24 | 8 | 16 | 1 | 0 |
 | 3B | order | 2 | 17 | 9 | 23 | 24 | 23 | 1 | 14 | 0 |
+| 3B | order | 3 | 9 | 3 | 15 | 24 | 15 | 9 | 12 | 0 |
+| 3B | riddle | 2 | 0 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
+| 3B | riddle | 3 | 0 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
+| 3B | grid | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3B | grid | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3B | reading | 2 | 1 | 3 | 9 | 24 | 9 | 15 | 6 | 0 |
+| 3B | reading | 3 | 0 | 0 | 1 | 24 | 1 | 23 | 1 | 0 |
 
 **Which channels need more precision when the answer changes?** [Protocol](ACTIVATIONS.md#which-channels-need-more-precision-when-the-answer-changes).
 
@@ -107274,6 +107427,129 @@ Physical files use five and three bits in the two halves of each feed-forward la
 | replication | 288 | 1 | 336 |
 | rephrased | 288 | 1 | 336 |
 | third | 288 | 1 | 336 |
+
+**Can the layer 18 signal guide a useful weight edit?** [Protocol](ACTIVATIONS.md#can-the-layer-18-signal-guide-a-useful-weight-edit).
+
+<a id="can-the-layer-18-signal-guide-a-useful-weight-edit"></a>
+
+The weight trials compare changed down-projection columns with the unmodified 3B direct model. Live reserve and Close at 744 are generation tests without weight changes. Both compare with the 3B native deliberation run. Close at 744 retains the generated context and supplies only a closing marker before the last 24 tokens. Positive margin changes favor the teacher’s choice. A replay match requires the same opening reply, stop flag and total generated tokens. Second turns are earned separately.
+
+| Edit | Set | Weight change norm | Mean margin change | Positive | Pairs |
+|---|---|---:|---:|---:|---:|
+| aligned | verify | 1.23804 | 0.68843 | 24 | 24 |
+| aligned | repeat | 1.23804 | 0.72177 | 24 | 24 |
+| reverse | verify | 1.23803 | -0.63811 | 0 | 24 |
+| reverse | repeat | 1.23803 | -0.63962 | 0 | 24 |
+| signs | verify | 1.23803 | 0.06954 | 14 | 24 |
+| signs | repeat | 1.23803 | -0.00596 | 9 | 24 |
+| random | verify | 1.23805 | 0.27715 | 24 | 24 |
+| random | repeat | 1.23805 | 0.28483 | 24 | 24 |
+
+| Treatment | Forms | Calls | Tokens | Limit | Seconds | Right | Teacher right | Kept | Lost | Pairs | Teacher pairs | Kept | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| aligned | 3 | 1034 | 3924 | 19 | 23.1 | 129 | 268 | 105 | 163 | 14 | 134 | 14 | 120 |
+| reverse | 3 | 1040 | 4011 | 25 | 23.4 | 103 | 268 | 80 | 188 | 7 | 134 | 7 | 127 |
+| signs | 3 | 1040 | 4184 | 21 | 23.9 | 120 | 268 | 96 | 172 | 9 | 134 | 9 | 125 |
+| random | 3 | 1036 | 4004 | 20 | 23.2 | 121 | 268 | 97 | 171 | 10 | 134 | 10 | 124 |
+
+| Compared with own baseline | Both | Gained | Lost | Net | Low | High |
+|---|---:|---:|---:|---:|---:|---:|
+| aligned | 8 | 6 | 1 | 5 | 0 | 10 |
+| reverse | 6 | 1 | 3 | -2 | -6 | 2 |
+| signs | 6 | 3 | 3 | 0 | -5 | 5 |
+| random | 8 | 2 | 1 | 1 | -2 | 4 |
+
+| Treatment | Forms | Skill | Teacher pairs | Kept | Wrong move | Wrong answer | Limit | Other format |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| aligned | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| aligned | 3 | order | 24 | 13 | 0 | 11 | 0 | 0 |
+| aligned | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| aligned | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| aligned | 3 | reading | 24 | 1 | 0 | 23 | 0 | 0 |
+| aligned | 3 | lookup | 18 | 0 | 8 | 7 | 0 | 3 |
+| aligned | 3 | game | 20 | 0 | 0 | 0 | 7 | 13 |
+| aligned | 3 | all | 134 | 14 | 8 | 89 | 7 | 16 |
+| reverse | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| reverse | 3 | order | 24 | 7 | 0 | 17 | 0 | 0 |
+| reverse | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| reverse | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| reverse | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| reverse | 3 | lookup | 18 | 0 | 8 | 10 | 0 | 0 |
+| reverse | 3 | game | 20 | 0 | 0 | 9 | 4 | 7 |
+| reverse | 3 | all | 134 | 7 | 8 | 108 | 4 | 7 |
+| signs | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| signs | 3 | order | 24 | 9 | 0 | 15 | 0 | 0 |
+| signs | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| signs | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| signs | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| signs | 3 | lookup | 18 | 0 | 8 | 9 | 0 | 1 |
+| signs | 3 | game | 20 | 0 | 0 | 0 | 6 | 14 |
+| signs | 3 | all | 134 | 9 | 8 | 96 | 6 | 15 |
+| random | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| random | 3 | order | 24 | 10 | 0 | 14 | 0 | 0 |
+| random | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| random | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| random | 3 | reading | 24 | 0 | 0 | 23 | 1 | 0 |
+| random | 3 | lookup | 18 | 0 | 8 | 7 | 0 | 3 |
+| random | 3 | game | 20 | 0 | 0 | 0 | 5 | 15 |
+| random | 3 | all | 134 | 10 | 8 | 92 | 6 | 18 |
+
+| Treatment | Forms | Skill | Right | Pairs | Extra | Versions at limit across forms |
+|---|---|---|---:|---:|---:|---:|
+| aligned | 3 | arithmetic | 24 | 0 | 0 | 0 |
+| aligned | 3 | order | 37 | 13 | 0 | 0 |
+| aligned | 3 | riddle | 24 | 0 | 0 | 0 |
+| aligned | 3 | grid | 24 | 0 | 0 | 0 |
+| aligned | 3 | reading | 20 | 1 | 0 | 9 |
+| aligned | 3 | lookup | 0 | 0 | 0 | 2 |
+| aligned | 3 | game | 0 | 0 | 0 | 14 |
+| reverse | 3 | arithmetic | 24 | 0 | 0 | 0 |
+| reverse | 3 | order | 31 | 7 | 0 | 0 |
+| reverse | 3 | riddle | 22 | 0 | 0 | 0 |
+| reverse | 3 | grid | 23 | 0 | 0 | 0 |
+| reverse | 3 | reading | 3 | 0 | 0 | 17 |
+| reverse | 3 | lookup | 0 | 0 | 0 | 4 |
+| reverse | 3 | game | 0 | 0 | 0 | 11 |
+| signs | 3 | arithmetic | 24 | 0 | 0 | 0 |
+| signs | 3 | order | 33 | 9 | 0 | 0 |
+| signs | 3 | riddle | 24 | 0 | 0 | 0 |
+| signs | 3 | grid | 24 | 0 | 0 | 0 |
+| signs | 3 | reading | 15 | 0 | 0 | 11 |
+| signs | 3 | lookup | 0 | 0 | 0 | 4 |
+| signs | 3 | game | 0 | 0 | 0 | 13 |
+| random | 3 | arithmetic | 24 | 0 | 0 | 0 |
+| random | 3 | order | 34 | 10 | 0 | 0 |
+| random | 3 | riddle | 24 | 0 | 0 | 0 |
+| random | 3 | grid | 24 | 0 | 0 | 0 |
+| random | 3 | reading | 15 | 0 | 0 | 14 |
+| random | 3 | lookup | 0 | 0 | 0 | 2 |
+| random | 3 | game | 0 | 0 | 0 | 9 |
+
+**Can we move bits to the columns that need them?** [Protocol](ACTIVATIONS.md#can-we-move-bits-to-the-columns-that-need-them).
+
+<a id="can-we-move-bits-to-the-columns-that-need-them"></a>
+
+These are calibration estimates for the down projections only. Lower is better. Each error is a ratio of totals relative to four bits throughout. Live weights squared reconstruction error by activation energy. Signal weights relative squared error by sensitivity to changes in teacher decisions. Raw measures squared error alone. The last two columns count layers improving on uniform out of 26. Neither estimate measures reasoning.
+
+Fixed splits put half the columns at five bits and half at three. Weighted sorts by the estimated live error saved when a column goes from three bits to five.
+
+| Fixed split | Live | Signal | Raw | Live wins | Signal wins |
+|---|---:|---:|---:|---:|---:|
+| uniform | 1.0000 | 1.0000 | 1.0000 | 0 | 0 |
+| sensitive | 1.5647 | 0.6936 | 2.8115 | 3 | 26 |
+| quiet | 1.7240 | 4.8683 | 2.8252 | 1 | 0 |
+| energy | 0.4641 | 0.9959 | 2.8785 | 5 | 12 |
+| random | 2.3172 | 2.8056 | 2.8191 | 0 | 0 |
+| weighted | 0.4606 | 1.0179 | 2.7935 | 5 | 12 |
+
+Adaptive splits also allow four bits. Balanced gives the two normalized errors equal weight within each layer. Random uses its counts. Each three-bit column pays for one five-bit column in the same layer.
+
+| Adaptive split | Three bits | Four bits | Five bits | Live | Signal | Live wins | Signal wins |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| live | 23229 | 193158 | 23229 | 0.4304 | 0.6813 | 26 | 26 |
+| signal | 51836 | 135944 | 51836 | 1.5206 | 0.5015 | 9 | 26 |
+| balanced | 31075 | 177466 | 31075 | 0.4324 | 0.5385 | 26 | 26 |
+| random | 31075 | 177466 | 31075 | 2.1804 | 1.4422 | 0 | 0 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

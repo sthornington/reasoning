@@ -115,29 +115,29 @@ def report():
             )
         for skill in SKILLS:
             available = tuple(s for s in b.FORMS if (s, skill) in records)
-            if len(available) < 2:
-                continue
-            a, c, d, t = [
-                set.intersection(*group)
-                for group in zip(
-                    *(records[s, skill][1] for s in available), strict=True
+            for length in range(2, len(available) + 1):
+                subset = available[:length]
+                a, c, d, t = [
+                    set.intersection(*group)
+                    for group in zip(
+                        *(records[s, skill][1] for s in subset), strict=True
+                    )
+                ]
+                combined.append(
+                    row(
+                        b.NAMES[role],
+                        skill,
+                        len(subset),
+                        len(a),
+                        len(c),
+                        len(d),
+                        len(t),
+                        len(t & d),
+                        len(t - d),
+                        len(d - c),
+                        len(c - d),
+                    )
                 )
-            ]
-            combined.append(
-                row(
-                    b.NAMES[role],
-                    skill,
-                    len(available),
-                    len(a),
-                    len(c),
-                    len(d),
-                    len(t),
-                    len(t & d),
-                    len(t - d),
-                    len(d - c),
-                    len(c - d),
-                )
-            )
     if not items:
         return []
     return [

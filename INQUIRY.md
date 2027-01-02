@@ -1,6 +1,8 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 3B model kept 60 of 96 teacher pairs in a replay with time reserved for a short answer.](#can-a-short-reply-rescue-an-unfinished-decision)** Unrestricted use of the same 768 tokens kept 37. This covers one wording of five single-turn skills. It includes no complete riddle or grid pair. The result uses the original weights.
+**[Editing 576 columns in layer 18 raised the 3B model from nine to 14 of 134 teacher pairs.](#can-the-layer-18-signal-guide-a-useful-weight-edit)** The edit gained six pairs and lost one. The same fit on random channels reached ten. The model is still the same size, and 120 teacher pairs remain unsolved.
+
+**[Across three wordings the 3B fallback kept 24 of 96 teacher pairs.](#can-a-short-reply-rescue-an-unfinished-decision)** The same policy kept 60 on the first wording alone. Of the 14 pairs it gained over ordinary deliberation across all wordings, 12 came from ordering. The replay covers five single-turn skills and uses the original weights.
 
 **[The 120B teacher went from 55 complete pairs to 134 when it could deliberate.](#can-an-uncut-student-keep-more-reasoning-with-the-same-token-allowance)** The original 3B model kept nine in direct mode. [Swapping selected channels in layer 18](#which-channels-need-more-precision-when-the-answer-changes) changed the preference for the teacher’s answers on two sets. Giving those channels more precision still left just one complete pair in the 2.03 GB file.
 
@@ -3202,7 +3204,58 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### Can the layer 18 signal guide a useful weight edit?
+
+**The change in activations led to a measurable change in answers.** We took 576 channels in the original 3B model where swapping activations had disrupted the preference for changing teacher choices. We fitted a correction to their output weights on 144 training pairs. Then we saved the replacement columns, installed them and let the model answer for itself under a 24-token cap.
+
+| Layer 18 trial | First margin change | Second margin change | Teacher pairs retained across three wordings | Gained over original | Lost from original |
+|---|---:|---:|---:|---:|---:|
+| Original | 0 | 0 | 9 | 0 | 0 |
+| Teacher fit on selected channels | +0.688 | +0.722 | 14 | 6 | 1 |
+| Teacher fit on random channels | +0.277 | +0.285 | 10 | 2 | 1 |
+| Reverse the fitted change | −0.638 | −0.640 | 7 | 1 | 3 |
+| Reverse half the training targets | +0.070 | −0.006 | 9 | 3 | 3 |
+
+The selected channels beat the random fit on every paired preference measurement in both 24-pair sets. Margins measure relative preference in logit units. A higher margin can still produce the wrong answer. The unmodified projection and both sets of margins returned exactly after every trial.
+
+**Where the gains came from.** On separate generation problems the aligned model gained five ordering pairs and one reading pair, and lost one ordering pair. It solved 13 ordering pairs and one reading pair. The net gain of five had a descriptive 95% bootstrap interval from zero to ten. It retained all ten teacher pairs solved by the random fit and gained four more. None of the 38 teacher pairs in lookup and game play survived. The teacher solved no grid pairs.
+
+We had seen the unedited model’s baseline results on this panel. A separate repeat uses 1,152 different possible requests, with the same frozen columns, controls and scoring. The present edit changes no deployment size. A reduction claim will require it to work in a smaller file.
+
+[Edit and replication protocol](ACTIVATIONS.md#can-the-layer-18-signal-guide-a-useful-weight-edit) · [Detailed scores](reports/cognition.md#can-the-layer-18-signal-guide-a-useful-weight-edit) · [Equal-size compression tests](#can-we-move-bits-to-the-columns-that-need-them)
+
+### Can we move bits to the columns that need them?
+
+**A channel can be important and still tolerate rounding.** We measured each down-projection column’s reconstruction error at three, four and five bits. We then asked two questions. How active is the input to this column? How much did that input matter when the teacher changed its choice? We used only training pairs to estimate both effects.
+
+| Rule at equal coefficient cost | Estimated error weighted by activity | Estimated error weighted by sensitivity | Layers improving on both |
+|---|---:|---:|---:|
+| Four bits throughout | 1.000 | 1.000 | — |
+| Five bits for the sensitive half, three for the rest | 1.565 | 0.694 | 3 of 26 |
+| Adapt to activity and rounding error | 0.430 | 0.681 | 26 of 26 |
+| Balance both estimates | 0.432 | 0.539 | 26 of 26 |
+| Random columns with the same counts as balanced | 2.180 | 1.442 | 0 of 26 |
+
+Each number is relative to four bits. The balanced rule left 177,466 columns at four bits, moved 31,075 to five and paid for them by moving 31,075 to three. That cut the two estimated errors by 57% and 46% at unchanged weight size. Both improved in every layer. This finding is about calibration error. It gives no credit toward the reasoning goal until the independently loaded model makes better decisions.
+
+We are also crossing changes to the token table, attention and feed-forward layers to locate where correct answers disappear. A weak result for a packed model alone cannot tell us which component caused it.
+
+[Methods and controls](ACTIVATIONS.md#can-we-move-bits-to-the-columns-that-need-them) · [Calibration and completed tests](reports/cognition.md#can-we-move-bits-to-the-columns-that-need-them)
+
 ### Can a short reply rescue an unfinished decision?
+
+**The first wording gave too optimistic a picture.** A useful decision has to survive changes in phrasing. To count a family here the model must answer both versions correctly on all three wordings. Each cell below counts the same 24 families per skill. The teacher solved 96 of the 120 families, including every family outside grid reasoning.
+
+| Complete pairs across all three wordings | Direct | Deliberating | Reserve replay | 120B deliberating |
+|---|---:|---:|---:|---:|
+| Arithmetic | 0 | 7 | 8 | 24 |
+| Order | 9 | 3 | 15 | 24 |
+| Riddles | 0 | 0 | 0 | 24 |
+| Grid | 0 | 0 | 0 | 0 |
+| Reading | 0 | 0 | 1 | 24 |
+| Total out of 120 | 9 | 10 | 24 | 96 |
+
+The fallback kept 60 teacher pairs on the first wording, 51 when both of the first two had to succeed and 24 when all three had to succeed. The third wording alone yielded 11 arithmetic, 16 order, two riddle and five reading pairs. The three-wording requirement filters out answers that worked only sometimes. The 14 additional pairs over ordinary deliberation cost no previously complete pairs. Twelve of those gains were in order, one in arithmetic and one in reading. Even with this policy, 72 teacher pairs were lost.
 
 **A fallback helped the original 3B model keep more of the 120B teacher’s decisions.** On the first wording, the long run correctly answered every arithmetic and ordering question it finished. It also reached the limit on 23 of these 96 questions. A direct answer sometimes worked when the long attempt ran out of time.
 
@@ -3233,20 +3286,22 @@ The separate [layer 18 weight experiment](ACTIVATIONS.md#can-the-layer-18-signal
 
 **Giving the 120B teacher time to deliberate gained 85 pairs and lost six.** We tested 168 pairs under three wordings. Each pair changes a premise, a rule or a piece of evidence. The model must answer both versions correctly under every wording, including all required tool calls and game moves. It generates its own replies. The lookup and game tasks are closed simulations.
 
-| Complete pairs out of 24 per skill | 120B direct | 120B deliberating | Original 3B direct |
-|---|---:|---:|---:|
-| Arithmetic | 0 | 24 | 0 |
-| Order | 13 | 24 | 9 |
-| Riddles | 0 | 24 | 0 |
-| Grid | 0 | 0 | 0 |
-| Reading | 12 | 24 | 0 |
-| Lookup | 6 | 18 | 0 |
-| Game | 24 | 20 | 0 |
-| Total out of 168 | 55 | 134 | 9 |
+| Complete pairs out of 24 per skill | 120B direct | 120B deliberating | Original 3B direct | Original 3B deliberating |
+|---|---:|---:|---:|---:|
+| Arithmetic | 0 | 24 | 0 | 7 |
+| Order | 13 | 24 | 9 | 3 |
+| Riddles | 0 | 24 | 0 | 0 |
+| Grid | 0 | 0 | 0 | 0 |
+| Reading | 12 | 24 | 0 | 0 |
+| Lookup | 6 | 18 | 0 | 0 |
+| Game | 24 | 20 | 0 | 0 |
+| Total out of 168 | 55 | 134 | 9 | 10 |
+
+**The two 3B modes solved completely different pairs.** Deliberation gained ten and lost all nine previously solved pairs. The estimated net change of one has a descriptive 95% interval from −5 to +8. It took 1,129.7 seconds of generation compared with 24.3 for direct mode. The longer run exhausted the budget on 578 of 864 opening calls, earned no second turns and lost 124 of 134 teacher pairs. Each of those losses included at least one timeout. The teacher kept 38 lookup and game pairs that the student missed. These are simulated interactions. No conclusion about live internet use follows.
 
 The 120B teacher used 2,539 generated tokens in direct mode and 298,074 when deliberating. The net gain was 79 pairs, with a descriptive 95% bootstrap interval of 68 to 90. Both the response prefix and the limit changed. The caps were 24 and 768 tokens per turn. Even with the longer allowance, the teacher ran out of tokens on 143 of 144 grid requests. A comparison restricted to the teacher’s successes tells us nothing about conserving grid reasoning.
 
-**What explains the 3B losses?** On a separate two-wording study, 94 of 121 missed teacher pairs included a completed, well-formed wrong choice. The remaining 27 might benefit from an interface repair. On the new three-wording set, the 3B model missed 125 teacher pairs. Eight included a wrong opening move and another 94 a wrong final answer. In the game, all 20 misses involved a token limit or malformed reply. Arithmetic was different. It consistently got 24 of 48 individual answers right and never solved both sides.
+**What explains the 3B losses?** On a separate two-wording study, 94 of 121 missed teacher pairs included a completed, well-formed wrong choice. The remaining 27 might benefit from an interface repair. On the new three-wording set, the direct 3B model missed 125 teacher pairs. Eight included a wrong opening move and another 94 a wrong final answer. In the game, all 20 misses involved a token limit or malformed reply. Arithmetic was different. It consistently got 24 of 48 individual answers right and never solved both sides.
 
 [Matched budget protocol](ACTIVATIONS.md#can-an-uncut-student-keep-more-reasoning-with-the-same-token-allowance) · [Scores, costs and losses by skill](reports/cognition.md#can-an-uncut-student-keep-more-reasoning-with-the-same-token-allowance)
 

@@ -4,6 +4,7 @@ import random
 
 import dense_reasoning_budget as b
 import dense_reasoning_close as close
+import dense_reasoning_component_report as components
 import dense_reasoning_live as live
 import dense_reasoning_native as native
 import dense_reasoning_precision as files
@@ -56,6 +57,7 @@ def milestones():
     yield live.DONE
     yield close.DONE
     yield edit.DONE
+    yield from components.milestones()
     yield files.r.DONE
     yield restore.DONE
     for mode in b.ref.MODES:
@@ -219,23 +221,31 @@ def records():
             )
 
 
+def prefixes(forms):
+    """Keep the earlier cumulative measurements visible as more runs finish."""
+    for length in range(1, len(forms) + 1):
+        yield forms[:length]
+
+
 def report():
     totals, skills, costs, effects, all_pairs = [], [], [], [], []
     results = {}
     coverage = []
     for label, forms, panel, values, ref in records():
-        total, detail, items = assessment(label, forms, panel, values, ref)
-        coverage.extend(items)
-        totals.append(total)
-        skills.extend(detail)
+        groups = (forms,) if label.startswith("Earlier ") else prefixes(forms)
+        for subset in groups:
+            total, detail, items = assessment(label, subset, panel, values, ref)
+            coverage.extend(items)
+            totals.append(total)
+            skills.extend(detail)
         results[label] = forms, values, ref
     if not totals:
         return []
     for name in ("120B", *b.NAMES.values()):
         left, right = (results.get(name + " " + mode) for mode in b.ref.MODES)
         if left and right:
-            shared = tuple(s for s in left[0] if s in right[0])
-            if shared:
+            common = tuple(s for s in left[0] if s in right[0])
+            for shared in prefixes(common):
                 target = prior.outcomes(left[2], shared, q.N)[1]
                 direct, longer = (
                     prior.outcomes(x[1], shared, q.N)[1] for x in (left, right)
@@ -278,7 +288,7 @@ def report():
         "",
         f'<a id="{ANCHOR}"></a>',
         "",
-        "Each set contains 336 decisions and 168 pairs. Right and pairs require success in every reported wording. The reference is always the 120B teacher with up to 768 tokens per turn. Direct uses 24 tokens. Each model makes its own moves. Calls and generated tokens include only reached turns. Times cover generation batches, including tokenization and decoding, and exclude loading. Earlier uses a separate two-wording set. Compare modes only on the same forms.",
+        "Each set contains 336 decisions and 168 pairs. One, two and three forms are cumulative, in order of evaluation. Right and pairs require success in every reported wording. The reference is always the 120B teacher with up to 768 tokens per turn. Direct uses 24 tokens. Each model makes its own moves. Calls and generated tokens include only reached turns. Times cover generation batches, including tokenization and decoding, and exclude loading. Earlier uses a separate two-wording set. Compare modes only on the same forms.",
         "",
         *table(
             "Model/Forms/Calls/Tokens/Limit/Seconds/Right/Teacher right/Kept/Lost/Pairs/Teacher pairs/Kept/Lost",
@@ -322,6 +332,7 @@ def report():
         *reserve.report(),
         *precision(),
         *interventions(),
+        *components.report(),
     ]
 
 
@@ -545,6 +556,8 @@ def interventions():
         )
     return [
         "**Can the layer 18 signal guide a useful weight edit?** [Protocol](ACTIVATIONS.md#can-the-layer-18-signal-guide-a-useful-weight-edit).",
+        "",
+        '<a id="can-the-layer-18-signal-guide-a-useful-weight-edit"></a>',
         "",
         "The weight trials compare changed down-projection columns with the unmodified 3B direct model. Live reserve and Close at 744 are generation tests without weight changes. Both compare with the 3B native deliberation run. Close at 744 retains the generated context and supplies only a closing marker before the last 24 tokens. Positive margin changes favor the teacher’s choice. A replay match requires the same opening reply, stop flag and total generated tokens. Second turns are earned separately.",
         "",

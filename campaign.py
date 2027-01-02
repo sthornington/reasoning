@@ -691,11 +691,16 @@ def sequence_jobs():
                             import dense_reason_order
                             import dense_reasoning_budget as reasoning_budget
                             import dense_reasoning_close as close_reasoning
+                            import dense_reasoning_components as precision_components
                             import dense_reasoning_live as live_reserve_policy
+                            import dense_reasoning_mixed as adaptive_precision
                             import dense_reasoning_native as native_format
+                            import dense_reasoning_noise as projection_noise
                             import dense_reasoning_precision as reasoning_precision
                             import dense_reasoning_rank as reasoning_rank
                             import dense_reasoning_restore as reasoning_restore
+                            import dense_reasoning_trade as bit_trade
+                            import dense_reasoning_transfer as repeat_reasoning_edit
                             import dense_reasoning_write as single_reasoning_edit
                             import dense_rebalance
                             import dense_rebalance_teach
@@ -2828,8 +2833,13 @@ def sequence_jobs():
                                             precision_checks = list(reasoning_precision.jobs(reasoning_budget.DIRECT))
                                             yield from precision_checks[:2]
                                             yield reasoning_restore.job()
+                                            yield projection_noise.job()
+                                            yield bit_trade.job()
                                             yield native_format.job(reasoning_budget.SMALL)
                                             yield single_reasoning_edit.job()
+                                            yield precision_components.job()
+                                            yield repeat_reasoning_edit.job()
+                                            yield from adaptive_precision.jobs()
                                             yield from device_trials.jobs()
                                             yield live_reserve_policy.job()
                                             yield close_reasoning.job()
