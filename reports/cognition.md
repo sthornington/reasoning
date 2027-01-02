@@ -108616,31 +108616,51 @@ The GPU server loads only the assembled student file. Server peak counts residen
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | initial | original | 3429006336 | 2146507680 | 5797208064 | 2039.54 | 624.0 | 54.94 | 1.33 | 178 |
 | initial | guided | 3429006336 | 2146507680 | 5890478080 | 2039.54 | 624.0 | 54.94 | 1.34 | 210 |
+| initial | repack | 3429006336 | 2146507680 | 5907578880 | 2039.54 | 624.0 | 54.94 | 1.34 | 210 |
+| initial | nearest | 3429006336 | 2146507680 | 5924823040 | 2039.54 | 624.0 | 54.94 | 1.35 | 210 |
 | repeat | original | 3429006336 | 2146507680 | 5486895104 | 2039.54 | 624.0 | 54.94 | 1.32 | 176 |
 | repeat | guided | 3429006336 | 2146507680 | 5435170816 | 2039.54 | 624.0 | 54.94 | 1.34 | 212 |
+| repeat | repack | 3429006336 | 2146507680 | 5461893120 | 2039.54 | 624.0 | 54.94 | 1.52 | 212 |
+| repeat | nearest | 3429006336 | 2146507680 | 5449342976 | 2039.54 | 624.0 | 54.94 | 1.52 | 212 |
 
 | Panel and model | Forms | Calls | Tokens | Limit | Seconds | Right | Teacher right | Kept | Lost | Pairs | Teacher pairs | Kept | Lost |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | initial original | 3 | 1042 | 5025 | 62 | 37.6 | 112 | 268 | 88 | 180 | 13 | 134 | 13 | 121 |
 | initial guided | 3 | 1074 | 4017 | 12 | 31.4 | 117 | 268 | 99 | 169 | 16 | 134 | 13 | 121 |
+| initial repack | 3 | 1074 | 3993 | 11 | 31.1 | 114 | 268 | 96 | 172 | 17 | 134 | 13 | 121 |
+| initial nearest | 3 | 1074 | 4028 | 12 | 31.6 | 125 | 268 | 102 | 166 | 17 | 134 | 13 | 121 |
 | repeat original | 3 | 1040 | 5156 | 68 | 39.0 | 107 | 274 | 83 | 191 | 10 | 136 | 9 | 127 |
 | repeat guided | 3 | 1076 | 3952 | 14 | 31.9 | 111 | 274 | 94 | 180 | 12 | 136 | 9 | 127 |
+| repeat repack | 3 | 1076 | 3942 | 13 | 31.9 | 106 | 274 | 91 | 183 | 12 | 136 | 9 | 127 |
+| repeat nearest | 3 | 1076 | 3964 | 15 | 32.0 | 114 | 274 | 94 | 180 | 11 | 136 | 7 | 129 |
 
 Compare guided to each reference under the same interface. Strict scoring is primary. Parsed scores use the closed game and lookup rule on the final turn only. Intervals are descriptive paired resamples of problem indices.
 
 | Panel | Interface | Reference | Both | Gained | Lost | Net | Low | High |
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | initial | strict | original | 11 | 2 | 2 | 0 | -4 | 4 |
+| initial | strict | nearest | 13 | 0 | 0 | 0 | 0 | 0 |
+| initial | strict | repack | 13 | 0 | 0 | 0 | 0 | 0 |
 | initial | parsed | original | 18 | 2 | 4 | -2 | -7 | 2 |
+| initial | parsed | nearest | 20 | 0 | 0 | 0 | 0 | 0 |
+| initial | parsed | repack | 20 | 0 | 0 | 0 | 0 | 0 |
 | repeat | strict | original | 8 | 1 | 1 | 0 | -3 | 3 |
+| repeat | strict | nearest | 7 | 2 | 0 | 2 | 0 | 5 |
+| repeat | strict | repack | 9 | 0 | 0 | 0 | 0 | 0 |
 | repeat | parsed | original | 12 | 2 | 4 | -2 | -6 | 2 |
+| repeat | parsed | nearest | 12 | 2 | 0 | 2 | 0 | 5 |
+| repeat | parsed | repack | 14 | 0 | 0 | 0 | 0 | 0 |
 
 | Panel | Model | Forms | Strict pairs | Parsed pairs | Strict teacher | Parsed teacher | Strict kept | Parsed kept | Parsed lost |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | initial | original | 3 | 13 | 22 | 134 | 134 | 13 | 22 | 112 |
 | initial | guided | 3 | 16 | 23 | 134 | 134 | 13 | 20 | 114 |
+| initial | repack | 3 | 17 | 24 | 134 | 134 | 13 | 20 | 114 |
+| initial | nearest | 3 | 17 | 24 | 134 | 134 | 13 | 20 | 114 |
 | repeat | original | 3 | 10 | 19 | 136 | 136 | 9 | 16 | 120 |
 | repeat | guided | 3 | 12 | 17 | 136 | 136 | 9 | 14 | 122 |
+| repeat | repack | 3 | 12 | 17 | 136 | 136 | 9 | 14 | 122 |
+| repeat | nearest | 3 | 11 | 16 | 136 | 136 | 7 | 12 | 124 |
 
 | Panel | Model | Forms | Skill | Earned | Changed | Correct changes | Wrong changes | Strict right | Parsed right | Strict pairs | Parsed pairs | Parsed teacher | Kept |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -108648,10 +108668,18 @@ Compare guided to each reference under the same interface. Strict scoring is pri
 | initial | original | 3 | game | 130 | 86 | 86 | 0 | 0 | 23 | 0 | 9 | 20 | 9 |
 | initial | guided | 3 | lookup | 68 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
 | initial | guided | 3 | game | 142 | 95 | 95 | 0 | 0 | 25 | 0 | 7 | 20 | 7 |
+| initial | repack | 3 | lookup | 68 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
+| initial | repack | 3 | game | 142 | 95 | 95 | 0 | 0 | 25 | 0 | 7 | 20 | 7 |
+| initial | nearest | 3 | lookup | 68 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
+| initial | nearest | 3 | game | 142 | 93 | 93 | 0 | 0 | 25 | 0 | 7 | 20 | 7 |
 | repeat | original | 3 | lookup | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
 | repeat | original | 3 | game | 128 | 83 | 83 | 0 | 0 | 23 | 0 | 9 | 21 | 7 |
 | repeat | guided | 3 | lookup | 68 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
 | repeat | guided | 3 | game | 144 | 96 | 96 | 0 | 0 | 22 | 0 | 5 | 21 | 5 |
+| repeat | repack | 3 | lookup | 68 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| repeat | repack | 3 | game | 144 | 96 | 96 | 0 | 0 | 22 | 0 | 5 | 21 | 5 |
+| repeat | nearest | 3 | lookup | 68 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| repeat | nearest | 3 | game | 144 | 96 | 96 | 0 | 0 | 22 | 0 | 5 | 21 | 5 |
 
 | Panel and model | Forms | Skill | Teacher pairs | Kept | Wrong move | Wrong answer | Limit | Other format |
 |---|---|---|---:|---:|---:|---:|---:|---:|
@@ -108671,6 +108699,22 @@ Compare guided to each reference under the same interface. Strict scoring is pri
 | initial guided | 3 | lookup | 18 | 0 | 8 | 7 | 0 | 3 |
 | initial guided | 3 | game | 20 | 0 | 0 | 0 | 6 | 14 |
 | initial guided | 3 | all | 134 | 13 | 8 | 90 | 6 | 17 |
+| initial repack | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial repack | 3 | order | 24 | 13 | 0 | 11 | 0 | 0 |
+| initial repack | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial repack | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| initial repack | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial repack | 3 | lookup | 18 | 0 | 8 | 7 | 0 | 3 |
+| initial repack | 3 | game | 20 | 0 | 0 | 0 | 6 | 14 |
+| initial repack | 3 | all | 134 | 13 | 8 | 90 | 6 | 17 |
+| initial nearest | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial nearest | 3 | order | 24 | 13 | 0 | 11 | 0 | 0 |
+| initial nearest | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial nearest | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| initial nearest | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial nearest | 3 | lookup | 18 | 0 | 8 | 8 | 0 | 2 |
+| initial nearest | 3 | game | 20 | 0 | 0 | 0 | 6 | 14 |
+| initial nearest | 3 | all | 134 | 13 | 8 | 91 | 6 | 16 |
 | repeat original | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
 | repeat original | 3 | order | 24 | 9 | 0 | 15 | 0 | 0 |
 | repeat original | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
@@ -108687,6 +108731,22 @@ Compare guided to each reference under the same interface. Strict scoring is pri
 | repeat guided | 3 | lookup | 20 | 0 | 9 | 8 | 0 | 3 |
 | repeat guided | 3 | game | 21 | 0 | 0 | 0 | 4 | 17 |
 | repeat guided | 3 | all | 136 | 9 | 9 | 94 | 4 | 20 |
+| repeat repack | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat repack | 3 | order | 24 | 9 | 0 | 15 | 0 | 0 |
+| repeat repack | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| repeat repack | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| repeat repack | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat repack | 3 | lookup | 20 | 0 | 9 | 8 | 0 | 3 |
+| repeat repack | 3 | game | 21 | 0 | 0 | 0 | 4 | 17 |
+| repeat repack | 3 | all | 136 | 9 | 9 | 94 | 4 | 20 |
+| repeat nearest | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat nearest | 3 | order | 24 | 7 | 0 | 17 | 0 | 0 |
+| repeat nearest | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| repeat nearest | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| repeat nearest | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat nearest | 3 | lookup | 20 | 0 | 9 | 8 | 0 | 3 |
+| repeat nearest | 3 | game | 21 | 0 | 0 | 0 | 4 | 17 |
+| repeat nearest | 3 | all | 136 | 7 | 9 | 96 | 4 | 20 |
 
 **Does the compressed model send a different signal to the last edit?** [Protocol](ACTIVATIONS.md#does-the-compressed-model-send-a-different-signal-to-the-last-edit).
 
@@ -108730,9 +108790,12 @@ The GPU server loads only the assembled student file. Server peak counts residen
 | initial | guided | 3429006336 | 2146507680 | 5890478080 | 2039.54 | 624.0 | 54.94 | 1.34 | 210 |
 | initial | paired | 3429006336 | 2146507680 | 5881397248 | 2039.54 | 624.0 | 54.94 | 1.31 | 210 |
 | initial | native | 3429006336 | 2146507680 | 5902434304 | 2039.54 | 624.0 | 54.94 | 1.34 | 210 |
+| initial | mismatch | 3429006336 | 2146507680 | 5917229056 | 2039.54 | 624.0 | 54.94 | 1.35 | 212 |
 | repeat | original | 3429006336 | 2146507680 | 5486895104 | 2039.54 | 624.0 | 54.94 | 1.32 | 176 |
 | repeat | guided | 3429006336 | 2146507680 | 5435170816 | 2039.54 | 624.0 | 54.94 | 1.34 | 212 |
 | repeat | paired | 3429006336 | 2146507680 | 5468889088 | 2039.54 | 624.0 | 54.94 | 1.52 | 212 |
+| repeat | native | 3429006336 | 2146507680 | 5440925696 | 2039.54 | 624.0 | 54.94 | 1.52 | 212 |
+| repeat | mismatch | 3429006336 | 2146507680 | 5434155008 | 2039.54 | 624.0 | 54.94 | 1.52 | 212 |
 
 | Panel and model | Forms | Calls | Tokens | Limit | Seconds | Right | Teacher right | Kept | Lost | Pairs | Teacher pairs | Kept | Lost |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -108740,9 +108803,12 @@ The GPU server loads only the assembled student file. Server peak counts residen
 | initial guided | 3 | 1074 | 4017 | 12 | 31.4 | 117 | 268 | 99 | 169 | 16 | 134 | 13 | 121 |
 | initial paired | 3 | 1074 | 3982 | 9 | 31.0 | 115 | 268 | 95 | 173 | 11 | 134 | 8 | 126 |
 | initial native | 3 | 1074 | 3985 | 10 | 31.5 | 116 | 268 | 98 | 170 | 16 | 134 | 13 | 121 |
+| initial mismatch | 3 | 1076 | 3899 | 7 | 31.2 | 113 | 268 | 94 | 174 | 16 | 134 | 13 | 121 |
 | repeat original | 3 | 1040 | 5156 | 68 | 39.0 | 107 | 274 | 83 | 191 | 10 | 136 | 9 | 127 |
 | repeat guided | 3 | 1076 | 3952 | 14 | 31.9 | 111 | 274 | 94 | 180 | 12 | 136 | 9 | 127 |
 | repeat paired | 3 | 1076 | 3936 | 13 | 31.7 | 113 | 274 | 100 | 174 | 12 | 136 | 11 | 125 |
+| repeat native | 3 | 1076 | 3958 | 15 | 32.1 | 110 | 274 | 93 | 181 | 12 | 136 | 9 | 127 |
+| repeat mismatch | 3 | 1076 | 3923 | 13 | 31.5 | 108 | 274 | 90 | 184 | 13 | 136 | 10 | 126 |
 
 Compare paired to each reference under the same interface. Strict scoring is primary. Parsed scores use the closed game and lookup rule on the final turn only. Intervals are descriptive paired resamples of problem indices.
 
@@ -108751,13 +108817,19 @@ Compare paired to each reference under the same interface. Strict scoring is pri
 | initial | strict | original | 7 | 1 | 6 | -5 | -10 | -1 |
 | initial | strict | guided | 8 | 0 | 5 | -5 | -9 | -2 |
 | initial | strict | native | 8 | 0 | 5 | -5 | -9 | -2 |
+| initial | strict | mismatch | 8 | 0 | 5 | -5 | -9 | -2 |
 | initial | parsed | original | 14 | 1 | 8 | -7 | -12 | -2 |
 | initial | parsed | guided | 15 | 0 | 5 | -5 | -9 | -2 |
 | initial | parsed | native | 15 | 0 | 5 | -5 | -9 | -2 |
+| initial | parsed | mismatch | 14 | 1 | 6 | -5 | -10 | 0 |
 | repeat | strict | original | 8 | 3 | 1 | 2 | -2 | 6 |
 | repeat | strict | guided | 8 | 3 | 1 | 2 | -2 | 7 |
+| repeat | strict | native | 8 | 3 | 1 | 2 | -2 | 7 |
+| repeat | strict | mismatch | 9 | 2 | 1 | 1 | -3 | 4 |
 | repeat | parsed | original | 12 | 4 | 4 | 0 | -5 | 4 |
 | repeat | parsed | guided | 13 | 3 | 1 | 2 | -2 | 7 |
+| repeat | parsed | native | 13 | 3 | 1 | 2 | -2 | 7 |
+| repeat | parsed | mismatch | 12 | 4 | 2 | 2 | -2 | 7 |
 
 | Panel | Model | Forms | Strict pairs | Parsed pairs | Strict teacher | Parsed teacher | Strict kept | Parsed kept | Parsed lost |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -108765,9 +108837,12 @@ Compare paired to each reference under the same interface. Strict scoring is pri
 | initial | guided | 3 | 16 | 23 | 134 | 134 | 13 | 20 | 114 |
 | initial | paired | 3 | 11 | 18 | 134 | 134 | 8 | 15 | 119 |
 | initial | native | 3 | 16 | 23 | 134 | 134 | 13 | 20 | 114 |
+| initial | mismatch | 3 | 16 | 23 | 134 | 134 | 13 | 20 | 114 |
 | repeat | original | 3 | 10 | 19 | 136 | 136 | 9 | 16 | 120 |
 | repeat | guided | 3 | 12 | 17 | 136 | 136 | 9 | 14 | 122 |
 | repeat | paired | 3 | 12 | 17 | 136 | 136 | 11 | 16 | 120 |
+| repeat | native | 3 | 12 | 17 | 136 | 136 | 9 | 14 | 122 |
+| repeat | mismatch | 3 | 13 | 17 | 136 | 136 | 10 | 14 | 122 |
 
 | Panel | Model | Forms | Skill | Earned | Changed | Correct changes | Wrong changes | Strict right | Parsed right | Strict pairs | Parsed pairs | Parsed teacher | Kept |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -108779,12 +108854,18 @@ Compare paired to each reference under the same interface. Strict scoring is pri
 | initial | paired | 3 | game | 142 | 96 | 96 | 0 | 0 | 25 | 0 | 7 | 20 | 7 |
 | initial | native | 3 | lookup | 68 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
 | initial | native | 3 | game | 142 | 94 | 94 | 0 | 0 | 25 | 0 | 7 | 20 | 7 |
+| initial | mismatch | 3 | lookup | 68 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
+| initial | mismatch | 3 | game | 144 | 97 | 97 | 0 | 0 | 25 | 0 | 7 | 20 | 7 |
 | repeat | original | 3 | lookup | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
 | repeat | original | 3 | game | 128 | 83 | 83 | 0 | 0 | 23 | 0 | 9 | 21 | 7 |
 | repeat | guided | 3 | lookup | 68 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
 | repeat | guided | 3 | game | 144 | 96 | 96 | 0 | 0 | 22 | 0 | 5 | 21 | 5 |
 | repeat | paired | 3 | lookup | 68 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
 | repeat | paired | 3 | game | 144 | 97 | 97 | 0 | 0 | 22 | 0 | 5 | 21 | 5 |
+| repeat | native | 3 | lookup | 68 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| repeat | native | 3 | game | 144 | 96 | 96 | 0 | 0 | 22 | 0 | 5 | 21 | 5 |
+| repeat | mismatch | 3 | lookup | 68 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| repeat | mismatch | 3 | game | 144 | 94 | 94 | 0 | 0 | 21 | 0 | 4 | 21 | 4 |
 
 | Panel and model | Forms | Skill | Teacher pairs | Kept | Wrong move | Wrong answer | Limit | Other format |
 |---|---|---|---:|---:|---:|---:|---:|---:|
@@ -108820,6 +108901,14 @@ Compare paired to each reference under the same interface. Strict scoring is pri
 | initial native | 3 | lookup | 18 | 0 | 8 | 7 | 0 | 3 |
 | initial native | 3 | game | 20 | 0 | 0 | 0 | 6 | 14 |
 | initial native | 3 | all | 134 | 13 | 8 | 90 | 6 | 17 |
+| initial mismatch | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial mismatch | 3 | order | 24 | 13 | 0 | 11 | 0 | 0 |
+| initial mismatch | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial mismatch | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| initial mismatch | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial mismatch | 3 | lookup | 18 | 0 | 8 | 7 | 0 | 3 |
+| initial mismatch | 3 | game | 20 | 0 | 0 | 0 | 5 | 15 |
+| initial mismatch | 3 | all | 134 | 13 | 8 | 90 | 5 | 18 |
 | repeat original | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
 | repeat original | 3 | order | 24 | 9 | 0 | 15 | 0 | 0 |
 | repeat original | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
@@ -108844,6 +108933,22 @@ Compare paired to each reference under the same interface. Strict scoring is pri
 | repeat paired | 3 | lookup | 20 | 0 | 9 | 8 | 0 | 3 |
 | repeat paired | 3 | game | 21 | 0 | 0 | 0 | 4 | 17 |
 | repeat paired | 3 | all | 136 | 11 | 9 | 92 | 4 | 20 |
+| repeat native | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat native | 3 | order | 24 | 9 | 0 | 15 | 0 | 0 |
+| repeat native | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| repeat native | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| repeat native | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat native | 3 | lookup | 20 | 0 | 9 | 8 | 0 | 3 |
+| repeat native | 3 | game | 21 | 0 | 0 | 0 | 4 | 17 |
+| repeat native | 3 | all | 136 | 9 | 9 | 94 | 4 | 20 |
+| repeat mismatch | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat mismatch | 3 | order | 24 | 10 | 0 | 14 | 0 | 0 |
+| repeat mismatch | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| repeat mismatch | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| repeat mismatch | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat mismatch | 3 | lookup | 20 | 0 | 9 | 8 | 0 | 3 |
+| repeat mismatch | 3 | game | 21 | 0 | 0 | 0 | 4 | 17 |
+| repeat mismatch | 3 | all | 136 | 10 | 9 | 93 | 4 | 20 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

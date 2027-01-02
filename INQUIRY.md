@@ -3236,9 +3236,13 @@ The calculation uses the decoded coefficients on measured activations. It exclud
 |---|---:|---:|---:|---:|
 | Unedited | 13 | 9 | 22 | 16 |
 | Earlier guided edit | 13 | 9 | 20 | 14 |
+| Round with compressed activations alone | 13 | 9 | 20 | 14 |
+| Scramble the input differences | 13 | 10 | 20 | 14 |
 | Matched input correction | 8 | 11 | 15 | 16 |
 
 Compared with the unedited GGUF on the initial panel, the correction gained one teacher pair and lost six, with a descriptive paired 95% interval for the net change of −10 to −1. The repeat gained three and lost one, with an interval of −2 to +6. Its 11 retained pairs consisted of ten ordering problems and one reading problem. No strict interactive pairs survived on either panel.
+
+**How much did matching the right inputs matter?** Against the scrambled control, matching lost five pairs and gained none on the initial set. It gained two and lost one on the repeat. The estimated net differences span −9 to −2 pairs and −3 to +4 pairs respectively in paired 95% intervals. We can reproduce the intended internal change more closely, but that measure alone would have led us to choose a worse file on the first set.
 
 [Training and controls](ACTIVATIONS.md#can-the-edit-compensate-for-different-inputs) · [Full deployment results](reports/cognition.md#can-the-edit-compensate-for-different-inputs)
 
@@ -3278,12 +3282,18 @@ Error compares the intended and realized changes in the projection's output on f
 |---|---:|---:|---:|---:|---:|
 | Initial, original | 13 of 134 | 22 | 178 | 62 | 37.6 |
 | Initial, guided | 13 of 134 | 20 | 210 | 12 | 31.4 |
+| Initial, repacked | 13 of 134 | 20 | 210 | 11 | 31.1 |
+| Initial, rounded independently | 13 of 134 | 20 | 210 | 12 | 31.6 |
 | Repeat, original | 9 of 136 | 16 | 176 | 68 | 39.0 |
 | Repeat, guided | 9 of 136 | 14 | 212 | 14 | 31.9 |
+| Repeat, repacked | 9 of 136 | 14 | 212 | 13 | 31.9 |
+| Repeat, rounded independently | 7 of 136 | 12 | 212 | 15 | 32.0 |
 
-The edited file gained two strict teacher pairs and lost two on the initial panel. On the repeat it gained one and lost one. All these successes were in ordering. On each panel the final command parser yielded two gains and four losses relative to the original with the same parser. The edited file still missed every strict lookup and game pair. The [uncompressed edit](#can-the-last-projection-learn-complete-teacher-replies) used a different runtime, so this test cannot separate rounding from the change in engine.
+Repacking the whole projection matched the guided method’s totals on both sets despite more than four times the projection error. Independent rounding fell two pairs behind on the repeat. All three edits cut the number of unfinished replies substantially.
 
-Both files contain 3,429,006,336 parameters in 2,146,507,680 bytes. The original file digest returned after reversal. Each server reserved 2,039.54 MiB for CUDA model buffers, 624 MiB for the attention cache and 54.94 MiB for computation. Resident peaks ranged from 5.44 to 5.89 GB on the shared-memory GB10. One pass per panel gives a timing observation with different numbers of generated tokens.
+The guided file gained two strict teacher pairs and lost two on the initial panel. On the repeat it gained one and lost one. All these successes were in ordering. On each panel the final command parser yielded two gains and four losses relative to the original with the same parser. The edited file still missed every strict lookup and game pair. The [uncompressed edit](#can-the-last-projection-learn-complete-teacher-replies) used a different runtime, so this test cannot separate rounding from the change in engine.
+
+All four files contain 3,429,006,336 parameters in 2,146,507,680 bytes. The original file digest returned after reversal. Each server reserved 2,039.54 MiB for CUDA model buffers, 624 MiB for the attention cache and 54.94 MiB for computation. Resident peaks ranged from 5.44 to 5.92 GB on the shared-memory GB10. One pass per panel gives a timing observation with different numbers of generated tokens.
 
 [Protocol](ACTIVATIONS.md#can-an-activation-guided-edit-survive-the-gguf-file) · [Measurements and controls](reports/cognition.md#can-an-activation-guided-edit-survive-the-gguf-file)
 
