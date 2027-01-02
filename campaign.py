@@ -710,8 +710,12 @@ def sequence_jobs():
                             import dense_reasoning_rank as reasoning_rank
                             import dense_reasoning_repack as repeat_packed
                             import dense_reasoning_restore as reasoning_restore
+                            import dense_reasoning_swap as deployed_activation_swap
+                            import dense_reasoning_swap_analysis as deployed_swap_result
                             import dense_reasoning_trade as bit_trade
                             import dense_reasoning_transfer as repeat_reasoning_edit
+                            import dense_reasoning_transport as runtime_transfer
+                            import dense_reasoning_transport_trace as runtime_training
                             import dense_reasoning_write as single_reasoning_edit
                             import dense_rebalance
                             import dense_rebalance_teach
@@ -2860,6 +2864,10 @@ def sequence_jobs():
                                             yield rounded_edit_pack.job()
                                             integer_edits = list(rounded_edit_eval.jobs())
                                             yield from integer_edits[:4]
+                                            yield from deployed_activation_swap.jobs()
+                                            yield deployed_swap_result.job()
+                                            yield from runtime_training.jobs()
+                                            yield from runtime_transfer.jobs()
                                             reconstructed = list(repeat_matrices.jobs())
                                             yield from reconstructed[:1]
                                             grouping_experiments = list(grouped_projections.jobs())

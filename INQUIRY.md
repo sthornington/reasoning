@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[Matching the full-precision edit more closely gave mixed reasoning results.](#can-the-edit-compensate-for-different-inputs)** In the deployed 2.15 GB file, inputs to the last edit had changed. Correcting for them halved the estimated error on two sets. The student kept five fewer teacher pairs on one panel and two more on another. [Swapping the inputs](#does-the-compressed-model-send-a-different-signal-to-the-last-edit) reversed the edit’s effect on paired preferences.
+
 **[The 2.15 GB model finished more replies but kept the same number of teacher successes.](#can-an-activation-guided-edit-survive-the-gguf-file)** An activation-guided edit reduced the number of replies that ran out of tokens by about 80% on both panels. It kept 13 of 134 teacher pairs on one and nine of 136 on the other, all in ordering. With the game parser the edited model lost two net successes on each panel.
 
 **[Changing how four-bit weights share a scale recovered nine teacher pairs.](#can-sorting-the-down-projection-preserve-decisions-at-four-bits)** A change in the grouping direction alone let the 2.03 GB file earn 218 follow-ups, up from zero. Three original successes were lost. [Using the teacher to assign precision](#does-the-teacher-allocation-repeat-on-separate-problems) kept 11 pairs at 2.30 GB on each set, losing six original successes on the repeat. Every strict success in both files was an ordering problem.
@@ -3218,6 +3220,47 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### Can the edit compensate for different inputs?
+
+**The intervention became more accurate. The effect on decisions was inconsistent.** We collected the compressed model’s own inputs at 744 training steps. We used them to adjust the same 576 columns so the compressed network would produce the change intended in the original BF16 model. All three files changed only the selected integer coefficients and kept the 2.15 GB size.
+
+| Fit | Estimated projection error on check one | Check two |
+|---|---:|---:|
+| Use compressed activations for rounding alone | 30.0% | 33.6% |
+| Fit to scrambled differences of the same size | 30.0% | 33.6% |
+| Fit to matched input differences | 14.2% | 14.0% |
+
+The calculation uses the decoded coefficients on measured activations. It excludes any further arithmetic rounding during inference. The two checks motivated the new fit, so the estimate needs confirmation on independent input families.
+
+| Standalone GGUF | Initial strict out of 134 | Repeat strict out of 136 | Initial with parser | Repeat with parser |
+|---|---:|---:|---:|---:|
+| Unedited | 13 | 9 | 22 | 16 |
+| Earlier guided edit | 13 | 9 | 20 | 14 |
+| Matched input correction | 8 | 11 | 15 | 16 |
+
+Compared with the unedited GGUF on the initial panel, the correction gained one teacher pair and lost six, with a descriptive paired 95% interval for the net change of −10 to −1. The repeat gained three and lost one, with an interval of −2 to +6. Its 11 retained pairs consisted of ten ordering problems and one reading problem. No strict interactive pairs survived on either panel.
+
+[Training and controls](ACTIVATIONS.md#can-the-edit-compensate-for-different-inputs) · [Full deployment results](reports/cognition.md#can-the-edit-compensate-for-different-inputs)
+
+### Does the compressed model send a different signal to the last edit?
+
+**We found a reason why a precise weight edit changed after deployment.** Before the last down projection, the compressed student's activations differed from the BF16 reference by about 21% in relative norm. That difference mattered more to this edit than the rounding of its own coefficients did.
+
+We ran the same 96 prompts through both the original and edited GGUF, one request at a time. Both files sent exactly the same inputs to the last down projection. We compared the change in the final residual with the change intended in BF16. Then we substituted the corresponding BF16 inputs inside both files and measured again. The original vectors, final residuals and all logits returned exactly on rollback.
+
+| Diagnostic measure | First 24 pairs | Second 24 pairs |
+|---|---:|---:|
+| Input difference | 20.9% | 20.7% |
+| Error from applying the unrounded edit to changed inputs | 29.3% | 33.2% |
+| Total error measured in actual GGUF runs | 29.7% | 32.9% |
+| Total error after substituting the matching BF16 input | 8.3% | 8.2% |
+
+These are relative errors in different comparisons. They cannot be added. Precision, runtime and batch conditions all differ between the original reference and the GGUF.
+
+**An opposite input reversed the effect.** With matching BF16 inputs, the edit increased the teacher's choice margin in all 48 pairs. With inputs from the opposite side it increased that margin in zero. With the model’s own inputs it increased the margin in 46. A comparison between two tokens misses other possible replies. Across the native diagnostic runs the number of pairs where both teacher tokens ranked first in the whole vocabulary went from ten to 13. This is a one-token diagnostic with supplied observations. It does not establish successful autonomous interaction.
+
+[Swap protocol](ACTIVATIONS.md#does-the-compressed-model-send-a-different-signal-to-the-last-edit) · [Inputs, margins and choices](reports/cognition.md#does-the-compressed-model-send-a-different-signal-to-the-last-edit)
+
 ### Can an activation-guided edit survive the GGUF file?
 
 **The compressed weights reproduced the edit closely. The game improvement disappeared.** We took the 576 columns changed in the [last-layer experiment](#can-the-last-projection-learn-complete-teacher-replies). The standard 2.15 GB Q4_K_M file uses six bits for that matrix. We changed selected integer codes to reproduce the original edit's effect when the same inputs reach that layer. We then loaded the standalone file in llama.cpp and let it answer on its own.
@@ -3323,7 +3366,9 @@ We had seen the unedited model’s baseline results on this panel. The repeat us
 
 ### What does the compressed model retain on CPU?
 
-**Across two wordings** the CPU file retained 21 of 141 teacher pairs under strict scoring and 29 with the parser. A full three-wording comparison and the BF16 CPU control are pending.
+**Across all three wordings**, the Q4_K_M file on CPU retained 13 of 134 teacher pairs. All 13 were in ordering. With the parser it retained 21. It took 2,002 seconds to generate 4,701 tokens in 1,036 turns while the GPU campaign shared the machine. The CPU BF16 reference is pending.
+
+The score was 21 of 141 under strict scoring and 29 with the parser when only the first two wordings were required.
 
 **First wording only.** The 2.15 GB Q4_K_M file retained 30 of 142 teacher pairs. Of those, 21 were ordering, six reading and three lookup. It kept 24 of the 26 successes of the original GPU run and gained six. The paired interval for net change spans −1 to +10. Changing runtime and precision together prevents attributing the difference to compression. The matched CPU reference will isolate precision under the same runtime.
 
@@ -3335,7 +3380,17 @@ The unedited 3B text model fits in a 2.15 GB Q4_K_M file, down from 6.87 GB in B
 
 **The direction of grouping alone changed the result.** The four-bit down projection originally shared a scale across 64 outputs of one input channel. Sharing it across 64 inputs of one output recovered nine teacher pairs and 218 follow-up calls from zero at the exact same size. Six original pairs survived. The file gained three and lost three. An equal score still allowed a change in which problems it could solve. With the separate final-action parser the input grouping kept 17 of 134 teacher pairs, compared with 19 in the original 3B.
 
-[Scores by grouping](reports/cognition.md#can-sorting-the-down-projection-preserve-decisions-at-four-bits)
+**Neither activation sort beat the random order on the initial set.** These files all grouped 64 inputs per output and occupied exactly 2,025,277,449 weight bytes. Counts in the third column require the same pair to be solved by the original student and the smaller file.
+
+| Input order | Teacher pairs kept out of 134 | Original pairs kept out of nine | Earned follow-ups |
+|---|---:|---:|---:|
+| Natural | 9 | 6 | 218 |
+| Column magnitude | 10 | 4 | 198 |
+| Random | 12 | 6 | 216 |
+| Activation energy | 8 | 0 | 54 |
+| Sensitivity to changed answers | 9 | 0 | 212 |
+
+The random result comes from one permutation. The repeat checks whether these differences survive a change of problems. [Scores by grouping](reports/cognition.md#can-sorting-the-down-projection-preserve-decisions-at-four-bits)
 
 The four-bit collapse may depend on which weights have to share a scale. We switched from grouping outputs to grouping inputs. Within the new groups we compare natural and random order with sorting by column magnitude, activation energy or sensitivity to a changed answer. The [grouping test](ACTIVATIONS.md#can-sorting-the-down-projection-preserve-decisions-at-four-bits) restores the original channel order on load and repeats all five files on independent problems. Every file has the same 2.03 GB weight budget.
 
@@ -3361,6 +3416,8 @@ The 2,300,835,927 weight bytes and 2,317,950,956 total package bytes were identi
 **The initial gain failed to repeat.** The same 2.30 GB file kept 11 of 136 teacher pairs on the repeat. The original 3B kept 17. All 11 were previous successes, leaving six losses with no gains. The descriptive paired 95% interval for the change was −11 to −2. With the parser the file retained 17 compared with the original’s 26, gaining two and losing eleven.
 
 The student earned 214 follow-ups, including every game observation. Its 11 strict successes were all ordering problems. The ability to reach the second turn again survived better than the ability to finish the task.
+
+**The advantage over uniform precision did repeat.** The teacher plan kept 11 pairs on each panel, compared with zero and two at uniform five bits. On the repeat it kept both of the uniform file's successes and gained nine. The student-probability plan kept five and its shuffle kept six. This is useful evidence for assigning a fixed bit budget. It leaves a large gap to the teacher.
 
 The teacher plan put six bits on eleven down projections, seven gate projections and ten up projections. Three controls keep exactly those counts while shuffling which layers receive them. The repeat rebuilds every file from its original recipe and checks the digest before comparing scores. Both panels have known baselines.
 

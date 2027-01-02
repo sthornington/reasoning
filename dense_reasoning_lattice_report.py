@@ -4,6 +4,7 @@ import dense_reasoning_actions as actions
 import dense_reasoning_group as grouping
 import dense_reasoning_lattice_eval as e
 import dense_reasoning_matrix_repeat as repeat
+import dense_reasoning_transport as transfer
 import dense_three_action_exit_report as prior
 from dense_channel_report import table
 from followups import row
@@ -15,7 +16,7 @@ MATRIX = "does-the-teacher-allocation-repeat-on-separate-problems"
 
 def milestones():
     yield pack.DONE
-    for job in (*e.jobs(), *repeat.jobs()):
+    for job in (*e.jobs(), *repeat.jobs(), *transfer.jobs()):
         yield job.marker
 
 
@@ -30,11 +31,23 @@ def available(panel):
             yield "axis " + key, unit
 
 
-def comparisons(assessment, native):
+def comparisons(assessment, native, adapted=False):
     totals, detail, costs, parsed, games, effects = [], [], [], [], [], []
     for panel in test.PANELS:
-        if native:
-            keys = [(k, None) for k in e.ARMS if e.marker(k, panel).exists()]
+        if adapted:
+            deployed = transfer.runtime()
+            completed = [
+                (k, deployed)
+                for k in transfer.ARMS
+                if deployed.marker(k, panel).exists()
+            ]
+            if not completed:
+                continue
+            keys = [(e.BASE, e), (pack.GUIDED, e), *completed]
+            refs = (e.BASE, pack.GUIDED, transfer.NATIVE, transfer.SHAM)
+            focus = transfer.PAIRED
+        elif native:
+            keys = [(k, e) for k in e.ARMS if e.marker(k, panel).exists()]
             if not keys:
                 continue
             refs = (
@@ -67,8 +80,8 @@ def comparisons(assessment, native):
         groups = {}
         for key, unit in keys:
             if native:
-                meta = e.checked(key, panel)
-                values = {s: e.trial(key, panel, s).checked(e.MODE) for s in b.FORMS}
+                meta = unit.checked(key, panel)
+                values = {s: unit.trial(key, panel, s).checked(e.MODE) for s in b.FORMS}
                 costs.append(
                     row(
                         panel,
@@ -204,4 +217,37 @@ def report(assessment):
             "Method/Moved/Outside/Norm/Training error/Check one/Check two", summary, 1
         ),
         *comparisons(assessment, True),
+    ]
+
+
+def training_report(assessment):
+    anchor = "can-the-edit-compensate-for-different-inputs"
+    if not transfer.DONE.exists():
+        return []
+    doc = transfer.checked()
+    data = []
+    for key in transfer.ARMS:
+        entry = doc["edits"][key]
+        data.append(
+            row(
+                key,
+                entry["moved"],
+                f"{entry['correction']:.5f}",
+                f"{entry['norm']:.5f}",
+                *(f"{v:.5f}" for v in entry["error"]),
+            )
+        )
+    return [
+        f"**Can the edit compensate for different inputs?** [Protocol](ACTIVATIONS.md#{anchor}).",
+        "",
+        f'<a id="{anchor}"></a>',
+        "",
+        "Use the compressed model's inputs at 744 training steps to approximate the intended BF16 change. Paired fits a correction to the matching input difference. Native uses only the compressed inputs for rounding. Mismatch scrambles the input differences and matches the size of the fitted correction. Only the 576 selected columns can change. The table compares the decoded change on actual GGUF inputs to the intended change on the original BF16 inputs. All error values are relative norms. These projection estimates exclude arithmetic rounding inside the runtime.",
+        "",
+        *table(
+            "Fit/Changed weights/Correction norm/Decoded edit norm/Training error/Check one/Check two",
+            data,
+            1,
+        ),
+        *comparisons(assessment, True, True),
     ]

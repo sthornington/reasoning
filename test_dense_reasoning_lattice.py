@@ -117,7 +117,14 @@ class IntegerProjection(unittest.TestCase):
     def test_queue_and_masks(self):
         jobs = [*e.jobs(), *repeat.jobs()]
         self.assertEqual(len({k.marker for k in jobs}), 26)
-        self.assertEqual(set(report.milestones()), {p.DONE, *[k.marker for k in jobs]})
+        self.assertEqual(
+            set(report.milestones()),
+            {
+                p.DONE,
+                *[k.marker for k in jobs],
+                *[k.marker for k in report.transfer.jobs()],
+            },
+        )
         self.assertIn(p.trace.DONE, p.job().requires)
         for job in e.jobs():
             self.assertIn(p.DONE, job.requires)

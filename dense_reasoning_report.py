@@ -15,6 +15,7 @@ import dense_reasoning_output_report as full_reply
 import dense_reasoning_precision as files
 import dense_reasoning_reserve as reserve
 import dense_reasoning_restore as restore
+import dense_reasoning_swap_report as swap_report
 import dense_reasoning_write as edit
 import dense_three_action_exit_report as prior
 import dense_three_policy_controls as old
@@ -68,6 +69,7 @@ def milestones():
     yield from matrix_report.milestones()
     yield from grouped.milestones()
     yield from lattice.milestones()
+    yield swap_report.analysis.DONE
     yield files.r.DONE
     yield restore.DONE
     for mode in b.ref.MODES:
@@ -348,6 +350,8 @@ def report():
         *matrix_report.report(assessment),
         *grouped.report(assessment),
         *lattice.report(assessment),
+        *swap_report.report(),
+        *lattice.training_report(assessment),
     ]
 
 
