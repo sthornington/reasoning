@@ -1062,6 +1062,10 @@ def sequence_jobs():
                             import dense_three_nuisance_trial as distractor_trial
                             import dense_three_numeric_layout as span_layout
                             import dense_three_numeric_trial as span_test
+                            import dense_three_observation_fit as observation_fit
+                            import dense_three_observation_order as observation_order
+                            import dense_three_observation_sessions as observation_sessions
+                            import dense_three_observation_trial as observation_trial
                             import dense_three_offset_teacher as premise_reference
                             import dense_three_offset_trial as premise_offset
                             import dense_three_opening as three_opening
@@ -2683,12 +2687,20 @@ def sequence_jobs():
                                             yield from unit_search[6:]
                                             mobile_direct, mobile_long = mobile_panel.jobs()
                                             yield mobile_direct
+                                            yield observation_fit.job()
+                                            yield observation_trial.job()
+                                            move_month, request_direct, request_long = observation_order.jobs()
+                                            yield move_month
                                             mobile_tools = list(mobile_trial.jobs(mobile_trial.TOOLS))
                                             yield from mobile_tools[:4]
                                             yield from unit_trial.jobs(unit_trial.LOGIC)
                                             yield mobile_long
+                                            yield request_direct
                                             yield from mobile_tools[4:]
+                                            yield from observation_sessions.jobs(observation_sessions.TOOLS)
+                                            yield request_long
                                             yield from mobile_trial.jobs(mobile_trial.LOGIC)
+                                            yield from observation_sessions.jobs(observation_sessions.LOGIC)
                                             yield from later_controls
                                             yield from subject_tests[9:18]
                                             yield polarity_teacher.job()

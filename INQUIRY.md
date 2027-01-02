@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Reading the comparison earlier raised the 491 MB student from 100 to 162 complete answers on 384 new questions.](#can-the-student-still-read-the-rule-when-the-words-move)** It solved all four variants of 20 problems, up from zero. It still struggled with an unfamiliar comparison word.
+**[The student scored 322 of 384 when the requested measurement came last. Reordering the records exposed why.](#does-the-student-follow-the-month-or-the-last-value)** On a new test it completed 192 of 192 when the requested record came last and 7 of 192 when it came first.
 
 ## How the student reached 712.7 MB
+
+**[Reading the comparison earlier raised the 491 MB student from 100 to 162 complete answers on 384 new questions.](#can-the-student-still-read-the-rule-when-the-words-move)** It solved all four variants of 20 problems, up from zero. It still struggled with an unfamiliar comparison word.
 
 **[The 491 MB student completed 61 of 192 searches, up from 46.](#why-did-the-student-find-the-number-and-still-miss-the-comparison)** The 120B teacher completed 188. The same edit hurt performance on new questions with the evidence supplied.
 
@@ -3157,6 +3159,28 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Does the student follow the month or the last value?
+
+**Refitting a single measurement reader nearly doubled complete answers when the requested measurement came last.** The 491 MB student rose from 162 to 322 on 384 supplied histories. It kept all 162 previous successes and gained 160. Across 2,000 resamples of the 12 subjects, the middle 95% of changes ran from +109 to +212. The student went from 20 to 70 complete groups of four out of 96. We chose the edit after seeing the original results on this panel.
+
+We held the [comparison reader](#can-the-student-still-read-the-rule-when-the-words-move) fixed. The previous measurement reader combined activations around each candidate number with four scores for nearby mentions of the subject. Removing the four scores dropped the result to 157. Reversing their contribution dropped it to 142. Removing them and relearning 56 weights from separate examples brought it to 322. The new weights copied the correct value on every question, including all 192 with another measurement present. The file stayed at 490,908,724 bytes. Restoring the previous file reproduced all replies.
+
+**The short-answer teacher comparison still leaves a substantial gap.** The 120B teacher answered 272 of 384 correctly with the same 24-token budget. The new student kept 234 of them and missed 38. It also completed 88 tasks the teacher missed. With this budget the teacher missed at least one question in every four-question group. On the [earlier 192 questions](#why-did-the-student-find-the-number-and-still-miss-the-comparison), increasing the budget took the teacher from 144 to a perfect 192. The longer teacher comparison matters here as well.
+
+**Moving the records exposed a shortcut.** We gave each question two dated measurements on opposite sides of the threshold. We changed the requested month on the card and in the recorded lookup, keeping the measurements fixed. We also reversed the comparison and independently swapped the records. Every set of eight required the student to handle all three changes. The 12 name families appeared in the earlier evaluation. These histories were new.
+
+| Correct answers on the new histories | Previous reader | Refit |
+|---|---:|---:|
+| Requested measurement first, out of 192 | 21 | 7 |
+| Requested measurement last, out of 192 | 119 | 192 |
+| Both requested months, out of 192 pairs | 0 | 7 |
+| Both record orders, out of 192 pairs | 17 | 7 |
+| All eight, out of 48 groups | 0 | 0 |
+
+The refit gained 79 and lost 20 for a total of 199 out of 384. Always taking the last measurement and interpreting it perfectly would score 192. The model exceeded that reference by only seven answers. Returning the right value now depends heavily on where it appears. The next intervention should connect the requested month to each measurement directly and test that link on both record orders.
+
+[Measurements, teacher retention and deployment costs](reports/cognition.md#does-the-measurement-reader-follow-the-right-record) · [Intervention protocol](ACTIVATIONS.md#does-the-measurement-reader-follow-the-right-record)
 
 ### Can the student still read the rule when the words move?
 
