@@ -1119,6 +1119,10 @@ def sequence_jobs():
                             import dense_three_receipt_decision as receipt_decision
                             import dense_three_receipt_fit as receipt_fit
                             import dense_three_receipt_trial as receipt_trial
+                            import dense_three_receipts_disconnect as adapter_receipts
+                            import dense_three_receipts_source as original_receipts
+                            import dense_three_receipts_supervised as token_receipts
+                            import dense_three_receipts_trial as open_receipts
                             import dense_three_record_order as record_order
                             import dense_three_refold as refold
                             import dense_three_refold_trace as refold_trace
@@ -2761,7 +2765,18 @@ def sequence_jobs():
                                             yield from action_port.jobs()
                                             yield from operand_jobs[4:]
                                             yield action_tiles.teacher_job()
-                                            yield from action_repetition.jobs()
+                                            language_trials = list(open_receipts.jobs())
+                                            yield from language_trials[:-2]
+                                            supervised_trials = list(token_receipts.jobs())
+                                            yield from supervised_trials[:-1]
+                                            yield original_receipts.job()
+                                            yield from adapter_receipts.jobs()
+                                            replay_actions = list(action_repetition.jobs())
+                                            yield from replay_actions[:-1]
+                                            yield language_trials[-1]
+                                            yield replay_actions[-1]
+                                            yield language_trials[-2]
+                                            yield supervised_trials[-1]
                                             yield operand_trials.teacher_job()
                                             yield from operand_frames.jobs()
                                             yield from challenge[11:]

@@ -95798,6 +95798,30 @@ On the counterfactual tests, each pair changes a single number. Changing red, bl
 | joint64 | permuted | reworded | same yes | 48 | 37 | 16 | 5 | 27 |
 | joint64 | permuted | reworded | switch | 48 | 27 | 3 | 3 | 27 |
 | joint64 | permuted | reworded | same no | 48 | 9 | 3 | 3 | 27 |
+| direct | teacher | fresh | red | 96 | 48 | 0 | 0 | 48 |
+| direct | teacher | fresh | blue | 96 | 48 | 0 | 0 | 48 |
+| direct | teacher | fresh | threshold | 96 | 48 | 0 | 0 | 48 |
+| direct | teacher | fresh | same yes | 48 | 0 | 0 | 0 | 24 |
+| direct | teacher | fresh | switch | 48 | 24 | 0 | 0 | 24 |
+| direct | teacher | fresh | same no | 48 | 48 | 24 | 0 | 24 |
+| direct | teacher | reworded | red | 96 | 48 | 0 | 0 | 48 |
+| direct | teacher | reworded | blue | 96 | 48 | 0 | 0 | 48 |
+| direct | teacher | reworded | threshold | 96 | 48 | 0 | 0 | 48 |
+| direct | teacher | reworded | same yes | 48 | 0 | 0 | 0 | 24 |
+| direct | teacher | reworded | switch | 48 | 24 | 0 | 0 | 24 |
+| direct | teacher | reworded | same no | 48 | 48 | 24 | 0 | 24 |
+| deliberating | teacher | fresh | red | 96 | 96 | 48 | 48 | 48 |
+| deliberating | teacher | fresh | blue | 96 | 96 | 48 | 48 | 48 |
+| deliberating | teacher | fresh | threshold | 96 | 96 | 48 | 48 | 48 |
+| deliberating | teacher | fresh | same yes | 48 | 48 | 24 | 0 | 24 |
+| deliberating | teacher | fresh | switch | 48 | 48 | 24 | 24 | 48 |
+| deliberating | teacher | fresh | same no | 48 | 48 | 24 | 0 | 24 |
+| deliberating | teacher | reworded | red | 96 | 96 | 48 | 48 | 48 |
+| deliberating | teacher | reworded | blue | 96 | 96 | 48 | 48 | 48 |
+| deliberating | teacher | reworded | threshold | 96 | 96 | 48 | 48 | 48 |
+| deliberating | teacher | reworded | same yes | 48 | 48 | 24 | 0 | 24 |
+| deliberating | teacher | reworded | switch | 48 | 48 | 24 | 24 | 48 |
+| deliberating | teacher | reworded | same no | 48 | 48 | 24 | 0 | 24 |
 
 **Can an edit make the model use all four quantities?** [Protocol](ACTIVATIONS.md#can-an-edit-make-the-model-use-all-four-quantities).
 
@@ -97107,6 +97131,224 @@ Additional arithmetic checks on CPU. Each condition has 384 questions, 64 switch
 | project | transfer | 192 | 0 | 64 | 0 | 0 | 0 |
 | shuffled | repeat | 207 | 13 | 48 | 41 | 7 | 0 |
 | shuffled | transfer | 198 | 4 | 59 | 15 | 3 | 0 |
+
+**Does pooled action training repeat on new problems?** [Protocol](ACTIVATIONS.md#does-pooled-action-training-repeat-on-new-problems).
+
+<a id="does-pooled-action-training-repeat-on-new-problems"></a>
+
+Same weights on new families. Both requires success in the first two forms. All additionally requires the third form. One pair then requires six correct decisions. Gains and losses compare with the original weights within each backend.
+
+| Backend | Weights | Form | Right | Gained | Lost | Pairs | Pairs gained | Pairs lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| CPU 15 | original | replication | 146 | 0 | 0 | 16 | 0 | 0 |
+| CPU 15 | original | rephrased | 144 | 0 | 0 | 11 | 0 | 0 |
+| CPU 15 | original | third | 117 | 0 | 0 | 8 | 0 | 0 |
+| CPU 15 | original | both | 123 | 0 | 0 | 6 | 0 | 0 |
+| CPU 15 | original | all | 86 | 0 | 0 | 1 | 0 | 0 |
+| CPU 15 | pool | replication | 153 | 72 | 65 | 29 | 23 | 10 |
+| CPU 15 | pool | rephrased | 139 | 61 | 66 | 21 | 20 | 10 |
+| CPU 15 | pool | third | 119 | 65 | 63 | 10 | 9 | 7 |
+| CPU 15 | pool | both | 103 | 47 | 67 | 9 | 8 | 5 |
+| CPU 15 | pool | all | 58 | 39 | 67 | 4 | 4 | 1 |
+| CPU 15 | project | replication | 166 | 85 | 65 | 31 | 27 | 12 |
+| CPU 15 | project | rephrased | 152 | 76 | 68 | 17 | 14 | 8 |
+| CPU 15 | project | third | 119 | 81 | 79 | 17 | 14 | 5 |
+| CPU 15 | project | both | 103 | 53 | 73 | 8 | 6 | 4 |
+| CPU 15 | project | all | 58 | 37 | 65 | 1 | 1 | 1 |
+| CPU 15 | shuffled | replication | 161 | 79 | 64 | 20 | 19 | 15 |
+| CPU 15 | shuffled | rephrased | 137 | 56 | 63 | 6 | 6 | 11 |
+| CPU 15 | shuffled | third | 136 | 68 | 49 | 9 | 9 | 8 |
+| CPU 15 | shuffled | both | 88 | 41 | 76 | 0 | 0 | 6 |
+| CPU 15 | shuffled | all | 72 | 38 | 52 | 0 | 0 | 1 |
+| GPU 11 | original | replication | 168 | 0 | 0 | 36 | 0 | 0 |
+| GPU 11 | original | rephrased | 153 | 0 | 0 | 19 | 0 | 0 |
+| GPU 11 | original | third | 110 | 0 | 0 | 10 | 0 | 0 |
+| GPU 11 | original | both | 117 | 0 | 0 | 13 | 0 | 0 |
+| GPU 11 | original | all | 68 | 0 | 0 | 3 | 0 | 0 |
+| GPU 11 | pool | replication | 151 | 14 | 31 | 34 | 6 | 8 |
+| GPU 11 | pool | rephrased | 131 | 16 | 38 | 21 | 6 | 4 |
+| GPU 11 | pool | third | 118 | 33 | 25 | 9 | 5 | 6 |
+| GPU 11 | pool | both | 89 | 5 | 33 | 11 | 1 | 3 |
+| GPU 11 | pool | all | 47 | 8 | 29 | 1 | 0 | 2 |
+| GPU 11 | project | replication | 167 | 31 | 32 | 37 | 9 | 8 |
+| GPU 11 | project | rephrased | 146 | 40 | 47 | 14 | 5 | 10 |
+| GPU 11 | project | third | 108 | 36 | 38 | 11 | 7 | 6 |
+| GPU 11 | project | both | 95 | 17 | 39 | 10 | 2 | 5 |
+| GPU 11 | project | all | 57 | 16 | 27 | 2 | 1 | 2 |
+| GPU 11 | shuffled | replication | 158 | 49 | 59 | 24 | 13 | 25 |
+| GPU 11 | shuffled | rephrased | 150 | 58 | 61 | 9 | 7 | 17 |
+| GPU 11 | shuffled | third | 126 | 45 | 29 | 2 | 2 | 10 |
+| GPU 11 | shuffled | both | 89 | 32 | 60 | 3 | 3 | 13 |
+| GPU 11 | shuffled | all | 65 | 31 | 34 | 0 | 0 | 3 |
+
+Within the teacher’s repeated successes, kept and missing count student outcomes. Gained and lost compare the same teacher cases before and after the edit.
+
+**Can the shortened model generate an unseen code and use it?** [Protocol](ACTIVATIONS.md#can-the-shortened-model-generate-an-unseen-code-and-use-it).
+
+<a id="can-the-shortened-model-generate-an-unseen-code-and-use-it"></a>
+
+Calibration on known continuations. The first three steps are digits and the fourth is the stop. Right counts unconstrained next-token predictions when the model has the correct earlier tokens. Cosine measures how closely an edited eleventh state matches the fifteenth on five families omitted from fitting this diagnostic. The deployment fits use all twenty training families.
+
+| Step | Targets | Right |
+|---:|---:|---:|
+| 0 | 200 | 0 |
+| 1 | 200 | 0 |
+| 2 | 200 | 0 |
+| 3 | 200 | 200 |
+
+| Correction | Mean cosine |
+|---|---:|
+| unchanged | 0.24433 |
+| constant | 0.85820 |
+| rank32 | 0.97925 |
+| first16 | 0.97168 |
+| last16 | 0.86452 |
+| mismatch | 0.96717 |
+
+Each open test covers copying, routing, reading and requesting a record. The small CPU pilot uses three of the 24 test families per wording. Each family contributes two decisions per skill. The GPU and reference models see all 24. Empty, unfinished and three-digit counts refer to initial replies. Open counts earned observations. Request requires the correct request and a correct final answer. The total pair count requires both decisions right within a skill.
+
+| Device | Weights | Wording | Starts | Empty | Unfinished | Three digits | Open | Copy | Route | Read | Request | Pairs |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3B | original | fresh | 192 | 0 | 0 | 165 | 8 | 48 | 48 | 37 | 6 | 62 |
+| 3B | original | alternate | 192 | 0 | 2 | 189 | 37 | 48 | 48 | 24 | 20 | 51 |
+| cpu | all15 | fresh | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | all15 | alternate | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | only11 | fresh | 24 | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | only11 | alternate | 24 | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | rank32 | fresh | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | rank32 | alternate | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | swap11 | fresh | 24 | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | swap11 | alternate | 24 | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | unit | fresh | 24 | 0 | 0 | 24 | 0 | 3 | 0 | 0 | 0 | 0 |
+| cpu | unit | alternate | 24 | 0 | 0 | 24 | 0 | 1 | 0 | 0 | 0 | 0 |
+| cpu | gain | fresh | 24 | 0 | 0 | 24 | 0 | 3 | 0 | 0 | 0 | 0 |
+| cpu | gain | alternate | 24 | 0 | 0 | 24 | 0 | 1 | 0 | 0 | 0 | 0 |
+| cpu | permuted | fresh | 24 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | permuted | alternate | 24 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gpu | all15 | fresh | 192 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gpu | all15 | alternate | 192 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gpu | swap11 | fresh | 192 | 0 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gpu | swap11 | alternate | 192 | 0 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gpu | only11 | fresh | 192 | 0 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gpu | only11 | alternate | 192 | 0 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gpu | constant | fresh | 192 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gpu | constant | alternate | 192 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gpu | rank32 | fresh | 192 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gpu | rank32 | alternate | 192 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gpu | first16 | fresh | 192 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gpu | first16 | alternate | 192 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gpu | last16 | fresh | 192 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gpu | last16 | alternate | 192 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gpu | mismatch | fresh | 192 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gpu | mismatch | alternate | 192 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gpu | unit | fresh | 192 | 0 | 0 | 192 | 2 | 14 | 3 | 1 | 0 | 1 |
+| gpu | unit | alternate | 192 | 0 | 0 | 192 | 0 | 6 | 2 | 1 | 0 | 0 |
+| gpu | gain | fresh | 192 | 0 | 0 | 192 | 3 | 14 | 2 | 1 | 0 | 1 |
+| gpu | gain | alternate | 192 | 0 | 0 | 192 | 0 | 6 | 2 | 1 | 0 | 0 |
+| gpu | permuted | fresh | 192 | 0 | 0 | 192 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gpu | permuted | alternate | 192 | 0 | 0 | 192 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+The original 3B model is the reference for the next table. Each row compares the same decisions under one wording. Extra counts cases only the compact model solved.
+
+| Weights | Wording | 3B right | Kept | Lost | Extra |
+|---|---|---:|---:|---:|---:|
+| all15 | fresh | 139 | 0 | 139 | 0 |
+| all15 | alternate | 140 | 0 | 140 | 0 |
+| swap11 | fresh | 139 | 0 | 139 | 0 |
+| swap11 | alternate | 140 | 0 | 140 | 0 |
+| only11 | fresh | 139 | 0 | 139 | 0 |
+| only11 | alternate | 140 | 0 | 140 | 0 |
+| constant | fresh | 139 | 0 | 139 | 0 |
+| constant | alternate | 140 | 0 | 140 | 0 |
+| rank32 | fresh | 139 | 0 | 139 | 0 |
+| rank32 | alternate | 140 | 0 | 140 | 0 |
+| first16 | fresh | 139 | 0 | 139 | 0 |
+| first16 | alternate | 140 | 0 | 140 | 0 |
+| last16 | fresh | 139 | 0 | 139 | 0 |
+| last16 | alternate | 140 | 0 | 140 | 0 |
+| mismatch | fresh | 139 | 0 | 139 | 0 |
+| mismatch | alternate | 140 | 0 | 140 | 0 |
+| unit | fresh | 139 | 18 | 121 | 0 |
+| unit | alternate | 140 | 9 | 131 | 0 |
+| gain | fresh | 139 | 17 | 122 | 0 |
+| gain | alternate | 140 | 9 | 131 | 0 |
+| permuted | fresh | 139 | 0 | 139 | 0 |
+| permuted | alternate | 140 | 0 | 140 | 0 |
+
+At 15 blocks, intact precedes the last width reduction and joint64 follows it. Both use the full vocabulary. We disconnected the adapter in memory, then reconnected it and checked every generated token against the initial run.
+
+| Model | Adapter | Wording | Starts | Empty | Unfinished | Three digits | Open | Copy | Route | Read | Request | Pairs |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| intact | on | fresh | 192 | 156 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| intact | on | alternate | 192 | 150 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| intact | off | fresh | 192 | 0 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| intact | off | alternate | 192 | 0 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| joint64 | on | fresh | 192 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| joint64 | on | alternate | 192 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| joint64 | off | fresh | 192 | 0 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| joint64 | off | alternate | 192 | 0 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+A swap puts block 11 in place of the last state of the full 15-block model at every decoding step. First compares the first token. Entire requires the same generated token sequence on the first turn. Each model was reopened and rolled back before inclusion.
+
+| Device | Wording | First model | Second model | Starts | First | Entire |
+|---|---|---|---|---:|---:|---:|
+| cpu | fresh | swap11 | only11 | 24 | 24 | 24 |
+| cpu | fresh | all15 | only11 | 24 | 0 | 0 |
+| cpu | fresh | all15 | rank32 | 24 | 24 | 24 |
+| cpu | fresh | all15 | restore | 24 | 24 | 24 |
+| cpu | alternate | swap11 | only11 | 24 | 24 | 24 |
+| cpu | alternate | all15 | only11 | 24 | 0 | 0 |
+| cpu | alternate | all15 | rank32 | 24 | 24 | 24 |
+| cpu | alternate | all15 | restore | 24 | 24 | 24 |
+| gpu | fresh | swap11 | only11 | 192 | 191 | 191 |
+| gpu | fresh | all15 | only11 | 192 | 0 | 0 |
+| gpu | fresh | all15 | rank32 | 192 | 192 | 192 |
+| gpu | fresh | all15 | restore | 192 | 192 | 192 |
+| gpu | alternate | swap11 | only11 | 192 | 191 | 191 |
+| gpu | alternate | all15 | only11 | 192 | 0 | 0 |
+| gpu | alternate | all15 | rank32 | 192 | 192 | 192 |
+| gpu | alternate | all15 | restore | 192 | 192 | 192 |
+
+Costs exclude the old nine-action head. Seconds include repeated prompts in the decoding loop. Peak RSS excludes separate device allocations. Turn counts exclude repeats and include earned follow-ups.
+
+| Device | Weights | Wording | Parameters | Bytes | Turns | Seconds | RSS MiB |
+|---|---|---|---:|---:|---:|---:|---:|
+| cpu | all15 | fresh | 908158208 | 430473984 | 24 | 12.174 | 660.3 |
+| cpu | all15 | alternate | 908158208 | 430473984 | 24 | 13.058 | 660.8 |
+| cpu | only11 | fresh | 709565696 | 336146304 | 24 | 18.491 | 562.9 |
+| cpu | only11 | alternate | 709565696 | 336146304 | 24 | 21.414 | 563.3 |
+| cpu | rank32 | fresh | 709748768 | 336878596 | 24 | 9.262 | 563.2 |
+| cpu | rank32 | alternate | 709748768 | 336878596 | 24 | 10.163 | 564.1 |
+| cpu | swap11 | fresh | 908158208 | 430473984 | 24 | 27.144 | 660.8 |
+| cpu | swap11 | alternate | 908158208 | 430473984 | 24 | 34.121 | 661.1 |
+| cpu | unit | fresh | 709748768 | 336878596 | 24 | 9.850 | 563.7 |
+| cpu | unit | alternate | 709748768 | 336878596 | 24 | 10.598 | 564.0 |
+| cpu | gain | fresh | 709748768 | 336878596 | 24 | 10.076 | 563.5 |
+| cpu | gain | alternate | 709748768 | 336878596 | 24 | 10.968 | 564.1 |
+| cpu | permuted | fresh | 709748768 | 336878596 | 24 | 10.302 | 563.9 |
+| cpu | permuted | alternate | 709748768 | 336878596 | 24 | 10.516 | 564.0 |
+| gpu | all15 | fresh | 908158208 | 430473984 | 192 | 1.422 | 743.4 |
+| gpu | all15 | alternate | 908158208 | 430473984 | 192 | 1.445 | 743.7 |
+| gpu | swap11 | fresh | 908158208 | 430473984 | 192 | 17.935 | 750.2 |
+| gpu | swap11 | alternate | 908158208 | 430473984 | 192 | 17.919 | 750.2 |
+| gpu | only11 | fresh | 709565696 | 336146304 | 192 | 14.114 | 748.6 |
+| gpu | only11 | alternate | 709565696 | 336146304 | 192 | 14.072 | 748.6 |
+| gpu | constant | fresh | 709748768 | 336878596 | 192 | 1.130 | 742.1 |
+| gpu | constant | alternate | 709748768 | 336878596 | 192 | 1.137 | 742.2 |
+| gpu | rank32 | fresh | 709748768 | 336878596 | 192 | 1.139 | 742.4 |
+| gpu | rank32 | alternate | 709748768 | 336878596 | 192 | 1.155 | 742.4 |
+| gpu | first16 | fresh | 709748768 | 336878596 | 192 | 1.137 | 742.4 |
+| gpu | first16 | alternate | 709748768 | 336878596 | 192 | 1.132 | 742.4 |
+| gpu | last16 | fresh | 709748768 | 336878596 | 192 | 1.114 | 742.2 |
+| gpu | last16 | alternate | 709748768 | 336878596 | 192 | 1.145 | 742.4 |
+| gpu | mismatch | fresh | 709748768 | 336878596 | 192 | 1.136 | 742.2 |
+| gpu | mismatch | alternate | 709748768 | 336878596 | 192 | 1.152 | 742.4 |
+| gpu | unit | fresh | 709748768 | 336878596 | 194 | 3.078 | 749.7 |
+| gpu | unit | alternate | 709748768 | 336878596 | 192 | 2.930 | 749.2 |
+| gpu | gain | fresh | 709748768 | 336878596 | 195 | 3.128 | 749.8 |
+| gpu | gain | alternate | 709748768 | 336878596 | 192 | 2.951 | 748.9 |
+| gpu | permuted | fresh | 709748768 | 336878596 | 192 | 2.912 | 749.2 |
+| gpu | permuted | alternate | 709748768 | 336878596 | 192 | 2.910 | 749.2 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

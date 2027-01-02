@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 336 MB model matched all 768 GPU actions of the 431 MB model.](#can-we-cut-four-blocks-from-the-431-mb-student)** Removing four blocks saved 21.9% of the bytes in nine-action mode. With both wordings required, this policy retained 12 of the deliberating teacher’s 138 complete pairs.
+**[The 337 MB student produced 384 well-formed replies but solved only 27 cases.](#what-happens-when-the-student-has-to-write-its-own-answer)** The original 3B model solved 279 of the same 384 cases. The edited student kept 20 copies, five register choices, two readings and no two-turn decisions.
 
 ## How the student reached 712.7 MB
+
+**[The 336 MB model matched all 768 GPU actions of the 431 MB model.](#can-we-cut-four-blocks-from-the-431-mb-student)** Removing four blocks saved 21.9% of the bytes in nine-action mode. With both wordings required, this policy retained 12 of the deliberating teacher’s 138 complete pairs.
 
 **[The 431 MB action model kept 44 of the deliberating 120B teacher’s 141 complete pairs.](#how-much-did-the-431-mb-model-retain-from-the-120b-teacher)** It kept 166 of 283 correct decisions. With a short teacher budget and a change in wording or clue order, it kept 83 of 246.
 
@@ -3174,6 +3176,36 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### What happens when the student has to write its own answer?
+
+**A model can match every action after a cut and still fail at ordinary generation.** Our [336 MB deployment check](#can-we-cut-four-blocks-from-the-431-mb-student) used a layer with nine possible outputs. We removed it and tested the full 131,072-token vocabulary. Each task now needs a new three-digit code. The model must choose its own tokens and decide when to stop. We withheld all test codes from training.
+
+We tested four skills. First, copy a code. Second, choose the right register number for a specified site. Third, read a measurement and choose one of two codes according to a threshold. Finally, request the correct register, obtain the reading and choose the code. The reading task supplies the same evidence a successful request earns. Each task has 24 matched pairs and a second wording.
+
+**A controlled activation change predicted the physical cut.** The 15-block compact model stopped immediately on every GPU opening. When we replaced its last state with the eleventh state at each step, all 384 replies ran to the 24-token limit. The actual 11-block file did the same. The intervention reproduced the complete generated token sequence of the physical cut in 382 of 384 cases. It predicted which failure we would get.
+
+**Matching internal states recovered the original failure.** We fitted a rank-32 correction to approximate the four missing blocks. Its mean cosine similarity to the original final state reached 0.979 on five calibration families. The revised model once again returned 384 empty replies. Even deliberately mismatched training pairs reached 0.967 cosine similarity. That measure is a weak indicator of reasoning here.
+
+**Training the model to generate the next token changed its behavior.** We used the correct training continuations to point the last state toward the corresponding output weight. This added 732,292 bytes, bringing the file set to 336,878,596 bytes. The table combines two wordings of the same cases. There are 96 decisions per skill and 384 opening replies.
+
+| GPU model | Three digits and stop | Copy | Register | Reading | Request and decision |
+|---|---:|---:|---:|---:|---:|
+| Original 3B | 354 | 96 | 96 | 61 | 26 |
+| 15 blocks | 0 | 0 | 0 | 0 | 0 |
+| 11 blocks | 0 | 0 | 0 | 0 | 0 |
+| 11 blocks, match the final state | 0 | 0 | 0 | 0 | 0 |
+| 11 blocks, learn the next token | 384 | 20 | 5 | 2 | 0 |
+| Four times the target length | 384 | 20 | 4 | 2 | 0 |
+| Mismatched targets | 384 | 0 | 0 | 0 | 0 |
+
+**The edited model kept 27 of the original 3B model’s 279 successes and lost 252.** It solved no additional cases. Both versions had the same 24-token budget. The compact 15-block model already failed every case, so the difference from the original reflects more than the final four-block cut.
+
+**The adapter controls stopping.** With the adapter connected, the wider 15-block model gave 306 empty replies and the narrower one gave 384. With it disconnected, both models ran to the token limit on every opening. Neither solved any cases. Reconnecting the adapter restored every generated token. This identifies a cause of the early stops while leaving the underlying decision failure unexplained.
+
+The unit-length update solved both sides of just one copy pair in the original wording and none after rewording. It earned two observations in the original wording and none in the alternate wording. It failed to use either observation correctly. The mismatched control preserves the stopping pattern and the number of digits in training. It shows that perfect formatting alone can hide complete failure at the decision.
+
+[Read the intervention protocol](ACTIVATIONS.md#can-the-shortened-model-generate-an-unseen-code-and-use-it) · [Inspect the generation tests](reports/cognition.md#can-the-shortened-model-generate-an-unseen-code-and-use-it)
+
 ### Can we cut four blocks from the 431 MB student?
 
 **Yes, on both CPU and GPU in nine-action mode.** That decision uses the state after the eleventh block. We removed all weights and adapter entries for the four blocks that come later. A second version retains one extra block so the runtime still treats the decision block as an intermediate layer.
@@ -3241,7 +3273,7 @@ These compact layers learned from the longer teacher replies on the training set
 
 **What broke?** On fresh lookup tasks the 431 MB system kept 16 of the teacher’s 45 successes. After the register clues changed order it kept 8 of 43. In the interactive game it kept 23 of 48 and then 15 of 48. The teacher solved all 24 game pairs in both wordings. The student kept five and three, respectively. These are closed simulations with nine available outputs for the compact model. General tool use remains unproven.
 
-The direct teacher also failed to solve both sides of any arithmetic pair, so matching that reference alone would be a poor arithmetic goal. We test the students against exact answers as well. [Inspect the results by skill](reports/cognition.md#can-one-small-layer-learn-when-to-act-from-teacher-decisions).
+The direct teacher also failed to solve both sides of any arithmetic pair, so matching that reference alone would be a poor arithmetic goal. On the separate 864 tile controls, the same 120B teacher with a 24-token limit answered NO on every question and got 432 right. With up to 768 tokens for deliberation, it got all 864 right. Both runs completed every answer. The requested reasoning budget changes what we are trying to preserve. We test the students against exact answers as well. [Inspect the results by skill](reports/cognition.md#can-one-small-layer-learn-when-to-act-from-teacher-decisions).
 
 ### Did matching the two machines preserve more reasoning?
 
@@ -3258,7 +3290,9 @@ We froze the 324 teacher decisions and fitted the action layer six ways. Each ve
 | Ignore differences between matched states | 5 | 10 |
 | Ignore differences between mismatched states | 3 | 2 |
 
-Pooling gave the highest GPU count. It picked up five teacher pairs and lost two that the original fit retained. On CPU it picked up ten and lost all six earlier pairs. The gain on one set of problems came with losses on others. With so few retained pairs and several fits compared, the small lead needs an [independent replication](ACTIVATIONS.md#does-pooled-action-training-repeat-on-new-problems). The next test freezes the weights and adds a third wording to every problem.
+Pooling gave the highest GPU count. It picked up five teacher pairs and lost two that the original fit retained. On CPU it picked up ten and lost all six earlier pairs. The gain on one set of problems came with losses on others. With so few retained pairs and several fits compared, the small lead needs an [independent replication](ACTIVATIONS.md#does-pooled-action-training-repeat-on-new-problems). We then froze the weights and added a third wording to every problem.
+
+**The early lead faded on new problems.** Among 168 new pairs, the 11-block GPU model solved 13 in both of the first two wordings with the original decision layer and 11 with pooling. Requiring all three wordings left three and one respectively. On the 15-block CPU replay, pooling moved the counts from six to nine and from one to four. These are [student results on all pairs](reports/cognition.md#does-pooled-action-training-repeat-on-new-problems). The planned comparison on pairs the teacher solves requires the separate 120B run.
 
 On the 336 MB model, pooling kept one lookup pair and two game pairs under both wordings. That is still a severe shortfall for interactive reasoning. Removing all differences between devices improved agreement in training and reduced the number of teacher pairs retained on both tests.
 
