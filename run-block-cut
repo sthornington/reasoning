@@ -421,6 +421,10 @@ elif [[ "${1:-}" == "--subject-local" ]]; then
     script=dense_three_subject_local.py
     ram=2850m
     shift
+elif [[ "${1:-}" == "--polarity-sort" ]]; then
+    script=dense_three_negation_sort.py
+    ram=2800m
+    shift
 elif [[ "${1:-}" == "--polarity-panel" ]]; then
     script=dense_three_negation_panel.py
     ram=3500m

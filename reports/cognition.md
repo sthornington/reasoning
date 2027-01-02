@@ -90888,6 +90888,45 @@ Deployment bytes including the edited head, generation time including repeats an
 | plain80 | exchange | 515090064 | 44.12 | 820.6 |
 | plain80 | word | 515088656 | 43.93 | 820.7 |
 
+**Can two projections separate a comparison from its negation?** [Protocol](ACTIVATIONS.md#can-two-projections-separate-a-comparison-from-its-negation).
+
+<a id="can-two-projections-separate-a-comparison-from-its-negation"></a>
+
+The student supplies the activations. Labels uses one row. Factor fits separate comparison and modifier rows with training annotations. Teacher uses changes in the 120B model’s direct confidence to train the comparison row. Arbitrary shifts the modifier labels by three wording pairs and compensates the comparison labels. Ranked and Random refit Factor using 48 coordinates. No inference code reads phrase labels.
+
+Each column of predictions covers 768 calibration histories. Held columns pool eight folds. Each fold omits one wording pair and refits all weights and coordinate selection. The same subjects recur. Base and Modifier score the sign of each row against its own target. Product scores the final direction against the true rule. Bytes include the intercepts and sparse indices. File bytes include the model and head.
+
+| File | Write | Coefficients | Rule bytes | File bytes | Base | Modifier | Product | Held base | Held modifier | Held product |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| plain80 | labels | 529 | 2116 | 515090064 | – | – | 768 | – | – | 230 |
+| plain80 | factor | 1058 | 4232 | 515092180 | 768 | 768 | 768 | 442 | 750 | 444 |
+| plain80 | teacher | 1058 | 4232 | 515092180 | 768 | 768 | 768 | 470 | 750 | 472 |
+| plain80 | arbitrary | 1058 | 4232 | 515092180 | 768 | 768 | 768 | 262 | 476 | 330 |
+| plain80 | ranked | 98 | 488 | 515088436 | 766 | 768 | 766 | 278 | 690 | 256 |
+| plain80 | random | 98 | 488 | 515088436 | 758 | 768 | 758 | 390 | 738 | 396 |
+
+**plain80**. [Sorting and activation swaps](ACTIVATIONS.md#do-selected-coordinates-transfer-across-whole-wording-pairs). Stable ranks coordinates by how consistently their fitted contributions recur across inner folds. Each numbered column counts subjects with all four directions correct out of 24 when that wording pair was omitted. Complete sums these counts across the eight folds. Directions counts individual signs out of 768.
+
+| Write | Directions | Complete | Negation | Opposite | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| factor | 444 | 61 | 58 | 0 | 0 | 24 | 23 | 11 | 0 | 0 | 3 | 0 |
+| teacher | 472 | 59 | 52 | 4 | 0 | 24 | 4 | 18 | 6 | 0 | 6 | 1 |
+| arbitrary | 330 | 37 | 24 | 13 | 3 | 24 | 0 | 0 | 0 | 0 | 10 | 0 |
+| ranked | 256 | 29 | 29 | 0 | 0 | 21 | 8 | 0 | 0 | 0 | 0 | 0 |
+| random | 396 | 52 | 47 | 4 | 0 | 22 | 23 | 2 | 1 | 0 | 1 | 3 |
+| stable | 290 | 45 | 43 | 2 | 0 | 23 | 20 | 0 | 0 | 0 | 2 | 0 |
+
+Negation counts successful exchanges of the modifier on four pairs out of 96 subject and wording combinations. Opposite counts exchanges of the comparison on three pairs out of 72. Require correct original signs, correct reversals in both directions, and no decision change when exchanging the other coordinate. The mixed wording pair is excluded from the swap counts. This intervention is on projected activations before generation.
+
+Distribution across 128 random choices of 48 coordinates, each reused across folds. Low and High are the fourth observations from the two ends. The final two columns count draws strictly better than the stated ranking. This measures variation in which coordinates survive. It does not estimate uncertainty across future wording.
+
+| Metric | Min | Low | Median | High | Max | Beat ranked | Beat stable |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Directions | 228 | 238 | 356.0 | 498 | 592 | 119 | 111 |
+| Complete | 14 | 21 | 45.5 | 80 | 115 | 115 | 64 |
+| Negation | 3 | 12 | 34.0 | 62 | 75 | 82 | 39 |
+| Opposite | 0 | 0 | 4.0 | 23 | 32 | 99 | 78 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

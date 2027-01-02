@@ -1,6 +1,7 @@
 """Readout diagnostics, actual exported results and losses on negation pairs."""
 
 import dense_three_contrast_reason_report as earlier
+import dense_three_negation_sort as sorting
 import dense_three_negation_teacher as teacher
 import dense_three_negation_trial as m
 from dense_action_parent import isolated
@@ -22,6 +23,7 @@ def milestones():
     yield teacher.LONG
     for c in fit.CUTS:
         yield f.marker(c)
+        yield sorting.marker(c)
         yield m.trial.marker(c)
         yield m.sessions.engine.marker(c)
         for p in audit.PANELS:
@@ -103,6 +105,58 @@ def clamp(signs, forced):
     return out
 
 
+def sort_counts(rows):
+    return [
+        sum(v[0] for v in rows),
+        sum(v[1] for v in rows),
+        sum(rows[i][2] for i in sorting.NEGATED),
+        sum(rows[i][2] for i in sorting.OPPOSITE),
+    ]
+
+
+def variability(c):
+    doc = sorting.checked(c)
+    scores = doc["scores"]
+    reference = sort_counts(scores[fit.RANKED])
+    stable = sort_counts(scores[sorting.STABLE])
+    controls = []
+    for j, values in enumerate(
+        zip(*(sort_counts(r) for r in doc["random"]), strict=True)
+    ):
+        v = sorted(values)
+        if len(v) != 128:
+            raise ValueError("Missing random selections")
+        controls.append(
+            row(
+                ("Directions", "Complete", "Negation", "Opposite")[j],
+                v[0],
+                v[3],
+                (v[63] + v[64]) / 2,
+                v[124],
+                v[127],
+                sum(x > reference[j] for x in v),
+                sum(x > stable[j] for x in v),
+            )
+        )
+    return [
+        f"**{c}**. [Sorting and activation swaps](ACTIVATIONS.md#do-selected-coordinates-transfer-across-whole-wording-pairs). Stable ranks coordinates by how consistently their fitted contributions recur across inner folds. Each numbered column counts subjects with all four directions correct out of 24 when that wording pair was omitted. Complete sums these counts across the eight folds. Directions counts individual signs out of 768.",
+        "",
+        *table(
+            "Write/Directions/Complete/Negation/Opposite/1/2/3/4/5/6/7/8",
+            [
+                row(a, *sort_counts(scores[a]), *(v[1] for v in scores[a]))
+                for a in sorting.ARMS
+            ],
+            1,
+        ),
+        "Negation counts successful exchanges of the modifier on four pairs out of 96 subject and wording combinations. Opposite counts exchanges of the comparison on three pairs out of 72. Require correct original signs, correct reversals in both directions, and no decision change when exchanging the other coordinate. The mixed wording pair is excluded from the swap counts. This intervention is on projected activations before generation.",
+        "",
+        "Distribution across 128 random choices of 48 coordinates, each reused across folds. Low and High are the fourth observations from the two ends. The final two columns count draws strictly better than the stated ranking. This measures variation in which coordinates survive. It does not estimate uncertainty across future wording.",
+        "",
+        *table("Metric/Min/Low/Median/High/Max/Beat ranked/Beat stable", controls, 1),
+    ]
+
+
 def report():
     cuts = [c for c in fit.CUTS if f.marker(c).exists()]
     if not cuts and not teacher.SHORT.exists():
@@ -127,6 +181,9 @@ def report():
                 ),
             ]
         )
+    for c in cuts:
+        if sorting.marker(c).exists():
+            out.extend(variability(c))
     completed = [c for c in cuts if m.trial.marker(c).exists()]
     if not completed and not teacher.SHORT.exists():
         return out

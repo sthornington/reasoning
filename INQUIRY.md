@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Learning from correct labels matched all 36 unfamiliar groups solved using teacher confidence and added four.](#did-the-strength-of-the-teachers-confidence-improve-transfer)** The improved files lost every group the earlier student solved on different wording. No student kept the one unfamiliar group the direct teacher solved. A longer teacher run tests how much the short deadline hid.
+**[119 of 128 random coordinate selections beat sorting by weight magnitude.](#did-sorting-preserve-the-comparison-rule)** Separating negation helped on some wording pairs, but the full two-row model passed zero of 72 swaps testing the underlying comparison. These are held-wording activation tests. The new deployments are queued for independent generation.
 
 ## How the student reached 712.7 MB
+
+**[Learning from correct labels matched all 36 unfamiliar groups solved using teacher confidence and added four.](#did-the-strength-of-the-teachers-confidence-improve-transfer)** The improved files lost every group the earlier student solved on different wording. No student kept the one unfamiliar group the direct teacher solved. A longer teacher run tests how much the short deadline hid.
 
 **[The 120B teacher’s confidence changes identified the rule in all 192 training groups.](#does-the-teacher-supply-a-consistent-rule)** On new wording the same teacher solved just one of 144 groups with a 24-token answer limit. The student tests compare learning from confidence changes with learning from correct labels.
 
@@ -3133,6 +3135,27 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Did sorting preserve the comparison rule?
+
+**On this student, the 48 coordinates with the largest standardized weights did worse than 119 of 128 random selections of the same size.** Ranking them by stability across training subsets also fell short. The results come from the existing 768 calibration histories, holding out both sides of one wording pair at a time. Each fold refits the projections and any coordinate selection. The eight folds repeat the same 24 subjects.
+
+We broke the requested direction into a base comparison and a modifier for explicit negation. Only training examples got these annotations. At runtime each projection reads the student's own activations. Their product determines which side of the cutoff satisfies the request. These [offline measurements](reports/cognition.md#can-two-projections-separate-a-comparison-from-its-negation) test the sign of that product before generating an answer.
+
+| Training method | Correct directions of 768 | Complete groups of 192 | Negation swaps of 96 | Opposite comparison swaps of 72 |
+|---|---:|---:|---:|---:|
+| Full pair of projections | 444 | 61 | 58 | 0 |
+| Teacher confidence and negation | 472 | 59 | 52 | 4 |
+| Arbitrary decomposition | 330 | 37 | 24 | 13 |
+| Top 48 by standardized weight | 256 | 29 | 29 | 0 |
+| Top 48 by stability | 290 | 45 | 43 | 2 |
+| Median of 128 random sets of 48 | 356 | 45.5 | 34 | 4 |
+
+The earlier single projection got 230 directions right. Separating the two decisions helped on some phrases. **More correct individual directions did not give the teacher-trained version more complete groups.** A group requires both comparison directions at two measurements. Even the two full projections together succeeded on fewer than a third of the groups.
+
+**What the swaps tell us.** For each subject we exchanged one projected activation at a time between paired questions. When only the negation changes, the modifier should reverse the answer and the base comparison should leave it alone. For opposite comparisons with no negation those roles reverse. Both original directions and both exchanges must work at each measurement. The full pair passed 58 negation checks and zero opposite-comparison checks. Three of the eight held wording pairs tested the latter. In those three pairs the full model produced only three complete groups to start with. This leaves little evidence of a reusable base comparison.
+
+The random selections ranged from 14 to 115 complete groups. We did not choose the highest-scoring seed for deployment. The fixed random control from the first experiment got 52. The compact projection including its indices takes 488 bytes. That brings the whole file to 515,088,436 bytes, saving 1,628 bytes against the single-projection file. The full pair takes 4,232 bytes. These savings apply to this small output component. The independent tests require complete replies, evidence, both record orders and rollback.
 
 ### Did the strength of the teacher’s confidence improve transfer?
 

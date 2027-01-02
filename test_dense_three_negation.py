@@ -80,6 +80,35 @@ class NegationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             r.units({768})
 
+    def test_exchanges(self):
+        gold = np.tile([1.0, 1.0, -1.0, -1.0], 24)
+        neg = np.column_stack((np.ones(96), gold))
+        for k in (1, 2, 3, 4):
+            self.assertEqual(r.sorting.swaps(k, neg, gold), [96, 24, 24])
+            self.assertEqual(r.sorting.swaps(k, neg[:, ::-1], gold), [96, 24, 0])
+        for k in (0, 6, 7):
+            self.assertEqual(r.sorting.swaps(k, neg, gold), [96, 24, 0])
+            self.assertEqual(r.sorting.swaps(k, neg[:, ::-1], gold), [96, 24, 24])
+        self.assertEqual(r.sorting.swaps(5, neg, gold), [96, 24, 0])
+        neg[0, 1] = 0
+        self.assertEqual(r.sorting.swaps(2, neg, gold), [95, 23, 23])
+        bad = gold.copy()
+        bad[0] = -1
+        with self.assertRaises(ValueError):
+            r.sorting.swaps(2, neg, bad)
+
+    def test_stability_folds(self):
+        rng = np.random.default_rng(912)
+        x = rng.normal(size=(70, 64))
+        t = x[:, [2, 7]]
+        words = np.repeat(np.arange(7), 10)
+        ids = r.sorting.stable(x, t, words)
+        self.assertEqual(len(set(ids)), fit.K)
+        np.testing.assert_array_equal(ids, r.sorting.stable(x, t, words))
+        with self.assertRaises(ValueError):
+            r.sorting.stable(x, t, words % 6)
+        self.assertEqual(r.sort_counts([[96, 24, 24]] * 8), [768, 192, 96, 72])
+
     def test_budgets(self):
         jobs = r.teacher.reasoning.schedule(self.qs)[:24]
         direct = {

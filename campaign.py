@@ -1041,6 +1041,7 @@ def sequence_jobs():
                             import dense_three_name_effect as name_effect
                             import dense_three_name_teacher as name_teacher
                             import dense_three_narrow_trial as narrow_trials
+                            import dense_three_negation_sort as polarity_sort
                             import dense_three_negation_teacher as polarity_teacher
                             import dense_three_negation_trial as polarity_trial
                             import dense_three_nuisance_trace as shelf_trace
@@ -2561,6 +2562,7 @@ def sequence_jobs():
                                             yield polarity_trial.data.job()
                                             yield replace(polarity_trial.fit.build(), key="polarity-rule-build")
                                             yield polarity_trial.fit.fit.job(new_states.CUTS[0])
+                                            yield polarity_sort.job(new_states.CUTS[0])
                                             yield polarity_trial.fit.job(new_states.CUTS[0])
                                             polarity_checks = list(polarity_trial.jobs(new_states.CUTS[0]))
                                             yield from polarity_checks[:4]
@@ -2656,6 +2658,7 @@ def sequence_jobs():
                                             yield contrast_trial.fit.job(new_states.CUTS[1])
                                             yield from contrast_trial.jobs(new_states.CUTS[1])
                                             yield polarity_trial.fit.fit.job(new_states.CUTS[1])
+                                            yield polarity_sort.job(new_states.CUTS[1])
                                             yield polarity_trial.fit.job(new_states.CUTS[1])
                                             yield from polarity_trial.jobs(new_states.CUTS[1])
                                             yield from span_layout.jobs(new_states.CUTS[1])
