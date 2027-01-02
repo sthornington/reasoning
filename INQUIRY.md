@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 491 MB student completed 953 of 960 comparisons. At 461 MB and 431 MB it completed zero.](#can-the-student-survive-removing-another-30-or-60-mb)** The failure repeated with two ways of selecting channels and on a CPU pilot. Restoring the original weights recovered every reply.
+**[The 431 MB student recovered 768 of 960 complete answers.](#what-survived-inside-the-431-mb-model)** A change to one row restored 839 correct first tokens. Writing the model’s selected values in the required format made the answers usable. The 491 MB reference still completed 953.
 
 ## How the student reached 712.7 MB
+
+**[The 491 MB student completed 953 of 960 comparisons. At 461 MB and 431 MB it completed zero.](#can-the-student-survive-removing-another-30-or-60-mb)** The failure repeated with two ways of selecting channels and on a CPU pilot. Restoring the original weights recovered every reply.
 
 **[The 491 MB student improved from 191 to 379 complete answers on 384 new comparisons.](#can-four-weights-connect-a-date-to-the-right-record)** Swapping the early activation for one date digit made all 384 replies follow the other request. These tests supplied the records. Independent searches remain a separate challenge.
 
@@ -3164,6 +3166,37 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### What survived inside the 431 MB model?
+
+**A model that gave zero complete replies could still compare two numbers.** On 192 histories, the smaller model selected by pricing groups together made 191 correct comparisons internally. The version selected one group at a time made 111. Both models had 908,158,208 body and adapter parameters. Both gave zero correct verdicts in their original replies.
+
+We recorded the path from a requested date to a measurement and the final decision. The controller allows the reader to guide the output when its score reaches 0.7. In the 491 MB reference it opened on every one of these 192 prompts. It stayed closed on all 192 after each of the four cuts.
+
+| Reader on 192 histories | Month located | Cutoff located | Measurement located | Internal comparison correct | Correct standalone verdicts after opening the gate |
+|---|---:|---:|---:|---:|---:|
+| 491 MB intact | 192 | 192 | 192 | 192 | 192 |
+| 461 MB joint | 176 | 184 | 176 | 180 | 172 |
+| 461 MB single | 176 | 172 | 184 | 175 | 158 |
+| 431 MB joint | 192 | 192 | 191 | 191 | 154 |
+| 431 MB single | 192 | 52 | 132 | 111 | 86 |
+
+The gate intervention restored some decisions. Telling the reader the evidence was present without changing the gate left every score unchanged. Across the four cuts, complete replies stayed at zero in every intervention. All four interventions reproduced after restoring the original model.
+
+**We tested a weight change separately from a decoding change.** We doubled the detector row’s 8,448 coefficients in the 431 MB joint model. Separately, we gave the runtime the required answer format. After the model chooses to answer and emits a verdict, this code writes the two spans it selected, with the required separators and stop. It does not supply the correct positions or decide whether the condition is true.
+
+| 431 MB joint model, out of 960 | Correct first token | Correct standalone verdict | Correct value | Complete |
+|---|---:|---:|---:|---:|
+| Original cut | 0 | 0 | 0 | 0 |
+| Weight edit | 839 | 644 | 0 | 0 |
+| Formatting | 0 | 0 | 0 | 0 |
+| Both | 839 | 839 | 864 | 768 |
+
+The formatter preserved the exact first token on every prompt. Without formatting, 195 correct first tokens failed to form a separate word in the finished answer. The 768 complete replies are a result for the combined system. Restoring the original cut reproduced its replies exactly.
+
+**The loss still matters.** The combination completed 335 of 384 on the first panel, 258 of 384 on the one-digit comparisons and 175 of 192 on the distractor test. It lost 189 of the 491 MB reference’s 953 successes and recovered four of its seven failures. The combined run took 49.45 seconds including repeats, with 752.2 MiB peak process memory. Stored weights remained at 431,342,644 bytes. That count excludes the runtime.
+
+We used the distractor results to choose the gain. All 960 prompts had been inspected in earlier runs and use 12 name families. These scores describe a repair on known cases. Independent tool use, unaided reasoning and comparison with the 120B teacher remain separate tests. [Diagnostic measurements](reports/cognition.md#can-simultaneous-removals-preserve-more-of-the-491-mb-student) · [Repair measurements](reports/cognition.md#can-reweighting-a-controller-recover-decisions-after-the-cut) · [Protocol](ACTIVATIONS.md#can-reweighting-a-controller-recover-decisions-after-the-cut).
+
 ### Can the student survive removing another 30 or 60 MB?
 
 **All four cuts failed.** The 491 MB student gave 953 complete answers on 960 supplied histories. Neither way of making a 461 MB or 431 MB model produced a single complete answer. The smaller files retained the exact decision weights, date connection and first transformer block. These are failed experiments, so the 491 MB model remains our reference.
@@ -3182,7 +3215,7 @@ Each time covers the same prompts and repeats. Output lengths varied. A fast fai
 
 **Did accounting for interactions help?** We priced each removal by the estimated loss in activation responses. Joint checked every allowed combination of channel groups within each eligible layer. Single sorted groups by their individual costs at the same layer widths. The methods agreed on 28 of 32 removals and 51 of 64. Joint had a slightly lower reserved activation cost at 64 groups and a slightly higher one at 32. Neither preserved the ability to answer. The estimates used activations captured before earlier reductions, so they could miss how the latest model depends on the remaining channels.
 
-Restoring the original files reproduced every CPU and GPU reply. The next check separates the student’s choice to answer from its ability to retrieve and compare the numbers. Autonomous tools, unaided reasoning and teacher comparisons are scored separately. [Measurements](reports/cognition.md#can-simultaneous-removals-preserve-more-of-the-491-mb-student) · [Protocol](ACTIVATIONS.md#can-simultaneous-removals-preserve-more-of-the-491-mb-student).
+Restoring the original files reproduced every CPU and GPU reply. The [follow-up](#what-survived-inside-the-431-mb-model) separates the student’s choice to answer from its ability to retrieve and compare the numbers. Autonomous tools, unaided reasoning and teacher comparisons are scored separately. [Measurements](reports/cognition.md#can-simultaneous-removals-preserve-more-of-the-491-mb-student) · [Protocol](ACTIVATIONS.md#can-simultaneous-removals-preserve-more-of-the-491-mb-student).
 
 ### Can four weights connect a date to the right record?
 

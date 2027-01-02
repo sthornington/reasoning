@@ -113,6 +113,7 @@ import dense_three_receipt_report as receipts
 import dense_three_refold_report as refold
 import dense_three_reinstate_report as block_tests
 import dense_three_relearn_report as relearn
+import dense_three_render_report as schema_results
 import dense_three_repay_report as paid_repair
 import dense_three_repeat_report as repeat_vectors
 import dense_three_repetition_report as repetition
@@ -313,6 +314,7 @@ def milestones():
     yield from observation.milestones()
     yield from calendar_link.milestones()
     yield from subset_results.milestones()
+    yield from schema_results.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -706,4 +708,5 @@ def report():
         *observation.report(),
         *calendar_link.report(),
         *subset_results.report(),
+        *schema_results.report(),
     ]

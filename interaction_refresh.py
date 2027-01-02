@@ -121,6 +121,7 @@ def section_rows(sections):
             three.mobile,
             three.observation,
             three.calendar_link,
+            three.subset_results,
         )
         and all(hasattr(s, "__name__") for s in sections)
     ):
@@ -281,6 +282,7 @@ def recent(previous, changed):
         three.observation,
         three.calendar_link,
         three.subset_results,
+        three.schema_results,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):

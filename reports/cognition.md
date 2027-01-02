@@ -93477,9 +93477,134 @@ Times and peak process memory include repeats. Rollback verified.
 | single64 | 21.02 | 753.3 |
 | restore | 54.37 | 795.8 |
 
+Post hoc diagnostic on 192 histories. Before intervening, count requests routed to an answer, controller scores reaching 0.7, and both. Month, Cutoff, Measurement and Card require the correct token location. Latent scores the reader’s internal comparison even if it would never be emitted.
+
+| Model | Answer route | Gate open | Both | Month | Cutoff | Measurement | Card | Latent |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| intact | 192 | 192 | 192 | 192 | 192 | 192 | 192 | 192 |
+| joint32 | 176 | 0 | 0 | 176 | 184 | 176 | 172 | 180 |
+| single32 | 176 | 0 | 0 | 176 | 172 | 184 | 192 | 175 |
+| joint64 | 192 | 0 | 0 | 192 | 192 | 191 | 176 | 191 |
+| single64 | 192 | 0 | 0 | 192 | 52 | 132 | 176 | 111 |
+
+Replay must reproduce the original replies. Gate opens the controller at every token. Route tells the student all requested records are present. Both combines them. These are diagnostic interventions with supplied evidence. Lost and Gained compare complete replies with Replay.
+
+| Model | Intervention | Verdict | Value | Complete | Month pairs | Lost | Gained |
+|---|---|---:|---:|---:|---:|---:|---:|
+| intact | replay | 192 | 190 | 190 | 94 | 0 | 0 |
+| intact | gate | 192 | 190 | 190 | 94 | 0 | 0 |
+| intact | route | 192 | 190 | 190 | 94 | 0 | 0 |
+| intact | both | 192 | 190 | 190 | 94 | 0 | 0 |
+| joint32 | replay | 28 | 0 | 0 | 0 | 0 | 0 |
+| joint32 | gate | 172 | 0 | 0 | 0 | 0 | 0 |
+| joint32 | route | 28 | 0 | 0 | 0 | 0 | 0 |
+| joint32 | both | 180 | 0 | 0 | 0 | 0 | 0 |
+| single32 | replay | 56 | 0 | 0 | 0 | 0 | 0 |
+| single32 | gate | 158 | 0 | 0 | 0 | 0 | 0 |
+| single32 | route | 56 | 0 | 0 | 0 | 0 | 0 |
+| single32 | both | 167 | 0 | 0 | 0 | 0 | 0 |
+| joint64 | replay | 0 | 0 | 0 | 0 | 0 | 0 |
+| joint64 | gate | 154 | 0 | 0 | 0 | 0 | 0 |
+| joint64 | route | 0 | 0 | 0 | 0 | 0 | 0 |
+| joint64 | both | 154 | 0 | 0 | 0 | 0 | 0 |
+| single64 | replay | 0 | 0 | 0 | 0 | 0 | 0 |
+| single64 | gate | 86 | 0 | 0 | 0 | 0 | 0 |
+| single64 | route | 0 | 0 | 0 | 0 | 0 | 0 |
+| single64 | both | 86 | 0 | 0 | 0 | 0 | 0 |
+
+Intervention rollback verified.
+
 Transfer and rollback pending for tools.
 
 Transfer and rollback pending for replica.
+
+**Can reweighting a controller recover decisions after the cut?** [Protocol](ACTIVATIONS.md#can-reweighting-a-controller-recover-decisions-after-the-cut).
+
+<a id="can-reweighting-a-controller-recover-decisions-after-the-cut"></a>
+
+Replay uses the original cut. Weight doubles the 8,448 coefficients of the activation detector. Format fixes the response structure after an active answer decision. Both combines these changes. Card and measurement locations still come from the reader. The model and head files keep the same size. The formatter changes the runtime.
+
+These are follow-ups on previously inspected cases. The distractor panel informed the edit. Both months requires complete replies to both requests. Losses compare against the intact 491 MB reader. Intervals use 2,000 resamples of 12 name families. Times and memory cover 960 prompts plus repeats. Teacher retention compares against Replay at the same size.
+
+Exact baseline and restoration verified for joint64.
+
+The first token can be correct even if later text runs into it. Lost word counts correct initial tokens that no longer form the correct standalone word. Verdict scores that word in the final decoded reply.
+
+| Model | Panel | Arm | YES or NO token | Correct token | Lost word | Verdict |
+|---|---|---|---:|---:|---:|---:|
+| joint64 | crossed | replay | 0 | 0 | 0 | 0 |
+| joint64 | crossed | weight | 384 | 336 | 64 | 272 |
+| joint64 | crossed | format | 0 | 0 | 0 | 0 |
+| joint64 | crossed | both | 384 | 336 | 0 | 336 |
+| joint64 | digit | replay | 0 | 0 | 0 | 0 |
+| joint64 | digit | weight | 384 | 312 | 94 | 218 |
+| joint64 | digit | format | 0 | 0 | 0 | 0 |
+| joint64 | digit | both | 384 | 312 | 0 | 312 |
+| joint64 | distractor | replay | 0 | 0 | 0 | 0 |
+| joint64 | distractor | weight | 192 | 191 | 37 | 154 |
+| joint64 | distractor | format | 0 | 0 | 0 | 0 |
+| joint64 | distractor | both | 192 | 191 | 0 | 191 |
+
+| Model | Panel | Arm | Count | Verdict | Value | Complete | Both months | Lost vs 491 MB | New vs 491 MB |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| joint64 | crossed | replay | 384 | 0 | 0 | 0 | 0 | 384 | 0 |
+| joint64 | crossed | weight | 384 | 272 | 0 | 0 | 0 | 384 | 0 |
+| joint64 | crossed | format | 384 | 0 | 0 | 0 | 0 | 384 | 0 |
+| joint64 | crossed | both | 384 | 336 | 383 | 335 | 148 | 49 | 0 |
+| joint64 | digit | replay | 384 | 0 | 0 | 0 | 0 | 379 | 0 |
+| joint64 | digit | weight | 384 | 218 | 0 | 0 | 0 | 379 | 0 |
+| joint64 | digit | format | 384 | 0 | 0 | 0 | 0 | 379 | 0 |
+| joint64 | digit | both | 384 | 312 | 290 | 258 | 82 | 123 | 2 |
+| joint64 | distractor | replay | 192 | 0 | 0 | 0 | 0 | 190 | 0 |
+| joint64 | distractor | weight | 192 | 154 | 0 | 0 | 0 | 190 | 0 |
+| joint64 | distractor | format | 192 | 0 | 0 | 0 | 0 | 190 | 0 |
+| joint64 | distractor | both | 192 | 191 | 191 | 175 | 87 | 17 | 2 |
+
+| Model | Panel | Arm | Against | Lost | Gained | Change | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| joint64 | crossed | weight | replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | crossed | format | replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | crossed | both | replay | 0 | 335 | 335 | 315 | 356 |
+| joint64 | crossed | both | weight | 0 | 335 | 335 | 315 | 356 |
+| joint64 | crossed | both | format | 0 | 335 | 335 | 315 | 356 |
+| joint64 | digit | weight | replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | digit | format | replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | digit | both | replay | 0 | 258 | 258 | 226 | 288 |
+| joint64 | digit | both | weight | 0 | 258 | 258 | 226 | 288 |
+| joint64 | digit | both | format | 0 | 258 | 258 | 226 | 288 |
+| joint64 | distractor | weight | replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | distractor | format | replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | distractor | both | replay | 0 | 175 | 175 | 143 | 192 |
+| joint64 | distractor | both | weight | 0 | 175 | 175 | 143 | 192 |
+| joint64 | distractor | both | format | 0 | 175 | 175 | 143 | 192 |
+
+| Model | Arm | Seconds | RSS MiB |
+|---|---|---:|---:|
+| joint64 | replay | 49.53 | 753.7 |
+| joint64 | weight | 50.10 | 751.8 |
+| joint64 | format | 49.59 | 753.7 |
+| joint64 | both | 49.45 | 752.2 |
+| joint64 | restore | 49.64 | 753.7 |
+
+Pending restoration for single64.
+
+The first token can be correct even if later text runs into it. Lost word counts correct initial tokens that no longer form the correct standalone word. Verdict scores that word in the final decoded reply.
+
+| Model | Panel | Arm | YES or NO token | Correct token | Lost word | Verdict |
+|---|---|---|---:|---:|---:|---:|
+| single64 | crossed | replay | 0 | 0 | 0 | 0 |
+| single64 | digit | replay | 0 | 0 | 0 | 0 |
+| single64 | distractor | replay | 0 | 0 | 0 | 0 |
+
+| Model | Panel | Arm | Count | Verdict | Value | Complete | Both months | Lost vs 491 MB | New vs 491 MB |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| single64 | crossed | replay | 384 | 0 | 0 | 0 | 0 | 384 | 0 |
+| single64 | digit | replay | 384 | 0 | 0 | 0 | 0 | 379 | 0 |
+| single64 | distractor | replay | 192 | 0 | 0 | 0 | 0 | 190 | 0 |
+
+| Model | Arm | Seconds | RSS MiB |
+|---|---|---:|---:|
+| single64 | replay | 20.26 | 753.5 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

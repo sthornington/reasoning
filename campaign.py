@@ -1113,6 +1113,8 @@ def sequence_jobs():
                             import dense_three_reinstate as block_tests
                             import dense_three_reinstate_repeat as block_repeat
                             import dense_three_relearn_trial as relearn
+                            import dense_three_render as schema_trial
+                            import dense_three_render_sessions as schema_sessions
                             import dense_three_repay as paid_repair
                             import dense_three_repeat_capture as repeat_scores
                             import dense_three_repeat_fit as repeat_fit
@@ -2719,6 +2721,8 @@ def sequence_jobs():
                                             yield mobile_long
                                             yield from (j for j in subset_runs if j.key.startswith("subset-gpu-"))
                                             yield from subset_route.jobs()
+                                            yield from schema_trial.jobs()
+                                            yield schema_sessions.build()
                                             yield request_direct
                                             close_direct, close_long = calendar_panel.jobs()
                                             yield close_direct
@@ -2732,6 +2736,8 @@ def sequence_jobs():
                                             yield from observation_sessions.jobs(observation_sessions.LOGIC)
                                             yield from calendar_sessions.jobs(calendar_sessions.LOGIC)
                                             yield from subset_sessions.jobs(subset_sessions.LOGIC)
+                                            yield from schema_sessions.jobs(schema_sessions.TOOLS)
+                                            yield from schema_sessions.jobs(schema_sessions.LOGIC)
                                             yield from (j for j in subset_runs if j.key.startswith("subset-cpu-"))
                                             yield request_long
                                             yield close_long
