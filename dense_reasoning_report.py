@@ -3,8 +3,13 @@
 import random
 
 import dense_reasoning_budget as b
+import dense_reasoning_close as close
+import dense_reasoning_live as live
+import dense_reasoning_native as native
 import dense_reasoning_precision as files
+import dense_reasoning_reserve as reserve
 import dense_reasoning_restore as restore
+import dense_reasoning_write as edit
 import dense_three_action_exit_report as prior
 import dense_three_policy_controls as old
 from dense_channel_report import table
@@ -18,22 +23,54 @@ OK, ROUTE, WRONG, LIMIT, FORMAT = range(5)
 ROUTES = {q.SEARCH: ("LOOKUP A", "LOOKUP B"), q.PLAY: ("X", "Y")}
 
 
+def student(role, mode):
+    return b if mode == b.DIRECT else native.native(role)
+
+
+def packed(mode):
+    return files if mode == b.DIRECT else native.compressed()
+
+
+def retired():
+    return b.location(b.SMALL, b.FORMS[0], b.LONG).with_suffix(".progress")
+
+
+def diagnostic():
+    if not retired().exists():
+        return []
+    stage = b.stage(b.SMALL, b.FORMS[0])
+    data = stage.STORE.load(retired(), stage.config(b.LONG))
+    stage.validate(b.LONG, data, False)
+    rows = data["opening"][:96]
+    if len(rows) != 96:
+        return []
+    return [
+        f"Preliminary 3B formatting check without the model’s supplied guidance. Among the first {len(rows)} arithmetic and order requests, {sum(v[-1] for v in rows)} stopped, {sum(not v[-1] for v in rows)} reached the cap, and {sum(bool(v[1]) for v in rows)} returned a readable final answer. This incomplete run is excluded from the comparisons.",
+        "",
+    ]
+
+
 def milestones():
+    yield retired()
+    yield from reserve.milestones()
+    yield live.DONE
+    yield close.DONE
+    yield edit.DONE
     yield files.r.DONE
     yield restore.DONE
     for mode in b.ref.MODES:
         for arm in files.ARMS:
-            yield files.marker(arm, mode)
+            yield packed(mode).marker(arm, mode)
     for s in old.p.TEST:
         yield old.marker(old.FULL, s)
         yield old.p.reference(s).marker(b.LONG)
     for mode in b.ref.MODES:
         for role in b.ROLES:
-            yield b.receipt(role, mode)
+            yield student(role, mode).receipt(role, mode)
         for s in b.FORMS:
             yield b.test.cohort().reference(s).marker(mode)
             for role in b.ROLES:
-                yield b.location(role, s, mode)
+                yield student(role, mode).location(role, s, mode)
 
 
 def classify(reply, expected, allowed, wrong):
@@ -161,8 +198,8 @@ def records():
     ] + [
         (
             b.NAMES[role] + " " + mode,
-            lambda s, r=role, m=mode: b.checked(r, s, m),
-            lambda s, r=role, m=mode: b.location(r, s, m),
+            lambda s, r=role, m=mode: student(r, m).checked(r, s, m),
+            lambda s, r=role, m=mode: student(r, m).location(r, s, m),
         )
         for role in b.ROLES
         for mode in b.ref.MODES
@@ -225,8 +262,8 @@ def report():
                 )
     for role in b.ROLES:
         for mode in b.ref.MODES:
-            if b.receipt(role, mode).is_file():
-                meta = b.verified(role, mode)
+            if student(role, mode).receipt(role, mode).is_file():
+                meta = student(role, mode).verified(role, mode)
                 costs.append(
                     row(
                         b.NAMES[role],
@@ -262,7 +299,7 @@ def report():
             coverage,
             3,
         ),
-        "Switching from direct to deliberating on shared forms. Bootstrap limits cover the net change in retained teacher pairs, resampling the 24 family indices with all skills together 1,000 times. Both the response prefix and budget change.",
+        "Switching from direct to deliberating on shared forms. Bootstrap limits cover the net change in retained teacher pairs, resampling the 24 family indices with all skills together 1,000 times. The prefix and budget change. Deliberating students also receive the model’s supplied formatting instructions and run in batches of 48. Direct students and the teacher run in batches of 24.",
         "",
         *table(
             "Model/Forms/Direct pairs/Deliberating pairs/Both/Gained/Lost/Net/Low/High",
@@ -281,7 +318,10 @@ def report():
         ),
         "Resource counts for completed student runs include the full BF16 checkpoint with its unused vision components. CUDA counts cover peak PyTorch allocation during loading and generation. They exclude driver and non-PyTorch allocations. These closed simulations measure specific decisions, including one-step lookup and play.",
         "",
+        *diagnostic(),
+        *reserve.report(),
         *precision(),
+        *interventions(),
     ]
 
 
@@ -348,18 +388,20 @@ def precision():
                 )
     panel = b.test.cohort()
     for mode in b.ref.MODES:
-        if not b.receipt(b.SMALL, mode).is_file():
+        if not student(b.SMALL, mode).receipt(b.SMALL, mode).is_file():
             continue
-        original = {s: b.checked(b.SMALL, s, mode) for s in b.FORMS}
+        original = {
+            s: student(b.SMALL, mode).checked(b.SMALL, s, mode) for s in b.FORMS
+        }
         teacher = {s: panel.reference(s).checked(b.LONG) for s in b.FORMS}
         base = prior.outcomes(original, b.FORMS, q.N)[1]
         goal = prior.outcomes(teacher, b.FORMS, q.N)[1]
         sets = {}
         for arm in files.ARMS:
-            if not files.marker(arm, mode).is_file():
+            if not packed(mode).marker(arm, mode).is_file():
                 continue
-            meta = files.validated(arm, mode)
-            values = {s: files.stage(arm, s).checked(mode) for s in b.FORMS}
+            meta = packed(mode).validated(arm, mode)
+            values = {s: packed(mode).stage(arm, s).checked(mode) for s in b.FORMS}
             label = arm + " " + mode
             summary, skills, _ = assessment(
                 label, b.FORMS, panel.panel, values, teacher
@@ -441,5 +483,89 @@ def precision():
             "Restoring original text weights/Identical openings of 288/All follow-ups identical/Identical scores of 336",
             rollback,
             1,
+        ),
+    ]
+
+
+def interventions():
+    if not edit.DONE.exists() and not live.DONE.exists() and not close.DONE.exists():
+        return []
+    forms = b.FORMS
+    cohort = b.test.cohort()
+    teacher = {s: cohort.reference(s).checked(b.LONG) for s in forms}
+    totals, breaks, skills, effects, changes = [], [], [], [], []
+
+    def summarize(label, values, baseline):
+        result, missed, absolute = assessment(
+            label, forms, cohort.panel, values, teacher
+        )
+        totals.append(result)
+        breaks.extend(missed)
+        skills.extend(absolute)
+        source = prior.outcomes(baseline, forms, q.N)[1]
+        after = prior.outcomes(values, forms, q.N)[1]
+        changes.append(row(label, *prior.difference(source, after, q.N)))
+
+    if edit.DONE.exists():
+        data = edit.checked()
+        direct = {s: b.checked(b.SMALL, s, b.DIRECT) for s in forms}
+        for arm in edit.ARMS:
+            summarize(
+                arm, {s: edit.stage(arm, s).checked(b.DIRECT) for s in forms}, direct
+            )
+            for panel in (edit.r.VERIFY, edit.r.REPEAT):
+                base = files.r.checked()[panel]["base"]
+                delta = [a - c for a, c in zip(data[arm][panel], base, strict=True)]
+                effects.append(
+                    row(
+                        arm,
+                        panel,
+                        f"{data[arm]['norm']:.5f}",
+                        f"{sum(delta) / len(delta):.5f}",
+                        sum(t > 0 for t in delta),
+                        len(delta),
+                    )
+                )
+    replay = []
+    if live.DONE.exists():
+        match = live.verified()
+        summarize(
+            "Live reserve",
+            {s: live.trial(s).checked(b.LONG) for s in forms},
+            {s: native.native(b.SMALL).checked(b.SMALL, s, b.LONG) for s in forms},
+        )
+        replay = [row(s, 288 - match[s][0], match[s][0]) for s in forms]
+    if close.DONE.exists():
+        closer = close.driver()
+        closer.verified()
+        summarize(
+            "Close at 744",
+            {s: closer.trial(s).checked(b.LONG) for s in forms},
+            {s: native.native(b.SMALL).checked(b.SMALL, s, b.LONG) for s in forms},
+        )
+    return [
+        "**Can the layer 18 signal guide a useful weight edit?** [Protocol](ACTIVATIONS.md#can-the-layer-18-signal-guide-a-useful-weight-edit).",
+        "",
+        "The weight trials compare changed down-projection columns with the unmodified 3B direct model. Live reserve and Close at 744 are generation tests without weight changes. Both compare with the 3B native deliberation run. Close at 744 retains the generated context and supplies only a closing marker before the last 24 tokens. Positive margin changes favor the teacher’s choice. A replay match requires the same opening reply, stop flag and total generated tokens. Second turns are earned separately.",
+        "",
+        *table(
+            "Edit/Set/Weight change norm/Mean margin change/Positive/Pairs", effects, 2
+        ),
+        *table("Live reserve form/Opening matches/Mismatches", replay, 1),
+        *table(
+            "Treatment/Forms/Calls/Tokens/Limit/Seconds/Right/Teacher right/Kept/Lost/Pairs/Teacher pairs/Kept/Lost",
+            totals,
+            1,
+        ),
+        *table("Compared with own baseline/Both/Gained/Lost/Net/Low/High", changes, 1),
+        *table(
+            "Treatment/Forms/Skill/Teacher pairs/Kept/Wrong move/Wrong answer/Limit/Other format",
+            breaks,
+            3,
+        ),
+        *table(
+            "Treatment/Forms/Skill/Right/Pairs/Extra/Versions at limit across forms",
+            skills,
+            3,
         ),
     ]

@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[The 3B model kept 60 of 96 teacher pairs in a replay with time reserved for a short answer.](#can-a-short-reply-rescue-an-unfinished-decision)** Unrestricted use of the same 768 tokens kept 37. This covers one wording of five single-turn skills. It includes no complete riddle or grid pair. The result uses the original weights.
+
 **[The 120B teacher went from 55 complete pairs to 134 when it could deliberate.](#can-an-uncut-student-keep-more-reasoning-with-the-same-token-allowance)** The original 3B model kept nine in direct mode. [Swapping selected channels in layer 18](#which-channels-need-more-precision-when-the-answer-changes) changed the preference for the teacher’s answers on two sets. Giving those channels more precision still left just one complete pair in the 2.03 GB file.
 
 **[A 20.4% smaller file reproduced every score on 96 CPU requests.](#can-we-shrink-the-token-table-without-changing-the-answer)** The 244.47 MB model preserved tokenization on 3,456 evaluation requests. It also preserved the original model’s failure to solve any of the teacher’s 12 complete pilot pairs. Mixed-script inputs became much longer.
@@ -3199,6 +3201,33 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Can a short reply rescue an unfinished decision?
+
+**A fallback helped the original 3B model keep more of the 120B teacher’s decisions.** On the first wording, the long run correctly answered every arithmetic and ordering question it finished. It also reached the limit on 23 of these 96 questions. A direct answer sometimes worked when the long attempt ran out of time.
+
+We replayed a rule that allows up to 744 tokens for deliberation. If there is still no finished, nonempty reply, give the same student up to 24 tokens to answer the original question directly. This uses at most 768 generated tokens per turn. The second prompt costs extra processing. The rule never sees a correctness label.
+
+| Complete pairs, first wording | Direct | Deliberating | Reserve replay | 120B deliberating |
+|---|---:|---:|---:|---:|
+| Arithmetic | 0 | 19 | 22 | 24 |
+| Order | 21 | 9 | 23 | 24 |
+| Riddles | 0 | 0 | 0 | 24 |
+| Grid | 0 | 0 | 0 | 0 |
+| Reading | 4 | 9 | 15 | 24 |
+| Total out of 120 | 25 | 37 | 60 | 96 |
+
+Compared with deliberating, the replay gained 23 complete pairs and lost none. The student still missed 36 teacher pairs. The teacher could solve no grid pairs here. Neither result demonstrates grid reasoning. These 120 pairs exclude tool calls and games because changing the opening can change which observations the model earns.
+
+**One setup issue mattered.** With the same custom system message as the teacher, Ministral’s default instructions for formatting a final answer were absent. The first 96 requests yielded 84 stops without a readable final answer and 12 timeouts. We stopped that run and retained the diagnostic. For the long student run above we appended the formatting instructions shipped with the checkpoint and increased batch size from 24 to 48. The tasks and evidence stayed fixed.
+
+**Across two wordings**, the replay solved 19 arithmetic pairs and 23 order pairs out of 24 each. Deliberation alone solved 15 and nine. Direct mode solved zero and 17. The second wording changes how the same underlying problems are stated. These 48 families have already informed the choice of policy.
+
+**Including interactions changes the interpretation.** The actual 768-token 3B run finished 103 of 288 opening requests on the first wording. Every finished answer was right, but every lookup and game opening hit the cap. Without a successful move, the student never received the observation. It retained 37 of the teacher’s 142 complete pairs across all seven skills in that wording, compared with 26 in direct mode. The 60 of 96 result covers only the five single-turn skills in replay.
+
+The fallback is a generation policy. These results provide no evidence yet that a weight edit transfers the improvement. We chose the rule after seeing the first arithmetic and order results. The [live test](ACTIVATIONS.md#can-a-short-reply-rescue-an-unfinished-decision) checks actual generation and interactive behavior. The [aggregate report](reports/cognition.md#can-an-uncut-student-keep-more-reasoning-with-the-same-token-allowance) adds new wordings as each group finishes.
+
+The separate [layer 18 weight experiment](ACTIVATIONS.md#can-the-layer-18-signal-guide-a-useful-weight-edit) uses the teacher’s changing decisions to fit 576 columns in one projection. It tests those columns against the reversed edit, a randomized training signal and a fit on random channels. Each edit must restore the original measurements after removal.
 
 ### Can an uncut student keep more reasoning with the same token allowance?
 

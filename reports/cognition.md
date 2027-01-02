@@ -107040,6 +107040,7 @@ Each set contains 336 decisions and 168 pairs. Right and pairs require success i
 | 120B direct | 3 | 1152 | 2539 | 0 | 86.7 | 219 | 268 | 180 | 88 | 55 | 134 | 49 | 85 |
 | 120B deliberating | 3 | 1128 | 298074 | 144 | 2611.2 | 268 | 268 | 268 | 0 | 134 | 134 | 134 | 0 |
 | 3B direct | 3 | 1036 | 4101 | 25 | 24.3 | 117 | 268 | 93 | 175 | 9 | 134 | 9 | 125 |
+| 3B deliberating | 1 | 288 | 178504 | 185 | 377.3 | 103 | 284 | 103 | 181 | 37 | 142 | 37 | 105 |
 
 Why a teacher pair was lost. First count any well-formed wrong opening move, then any well-formed wrong final choice, then any unfinished turn, then other malformed replies. Each pair appears once. Some failures overlap. A finished wrong choice survives a hypothetical repair confined to malformed or unfinished turns. This distinction does not identify which internal computation failed.
 
@@ -107077,6 +107078,14 @@ Why a teacher pair was lost. First count any well-formed wrong opening move, the
 | 3B direct | 3 | lookup | 18 | 0 | 8 | 8 | 0 | 2 |
 | 3B direct | 3 | game | 20 | 0 | 0 | 0 | 6 | 14 |
 | 3B direct | 3 | all | 134 | 9 | 8 | 94 | 7 | 16 |
+| 3B deliberating | 1 | arithmetic | 24 | 19 | 0 | 0 | 5 | 0 |
+| 3B deliberating | 1 | order | 24 | 9 | 0 | 0 | 15 | 0 |
+| 3B deliberating | 1 | riddle | 24 | 0 | 0 | 0 | 24 | 0 |
+| 3B deliberating | 1 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3B deliberating | 1 | reading | 24 | 9 | 0 | 0 | 15 | 0 |
+| 3B deliberating | 1 | lookup | 23 | 0 | 0 | 0 | 23 | 0 |
+| 3B deliberating | 1 | game | 23 | 0 | 0 | 0 | 23 | 0 |
+| 3B deliberating | 1 | all | 142 | 37 | 0 | 0 | 105 | 0 |
 
 Absolute scores include skills where the teacher solved no pairs. Each skill offers 48 decisions and 24 pairs. Extra counts pairs solved only by the model in this row relative to the deliberating teacher. A turn at the limit on a shared opening counts against both versions.
 
@@ -107110,24 +107119,52 @@ Absolute scores include skills where the teacher solved no pairs. Each skill off
 | 3B direct | 3 | reading | 12 | 0 | 0 | 17 |
 | 3B direct | 3 | lookup | 0 | 0 | 0 | 2 |
 | 3B direct | 3 | game | 0 | 0 | 0 | 12 |
+| 3B deliberating | 1 | arithmetic | 42 | 19 | 0 | 6 |
+| 3B deliberating | 1 | order | 31 | 9 | 0 | 17 |
+| 3B deliberating | 1 | riddle | 3 | 0 | 0 | 45 |
+| 3B deliberating | 1 | grid | 0 | 0 | 0 | 48 |
+| 3B deliberating | 1 | reading | 27 | 9 | 0 | 21 |
+| 3B deliberating | 1 | lookup | 0 | 0 | 0 | 48 |
+| 3B deliberating | 1 | game | 0 | 0 | 0 | 48 |
 
-Switching from direct to deliberating on shared forms. Bootstrap limits cover the net change in retained teacher pairs, resampling the 24 family indices with all skills together 1,000 times. Both the response prefix and budget change.
+Switching from direct to deliberating on shared forms. Bootstrap limits cover the net change in retained teacher pairs, resampling the 24 family indices with all skills together 1,000 times. The prefix and budget change. Deliberating students also receive the model’s supplied formatting instructions and run in batches of 48. Direct students and the teacher run in batches of 24.
 
 | Model | Forms | Direct pairs | Deliberating pairs | Both | Gained | Lost | Net | Low | High |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 120B | 3 | 55 | 134 | 49 | 85 | 6 | 79 | 68 | 90 |
+| 3B | 1 | 26 | 37 | 9 | 28 | 17 | 11 | 2 | 20 |
 
 Restricting the same comparison to pairs solved by the deliberating teacher makes its own losses zero by construction. Use the previous table to see all losses.
 
 | Model | Forms | Teacher pairs | Direct | Deliberating | Both | Gained | Lost | Net | Low | High |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 120B | 3 | 134 | 49 | 134 | 49 | 85 | 0 | 85 | 76 | 95 |
+| 3B | 1 | 142 | 26 | 37 | 9 | 28 | 17 | 11 | 2 | 20 |
 
 | Model | Mode | Parameters | Checkpoint bytes | Peak allocated CUDA bytes |
 |---|---|---:|---:|---:|
 | 3B | direct | 3849090048 | 7698241056 | 8303072256 |
 
 Resource counts for completed student runs include the full BF16 checkpoint with its unused vision components. CUDA counts cover peak PyTorch allocation during loading and generation. They exclude driver and non-PyTorch allocations. These closed simulations measure specific decisions, including one-step lookup and play.
+
+Preliminary 3B formatting check without the model’s supplied guidance. Among the first 96 arithmetic and order requests, 84 stopped, 12 reached the cap, and 0 returned a readable final answer. This incomplete run is excluded from the comparisons.
+
+Interim results for each complete block of 48 single-turn decisions. Counts of pairs require both versions within that wording. Direct allows 24 tokens and long allows 768. Reserve replays the long reply if it stopped with nonempty text by token 744. Otherwise it spends up to 24 tokens on the recorded direct response. Retry counts these calls. Tokens count the generated tokens that policy would have consumed. A second prompt evaluation costs additional time. This replay assumes greedy prefixes remain unchanged under the earlier cutoff. No model gets the other model’s replies.
+
+| Model | Form | Skill | Long right | Limit | Retry | Tokens | Direct pairs | Long pairs | Reserve pairs | Teacher pairs | Gained | Lost | Kept | Lost teacher |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3B | replication | arithmetic | 42 | 6 | 6 | 20096 | 0 | 19 | 22 | 24 | 3 | 0 | 22 | 2 |
+| 3B | replication | order | 31 | 17 | 17 | 19489 | 21 | 9 | 23 | 24 | 14 | 0 | 23 | 1 |
+| 3B | replication | riddle | 3 | 45 | 45 | 35351 | 0 | 0 | 0 | 24 | 0 | 0 | 0 | 24 |
+| 3B | replication | grid | 0 | 48 | 48 | 35808 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3B | replication | reading | 27 | 21 | 21 | 27970 | 4 | 9 | 15 | 24 | 6 | 0 | 15 | 9 |
+| 3B | rephrased | arithmetic | 43 | 5 | 5 | 16209 | 0 | 20 | 21 | 24 | 1 | 0 | 21 | 3 |
+| 3B | rephrased | order | 36 | 12 | 12 | 17157 | 17 | 13 | 24 | 24 | 11 | 0 | 24 | 0 |
+
+| Model | Skill | Forms | Direct across forms | Long across forms | Reserve across forms | Teacher across forms | Kept | Lost teacher | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3B | arithmetic | 2 | 0 | 15 | 19 | 24 | 19 | 5 | 4 | 0 |
+| 3B | order | 2 | 17 | 9 | 23 | 24 | 23 | 1 | 14 | 0 |
 
 **Which channels need more precision when the answer changes?** [Protocol](ACTIVATIONS.md#which-channels-need-more-precision-when-the-answer-changes).
 

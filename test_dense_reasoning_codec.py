@@ -86,3 +86,68 @@ class Codec(unittest.TestCase):
         self.assertTrue(torch.equal(y[:, -1, ::2], v[:, -1, ::2]))
         self.assertTrue(torch.equal(y[:, -1, 1::2], v[[1, 0, 3, 2], -1, 1::2]))
         self.assertTrue(torch.equal(hook(None, (y,))[0], v))
+
+
+class Projection(unittest.TestCase):
+    def test_regularized_fit(self):
+        import dense_reasoning_write as w
+
+        x = torch.tensor([[1.0, 0.0], [0.0, 1.0], [1.0, 0.0]])
+        g = torch.tensor([[1.0, 0.0], [0.0, 1.0], [1.0, 0.0]])
+        y = torch.tensor([1.0, -1.0, 1.0])
+        fit = w.solution(x, g, torch.eye(2), y)
+        # Compare to explicit regression on vectorized outer products.
+        j = torch.einsum("ni,nj->nij", g, x).reshape(3, 4)
+        direct = torch.linalg.solve(j.T @ j + torch.eye(4) * w.RIDGE, j.T @ y)
+        torch.testing.assert_close(fit.reshape(-1), direct)
+        torch.testing.assert_close(w.solution(x, g, torch.eye(2), -y), -fit)
+
+    def test_reversible_installation(self):
+        import dense_reasoning_write as w
+
+        weight = torch.arange(12, dtype=torch.bfloat16).view(3, 4)
+        saved = weight.clone()
+        cols = torch.tensor([3, 1])
+        proposal = -weight.index_select(1, cols)
+        with self.assertRaises(RuntimeError), w.apply(weight, cols, proposal):
+            self.assertTrue(torch.equal(weight[:, cols], proposal))
+            self.assertTrue(torch.equal(weight[:, ::2], saved[:, ::2]))
+            raise RuntimeError("interrupted trial")
+        self.assertTrue(torch.equal(weight, saved))
+        with (
+            self.assertRaises(ValueError),
+            w.apply(weight, torch.tensor([1, 1]), proposal),
+        ):
+            self.fail("duplicate column accepted")
+
+
+class DeadlineControl(unittest.TestCase):
+    def test_force_only_if_still_thinking(self):
+        import dense_reasoning_close as close
+
+        prefix = 7
+        scores = torch.randn(3, 128)
+        data = torch.ones((3, prefix + 743), dtype=torch.long)
+        # The format example in the instructions already contains a closing token.
+        data[:, 2] = close.CLOSE
+        data[1, prefix + 40] = close.CLOSE
+        data[2, prefix + 300] = 2
+        proc = close.CloseAtLimit(prefix, 2)
+        self.assertIs(proc(data[:, :-1], scores), scores)
+        out = proc(data, scores)
+        self.assertTrue(proc.seen)
+        self.assertTrue(torch.equal(out[1:], scores[1:]))
+        self.assertEqual(out[0].isfinite().sum().item(), 1)
+        self.assertEqual(out[0].argmax().item(), close.CLOSE)
+        self.assertTrue(scores.isfinite().all())
+
+    def test_isolated_outputs(self):
+        import dense_reasoning_close as close
+
+        m = close.driver()
+        self.assertNotEqual(m.DONE, close.live.DONE)
+        for s in close.b.FORMS:
+            self.assertNotEqual(
+                m.trial(s).marker(close.b.LONG),
+                close.live.trial(s).marker(close.b.LONG),
+            )

@@ -79,3 +79,76 @@ class Decisions(unittest.TestCase):
                 )
         with self.assertRaises(ValueError):
             b.location("teacher", b.FORMS[0], b.DIRECT)
+
+    def test_native_profile(self):
+        import dense_reasoning_native as n
+
+        for role in b.ROLES:
+            s = b.FORMS[0]
+            old = b.stage(role, s)
+            trial = n.native(role).stage(role, s)
+            self.assertEqual(old.BATCH, 24)
+            self.assertEqual(trial.BATCH, 48)
+            self.assertEqual(trial.config(b.LONG)["extra_system_guidance"], n.GUIDE)
+            self.assertFalse(old.config(b.LONG)["extra_system_guidance"])
+            self.assertNotEqual(old.marker(b.LONG), trial.marker(b.LONG))
+            self.assertEqual(old.panel.panel(), trial.panel.panel())
+        self.assertEqual(n.compressed().stage("sensitive", s).BATCH, n.BATCH)
+
+    def test_no_forced_observation(self):
+        import dense_reasoning_rank as contrast
+
+        s = [c for c in q.panel() if c.skill == q.SEARCH][:2]
+        self.assertFalse(contrast.decisions(s, [("?", 1, True)], []))
+        self.assertFalse(
+            contrast.decisions(s, [(s[0].move, 2, True)], [("YES", 2, True)] * 2)
+        )
+        self.assertEqual(
+            len(
+                contrast.decisions(
+                    s, [(s[0].move, 2, True)], [("YES", 2, True), ("NO", 2, True)]
+                )
+            ),
+            1,
+        )
+
+
+class Deadline(unittest.TestCase):
+    def test_budget_boundary(self):
+        import dense_reasoning_reserve as v
+
+        short = ("NO", 24, True)
+        on_time = ("YES", 744, True)
+        for late in [("YES", 745, True), ("YES", 768, False), ("", 768, False)]:
+            self.assertEqual(v.decide(short, late), (short, True, 768))
+        self.assertEqual(v.decide(short, on_time), (on_time, False, 744))
+        self.assertEqual(v.decide(short, ("", 2, True)), (short, True, 26))
+        with self.assertRaises(ValueError):
+            v.decide(short, ("NO", 760, False))
+
+    def test_live_retry(self):
+        import dense_reasoning_live as live
+
+        seen = []
+
+        def generate(prompts, cap):
+            seen.append((model.thinking, model.guidance, cap, prompts))
+            if model.thinking:
+                return [("YES", 743, True), ("", 744, False), ("", 6, True)]
+            return [("NO", 1, True), ("", 24, False)]
+
+        model = SimpleNamespace(generate=generate)
+        engine = live.Reserve(model, "native")
+        self.assertEqual(
+            engine.generate([1, 2, 3], 768),
+            [("YES", 744, True), ("NO", 746, True), ("", 31, False)],
+        )
+        self.assertEqual(
+            seen, [(True, "native", 744, [1, 2, 3]), (False, "", 24, [2, 3])]
+        )
+
+    def test_excludes_interactive_replay(self):
+        import dense_reasoning_reserve as reserve
+
+        with self.assertRaises(ValueError):
+            reserve.scores([c for c in q.panel() if c.skill == q.PLAY], {}, {}, {})
