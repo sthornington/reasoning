@@ -47,6 +47,7 @@ import dense_three_early_report as early_width
 import dense_three_evidence_means_report as evidence_means
 import dense_three_evidence_report as evidence_axes
 import dense_three_evidence_trial_report as evidence_reader
+import dense_three_exchange_report as ffn_exchange
 import dense_three_factorial_report as factorial_study
 import dense_three_fifth_report as fifth
 import dense_three_finish_report as finish
@@ -289,6 +290,7 @@ def milestones():
     yield from polarity_transfer.milestones()
     yield from operator_depth.milestones()
     yield from frozen_transfer.milestones()
+    yield from ffn_exchange.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -670,4 +672,5 @@ def report():
         *polarity_transfer.report(),
         *operator_depth.report(),
         *frozen_transfer.report(),
+        *ffn_exchange.report(),
     ]

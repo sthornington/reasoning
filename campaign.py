@@ -990,6 +990,7 @@ def sequence_jobs():
                             import dense_three_evidence_runner as evidence_reader
                             import dense_three_evidence_trial as evidence_trial
                             import dense_three_evidence_worker as session_worker
+                            import dense_three_exchange_trial as ffn_exchange
                             import dense_three_factorial_trial as factorial_trial
                             import dense_three_fifth_tools as fifth_actions
                             import dense_three_fifth_trial as fifth
@@ -2586,6 +2587,8 @@ def sequence_jobs():
                                             recut = list(frozen_transfer.jobs(frozen_transfer.OLD, frozen_transfer.SMALL))
                                             yield from recut[:3]
                                             yield depth_operator.fit.fit.s.job(new_states.CUTS[0])
+                                            yield ffn_exchange.screen.job()
+                                            yield from ffn_exchange.jobs(ffn_exchange.TASK)
                                             yield depth_operator.fit.fit.p.job(new_states.CUTS[0])
                                             yield depth_operator.fit.fit.job(new_states.CUTS[0])
                                             yield depth_operator.fit.build()
@@ -2594,8 +2597,10 @@ def sequence_jobs():
                                             yield from operator_tests[:7]
                                             yield from paired_sizes[6:]
                                             yield from recut[3:]
+                                            yield from ffn_exchange.jobs(ffn_exchange.LOGIC[0])
                                             yield from subject_tests[9:18]
                                             yield polarity_teacher.job()
+                                            yield from ffn_exchange.jobs(ffn_exchange.TOOL)
                                             yield from decision_jobs[7:14]
                                             yield from span_checks[10:20]
                                             yield from rule_checks[7:14]
@@ -2603,6 +2608,10 @@ def sequence_jobs():
                                             yield from polarity_checks[9:18]
                                             yield from operator_tests[7:14]
                                             yield frozen_transfer.fresh.teacher_job()
+                                            for module in ffn_exchange.WRITES[1:]:
+                                                yield from ffn_exchange.jobs(ffn_exchange.TASK, module)
+                                            for test in ffn_exchange.LOGIC[1:]:
+                                                yield from ffn_exchange.jobs(test)
                                             yield subject_generate.reference()
                                             field_jobs = list(subject_generate.jobs(new_states.CUTS[0]))
                                             yield from field_jobs[:14]

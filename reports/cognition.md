@@ -91189,6 +91189,39 @@ Distribution across 128 random choices of 48 coordinates, each reused across fol
 | Negation | 3 | 12 | 34.0 | 62 | 75 | 82 | 39 |
 | Opposite | 0 | 0 | 4.0 | 23 | 32 | 99 | 78 |
 
+Each half contains 384 questions. Signs measures the first word. Exact requires the decision, both supporting numbers and termination. Pairs require both replies when negation alone changes. Each of 96 groups crosses base directions, negation and measurement. Both orders requires all sixteen replies for a subject and family. Each family has 48 groups.
+
+| File | Write | Plain signs | Negated signs | Sign pairs | Plain exact | Negated exact | Exact pairs | Groups | Family 1 | Family 2 | Both orders |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| plain80 | labels | 248 | 184 | 154 | 223 | 161 | 131 | 0 | 0 | 0 | 0 |
+| plain80 | factor | 320 | 312 | 304 | 293 | 283 | 266 | 48 | 30 | 18 | 21 |
+| plain80 | teacher | 316 | 288 | 282 | 289 | 258 | 246 | 38 | 8 | 30 | 16 |
+| plain80 | arbitrary | 216 | 156 | 68 | 193 | 130 | 48 | 0 | 0 | 0 | 0 |
+| plain80 | ranked | 296 | 314 | 290 | 270 | 286 | 255 | 46 | 18 | 28 | 21 |
+| plain80 | random | 246 | 276 | 211 | 220 | 245 | 175 | 9 | 4 | 5 | 3 |
+| plain80 | positive | 320 | 72 | 16 | 293 | 45 | 7 | 0 | 0 | 0 | 0 |
+| plain80 | negative | 64 | 312 | 8 | 40 | 283 | 4 | 0 | 0 | 0 | 0 |
+
+Positive and Negative set the learned modifier to a constant while preserving the base projection. Count changes in correct signs relative to Factor. Every reported student passed rollback and checks of upstream traces and continuations after identical opening tokens.
+
+| File | Clamp | Plain gained | Plain lost | Negated gained | Negated lost |
+|---|---|---:|---:|---:|---:|
+| plain80 | positive | 0 | 0 | 72 | 312 |
+| plain80 | negative | 64 | 320 | 0 | 0 |
+
+Student generation including repeat checks and peak host memory.
+
+| File | Write | Seconds | RSS MiB |
+|---|---|---:|---:|
+| plain80 | labels | 42.33 | 820.1 |
+| plain80 | factor | 42.02 | 820.2 |
+| plain80 | teacher | 41.82 | 820.0 |
+| plain80 | arbitrary | 42.01 | 820.0 |
+| plain80 | ranked | 42.12 | 820.0 |
+| plain80 | random | 41.98 | 820.1 |
+| plain80 | positive | 42.08 | 820.2 |
+| plain80 | negative | 42.13 | 820.0 |
+
 **Where is the underlying comparison readable?** [Protocol](ACTIVATIONS.md#where-is-the-underlying-comparison-readable).
 
 <a id="where-is-the-underlying-comparison-readable"></a>
@@ -91294,12 +91327,18 @@ Exact requires both supporting values, a correct decision and a clean stop. Each
 |---|---|---|---:|---:|---:|---:|
 | Price | plain80 | labels | 317 | 141 | 0 | 0 |
 | Price | plain106 | labels | 319 | 78 | 0 | 0 |
+| Price | plain80 | factor | 428 | 202 | 19 | 9 |
+| Price | plain106 | factor | 481 | 222 | 31 | 13 |
+| Price | plain80 | teacher | 408 | 177 | 11 | 5 |
+| Price | plain106 | teacher | 474 | 216 | 28 | 12 |
 
 Compression changes from plain80 to plain106. Kept counts answers right at both sizes. Lost counts previous successes missed on the smaller body. Net intervals use the middle 95% of 1,000 paired subject resamples within topic.
 
 | Panel | Module | Kept | Gained | Lost | Net | Low | High |
 |---|---|---:|---:|---:|---:|---:|---:|
 | Price | labels | 237 | 82 | 80 | 2 | -29 | 39 |
+| Price | factor | 381 | 100 | 47 | 53 | 12 | 102 |
+| Price | teacher | 359 | 115 | 49 | 66 | 29 | 115 |
 
 Exploratory breakdown by what changes between questions. Except for Answers, each unit needs both complete replies. A lost decision has at least one wrong or absent opening verdict on the smaller body. Other losses retain every opening but fail on the supporting details or termination. Gains use the same classification on the larger body. Net intervals resample subjects separately for each row.
 
@@ -91310,6 +91349,25 @@ Exploratory breakdown by what changes between questions. Except for Answers, eac
 | Price | labels | Negation | 384 | 141 | 78 | 62 | 7 | 4 | 2 | -63 | -88 | -38 |
 | Price | labels | Order | 384 | 158 | 151 | 35 | 10 | 37 | 1 | -7 | -25 | 14 |
 | Price | labels | Paraphrase | 384 | 142 | 102 | 54 | 6 | 20 | 0 | -40 | -60 | -18 |
+| Price | factor | Answers | 768 | 428 | 481 | 27 | 20 | 94 | 6 | 53 | 12 | 102 |
+| Price | factor | Measurement | 384 | 202 | 220 | 11 | 19 | 42 | 6 | 18 | -6 | 45 |
+| Price | factor | Negation | 384 | 202 | 222 | 19 | 18 | 51 | 6 | 20 | -5 | 47 |
+| Price | factor | Order | 384 | 211 | 227 | 14 | 19 | 45 | 4 | 16 | -9 | 43 |
+| Price | factor | Paraphrase | 384 | 98 | 160 | 10 | 5 | 75 | 2 | 62 | 42 | 80 |
+| Price | teacher | Answers | 768 | 408 | 474 | 31 | 18 | 110 | 5 | 66 | 29 | 115 |
+| Price | teacher | Measurement | 384 | 192 | 217 | 13 | 18 | 51 | 5 | 25 | 2 | 52 |
+| Price | teacher | Negation | 384 | 177 | 216 | 9 | 17 | 61 | 4 | 39 | 15 | 67 |
+| Price | teacher | Order | 384 | 201 | 224 | 15 | 17 | 52 | 3 | 23 | -1 | 51 |
+| Price | teacher | Paraphrase | 384 | 75 | 145 | 20 | 3 | 93 | 0 | 70 | 48 | 93 |
+
+Changing the decision weights within a fixed size, relative to the single labels projection. Arbitrary is a matched two-projection control.
+
+| Panel | Body | Module | Kept | Gained | Lost | Net | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Price | plain80 | factor | 183 | 245 | 134 | 111 | 82 | 141 |
+| Price | plain106 | factor | 213 | 268 | 106 | 162 | 130 | 193 |
+| Price | plain80 | teacher | 189 | 219 | 128 | 91 | 60 | 123 |
+| Price | plain106 | teacher | 217 | 257 | 102 | 155 | 124 | 185 |
 
 The 384 price comparisons appear once with higher or lower and once with north or south. Both requires the two complete answers. Perfect requires all 32 variations for a subject.
 
@@ -91317,6 +91375,10 @@ The 384 price comparisons appear once with higher or lower and once with north o
 |---|---|---:|---:|---:|---:|---:|---:|
 | plain80 | labels | 165 | 152 | 142 | 23 | 10 | 0 |
 | plain106 | labels | 167 | 152 | 102 | 65 | 50 | 0 |
+| plain80 | factor | 254 | 174 | 98 | 156 | 76 | 0 |
+| plain106 | factor | 315 | 166 | 160 | 155 | 6 | 0 |
+| plain80 | teacher | 231 | 177 | 75 | 156 | 102 | 0 |
+| plain106 | teacher | 308 | 166 | 145 | 163 | 21 | 0 |
 
 Parameter counts cover the body with its adapter. File bytes also include the external decision module. Native generation time includes 32 repeat checks. Peak process memory excludes separate device allocations.
 
@@ -91324,6 +91386,44 @@ Parameter counts cover the body with its adapter. File bytes also include the ex
 |---|---|---|---:|---:|---:|---:|
 | Price | plain80 | labels | 1102855424 | 515090064 | 43.94 | 820.3 |
 | Price | plain106 | labels | 1046616320 | 490910352 | 39.82 | 797.1 |
+| Price | plain80 | factor | 1102855424 | 515092180 | 44.86 | 820.1 |
+| Price | plain106 | factor | 1046616320 | 490912468 | 40.97 | 797.1 |
+| Price | plain80 | teacher | 1102855424 | 515092180 | 44.50 | 820.2 |
+| Price | plain106 | teacher | 1046616320 | 490912468 | 40.36 | 797.1 |
+
+**Which equal-size feed-forward swaps recover a comparison?** [Protocol](ACTIVATIONS.md#which-equal-size-feed-forward-swaps-recover-a-comparison).
+
+<a id="which-equal-size-feed-forward-swaps-recover-a-comparison"></a>
+
+Each small body with its adapter occupies 490,040,064 bytes and contains 1,046,616,320 parameters before the identical decision module. Selected combines substitutions in blocks 3, 9. Matched restores the same groups in these blocks and changes which surviving groups pay for them. Adverse combines the lowest ranked swaps in blocks 1, 4. The original body and all comparison scores reproduced after rollback.
+
+Each numbered row changes a single feed-forward group of 256 channels, restoring one group within that same block. The ranking uses only the first gap column for the labels projection. Gap measures root mean square error relative to the larger body in the score difference between opposite directions. Error compares individual scores. Smaller is better for each. The remaining counts require both directions correct for each of 32 pairs. Lost and gained compare to the larger body.
+
+Fit and check each cover four different training subjects. The check subjects were withheld from swap selection. Both subsets reuse the wordings and subjects previously used to train the decision module. This CPU diagnostic fixes the annotated threshold position. End-to-end evaluation uses the model’s chosen position.
+
+| Body | Module | Fit gap | Error | Source | Right | Lost | Gained | Check gap | Error | Source | Right | Lost | Gained |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| base | labels | 0.7069 | 0.5617 | 32 | 26 | 6 | 0 | 0.7952 | 0.6697 | 32 | 22 | 10 | 0 |
+| base | factor | 1.2630 | 0.7884 | 32 | 13 | 19 | 0 | 1.2602 | 0.8348 | 32 | 15 | 17 | 0 |
+| base | teacher | 0.6473 | 0.4248 | 32 | 19 | 13 | 0 | 0.6583 | 0.4684 | 32 | 17 | 15 | 0 |
+| 1 | labels | 0.7618 | 0.5752 | 32 | 23 | 9 | 0 | 0.8620 | 0.6143 | 32 | 25 | 7 | 0 |
+| 3 | labels | 0.6631 | 0.6483 | 32 | 24 | 8 | 0 | 0.7576 | 0.8071 | 32 | 19 | 13 | 0 |
+| 4 | labels | 0.7366 | 0.5462 | 32 | 26 | 6 | 0 | 0.7998 | 0.6485 | 32 | 21 | 11 | 0 |
+| 5 | labels | 0.7123 | 0.4720 | 32 | 27 | 5 | 0 | 0.7756 | 0.5816 | 32 | 26 | 6 | 0 |
+| 6 | labels | 0.7364 | 0.6775 | 32 | 22 | 10 | 0 | 0.8224 | 0.7534 | 32 | 20 | 12 | 0 |
+| 7 | labels | 0.7068 | 0.6673 | 32 | 21 | 11 | 0 | 0.7857 | 0.8015 | 32 | 17 | 15 | 0 |
+| 8 | labels | 0.6846 | 0.5642 | 32 | 26 | 6 | 0 | 0.7698 | 0.6445 | 32 | 22 | 10 | 0 |
+| 9 | labels | 0.6820 | 0.5048 | 32 | 30 | 2 | 0 | 0.7931 | 0.6287 | 32 | 23 | 9 | 0 |
+| 11 | labels | 0.7133 | 0.5174 | 32 | 28 | 4 | 0 | 0.7926 | 0.5975 | 32 | 25 | 7 | 0 |
+| selected | labels | 0.6427 | 0.5592 | 32 | 25 | 7 | 0 | 0.7699 | 0.7579 | 32 | 19 | 13 | 0 |
+| selected | factor | 1.1153 | 0.7361 | 32 | 22 | 10 | 0 | 1.1410 | 0.7907 | 32 | 20 | 12 | 0 |
+| selected | teacher | 0.5599 | 0.3942 | 32 | 23 | 9 | 0 | 0.5969 | 0.4443 | 32 | 21 | 11 | 0 |
+| matched | labels | 0.7772 | 0.5741 | 32 | 24 | 8 | 0 | 0.8455 | 0.7204 | 32 | 18 | 14 | 0 |
+| matched | factor | 1.4184 | 0.9324 | 32 | 12 | 20 | 0 | 1.4068 | 0.9531 | 32 | 10 | 22 | 0 |
+| matched | teacher | 0.6937 | 0.4534 | 32 | 21 | 11 | 0 | 0.6912 | 0.4742 | 32 | 16 | 16 | 0 |
+| adverse | labels | 0.7879 | 0.5625 | 32 | 25 | 7 | 0 | 0.8667 | 0.5865 | 32 | 25 | 7 | 0 |
+| adverse | factor | 0.9386 | 0.5766 | 32 | 31 | 1 | 0 | 0.9477 | 0.5922 | 32 | 27 | 5 | 0 |
+| adverse | teacher | 0.5115 | 0.3525 | 32 | 27 | 5 | 0 | 0.5191 | 0.3685 | 32 | 26 | 6 | 0 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

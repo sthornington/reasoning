@@ -147,6 +147,7 @@ class RefreshTests(TestCase):
             polarity_transfer=SimpleNamespace(milestones=list, report=list),
             operator_depth=SimpleNamespace(milestones=list, report=list),
             frozen_transfer=SimpleNamespace(milestones=list, report=list),
+            ffn_exchange=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

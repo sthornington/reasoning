@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The smaller model gained two answers overall but lost 63 complete negation pairs.](#what-survives-when-the-decision-weights-stay-fixed)** The first frozen comparison reduced the deployment from 515 to 491 MB. Most lost answers failed on the decision itself. The two-projection edits are next.
+**[The 491 MB student solved 481 of 768 price questions, up from 428 at 515 MB using identical decision weights.](#did-separating-negation-protect-the-smaller-model)** It lost 47 earlier successes. A separate [weight swap test](#can-two-feed-forward-swaps-restore-the-larger-models-comparisons) showed why matching differences between activation scores can miss decision errors.
 
 ## How the student reached 712.7 MB
+
+**[The smaller model gained two answers overall but lost 63 complete negation pairs.](#what-survives-when-the-decision-weights-stay-fixed)** The first frozen comparison reduced the deployment from 515 to 491 MB. Most lost answers failed on the decision itself. The two-projection edits are next.
 
 **[Separating negation raised complete replies from 384 to 576 on 768 new questions.](#did-the-student-handle-negation-on-new-evidence)** The highest scoring edit lost 60 earlier successes. Training with teacher confidence lost only nine and reached 547. These are preliminary results from the 515 MB student.
 
@@ -3142,6 +3144,38 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### Did separating negation protect the smaller model?
+
+**It reduced the number of lost answers on new price questions, but each version still lost some.** We used [identical decision weights across the 515 and 491 MB bodies](reports/cognition.md#can-a-fixed-decision-module-survive-a-smaller-backbone). The two-projection versions both gained correct answers overall. Each lost fewer earlier successes than the single projection did. The starting sets of correct answers differ, so these counts alone cannot tell us which version would best conserve a given teacher’s decisions.
+
+| Frozen module | Correct at 515 MB | Correct at 491 MB | Kept | Gained | Lost | Net change and 95% interval |
+|---|---:|---:|---:|---:|---:|---:|
+| Single projection | 317 | 319 | 237 | 82 | 80 | +2 [−29, +39] |
+| Two projections with labels | 428 | 481 | 381 | 100 | 47 | +53 [+12, +102] |
+| Two projections with teacher confidence | 408 | 474 | 359 | 115 | 49 | +66 [+29, +115] |
+
+**The gains were concentrated in one kind of wording.** Of 384 questions using higher or lower, the version trained with two labels went from 254 to 315 correct. On the same 384 questions phrased as north or south it fell from 174 to 166. With teacher confidence the corresponding changes were 231 to 308 and 177 to 166. Both models improved on questions that required both paraphrases to be right, to 160 and 145 pairs respectively.
+
+The teacher-guided module also improved from 177 to 216 complete negation pairs out of 384. The change of +39 had a subject resampling interval of +15 to +67. With two labels it went from 202 to 222, with an interval of −5 to +47. Neither version completed all 32 variations for a single subject. Changing the decision module at 491 MB also had a cost. Moving from the single projection to the two-label version fixed 268 replies and lost 106. Moving instead to teacher confidence fixed 257 and lost 102.
+
+These are preliminary 24-token student runs. The costliest variant occupies 490,912,468 bytes at the smaller size. The teacher, arbitrary-split control and rollback checks for this panel are pending. Evidence was supplied. Independent search and unaided reasoning require separate checks.
+
+### Can two feed-forward swaps restore the larger model’s comparisons?
+
+**The selected swaps made one activation measure more faithful and made the corresponding decisions worse.** At the same 491 MB budget we restored one group of 256 channels in each of two blocks and removed a different group in each. We [screened nine candidates](ACTIVATIONS.md#which-equal-size-feed-forward-swaps-recover-a-comparison) using four training subjects. We ranked them by how closely the score difference between opposite instructions matched the 515 MB model with the single projection.
+
+| Layout, checked on four other training subjects | Score difference error | Single projection pairs | Two-label pairs | Teacher-guided pairs |
+|---|---:|---:|---:|---:|
+| Larger source | 0 | 32 | 32 | 32 |
+| Original smaller file | 0.7952 | 22 | 15 | 17 |
+| Top two, blocks 3 and 9 | 0.7699 | 19 | 20 | 21 |
+| Random replacements in those blocks | 0.8455 | 18 | 10 | 16 |
+| Bottom two, blocks 1 and 4 | 0.8667 | 25 | 27 | 26 |
+
+All columns of pairs count both directions right out of 32. The error column refers to the single projection alone. The selected swaps reduced error on the difference while increasing error on the individual scores from 0.6697 to 0.7579. Shifting both scores together leaves their difference unchanged and can still move one across the decision threshold. The bottom two swaps did best on all three counts. This is a reason to test a ranking that tracks individual margins.
+
+The [physical swaps](reports/cognition.md#which-equal-size-feed-forward-swaps-recover-a-comparison) preserved every layer width and matched the smaller body’s file size and parameter count. Restoring the original body reproduced the recorded scores. This CPU screen used annotated positions and training phrases. The separate generation checks let the student find the comparison itself.
+
 ### What survives when the decision weights stay fixed?
 
 **Reducing the student from 515 MB to 491 MB left the total almost unchanged while losing 80 of 317 correct answers.** The smaller version added 82 elsewhere. On matched pairs that differed only by “not”, it lost 69 complete pairs and gained six. On paraphrases that should leave the answer unchanged it lost 60 and gained 20.
@@ -3177,7 +3211,11 @@ A pair changes only “not”. A group of eight requires both comparison directi
 
 Across 1,000 resamples of the 24 subjects within topic, the 95% interval for net gains over one projection was +149 to +235 with separate labels and +136 to +192 with teacher confidence. **The 29-answer difference between these two versions remains uncertain** (−8 to +60). They also differ by wording. On “higher/lower” the two versions solved 30 and 8 groups respectively. On “above/below” they solved 18 and 30.
 
-These are the first four verified runs. Forced changes to the negation signal, rollback, the smaller export and teacher comparisons on this panel are still pending. This is a narrow test with evidence supplied. The [earlier deliberation comparison](#did-the-student-keep-the-answers-the-teacher-gained-by-thinking) used different questions.
+**Forcing the modifier produced a selective failure.** Forcing the plain interpretation left all 384 plain verdicts unchanged. It lost 312 correct negated verdicts and gained 72. Forcing the negated interpretation left all 384 negated verdicts unchanged, losing 320 correct plain verdicts and gaining 64. The original replies and comparison traces returned on rollback. This intervention tests the fitted decision module. It does not locate a general negation mechanism in the backbone.
+
+**The ranking result changed with the test.** Keeping the 48 coordinates with the largest standardized joint weights produced 556 correct replies and 46 complete groups of eight. One random set of 48 produced 465 and nine. Ranked and full projections each solved 21 of the 48 groups that require both orders. The smaller projection saves only 3,744 bytes. The earlier [eight-fold test](#did-sorting-preserve-the-comparison-rule) favored most random selections. One favorable comparison here is insufficient to trust that ranking across tasks.
+
+Teacher comparisons on these questions are pending. The [earlier deliberation comparison](#did-the-student-keep-the-answers-the-teacher-gained-by-thinking) used different questions.
 
 ### Did the student keep the answers the teacher gained by thinking?
 
