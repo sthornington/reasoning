@@ -421,6 +421,14 @@ elif [[ "${1:-}" == "--subject-local" ]]; then
     script=dense_three_subject_local.py
     ram=2850m
     shift
+elif [[ "${1:-}" == "--condition-fit" ]]; then
+    script=dense_three_contrast_fit.py
+    ram=2800m
+    shift
+elif [[ "${1:-}" == "--condition-panel" ]]; then
+    script=dense_three_contrast_panel.py
+    ram=3500m
+    shift
 elif [[ "${1:-}" == "--rule-panel" ]]; then
     script=dense_three_inequality_panel.py
     ram=3500m

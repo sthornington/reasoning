@@ -952,6 +952,9 @@ def sequence_jobs():
                             import dense_three_component_trial as contributions
                             import dense_three_compose_trial as compose_trial
                             import dense_three_confirm as confirm_gate
+                            import dense_three_contrast_capture as contrast_capture
+                            import dense_three_contrast_teacher as contrast_teacher
+                            import dense_three_contrast_trial as contrast_trial
                             import dense_three_coverage as three_coverage
                             import dense_three_crossed_thinking as crossed_thinking
                             import dense_three_crossed_trial as crossed_modes
@@ -2542,12 +2545,22 @@ def sequence_jobs():
                                             yield from transfer_replies[:3]
                                             yield from repeat_tests[7:14]
                                             yield from span_checks[5:10]
+                                            yield contrast_capture.panel.job()
+                                            yield contrast_capture.build()
+                                            yield contrast_capture.job(new_states.CUTS[0])
+                                            yield contrast_teacher.job()
+                                            yield contrast_trial.fit.build()
+                                            yield contrast_trial.fit.fit.job(new_states.CUTS[0])
+                                            yield contrast_trial.fit.job(new_states.CUTS[0])
+                                            contrast_checks = list(contrast_trial.jobs(new_states.CUTS[0]))
+                                            yield from contrast_checks[:7]
                                             yield from rule_checks[3:7]
                                             yield from transfer_replies[3:]
                                             yield from subject_tests[9:18]
                                             yield from decision_jobs[7:14]
                                             yield from span_checks[10:20]
                                             yield from rule_checks[7:14]
+                                            yield from contrast_checks[7:14]
                                             yield subject_generate.reference()
                                             field_jobs = list(subject_generate.jobs(new_states.CUTS[0]))
                                             yield from field_jobs[:14]
@@ -2575,6 +2588,7 @@ def sequence_jobs():
                                             yield from decision_jobs[14:]
                                             yield from span_checks[20:]
                                             yield from rule_checks[14:]
+                                            yield from contrast_checks[14:]
                                             yield from field_jobs[14:]
                                             yield single_calibration.job(new_states.CUTS[1])
                                             yield command_probe.job(new_states.CUTS[1])
@@ -2623,6 +2637,10 @@ def sequence_jobs():
                                             yield inequality.fit.job(new_states.CUTS[1])
                                             yield from inequality.jobs(new_states.CUTS[1])
                                             yield from rule_transfer.jobs(new_states.CUTS[1])
+                                            yield contrast_capture.job(new_states.CUTS[1])
+                                            yield contrast_trial.fit.fit.job(new_states.CUTS[1])
+                                            yield contrast_trial.fit.job(new_states.CUTS[1])
+                                            yield from contrast_trial.jobs(new_states.CUTS[1])
                                             yield from span_layout.jobs(new_states.CUTS[1])
                                             yield from subject_generate.jobs(new_states.CUTS[1])
                                             yield from repeat_month.jobs(new_states.CUTS[1])

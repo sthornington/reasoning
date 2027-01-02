@@ -24,6 +24,7 @@ import dense_three_compare_report as compare
 import dense_three_component_report as components
 import dense_three_compose_report as compose_study
 import dense_three_confirm_report as confirm
+import dense_three_contrast_report as contrast
 import dense_three_coverage_report as coverage
 import dense_three_crossed_reason_report as crossed_reason
 import dense_three_crossed_report as crossed_order
@@ -279,6 +280,7 @@ def milestones():
     yield from numeric_pairs.milestones()
     yield from local_rule.milestones()
     yield from inequality_transfer.milestones()
+    yield from contrast.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -655,4 +657,5 @@ def report():
         *numeric_pairs.report(),
         *local_rule.report(),
         *inequality_transfer.report(),
+        *contrast.report(),
     ]
