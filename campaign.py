@@ -912,7 +912,9 @@ def sequence_jobs():
                             import dense_three_absorb_trial as deeper_cuts
                             import dense_three_action_cross as action_cross
                             import dense_three_action_fields as action_fields
+                            import dense_three_action_port as action_port
                             import dense_three_action_prefix_trial as action_depth
+                            import dense_three_action_repeat as action_repetition
                             import dense_three_action_teacher as action_teacher
                             import dense_three_action_trial as action_trial
                             import dense_three_address_layout as address_layout
@@ -2756,8 +2758,10 @@ def sequence_jobs():
                                             operand_jobs = list(operand_trials.jobs())
                                             yield from operand_jobs[:4]
                                             yield from action_depth.jobs()
+                                            yield from action_port.jobs()
                                             yield from operand_jobs[4:]
                                             yield action_tiles.teacher_job()
+                                            yield from action_repetition.jobs()
                                             yield operand_trials.teacher_job()
                                             yield from operand_frames.jobs()
                                             yield from challenge[11:]

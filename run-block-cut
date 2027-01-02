@@ -493,6 +493,15 @@ elif [[ "${1:-}" == "--alphabet-fit" ]]; then
     script=dense_three_alphabet_fit.py
     ram=2900m
     shift
+elif [[ "${1:-}" == "--action-backends" || "${1:-}" == "--action-port" || "${1:-}" == "--action-repeat" ]]; then
+    script=dense_three_action_${1#--action-}.py
+    mounts=(-v "$HOME/.cache/reasoning/models:/models:ro")
+    ram=900m
+    if [[ "$script" == dense_three_action_port.py || "$script" == dense_three_action_repeat.py ]]; then
+        set -- replay
+    else
+        shift
+    fi
 elif [[ "${1:-}" == "--operand-wording" ]]; then
     script=dense_three_operand_wording.py
     mounts=(-v "$HOME/.cache/reasoning/models:/models:ro")
@@ -1141,6 +1150,9 @@ elif [[ "${1:-}" == "--card-union" ]]; then
     shift
 fi
 workers=2
+if [[ "$script" == dense_three_action_backends.py || "$script" == dense_three_action_port.py || "$script" == dense_three_action_repeat.py ]]; then
+    workers=1
+fi
 if [[ "$script" == dense_three_pair_write.py || "$script" == dense_three_operand_delta.py || "$script" == dense_three_operand_eval.py || "$script" == dense_three_operand_wording.py ]]; then
     workers=1
 fi

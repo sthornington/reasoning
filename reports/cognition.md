@@ -94741,6 +94741,7 @@ Decisions out of 48 per skill. The learned action layers have nine possible outp
 | direct | teacher | fresh | 24 | 40 | 24 | 25 | 34 | 45 | 48 |
 | deliberating | teacher | fresh | 48 | 48 | 48 | 1 | 48 | 44 | 46 |
 | direct | teacher | reworded | 24 | 40 | 24 | 25 | 42 | 43 | 48 |
+| deliberating | teacher | reworded | 48 | 48 | 48 | 2 | 48 | 44 | 46 |
 | intact | same-direct | fresh | 24 | 25 | 24 | 14 | 33 | 19 | 24 |
 | intact | same-direct | reworded | 21 | 20 | 24 | 24 | 28 | 9 | 16 |
 | intact | same-long | fresh | 36 | 26 | 32 | 19 | 34 | 21 | 23 |
@@ -94787,6 +94788,7 @@ Both variants correct out of 24 pairs. Fresh changes the examples. Reworded asks
 | direct | teacher | fresh | 0 | 16 | 0 | 1 | 10 | 21 | 24 |
 | deliberating | teacher | fresh | 24 | 24 | 24 | 0 | 24 | 22 | 23 |
 | direct | teacher | reworded | 0 | 16 | 0 | 1 | 18 | 19 | 24 |
+| deliberating | teacher | reworded | 24 | 24 | 24 | 0 | 24 | 22 | 23 |
 | intact | same-direct | fresh | 0 | 5 | 0 | 0 | 9 | 5 | 4 |
 | intact | same-direct | reworded | 0 | 4 | 0 | 0 | 6 | 1 | 4 |
 | intact | same-long | fresh | 12 | 6 | 10 | 0 | 10 | 6 | 5 |
@@ -94883,6 +94885,8 @@ Interactive tasks require an independent opening. Each successful opening leads 
 | deliberating | teacher | fresh | game | 23 | 46 | 23 |
 | direct | teacher | reworded | lookup | 24 | 43 | 19 |
 | direct | teacher | reworded | game | 24 | 48 | 24 |
+| deliberating | teacher | reworded | lookup | 22 | 44 | 22 |
+| deliberating | teacher | reworded | game | 23 | 46 | 23 |
 | intact | same-direct | fresh | lookup | 15 | 19 | 5 |
 | intact | same-direct | fresh | game | 20 | 24 | 4 |
 | intact | same-direct | reworded | lookup | 8 | 9 | 1 |
@@ -95062,6 +95066,13 @@ Overlap with the teacher on the same decisions. Extras do not cancel missed teac
 | intact | free | reworded | direct | reading | 42 | 12 | 30 | 0 | 18 | 0 |
 | intact | free | reworded | direct | lookup | 43 | 0 | 43 | 0 | 19 | 0 |
 | intact | free | reworded | direct | game | 48 | 0 | 48 | 0 | 24 | 0 |
+| intact | free | reworded | deliberating | arithmetic | 48 | 0 | 48 | 0 | 24 | 0 |
+| intact | free | reworded | deliberating | order | 48 | 9 | 39 | 0 | 24 | 0 |
+| intact | free | reworded | deliberating | riddle | 48 | 4 | 44 | 0 | 24 | 0 |
+| intact | free | reworded | deliberating | grid | 2 | 0 | 2 | 0 | 0 | 0 |
+| intact | free | reworded | deliberating | reading | 48 | 12 | 36 | 0 | 24 | 0 |
+| intact | free | reworded | deliberating | lookup | 44 | 0 | 44 | 0 | 22 | 0 |
+| intact | free | reworded | deliberating | game | 46 | 0 | 46 | 0 | 23 | 0 |
 | joint64 | free | fresh | direct | arithmetic | 24 | 0 | 24 | 0 | 0 | 0 |
 | joint64 | free | fresh | direct | order | 40 | 0 | 40 | 0 | 16 | 0 |
 | joint64 | free | fresh | direct | riddle | 24 | 0 | 24 | 0 | 0 | 0 |
@@ -95083,6 +95094,13 @@ Overlap with the teacher on the same decisions. Extras do not cancel missed teac
 | joint64 | free | reworded | direct | reading | 42 | 0 | 42 | 0 | 18 | 0 |
 | joint64 | free | reworded | direct | lookup | 43 | 0 | 43 | 0 | 19 | 0 |
 | joint64 | free | reworded | direct | game | 48 | 0 | 48 | 0 | 24 | 0 |
+| joint64 | free | reworded | deliberating | arithmetic | 48 | 0 | 48 | 0 | 24 | 0 |
+| joint64 | free | reworded | deliberating | order | 48 | 0 | 48 | 0 | 24 | 0 |
+| joint64 | free | reworded | deliberating | riddle | 48 | 0 | 48 | 0 | 24 | 0 |
+| joint64 | free | reworded | deliberating | grid | 2 | 0 | 2 | 0 | 0 | 0 |
+| joint64 | free | reworded | deliberating | reading | 48 | 0 | 48 | 0 | 24 | 0 |
+| joint64 | free | reworded | deliberating | lookup | 44 | 0 | 44 | 0 | 22 | 0 |
+| joint64 | free | reworded | deliberating | game | 46 | 0 | 46 | 0 | 23 | 0 |
 | 3B | free | fresh | direct | arithmetic | 24 | 24 | 0 | 0 | 0 | 0 |
 | 3B | free | fresh | direct | order | 40 | 38 | 2 | 4 | 16 | 14 |
 | 3B | free | fresh | direct | riddle | 24 | 24 | 0 | 0 | 0 | 0 |
@@ -95104,6 +95122,13 @@ Overlap with the teacher on the same decisions. Extras do not cancel missed teac
 | 3B | free | reworded | direct | reading | 42 | 22 | 20 | 1 | 18 | 2 |
 | 3B | free | reworded | direct | lookup | 43 | 14 | 29 | 0 | 19 | 3 |
 | 3B | free | reworded | direct | game | 48 | 0 | 48 | 0 | 24 | 0 |
+| 3B | free | reworded | deliberating | arithmetic | 48 | 24 | 24 | 0 | 24 | 0 |
+| 3B | free | reworded | deliberating | order | 48 | 41 | 7 | 0 | 24 | 17 |
+| 3B | free | reworded | deliberating | riddle | 48 | 24 | 24 | 0 | 24 | 0 |
+| 3B | free | reworded | deliberating | grid | 2 | 1 | 1 | 24 | 0 | 0 |
+| 3B | free | reworded | deliberating | reading | 48 | 23 | 25 | 0 | 24 | 2 |
+| 3B | free | reworded | deliberating | lookup | 44 | 13 | 31 | 1 | 22 | 3 |
+| 3B | free | reworded | deliberating | game | 46 | 0 | 46 | 0 | 23 | 0 |
 | intact | same-direct | fresh | direct | arithmetic | 24 | 24 | 0 | 0 | 0 | 0 |
 | intact | same-direct | fresh | direct | order | 40 | 25 | 15 | 0 | 16 | 5 |
 | intact | same-direct | fresh | direct | riddle | 24 | 24 | 0 | 0 | 0 | 0 |
@@ -95125,6 +95150,13 @@ Overlap with the teacher on the same decisions. Extras do not cancel missed teac
 | intact | same-direct | reworded | direct | reading | 42 | 28 | 14 | 0 | 18 | 6 |
 | intact | same-direct | reworded | direct | lookup | 43 | 9 | 34 | 0 | 19 | 1 |
 | intact | same-direct | reworded | direct | game | 48 | 16 | 32 | 0 | 24 | 4 |
+| intact | same-direct | reworded | deliberating | arithmetic | 48 | 21 | 27 | 0 | 24 | 0 |
+| intact | same-direct | reworded | deliberating | order | 48 | 20 | 28 | 0 | 24 | 4 |
+| intact | same-direct | reworded | deliberating | riddle | 48 | 24 | 24 | 0 | 24 | 0 |
+| intact | same-direct | reworded | deliberating | grid | 2 | 2 | 0 | 22 | 0 | 0 |
+| intact | same-direct | reworded | deliberating | reading | 48 | 28 | 20 | 0 | 24 | 6 |
+| intact | same-direct | reworded | deliberating | lookup | 44 | 7 | 37 | 2 | 22 | 1 |
+| intact | same-direct | reworded | deliberating | game | 46 | 15 | 31 | 1 | 23 | 4 |
 | intact | same-long | fresh | direct | arithmetic | 24 | 24 | 0 | 12 | 0 | 0 |
 | intact | same-long | fresh | direct | order | 40 | 23 | 17 | 3 | 16 | 4 |
 | intact | same-long | fresh | direct | riddle | 24 | 14 | 10 | 18 | 0 | 0 |
@@ -95146,6 +95178,13 @@ Overlap with the teacher on the same decisions. Extras do not cancel missed teac
 | intact | same-long | reworded | direct | reading | 42 | 27 | 15 | 0 | 18 | 5 |
 | intact | same-long | reworded | direct | lookup | 43 | 8 | 35 | 0 | 19 | 0 |
 | intact | same-long | reworded | direct | game | 48 | 17 | 31 | 0 | 24 | 4 |
+| intact | same-long | reworded | deliberating | arithmetic | 48 | 24 | 24 | 0 | 24 | 0 |
+| intact | same-long | reworded | deliberating | order | 48 | 25 | 23 | 0 | 24 | 1 |
+| intact | same-long | reworded | deliberating | riddle | 48 | 30 | 18 | 0 | 24 | 6 |
+| intact | same-long | reworded | deliberating | grid | 2 | 0 | 2 | 24 | 0 | 0 |
+| intact | same-long | reworded | deliberating | reading | 48 | 27 | 21 | 0 | 24 | 5 |
+| intact | same-long | reworded | deliberating | lookup | 44 | 6 | 38 | 2 | 22 | 0 |
+| intact | same-long | reworded | deliberating | game | 46 | 16 | 30 | 1 | 23 | 4 |
 | intact | last-long | fresh | direct | arithmetic | 24 | 24 | 0 | 15 | 0 | 0 |
 | intact | last-long | fresh | direct | order | 40 | 21 | 19 | 3 | 16 | 2 |
 | intact | last-long | fresh | direct | riddle | 24 | 14 | 10 | 14 | 0 | 0 |
@@ -95167,6 +95206,13 @@ Overlap with the teacher on the same decisions. Extras do not cancel missed teac
 | intact | last-long | reworded | direct | reading | 42 | 20 | 22 | 0 | 18 | 1 |
 | intact | last-long | reworded | direct | lookup | 43 | 11 | 32 | 0 | 19 | 3 |
 | intact | last-long | reworded | direct | game | 48 | 15 | 33 | 0 | 24 | 3 |
+| intact | last-long | reworded | deliberating | arithmetic | 48 | 36 | 12 | 0 | 24 | 12 |
+| intact | last-long | reworded | deliberating | order | 48 | 23 | 25 | 0 | 24 | 0 |
+| intact | last-long | reworded | deliberating | riddle | 48 | 32 | 16 | 0 | 24 | 8 |
+| intact | last-long | reworded | deliberating | grid | 2 | 0 | 2 | 24 | 0 | 0 |
+| intact | last-long | reworded | deliberating | reading | 48 | 20 | 28 | 0 | 24 | 1 |
+| intact | last-long | reworded | deliberating | lookup | 44 | 7 | 37 | 4 | 22 | 1 |
+| intact | last-long | reworded | deliberating | game | 46 | 14 | 32 | 1 | 23 | 3 |
 | intact | permuted | fresh | direct | arithmetic | 24 | 15 | 9 | 19 | 0 | 0 |
 | intact | permuted | fresh | direct | order | 40 | 18 | 22 | 6 | 16 | 2 |
 | intact | permuted | fresh | direct | riddle | 24 | 9 | 15 | 15 | 0 | 0 |
@@ -95188,6 +95234,13 @@ Overlap with the teacher on the same decisions. Extras do not cancel missed teac
 | intact | permuted | reworded | direct | reading | 42 | 14 | 28 | 1 | 18 | 0 |
 | intact | permuted | reworded | direct | lookup | 43 | 6 | 37 | 1 | 19 | 0 |
 | intact | permuted | reworded | direct | game | 48 | 8 | 40 | 0 | 24 | 0 |
+| intact | permuted | reworded | deliberating | arithmetic | 48 | 0 | 48 | 0 | 24 | 0 |
+| intact | permuted | reworded | deliberating | order | 48 | 24 | 24 | 0 | 24 | 2 |
+| intact | permuted | reworded | deliberating | riddle | 48 | 24 | 24 | 0 | 24 | 1 |
+| intact | permuted | reworded | deliberating | grid | 2 | 2 | 0 | 22 | 0 | 0 |
+| intact | permuted | reworded | deliberating | reading | 48 | 15 | 33 | 0 | 24 | 0 |
+| intact | permuted | reworded | deliberating | lookup | 44 | 6 | 38 | 1 | 22 | 0 |
+| intact | permuted | reworded | deliberating | game | 46 | 8 | 38 | 0 | 23 | 0 |
 | intact | selected | fresh | direct | arithmetic | 24 | 24 | 0 | 0 | 0 | 0 |
 | intact | selected | fresh | direct | order | 40 | 24 | 16 | 0 | 16 | 5 |
 | intact | selected | fresh | direct | riddle | 24 | 24 | 0 | 0 | 0 | 0 |
@@ -95209,6 +95262,13 @@ Overlap with the teacher on the same decisions. Extras do not cancel missed teac
 | intact | selected | reworded | direct | reading | 42 | 28 | 14 | 0 | 18 | 6 |
 | intact | selected | reworded | direct | lookup | 43 | 8 | 35 | 0 | 19 | 0 |
 | intact | selected | reworded | direct | game | 48 | 17 | 31 | 0 | 24 | 4 |
+| intact | selected | reworded | deliberating | arithmetic | 48 | 24 | 24 | 0 | 24 | 0 |
+| intact | selected | reworded | deliberating | order | 48 | 21 | 27 | 0 | 24 | 2 |
+| intact | selected | reworded | deliberating | riddle | 48 | 24 | 24 | 0 | 24 | 0 |
+| intact | selected | reworded | deliberating | grid | 2 | 0 | 2 | 24 | 0 | 0 |
+| intact | selected | reworded | deliberating | reading | 48 | 28 | 20 | 0 | 24 | 6 |
+| intact | selected | reworded | deliberating | lookup | 44 | 6 | 38 | 2 | 22 | 0 |
+| intact | selected | reworded | deliberating | game | 46 | 16 | 30 | 1 | 23 | 4 |
 | intact | last | fresh | direct | arithmetic | 24 | 24 | 0 | 0 | 0 | 0 |
 | intact | last | fresh | direct | order | 40 | 24 | 16 | 2 | 16 | 3 |
 | intact | last | fresh | direct | riddle | 24 | 24 | 0 | 0 | 0 | 0 |
@@ -95230,6 +95290,13 @@ Overlap with the teacher on the same decisions. Extras do not cancel missed teac
 | intact | last | reworded | direct | reading | 42 | 21 | 21 | 1 | 18 | 2 |
 | intact | last | reworded | direct | lookup | 43 | 8 | 35 | 0 | 19 | 1 |
 | intact | last | reworded | direct | game | 48 | 16 | 32 | 0 | 24 | 4 |
+| intact | last | reworded | deliberating | arithmetic | 48 | 24 | 24 | 0 | 24 | 0 |
+| intact | last | reworded | deliberating | order | 48 | 24 | 24 | 0 | 24 | 0 |
+| intact | last | reworded | deliberating | riddle | 48 | 24 | 24 | 0 | 24 | 0 |
+| intact | last | reworded | deliberating | grid | 2 | 0 | 2 | 24 | 0 | 0 |
+| intact | last | reworded | deliberating | reading | 48 | 22 | 26 | 0 | 24 | 3 |
+| intact | last | reworded | deliberating | lookup | 44 | 6 | 38 | 2 | 22 | 1 |
+| intact | last | reworded | deliberating | game | 46 | 15 | 31 | 1 | 23 | 4 |
 | intact | shuffled | fresh | direct | arithmetic | 24 | 23 | 1 | 1 | 0 | 0 |
 | intact | shuffled | fresh | direct | order | 40 | 21 | 19 | 1 | 16 | 0 |
 | intact | shuffled | fresh | direct | riddle | 24 | 22 | 2 | 0 | 0 | 0 |
@@ -95251,6 +95318,13 @@ Overlap with the teacher on the same decisions. Extras do not cancel missed teac
 | intact | shuffled | reworded | direct | reading | 42 | 11 | 31 | 0 | 18 | 1 |
 | intact | shuffled | reworded | direct | lookup | 43 | 0 | 43 | 0 | 19 | 0 |
 | intact | shuffled | reworded | direct | game | 48 | 0 | 48 | 0 | 24 | 0 |
+| intact | shuffled | reworded | deliberating | arithmetic | 48 | 24 | 24 | 0 | 24 | 0 |
+| intact | shuffled | reworded | deliberating | order | 48 | 24 | 24 | 0 | 24 | 2 |
+| intact | shuffled | reworded | deliberating | riddle | 48 | 24 | 24 | 0 | 24 | 0 |
+| intact | shuffled | reworded | deliberating | grid | 2 | 0 | 2 | 0 | 0 | 0 |
+| intact | shuffled | reworded | deliberating | reading | 48 | 11 | 37 | 0 | 24 | 1 |
+| intact | shuffled | reworded | deliberating | lookup | 44 | 0 | 44 | 0 | 22 | 0 |
+| intact | shuffled | reworded | deliberating | game | 46 | 0 | 46 | 0 | 23 | 0 |
 | intact | long | fresh | direct | arithmetic | 24 | 24 | 0 | 12 | 0 | 0 |
 | intact | long | fresh | direct | order | 40 | 23 | 17 | 3 | 16 | 4 |
 | intact | long | fresh | direct | riddle | 24 | 15 | 9 | 18 | 0 | 0 |
@@ -95272,6 +95346,13 @@ Overlap with the teacher on the same decisions. Extras do not cancel missed teac
 | intact | long | reworded | direct | reading | 42 | 29 | 13 | 0 | 18 | 6 |
 | intact | long | reworded | direct | lookup | 43 | 10 | 33 | 0 | 19 | 3 |
 | intact | long | reworded | direct | game | 48 | 17 | 31 | 0 | 24 | 4 |
+| intact | long | reworded | deliberating | arithmetic | 48 | 24 | 24 | 0 | 24 | 0 |
+| intact | long | reworded | deliberating | order | 48 | 24 | 24 | 0 | 24 | 0 |
+| intact | long | reworded | deliberating | riddle | 48 | 30 | 18 | 0 | 24 | 6 |
+| intact | long | reworded | deliberating | grid | 2 | 0 | 2 | 24 | 0 | 0 |
+| intact | long | reworded | deliberating | reading | 48 | 29 | 19 | 0 | 24 | 6 |
+| intact | long | reworded | deliberating | lookup | 44 | 6 | 38 | 4 | 22 | 1 |
+| intact | long | reworded | deliberating | game | 46 | 16 | 30 | 1 | 23 | 4 |
 | joint64 | same-direct | fresh | direct | arithmetic | 24 | 24 | 0 | 0 | 0 | 0 |
 | joint64 | same-direct | fresh | direct | order | 40 | 20 | 20 | 0 | 16 | 3 |
 | joint64 | same-direct | fresh | direct | riddle | 24 | 24 | 0 | 0 | 0 | 0 |
@@ -95293,6 +95374,13 @@ Overlap with the teacher on the same decisions. Extras do not cancel missed teac
 | joint64 | same-direct | reworded | direct | reading | 42 | 26 | 16 | 0 | 18 | 4 |
 | joint64 | same-direct | reworded | direct | lookup | 43 | 7 | 36 | 0 | 19 | 2 |
 | joint64 | same-direct | reworded | direct | game | 48 | 13 | 35 | 0 | 24 | 3 |
+| joint64 | same-direct | reworded | deliberating | arithmetic | 48 | 24 | 24 | 0 | 24 | 0 |
+| joint64 | same-direct | reworded | deliberating | order | 48 | 21 | 27 | 0 | 24 | 7 |
+| joint64 | same-direct | reworded | deliberating | riddle | 48 | 24 | 24 | 0 | 24 | 0 |
+| joint64 | same-direct | reworded | deliberating | grid | 2 | 0 | 2 | 18 | 0 | 0 |
+| joint64 | same-direct | reworded | deliberating | reading | 48 | 26 | 22 | 0 | 24 | 4 |
+| joint64 | same-direct | reworded | deliberating | lookup | 44 | 5 | 39 | 2 | 22 | 1 |
+| joint64 | same-direct | reworded | deliberating | game | 46 | 12 | 34 | 1 | 23 | 3 |
 | joint64 | same-long | fresh | direct | arithmetic | 24 | 20 | 4 | 15 | 0 | 0 |
 | joint64 | same-long | fresh | direct | order | 40 | 21 | 19 | 2 | 16 | 2 |
 | joint64 | same-long | fresh | direct | riddle | 24 | 16 | 8 | 15 | 0 | 0 |
@@ -95314,6 +95402,13 @@ Overlap with the teacher on the same decisions. Extras do not cancel missed teac
 | joint64 | same-long | reworded | direct | reading | 42 | 26 | 16 | 0 | 18 | 3 |
 | joint64 | same-long | reworded | direct | lookup | 43 | 8 | 35 | 0 | 19 | 2 |
 | joint64 | same-long | reworded | direct | game | 48 | 15 | 33 | 0 | 24 | 3 |
+| joint64 | same-long | reworded | deliberating | arithmetic | 48 | 24 | 24 | 0 | 24 | 1 |
+| joint64 | same-long | reworded | deliberating | order | 48 | 22 | 26 | 0 | 24 | 0 |
+| joint64 | same-long | reworded | deliberating | riddle | 48 | 32 | 16 | 0 | 24 | 8 |
+| joint64 | same-long | reworded | deliberating | grid | 2 | 1 | 1 | 21 | 0 | 0 |
+| joint64 | same-long | reworded | deliberating | reading | 48 | 26 | 22 | 0 | 24 | 3 |
+| joint64 | same-long | reworded | deliberating | lookup | 44 | 6 | 38 | 2 | 22 | 1 |
+| joint64 | same-long | reworded | deliberating | game | 46 | 14 | 32 | 1 | 23 | 3 |
 | joint64 | last-long | fresh | direct | arithmetic | 24 | 22 | 2 | 15 | 0 | 0 |
 | joint64 | last-long | fresh | direct | order | 40 | 22 | 18 | 2 | 16 | 4 |
 | joint64 | last-long | fresh | direct | riddle | 24 | 15 | 9 | 17 | 0 | 0 |
@@ -95335,6 +95430,13 @@ Overlap with the teacher on the same decisions. Extras do not cancel missed teac
 | joint64 | last-long | reworded | direct | reading | 42 | 20 | 22 | 0 | 18 | 1 |
 | joint64 | last-long | reworded | direct | lookup | 43 | 10 | 33 | 1 | 19 | 3 |
 | joint64 | last-long | reworded | direct | game | 48 | 17 | 31 | 0 | 24 | 3 |
+| joint64 | last-long | reworded | deliberating | arithmetic | 48 | 24 | 24 | 0 | 24 | 0 |
+| joint64 | last-long | reworded | deliberating | order | 48 | 25 | 23 | 0 | 24 | 2 |
+| joint64 | last-long | reworded | deliberating | riddle | 48 | 32 | 16 | 0 | 24 | 8 |
+| joint64 | last-long | reworded | deliberating | grid | 2 | 0 | 2 | 24 | 0 | 0 |
+| joint64 | last-long | reworded | deliberating | reading | 48 | 20 | 28 | 0 | 24 | 1 |
+| joint64 | last-long | reworded | deliberating | lookup | 44 | 9 | 35 | 2 | 22 | 3 |
+| joint64 | last-long | reworded | deliberating | game | 46 | 16 | 30 | 1 | 23 | 3 |
 | joint64 | permuted | fresh | direct | arithmetic | 24 | 15 | 9 | 15 | 0 | 0 |
 | joint64 | permuted | fresh | direct | order | 40 | 16 | 24 | 6 | 16 | 0 |
 | joint64 | permuted | fresh | direct | riddle | 24 | 8 | 16 | 13 | 0 | 0 |
@@ -95356,6 +95458,13 @@ Overlap with the teacher on the same decisions. Extras do not cancel missed teac
 | joint64 | permuted | reworded | direct | reading | 42 | 12 | 30 | 0 | 18 | 1 |
 | joint64 | permuted | reworded | direct | lookup | 43 | 9 | 34 | 2 | 19 | 0 |
 | joint64 | permuted | reworded | direct | game | 48 | 12 | 36 | 0 | 24 | 0 |
+| joint64 | permuted | reworded | deliberating | arithmetic | 48 | 27 | 21 | 0 | 24 | 4 |
+| joint64 | permuted | reworded | deliberating | order | 48 | 25 | 23 | 0 | 24 | 2 |
+| joint64 | permuted | reworded | deliberating | riddle | 48 | 25 | 23 | 0 | 24 | 1 |
+| joint64 | permuted | reworded | deliberating | grid | 2 | 0 | 2 | 2 | 0 | 0 |
+| joint64 | permuted | reworded | deliberating | reading | 48 | 12 | 36 | 0 | 24 | 1 |
+| joint64 | permuted | reworded | deliberating | lookup | 44 | 9 | 35 | 2 | 22 | 1 |
+| joint64 | permuted | reworded | deliberating | game | 46 | 11 | 35 | 1 | 23 | 0 |
 | joint64 | selected | fresh | direct | arithmetic | 24 | 24 | 0 | 0 | 0 | 0 |
 | joint64 | selected | fresh | direct | order | 40 | 19 | 21 | 0 | 16 | 2 |
 | joint64 | selected | fresh | direct | riddle | 24 | 24 | 0 | 0 | 0 | 0 |
@@ -95377,6 +95486,13 @@ Overlap with the teacher on the same decisions. Extras do not cancel missed teac
 | joint64 | selected | reworded | direct | reading | 42 | 25 | 17 | 0 | 18 | 3 |
 | joint64 | selected | reworded | direct | lookup | 43 | 7 | 36 | 0 | 19 | 2 |
 | joint64 | selected | reworded | direct | game | 48 | 13 | 35 | 0 | 24 | 2 |
+| joint64 | selected | reworded | deliberating | arithmetic | 48 | 24 | 24 | 0 | 24 | 0 |
+| joint64 | selected | reworded | deliberating | order | 48 | 22 | 26 | 0 | 24 | 6 |
+| joint64 | selected | reworded | deliberating | riddle | 48 | 24 | 24 | 0 | 24 | 0 |
+| joint64 | selected | reworded | deliberating | grid | 2 | 0 | 2 | 24 | 0 | 0 |
+| joint64 | selected | reworded | deliberating | reading | 48 | 25 | 23 | 0 | 24 | 3 |
+| joint64 | selected | reworded | deliberating | lookup | 44 | 5 | 39 | 2 | 22 | 1 |
+| joint64 | selected | reworded | deliberating | game | 46 | 12 | 34 | 1 | 23 | 2 |
 | joint64 | last | fresh | direct | arithmetic | 24 | 24 | 0 | 0 | 0 | 0 |
 | joint64 | last | fresh | direct | order | 40 | 23 | 17 | 1 | 16 | 4 |
 | joint64 | last | fresh | direct | riddle | 24 | 24 | 0 | 0 | 0 | 0 |
@@ -95398,6 +95514,13 @@ Overlap with the teacher on the same decisions. Extras do not cancel missed teac
 | joint64 | last | reworded | direct | reading | 42 | 20 | 22 | 0 | 18 | 1 |
 | joint64 | last | reworded | direct | lookup | 43 | 10 | 33 | 0 | 19 | 2 |
 | joint64 | last | reworded | direct | game | 48 | 13 | 35 | 0 | 24 | 1 |
+| joint64 | last | reworded | deliberating | arithmetic | 48 | 17 | 31 | 0 | 24 | 0 |
+| joint64 | last | reworded | deliberating | order | 48 | 22 | 26 | 0 | 24 | 4 |
+| joint64 | last | reworded | deliberating | riddle | 48 | 24 | 24 | 0 | 24 | 0 |
+| joint64 | last | reworded | deliberating | grid | 2 | 0 | 2 | 24 | 0 | 0 |
+| joint64 | last | reworded | deliberating | reading | 48 | 20 | 28 | 0 | 24 | 1 |
+| joint64 | last | reworded | deliberating | lookup | 44 | 9 | 35 | 1 | 22 | 2 |
+| joint64 | last | reworded | deliberating | game | 46 | 12 | 34 | 1 | 23 | 1 |
 | joint64 | shuffled | fresh | direct | arithmetic | 24 | 24 | 0 | 0 | 0 | 0 |
 | joint64 | shuffled | fresh | direct | order | 40 | 17 | 23 | 0 | 16 | 0 |
 | joint64 | shuffled | fresh | direct | riddle | 24 | 24 | 0 | 0 | 0 | 0 |
@@ -95419,6 +95542,13 @@ Overlap with the teacher on the same decisions. Extras do not cancel missed teac
 | joint64 | shuffled | reworded | direct | reading | 42 | 10 | 32 | 0 | 18 | 0 |
 | joint64 | shuffled | reworded | direct | lookup | 43 | 0 | 43 | 0 | 19 | 0 |
 | joint64 | shuffled | reworded | direct | game | 48 | 0 | 48 | 0 | 24 | 0 |
+| joint64 | shuffled | reworded | deliberating | arithmetic | 48 | 15 | 33 | 0 | 24 | 0 |
+| joint64 | shuffled | reworded | deliberating | order | 48 | 17 | 31 | 0 | 24 | 0 |
+| joint64 | shuffled | reworded | deliberating | riddle | 48 | 23 | 25 | 0 | 24 | 0 |
+| joint64 | shuffled | reworded | deliberating | grid | 2 | 0 | 2 | 0 | 0 | 0 |
+| joint64 | shuffled | reworded | deliberating | reading | 48 | 10 | 38 | 0 | 24 | 0 |
+| joint64 | shuffled | reworded | deliberating | lookup | 44 | 0 | 44 | 0 | 22 | 0 |
+| joint64 | shuffled | reworded | deliberating | game | 46 | 0 | 46 | 0 | 23 | 0 |
 | joint64 | long | fresh | direct | arithmetic | 24 | 22 | 2 | 13 | 0 | 0 |
 | joint64 | long | fresh | direct | order | 40 | 21 | 19 | 1 | 16 | 1 |
 | joint64 | long | fresh | direct | riddle | 24 | 16 | 8 | 15 | 0 | 0 |
@@ -95440,6 +95570,13 @@ Overlap with the teacher on the same decisions. Extras do not cancel missed teac
 | joint64 | long | reworded | direct | reading | 42 | 24 | 18 | 4 | 18 | 4 |
 | joint64 | long | reworded | direct | lookup | 43 | 8 | 35 | 0 | 19 | 2 |
 | joint64 | long | reworded | direct | game | 48 | 15 | 33 | 0 | 24 | 3 |
+| joint64 | long | reworded | deliberating | arithmetic | 48 | 13 | 35 | 0 | 24 | 0 |
+| joint64 | long | reworded | deliberating | order | 48 | 24 | 24 | 0 | 24 | 0 |
+| joint64 | long | reworded | deliberating | riddle | 48 | 35 | 13 | 0 | 24 | 11 |
+| joint64 | long | reworded | deliberating | grid | 2 | 2 | 0 | 22 | 0 | 0 |
+| joint64 | long | reworded | deliberating | reading | 48 | 28 | 20 | 0 | 24 | 6 |
+| joint64 | long | reworded | deliberating | lookup | 44 | 6 | 38 | 2 | 22 | 1 |
+| joint64 | long | reworded | deliberating | game | 46 | 14 | 32 | 1 | 23 | 3 |
 
 Site selection on the training cases. Count pairs where a swap raised the teacher’s preferred margin in both directions or lowered it in both directions. The last block is excluded from selection.
 
@@ -95692,8 +95829,35 @@ Each test uses 16 new families. A pair differs in one number. Switch and stable 
 | replay | transfer | ranked | 192 | 0 | 64 | 0 | 0 | 0 |
 | replay | transfer | random | 192 | 0 | 64 | 0 | 0 | 0 |
 | replay | transfer | flipped | 192 | 0 | 64 | 0 | 0 | 0 |
+| native | repeat | before | 194 | 1 | 56 | 22 | 5 | 0 |
+| native | repeat | open | 194 | 0 | 65 | 0 | 0 | 0 |
+| native | repeat | protected | 212 | 6 | 63 | 19 | 3 | 0 |
+| native | repeat | ranked | 192 | 0 | 64 | 0 | 0 | 0 |
+| native | repeat | random | 209 | 9 | 58 | 24 | 4 | 0 |
+| native | repeat | flipped | 193 | 3 | 52 | 29 | 7 | 0 |
+| native | transfer | before | 192 | 0 | 64 | 0 | 0 | 0 |
+| native | transfer | open | 192 | 0 | 64 | 0 | 0 | 0 |
+| native | transfer | protected | 192 | 0 | 64 | 0 | 0 | 0 |
+| native | transfer | ranked | 192 | 0 | 64 | 0 | 0 | 0 |
+| native | transfer | random | 192 | 0 | 64 | 0 | 0 | 0 |
+| native | transfer | flipped | 192 | 0 | 64 | 0 | 0 | 0 |
 
 Follow-up after all parcel predictions were NO. Each row holds the 384 sets of numbers fixed and moves from tiles to parcels. Gained and lost count correct decisions. Repeat and transfer identify the two sets of numbers.
+
+| Numbers | Edit | Tiles right | Parcels right | Tile NO | Parcel NO | Gained | Lost | Families better | Families worse |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| repeat | before | 192 | 192 | 24 | 384 | 180 | 180 | 4 | 4 |
+| repeat | open | 200 | 192 | 238 | 384 | 69 | 77 | 2 | 7 |
+| repeat | protected | 238 | 192 | 196 | 384 | 71 | 117 | 1 | 13 |
+| repeat | ranked | 204 | 192 | 208 | 384 | 82 | 94 | 5 | 6 |
+| repeat | random | 209 | 192 | 223 | 384 | 72 | 89 | 3 | 9 |
+| repeat | flipped | 203 | 192 | 211 | 384 | 81 | 92 | 6 | 8 |
+| transfer | before | 195 | 192 | 7 | 384 | 187 | 190 | 0 | 2 |
+| transfer | open | 205 | 192 | 181 | 384 | 95 | 108 | 5 | 9 |
+| transfer | protected | 216 | 192 | 130 | 384 | 115 | 139 | 3 | 11 |
+| transfer | ranked | 200 | 192 | 146 | 384 | 115 | 123 | 4 | 8 |
+| transfer | random | 196 | 192 | 166 | 384 | 107 | 111 | 5 | 7 |
+| transfer | flipped | 204 | 192 | 180 | 384 | 96 | 108 | 4 | 11 |
 
 Changes relative to the unedited model within each run. Families are the independent units. Ties count toward neither side.
 
@@ -95709,6 +95873,16 @@ Changes relative to the unedited model within each run. Families are the indepen
 | replay | transfer | ranked | 0 | 0 | 0 | 0 |
 | replay | transfer | random | 0 | 0 | 0 | 0 |
 | replay | transfer | flipped | 0 | 0 | 0 | 0 |
+| native | repeat | open | 34 | 34 | 4 | 3 |
+| native | repeat | protected | 55 | 37 | 8 | 2 |
+| native | repeat | ranked | 34 | 36 | 4 | 3 |
+| native | repeat | random | 59 | 44 | 7 | 1 |
+| native | repeat | flipped | 44 | 45 | 4 | 6 |
+| native | transfer | open | 0 | 0 | 0 | 0 |
+| native | transfer | protected | 0 | 0 | 0 | 0 |
+| native | transfer | ranked | 0 | 0 | 0 | 0 |
+| native | transfer | random | 0 | 0 | 0 | 0 |
+| native | transfer | flipped | 0 | 0 | 0 | 0 |
 
 Stricter diagnostic added after the first tile replay. A group requires all six answers right, including the switch and both stable controls. There are 64 such groups, 16 per quantity. A whole family requires all 24 answers right.
 
@@ -95726,6 +95900,18 @@ Stricter diagnostic added after the first tile replay. A group requires all six 
 | replay | transfer | ranked | 0 | 0 | 0 | 0 | 0 | 0 |
 | replay | transfer | random | 0 | 0 | 0 | 0 | 0 | 0 |
 | replay | transfer | flipped | 0 | 0 | 0 | 0 | 0 | 0 |
+| native | repeat | before | 0 | 0 | 0 | 0 | 0 | 0 |
+| native | repeat | open | 0 | 0 | 0 | 0 | 0 | 0 |
+| native | repeat | protected | 0 | 0 | 0 | 0 | 0 | 0 |
+| native | repeat | ranked | 0 | 0 | 0 | 0 | 0 | 0 |
+| native | repeat | random | 1 | 1 | 0 | 0 | 0 | 0 |
+| native | repeat | flipped | 0 | 0 | 0 | 0 | 0 | 0 |
+| native | transfer | before | 0 | 0 | 0 | 0 | 0 | 0 |
+| native | transfer | open | 0 | 0 | 0 | 0 | 0 | 0 |
+| native | transfer | protected | 0 | 0 | 0 | 0 | 0 | 0 |
+| native | transfer | ranked | 0 | 0 | 0 | 0 | 0 | 0 |
+| native | transfer | random | 0 | 0 | 0 | 0 | 0 | 0 |
+| native | transfer | flipped | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Each quantity has 96 decisions including 16 switch pairs and 32 stable pairs. Red and blue denote the two deliveries in the parcel test.
 
@@ -95779,6 +95965,54 @@ Each quantity has 96 decisions including 16 switch pairs and 32 stable pairs. Re
 | replay | transfer | flipped | blue | 48 | 0 | 16 | 0 | 0 | 0 |
 | replay | transfer | flipped | removed | 48 | 0 | 16 | 0 | 0 | 0 |
 | replay | transfer | flipped | minimum | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | repeat | before | red | 48 | 0 | 16 | 1 | 1 | 0 |
+| native | repeat | before | blue | 50 | 0 | 14 | 6 | 0 | 0 |
+| native | repeat | before | removed | 47 | 0 | 12 | 9 | 2 | 0 |
+| native | repeat | before | minimum | 49 | 1 | 14 | 6 | 2 | 0 |
+| native | repeat | open | red | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | repeat | open | blue | 50 | 0 | 17 | 0 | 0 | 0 |
+| native | repeat | open | removed | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | repeat | open | minimum | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | repeat | protected | red | 53 | 3 | 16 | 3 | 1 | 0 |
+| native | repeat | protected | blue | 56 | 1 | 15 | 9 | 0 | 0 |
+| native | repeat | protected | removed | 51 | 0 | 17 | 1 | 0 | 0 |
+| native | repeat | protected | minimum | 52 | 2 | 15 | 6 | 2 | 0 |
+| native | repeat | ranked | red | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | repeat | ranked | blue | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | repeat | ranked | removed | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | repeat | ranked | minimum | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | repeat | random | red | 54 | 4 | 15 | 4 | 0 | 0 |
+| native | repeat | random | blue | 52 | 2 | 13 | 8 | 0 | 0 |
+| native | repeat | random | removed | 48 | 0 | 16 | 3 | 3 | 0 |
+| native | repeat | random | minimum | 55 | 3 | 14 | 9 | 1 | 0 |
+| native | repeat | flipped | red | 45 | 1 | 13 | 4 | 2 | 0 |
+| native | repeat | flipped | blue | 51 | 2 | 13 | 9 | 2 | 0 |
+| native | repeat | flipped | removed | 46 | 0 | 13 | 6 | 2 | 0 |
+| native | repeat | flipped | minimum | 51 | 0 | 13 | 10 | 1 | 0 |
+| native | transfer | before | red | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | transfer | before | blue | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | transfer | before | removed | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | transfer | before | minimum | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | transfer | open | red | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | transfer | open | blue | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | transfer | open | removed | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | transfer | open | minimum | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | transfer | protected | red | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | transfer | protected | blue | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | transfer | protected | removed | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | transfer | protected | minimum | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | transfer | ranked | red | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | transfer | ranked | blue | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | transfer | ranked | removed | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | transfer | ranked | minimum | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | transfer | random | red | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | transfer | random | blue | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | transfer | random | removed | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | transfer | random | minimum | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | transfer | flipped | red | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | transfer | flipped | blue | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | transfer | flipped | removed | 48 | 0 | 16 | 0 | 0 | 0 |
+| native | transfer | flipped | minimum | 48 | 0 | 16 | 0 | 0 | 0 |
 
 Swap the chosen 768 normalized activation coordinates between paired prompts in the original YES versus NO comparison. Toward counts shifts in the correct direction on 16 switch pairs. All gives the same measure for all coordinates. Crossings count sign changes in either direction over 32 switch and 64 stable transfers. A sign change can hurt.
 
@@ -95889,6 +96123,90 @@ Replay follows the model’s own actions using precomputed turns. Each skill has
 | replay | reworded | flipped | reading | 29 | 5 | 4 | 3 | 3 | 3 |  |
 | replay | reworded | flipped | lookup | 7 | 0 | 3 | 0 | 0 | 0 | 8 |
 | replay | reworded | flipped | game | 13 | 1 | 0 | 0 | 0 | 0 | 12 |
+| native | fresh | before | arithmetic | 35 | 11 | 0 | 0 | 0 | 0 |  |
+| native | fresh | before | order | 23 | 3 | 0 | 0 | 0 | 0 |  |
+| native | fresh | before | riddle | 31 | 8 | 0 | 0 | 0 | 0 |  |
+| native | fresh | before | grid | 15 | 0 | 0 | 0 | 0 | 0 |  |
+| native | fresh | before | reading | 30 | 6 | 0 | 0 | 0 | 0 |  |
+| native | fresh | before | lookup | 16 | 3 | 0 | 0 | 0 | 0 | 13 |
+| native | fresh | before | game | 23 | 5 | 0 | 0 | 0 | 0 | 19 |
+| native | fresh | open | arithmetic | 33 | 9 | 4 | 6 | 2 | 4 |  |
+| native | fresh | open | order | 23 | 1 | 9 | 9 | 1 | 3 |  |
+| native | fresh | open | riddle | 24 | 0 | 7 | 14 | 0 | 8 |  |
+| native | fresh | open | grid | 0 | 0 | 0 | 15 | 0 | 0 |  |
+| native | fresh | open | reading | 24 | 2 | 1 | 7 | 1 | 5 |  |
+| native | fresh | open | lookup | 10 | 1 | 2 | 8 | 1 | 3 | 11 |
+| native | fresh | open | game | 22 | 5 | 0 | 1 | 0 | 0 | 19 |
+| native | fresh | protected | arithmetic | 33 | 9 | 2 | 4 | 0 | 2 |  |
+| native | fresh | protected | order | 19 | 2 | 2 | 6 | 1 | 2 |  |
+| native | fresh | protected | riddle | 29 | 5 | 2 | 4 | 0 | 3 |  |
+| native | fresh | protected | grid | 17 | 0 | 4 | 2 | 0 | 0 |  |
+| native | fresh | protected | reading | 30 | 6 | 1 | 1 | 1 | 1 |  |
+| native | fresh | protected | lookup | 16 | 3 | 1 | 1 | 1 | 1 | 13 |
+| native | fresh | protected | game | 23 | 5 | 0 | 0 | 0 | 0 | 19 |
+| native | fresh | ranked | arithmetic | 24 | 0 | 4 | 15 | 0 | 11 |  |
+| native | fresh | ranked | order | 22 | 2 | 6 | 7 | 1 | 2 |  |
+| native | fresh | ranked | riddle | 29 | 6 | 4 | 6 | 2 | 4 |  |
+| native | fresh | ranked | grid | 17 | 0 | 4 | 2 | 0 | 0 |  |
+| native | fresh | ranked | reading | 31 | 7 | 3 | 2 | 2 | 1 |  |
+| native | fresh | ranked | lookup | 19 | 7 | 4 | 1 | 4 | 0 | 13 |
+| native | fresh | ranked | game | 23 | 5 | 0 | 0 | 0 | 0 | 19 |
+| native | fresh | random | arithmetic | 31 | 9 | 2 | 6 | 1 | 3 |  |
+| native | fresh | random | order | 19 | 1 | 5 | 9 | 0 | 2 |  |
+| native | fresh | random | riddle | 30 | 7 | 6 | 7 | 3 | 4 |  |
+| native | fresh | random | grid | 16 | 0 | 4 | 3 | 0 | 0 |  |
+| native | fresh | random | reading | 29 | 5 | 3 | 4 | 3 | 4 |  |
+| native | fresh | random | lookup | 17 | 5 | 2 | 1 | 2 | 0 | 13 |
+| native | fresh | random | game | 23 | 5 | 0 | 0 | 0 | 0 | 19 |
+| native | fresh | flipped | arithmetic | 29 | 6 | 6 | 12 | 2 | 7 |  |
+| native | fresh | flipped | order | 23 | 1 | 6 | 6 | 0 | 2 |  |
+| native | fresh | flipped | riddle | 31 | 7 | 2 | 2 | 1 | 2 |  |
+| native | fresh | flipped | grid | 15 | 0 | 2 | 2 | 0 | 0 |  |
+| native | fresh | flipped | reading | 31 | 7 | 2 | 1 | 2 | 1 |  |
+| native | fresh | flipped | lookup | 17 | 4 | 2 | 1 | 2 | 1 | 13 |
+| native | fresh | flipped | game | 23 | 5 | 0 | 0 | 0 | 0 | 19 |
+| native | reworded | before | arithmetic | 24 | 1 | 0 | 0 | 0 | 0 |  |
+| native | reworded | before | order | 22 | 0 | 0 | 0 | 0 | 0 |  |
+| native | reworded | before | riddle | 32 | 8 | 0 | 0 | 0 | 0 |  |
+| native | reworded | before | grid | 22 | 0 | 0 | 0 | 0 | 0 |  |
+| native | reworded | before | reading | 26 | 3 | 0 | 0 | 0 | 0 |  |
+| native | reworded | before | lookup | 8 | 2 | 0 | 0 | 0 | 0 | 6 |
+| native | reworded | before | game | 15 | 3 | 0 | 0 | 0 | 0 | 14 |
+| native | reworded | open | arithmetic | 22 | 4 | 9 | 11 | 4 | 1 |  |
+| native | reworded | open | order | 24 | 0 | 6 | 4 | 0 | 0 |  |
+| native | reworded | open | riddle | 24 | 0 | 7 | 15 | 0 | 8 |  |
+| native | reworded | open | grid | 5 | 0 | 3 | 20 | 0 | 0 |  |
+| native | reworded | open | reading | 27 | 4 | 6 | 5 | 4 | 3 |  |
+| native | reworded | open | lookup | 4 | 0 | 3 | 7 | 0 | 2 | 5 |
+| native | reworded | open | game | 15 | 3 | 0 | 0 | 0 | 0 | 14 |
+| native | reworded | protected | arithmetic | 24 | 3 | 5 | 5 | 3 | 1 |  |
+| native | reworded | protected | order | 24 | 0 | 6 | 4 | 0 | 0 |  |
+| native | reworded | protected | riddle | 26 | 2 | 7 | 13 | 1 | 7 |  |
+| native | reworded | protected | grid | 10 | 0 | 10 | 22 | 0 | 0 |  |
+| native | reworded | protected | reading | 27 | 3 | 2 | 1 | 1 | 1 |  |
+| native | reworded | protected | lookup | 6 | 1 | 0 | 2 | 0 | 1 | 6 |
+| native | reworded | protected | game | 15 | 3 | 0 | 0 | 0 | 0 | 14 |
+| native | reworded | ranked | arithmetic | 24 | 0 | 22 | 22 | 0 | 1 |  |
+| native | reworded | ranked | order | 24 | 0 | 6 | 4 | 0 | 0 |  |
+| native | reworded | ranked | riddle | 23 | 1 | 6 | 15 | 0 | 7 |  |
+| native | reworded | ranked | grid | 24 | 0 | 2 | 0 | 0 | 0 |  |
+| native | reworded | ranked | reading | 26 | 2 | 2 | 2 | 1 | 2 |  |
+| native | reworded | ranked | lookup | 7 | 1 | 1 | 2 | 0 | 1 | 6 |
+| native | reworded | ranked | game | 15 | 3 | 0 | 0 | 0 | 0 | 14 |
+| native | reworded | random | arithmetic | 24 | 0 | 2 | 2 | 0 | 1 |  |
+| native | reworded | random | order | 23 | 0 | 5 | 4 | 0 | 0 |  |
+| native | reworded | random | riddle | 24 | 0 | 7 | 15 | 0 | 8 |  |
+| native | reworded | random | grid | 21 | 0 | 2 | 3 | 0 | 0 |  |
+| native | reworded | random | reading | 27 | 3 | 2 | 1 | 1 | 1 |  |
+| native | reworded | random | lookup | 7 | 1 | 0 | 1 | 0 | 1 | 6 |
+| native | reworded | random | game | 15 | 3 | 0 | 0 | 0 | 0 | 14 |
+| native | reworded | flipped | arithmetic | 23 | 1 | 4 | 5 | 1 | 1 |  |
+| native | reworded | flipped | order | 25 | 5 | 12 | 9 | 5 | 0 |  |
+| native | reworded | flipped | riddle | 25 | 1 | 7 | 14 | 0 | 7 |  |
+| native | reworded | flipped | grid | 24 | 0 | 2 | 0 | 0 | 0 |  |
+| native | reworded | flipped | reading | 24 | 4 | 2 | 4 | 2 | 1 |  |
+| native | reworded | flipped | lookup | 8 | 2 | 1 | 1 | 0 | 0 | 6 |
+| native | reworded | flipped | game | 15 | 3 | 0 | 0 | 0 | 0 | 14 |
 
 | Run | Test | Edit | Teacher | Skill | Teacher right | Kept | Lost | Teacher pairs | Kept pairs |
 |---|---|---|---|---|---:|---:|---:|---:|---:|
@@ -95977,47 +96295,293 @@ Replay follows the model’s own actions using precomputed turns. Each skill has
 | replay | fresh | flipped | direct | game | 48 | 12 | 36 | 24 | 0 |
 | replay | fresh | flipped | deliberating | game | 46 | 12 | 34 | 23 | 0 |
 | replay | reworded | before | direct | arithmetic | 24 | 2 | 22 | 0 | 0 |
+| replay | reworded | before | deliberating | arithmetic | 48 | 25 | 23 | 24 | 1 |
 | replay | reworded | before | direct | order | 40 | 20 | 20 | 16 | 2 |
+| replay | reworded | before | deliberating | order | 48 | 25 | 23 | 24 | 3 |
 | replay | reworded | before | direct | riddle | 24 | 7 | 17 | 0 | 0 |
+| replay | reworded | before | deliberating | riddle | 48 | 29 | 19 | 24 | 5 |
 | replay | reworded | before | direct | grid | 25 | 1 | 24 | 1 | 0 |
+| replay | reworded | before | deliberating | grid | 2 | 2 | 0 | 0 | 0 |
 | replay | reworded | before | direct | reading | 42 | 27 | 15 | 18 | 4 |
+| replay | reworded | before | deliberating | reading | 48 | 28 | 20 | 24 | 5 |
 | replay | reworded | before | direct | lookup | 43 | 3 | 40 | 19 | 0 |
+| replay | reworded | before | deliberating | lookup | 44 | 3 | 41 | 22 | 0 |
 | replay | reworded | before | direct | game | 48 | 13 | 35 | 24 | 1 |
+| replay | reworded | before | deliberating | game | 46 | 13 | 33 | 23 | 1 |
 | replay | reworded | open | direct | arithmetic | 24 | 13 | 11 | 0 | 0 |
+| replay | reworded | open | deliberating | arithmetic | 48 | 30 | 18 | 24 | 6 |
 | replay | reworded | open | direct | order | 40 | 25 | 15 | 16 | 2 |
+| replay | reworded | open | deliberating | order | 48 | 25 | 23 | 24 | 2 |
 | replay | reworded | open | direct | riddle | 24 | 18 | 6 | 0 | 0 |
+| replay | reworded | open | deliberating | riddle | 48 | 23 | 25 | 24 | 2 |
 | replay | reworded | open | direct | grid | 25 | 1 | 24 | 1 | 0 |
+| replay | reworded | open | deliberating | grid | 2 | 1 | 1 | 0 | 0 |
 | replay | reworded | open | direct | reading | 42 | 26 | 16 | 18 | 3 |
+| replay | reworded | open | deliberating | reading | 48 | 26 | 22 | 24 | 3 |
 | replay | reworded | open | direct | lookup | 43 | 7 | 36 | 19 | 0 |
+| replay | reworded | open | deliberating | lookup | 44 | 7 | 37 | 22 | 1 |
 | replay | reworded | open | direct | game | 48 | 13 | 35 | 24 | 1 |
+| replay | reworded | open | deliberating | game | 46 | 13 | 33 | 23 | 1 |
 | replay | reworded | protected | direct | arithmetic | 24 | 9 | 15 | 0 | 0 |
+| replay | reworded | protected | deliberating | arithmetic | 48 | 27 | 21 | 24 | 5 |
 | replay | reworded | protected | direct | order | 40 | 24 | 16 | 16 | 0 |
+| replay | reworded | protected | deliberating | order | 48 | 24 | 24 | 24 | 0 |
 | replay | reworded | protected | direct | riddle | 24 | 18 | 6 | 0 | 0 |
+| replay | reworded | protected | deliberating | riddle | 48 | 31 | 17 | 24 | 7 |
 | replay | reworded | protected | direct | grid | 25 | 5 | 20 | 1 | 0 |
+| replay | reworded | protected | deliberating | grid | 2 | 0 | 2 | 0 | 0 |
 | replay | reworded | protected | direct | reading | 42 | 29 | 13 | 18 | 5 |
+| replay | reworded | protected | deliberating | reading | 48 | 29 | 19 | 24 | 5 |
 | replay | reworded | protected | direct | lookup | 43 | 4 | 39 | 19 | 1 |
+| replay | reworded | protected | deliberating | lookup | 44 | 5 | 39 | 22 | 2 |
 | replay | reworded | protected | direct | game | 48 | 13 | 35 | 24 | 1 |
+| replay | reworded | protected | deliberating | game | 46 | 13 | 33 | 23 | 1 |
 | replay | reworded | ranked | direct | arithmetic | 24 | 24 | 0 | 0 | 0 |
+| replay | reworded | ranked | deliberating | arithmetic | 48 | 24 | 24 | 24 | 0 |
 | replay | reworded | ranked | direct | order | 40 | 24 | 16 | 16 | 1 |
+| replay | reworded | ranked | deliberating | order | 48 | 24 | 24 | 24 | 1 |
 | replay | reworded | ranked | direct | riddle | 24 | 8 | 16 | 0 | 0 |
+| replay | reworded | ranked | deliberating | riddle | 48 | 29 | 19 | 24 | 5 |
 | replay | reworded | ranked | direct | grid | 25 | 1 | 24 | 1 | 0 |
+| replay | reworded | ranked | deliberating | grid | 2 | 2 | 0 | 0 | 0 |
 | replay | reworded | ranked | direct | reading | 42 | 28 | 14 | 18 | 5 |
+| replay | reworded | ranked | deliberating | reading | 48 | 29 | 19 | 24 | 6 |
 | replay | reworded | ranked | direct | lookup | 43 | 4 | 39 | 19 | 0 |
+| replay | reworded | ranked | deliberating | lookup | 44 | 4 | 40 | 22 | 0 |
 | replay | reworded | ranked | direct | game | 48 | 8 | 40 | 24 | 0 |
+| replay | reworded | ranked | deliberating | game | 46 | 8 | 38 | 23 | 0 |
 | replay | reworded | random | direct | arithmetic | 24 | 0 | 24 | 0 | 0 |
+| replay | reworded | random | deliberating | arithmetic | 48 | 24 | 24 | 24 | 0 |
 | replay | reworded | random | direct | order | 40 | 24 | 16 | 16 | 1 |
+| replay | reworded | random | deliberating | order | 48 | 25 | 23 | 24 | 1 |
 | replay | reworded | random | direct | riddle | 24 | 19 | 5 | 0 | 0 |
+| replay | reworded | random | deliberating | riddle | 48 | 21 | 27 | 24 | 0 |
 | replay | reworded | random | direct | grid | 25 | 1 | 24 | 1 | 0 |
+| replay | reworded | random | deliberating | grid | 2 | 2 | 0 | 0 | 0 |
 | replay | reworded | random | direct | reading | 42 | 27 | 15 | 18 | 3 |
+| replay | reworded | random | deliberating | reading | 48 | 27 | 21 | 24 | 3 |
 | replay | reworded | random | direct | lookup | 43 | 4 | 39 | 19 | 0 |
+| replay | reworded | random | deliberating | lookup | 44 | 4 | 40 | 22 | 1 |
 | replay | reworded | random | direct | game | 48 | 0 | 48 | 24 | 0 |
+| replay | reworded | random | deliberating | game | 46 | 0 | 46 | 23 | 0 |
 | replay | reworded | flipped | direct | arithmetic | 24 | 6 | 18 | 0 | 0 |
+| replay | reworded | flipped | deliberating | arithmetic | 48 | 27 | 21 | 24 | 3 |
 | replay | reworded | flipped | direct | order | 40 | 22 | 18 | 16 | 3 |
+| replay | reworded | flipped | deliberating | order | 48 | 25 | 23 | 24 | 5 |
 | replay | reworded | flipped | direct | riddle | 24 | 23 | 1 | 0 | 0 |
+| replay | reworded | flipped | deliberating | riddle | 48 | 24 | 24 | 24 | 1 |
 | replay | reworded | flipped | direct | grid | 25 | 1 | 24 | 1 | 0 |
+| replay | reworded | flipped | deliberating | grid | 2 | 2 | 0 | 0 | 0 |
 | replay | reworded | flipped | direct | reading | 42 | 28 | 14 | 18 | 4 |
+| replay | reworded | flipped | deliberating | reading | 48 | 29 | 19 | 24 | 5 |
 | replay | reworded | flipped | direct | lookup | 43 | 6 | 37 | 19 | 0 |
+| replay | reworded | flipped | deliberating | lookup | 44 | 5 | 39 | 22 | 0 |
 | replay | reworded | flipped | direct | game | 48 | 13 | 35 | 24 | 1 |
+| replay | reworded | flipped | deliberating | game | 46 | 13 | 33 | 23 | 1 |
+| native | fresh | before | direct | arithmetic | 24 | 20 | 4 | 0 | 0 |
+| native | fresh | before | deliberating | arithmetic | 48 | 35 | 13 | 24 | 11 |
+| native | fresh | before | direct | order | 40 | 21 | 19 | 16 | 2 |
+| native | fresh | before | deliberating | order | 48 | 23 | 25 | 24 | 3 |
+| native | fresh | before | direct | riddle | 24 | 16 | 8 | 0 | 0 |
+| native | fresh | before | deliberating | riddle | 48 | 31 | 17 | 24 | 8 |
+| native | fresh | before | direct | grid | 25 | 1 | 24 | 1 | 0 |
+| native | fresh | before | deliberating | grid | 1 | 1 | 0 | 0 | 0 |
+| native | fresh | before | direct | reading | 34 | 30 | 4 | 10 | 6 |
+| native | fresh | before | deliberating | reading | 48 | 30 | 18 | 24 | 6 |
+| native | fresh | before | direct | lookup | 45 | 16 | 29 | 21 | 3 |
+| native | fresh | before | deliberating | lookup | 44 | 16 | 28 | 22 | 3 |
+| native | fresh | before | direct | game | 48 | 23 | 25 | 24 | 5 |
+| native | fresh | before | deliberating | game | 46 | 23 | 23 | 23 | 5 |
+| native | fresh | open | direct | arithmetic | 24 | 24 | 0 | 0 | 0 |
+| native | fresh | open | deliberating | arithmetic | 48 | 33 | 15 | 24 | 9 |
+| native | fresh | open | direct | order | 40 | 23 | 17 | 16 | 1 |
+| native | fresh | open | deliberating | order | 48 | 23 | 25 | 24 | 1 |
+| native | fresh | open | direct | riddle | 24 | 23 | 1 | 0 | 0 |
+| native | fresh | open | deliberating | riddle | 48 | 24 | 24 | 24 | 0 |
+| native | fresh | open | direct | grid | 25 | 0 | 25 | 1 | 0 |
+| native | fresh | open | deliberating | grid | 1 | 0 | 1 | 0 | 0 |
+| native | fresh | open | direct | reading | 34 | 24 | 10 | 10 | 2 |
+| native | fresh | open | deliberating | reading | 48 | 24 | 24 | 24 | 2 |
+| native | fresh | open | direct | lookup | 45 | 10 | 35 | 21 | 1 |
+| native | fresh | open | deliberating | lookup | 44 | 10 | 34 | 22 | 1 |
+| native | fresh | open | direct | game | 48 | 22 | 26 | 24 | 5 |
+| native | fresh | open | deliberating | game | 46 | 22 | 24 | 23 | 5 |
+| native | fresh | protected | direct | arithmetic | 24 | 19 | 5 | 0 | 0 |
+| native | fresh | protected | deliberating | arithmetic | 48 | 33 | 15 | 24 | 9 |
+| native | fresh | protected | direct | order | 40 | 16 | 24 | 16 | 1 |
+| native | fresh | protected | deliberating | order | 48 | 19 | 29 | 24 | 2 |
+| native | fresh | protected | direct | riddle | 24 | 16 | 8 | 0 | 0 |
+| native | fresh | protected | deliberating | riddle | 48 | 29 | 19 | 24 | 5 |
+| native | fresh | protected | direct | grid | 25 | 1 | 24 | 1 | 0 |
+| native | fresh | protected | deliberating | grid | 1 | 1 | 0 | 0 | 0 |
+| native | fresh | protected | direct | reading | 34 | 29 | 5 | 10 | 5 |
+| native | fresh | protected | deliberating | reading | 48 | 30 | 18 | 24 | 6 |
+| native | fresh | protected | direct | lookup | 45 | 16 | 29 | 21 | 3 |
+| native | fresh | protected | deliberating | lookup | 44 | 16 | 28 | 22 | 3 |
+| native | fresh | protected | direct | game | 48 | 23 | 25 | 24 | 5 |
+| native | fresh | protected | deliberating | game | 46 | 23 | 23 | 23 | 5 |
+| native | fresh | ranked | direct | arithmetic | 24 | 24 | 0 | 0 | 0 |
+| native | fresh | ranked | deliberating | arithmetic | 48 | 24 | 24 | 24 | 0 |
+| native | fresh | ranked | direct | order | 40 | 18 | 22 | 16 | 0 |
+| native | fresh | ranked | deliberating | order | 48 | 22 | 26 | 24 | 2 |
+| native | fresh | ranked | direct | riddle | 24 | 15 | 9 | 0 | 0 |
+| native | fresh | ranked | deliberating | riddle | 48 | 29 | 19 | 24 | 6 |
+| native | fresh | ranked | direct | grid | 25 | 1 | 24 | 1 | 0 |
+| native | fresh | ranked | deliberating | grid | 1 | 1 | 0 | 0 | 0 |
+| native | fresh | ranked | direct | reading | 34 | 28 | 6 | 10 | 5 |
+| native | fresh | ranked | deliberating | reading | 48 | 31 | 17 | 24 | 7 |
+| native | fresh | ranked | direct | lookup | 45 | 19 | 26 | 21 | 7 |
+| native | fresh | ranked | deliberating | lookup | 44 | 19 | 25 | 22 | 7 |
+| native | fresh | ranked | direct | game | 48 | 23 | 25 | 24 | 5 |
+| native | fresh | ranked | deliberating | game | 46 | 23 | 23 | 23 | 5 |
+| native | fresh | random | direct | arithmetic | 24 | 17 | 7 | 0 | 0 |
+| native | fresh | random | deliberating | arithmetic | 48 | 31 | 17 | 24 | 9 |
+| native | fresh | random | direct | order | 40 | 15 | 25 | 16 | 0 |
+| native | fresh | random | deliberating | order | 48 | 19 | 29 | 24 | 1 |
+| native | fresh | random | direct | riddle | 24 | 16 | 8 | 0 | 0 |
+| native | fresh | random | deliberating | riddle | 48 | 30 | 18 | 24 | 7 |
+| native | fresh | random | direct | grid | 25 | 1 | 24 | 1 | 0 |
+| native | fresh | random | deliberating | grid | 1 | 1 | 0 | 0 | 0 |
+| native | fresh | random | direct | reading | 34 | 28 | 6 | 10 | 4 |
+| native | fresh | random | deliberating | reading | 48 | 29 | 19 | 24 | 5 |
+| native | fresh | random | direct | lookup | 45 | 17 | 28 | 21 | 5 |
+| native | fresh | random | deliberating | lookup | 44 | 17 | 27 | 22 | 5 |
+| native | fresh | random | direct | game | 48 | 23 | 25 | 24 | 5 |
+| native | fresh | random | deliberating | game | 46 | 23 | 23 | 23 | 5 |
+| native | fresh | flipped | direct | arithmetic | 24 | 13 | 11 | 0 | 0 |
+| native | fresh | flipped | deliberating | arithmetic | 48 | 29 | 19 | 24 | 6 |
+| native | fresh | flipped | direct | order | 40 | 21 | 19 | 16 | 0 |
+| native | fresh | flipped | deliberating | order | 48 | 23 | 25 | 24 | 1 |
+| native | fresh | flipped | direct | riddle | 24 | 16 | 8 | 0 | 0 |
+| native | fresh | flipped | deliberating | riddle | 48 | 31 | 17 | 24 | 7 |
+| native | fresh | flipped | direct | grid | 25 | 1 | 24 | 1 | 0 |
+| native | fresh | flipped | deliberating | grid | 1 | 1 | 0 | 0 | 0 |
+| native | fresh | flipped | direct | reading | 34 | 30 | 4 | 10 | 6 |
+| native | fresh | flipped | deliberating | reading | 48 | 31 | 17 | 24 | 7 |
+| native | fresh | flipped | direct | lookup | 45 | 17 | 28 | 21 | 4 |
+| native | fresh | flipped | deliberating | lookup | 44 | 17 | 27 | 22 | 4 |
+| native | fresh | flipped | direct | game | 48 | 23 | 25 | 24 | 5 |
+| native | fresh | flipped | deliberating | game | 46 | 23 | 23 | 23 | 5 |
+| native | reworded | before | direct | arithmetic | 24 | 2 | 22 | 0 | 0 |
+| native | reworded | before | deliberating | arithmetic | 48 | 24 | 24 | 24 | 1 |
+| native | reworded | before | direct | order | 40 | 22 | 18 | 16 | 0 |
+| native | reworded | before | deliberating | order | 48 | 22 | 26 | 24 | 0 |
+| native | reworded | before | direct | riddle | 24 | 16 | 8 | 0 | 0 |
+| native | reworded | before | deliberating | riddle | 48 | 32 | 16 | 24 | 8 |
+| native | reworded | before | direct | grid | 25 | 1 | 24 | 1 | 0 |
+| native | reworded | before | deliberating | grid | 2 | 1 | 1 | 0 | 0 |
+| native | reworded | before | direct | reading | 42 | 26 | 16 | 18 | 3 |
+| native | reworded | before | deliberating | reading | 48 | 26 | 22 | 24 | 3 |
+| native | reworded | before | direct | lookup | 43 | 8 | 35 | 19 | 2 |
+| native | reworded | before | deliberating | lookup | 44 | 6 | 38 | 22 | 1 |
+| native | reworded | before | direct | game | 48 | 15 | 33 | 24 | 3 |
+| native | reworded | before | deliberating | game | 46 | 14 | 32 | 23 | 3 |
+| native | reworded | open | direct | arithmetic | 24 | 11 | 13 | 0 | 0 |
+| native | reworded | open | deliberating | arithmetic | 48 | 22 | 26 | 24 | 4 |
+| native | reworded | open | direct | order | 40 | 24 | 16 | 16 | 0 |
+| native | reworded | open | deliberating | order | 48 | 24 | 24 | 24 | 0 |
+| native | reworded | open | direct | riddle | 24 | 23 | 1 | 0 | 0 |
+| native | reworded | open | deliberating | riddle | 48 | 24 | 24 | 24 | 0 |
+| native | reworded | open | direct | grid | 25 | 3 | 22 | 1 | 0 |
+| native | reworded | open | deliberating | grid | 2 | 0 | 2 | 0 | 0 |
+| native | reworded | open | direct | reading | 42 | 27 | 15 | 18 | 4 |
+| native | reworded | open | deliberating | reading | 48 | 27 | 21 | 24 | 4 |
+| native | reworded | open | direct | lookup | 43 | 4 | 39 | 19 | 0 |
+| native | reworded | open | deliberating | lookup | 44 | 4 | 40 | 22 | 0 |
+| native | reworded | open | direct | game | 48 | 15 | 33 | 24 | 3 |
+| native | reworded | open | deliberating | game | 46 | 14 | 32 | 23 | 3 |
+| native | reworded | protected | direct | arithmetic | 24 | 6 | 18 | 0 | 0 |
+| native | reworded | protected | deliberating | arithmetic | 48 | 24 | 24 | 24 | 3 |
+| native | reworded | protected | direct | order | 40 | 24 | 16 | 16 | 0 |
+| native | reworded | protected | deliberating | order | 48 | 24 | 24 | 24 | 0 |
+| native | reworded | protected | direct | riddle | 24 | 23 | 1 | 0 | 0 |
+| native | reworded | protected | deliberating | riddle | 48 | 26 | 22 | 24 | 2 |
+| native | reworded | protected | direct | grid | 25 | 10 | 15 | 1 | 0 |
+| native | reworded | protected | deliberating | grid | 2 | 0 | 2 | 0 | 0 |
+| native | reworded | protected | direct | reading | 42 | 27 | 15 | 18 | 3 |
+| native | reworded | protected | deliberating | reading | 48 | 27 | 21 | 24 | 3 |
+| native | reworded | protected | direct | lookup | 43 | 6 | 37 | 19 | 1 |
+| native | reworded | protected | deliberating | lookup | 44 | 5 | 39 | 22 | 1 |
+| native | reworded | protected | direct | game | 48 | 15 | 33 | 24 | 3 |
+| native | reworded | protected | deliberating | game | 46 | 14 | 32 | 23 | 3 |
+| native | reworded | ranked | direct | arithmetic | 24 | 24 | 0 | 0 | 0 |
+| native | reworded | ranked | deliberating | arithmetic | 48 | 24 | 24 | 24 | 0 |
+| native | reworded | ranked | direct | order | 40 | 24 | 16 | 16 | 0 |
+| native | reworded | ranked | deliberating | order | 48 | 24 | 24 | 24 | 0 |
+| native | reworded | ranked | direct | riddle | 24 | 22 | 2 | 0 | 0 |
+| native | reworded | ranked | deliberating | riddle | 48 | 23 | 25 | 24 | 1 |
+| native | reworded | ranked | direct | grid | 25 | 1 | 24 | 1 | 0 |
+| native | reworded | ranked | deliberating | grid | 2 | 2 | 0 | 0 | 0 |
+| native | reworded | ranked | direct | reading | 42 | 26 | 16 | 18 | 2 |
+| native | reworded | ranked | deliberating | reading | 48 | 26 | 22 | 24 | 2 |
+| native | reworded | ranked | direct | lookup | 43 | 7 | 36 | 19 | 1 |
+| native | reworded | ranked | deliberating | lookup | 44 | 6 | 38 | 22 | 1 |
+| native | reworded | ranked | direct | game | 48 | 15 | 33 | 24 | 3 |
+| native | reworded | ranked | deliberating | game | 46 | 14 | 32 | 23 | 3 |
+| native | reworded | random | direct | arithmetic | 24 | 0 | 24 | 0 | 0 |
+| native | reworded | random | deliberating | arithmetic | 48 | 24 | 24 | 24 | 0 |
+| native | reworded | random | direct | order | 40 | 23 | 17 | 16 | 0 |
+| native | reworded | random | deliberating | order | 48 | 23 | 25 | 24 | 0 |
+| native | reworded | random | direct | riddle | 24 | 23 | 1 | 0 | 0 |
+| native | reworded | random | deliberating | riddle | 48 | 24 | 24 | 24 | 0 |
+| native | reworded | random | direct | grid | 25 | 1 | 24 | 1 | 0 |
+| native | reworded | random | deliberating | grid | 2 | 2 | 0 | 0 | 0 |
+| native | reworded | random | direct | reading | 42 | 27 | 15 | 18 | 3 |
+| native | reworded | random | deliberating | reading | 48 | 27 | 21 | 24 | 3 |
+| native | reworded | random | direct | lookup | 43 | 7 | 36 | 19 | 1 |
+| native | reworded | random | deliberating | lookup | 44 | 6 | 38 | 22 | 1 |
+| native | reworded | random | direct | game | 48 | 15 | 33 | 24 | 3 |
+| native | reworded | random | deliberating | game | 46 | 14 | 32 | 23 | 3 |
+| native | reworded | flipped | direct | arithmetic | 24 | 5 | 19 | 0 | 0 |
+| native | reworded | flipped | deliberating | arithmetic | 48 | 23 | 25 | 24 | 1 |
+| native | reworded | flipped | direct | order | 40 | 22 | 18 | 16 | 3 |
+| native | reworded | flipped | deliberating | order | 48 | 25 | 23 | 24 | 5 |
+| native | reworded | flipped | direct | riddle | 24 | 23 | 1 | 0 | 0 |
+| native | reworded | flipped | deliberating | riddle | 48 | 25 | 23 | 24 | 1 |
+| native | reworded | flipped | direct | grid | 25 | 1 | 24 | 1 | 0 |
+| native | reworded | flipped | deliberating | grid | 2 | 2 | 0 | 0 | 0 |
+| native | reworded | flipped | direct | reading | 42 | 23 | 19 | 18 | 3 |
+| native | reworded | flipped | deliberating | reading | 48 | 24 | 24 | 24 | 4 |
+| native | reworded | flipped | direct | lookup | 43 | 8 | 35 | 19 | 2 |
+| native | reworded | flipped | deliberating | lookup | 44 | 6 | 38 | 22 | 1 |
+| native | reworded | flipped | direct | game | 48 | 15 | 33 | 24 | 3 |
+| native | reworded | flipped | deliberating | game | 46 | 14 | 32 | 23 | 3 |
+
+| Test | Edit | Opening actions | CPU and GPU agree |
+|---|---|---:|---:|
+| repeat | before | 384 | 94 |
+| repeat | open | 384 | 240 |
+| repeat | protected | 384 | 232 |
+| repeat | ranked | 384 | 208 |
+| repeat | random | 384 | 260 |
+| repeat | flipped | 384 | 262 |
+| transfer | before | 384 | 384 |
+| transfer | open | 384 | 384 |
+| transfer | protected | 384 | 384 |
+| transfer | ranked | 384 | 384 |
+| transfer | random | 384 | 384 |
+| transfer | flipped | 384 | 384 |
+| fresh | before | 288 | 171 |
+| fresh | open | 288 | 210 |
+| fresh | protected | 288 | 192 |
+| fresh | ranked | 288 | 145 |
+| fresh | random | 288 | 201 |
+| fresh | flipped | 288 | 187 |
+| reworded | before | 288 | 202 |
+| reworded | open | 288 | 188 |
+| reworded | protected | 288 | 189 |
+| reworded | ranked | 288 | 208 |
+| reworded | random | 288 | 235 |
+| reworded | flipped | 288 | 222 |
+
+| GPU edit | Arithmetic decisions | Seconds with repeats | Peak RSS MiB |
+|---|---:|---:|---:|
+| before | 768 | 4.507 | 743.2 |
+| open | 768 | 4.529 | 743.1 |
+| protected | 768 | 4.515 | 743.2 |
+| ranked | 768 | 4.480 | 742.9 |
+| random | 768 | 4.494 | 743.2 |
+| flipped | 768 | 4.533 | 743.3 |
 
 **Can the compact action model end at the block that makes the decision?** [Protocol](ACTIVATIONS.md#can-the-compact-action-model-end-at-the-block-that-makes-the-decision).
 
@@ -96067,6 +96631,482 @@ Physical cuts include the adapter and nine-action file. Edge ends at the decisio
 | cpu | edge | 11 | 709591049 | 336247720 | 48 | 48 | 6.037e-08 | 566.9 | 658.49 |
 | cpu | buffer | 12 | 739153417 | 351257704 | 48 | 48 | 0 | 582.4 | 706.44 |
 | cpu | restore | 15 | 908183561 | 430575400 | 48 | 48 | 0 | 665.7 | 953.63 |
+| gpu | full | 15 | 908183561 | 430575400 | 768 | 768 | 0 | 744.2 | 7.22 |
+| gpu | edge | 11 | 709591049 | 336247720 | 768 | 768 | 0.003282 | 742.4 | 5.43 |
+| gpu | buffer | 12 | 739153417 | 351257704 | 768 | 768 | 0 | 690.1 | 5.77 |
+| gpu | restore | 15 | 908183561 | 430575400 | 768 | 768 | 0 | 744.4 | 7.16 |
+
+| Test | File | Skill | Right | Pairs | Gained | Lost | Pairs gained | Pairs lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| fresh | full | arithmetic | 35 | 11 | 0 | 0 | 0 | 0 |
+| fresh | full | order | 23 | 3 | 0 | 0 | 0 | 0 |
+| fresh | full | riddle | 31 | 8 | 0 | 0 | 0 | 0 |
+| fresh | full | grid | 15 | 0 | 0 | 0 | 0 | 0 |
+| fresh | full | reading | 30 | 6 | 0 | 0 | 0 | 0 |
+| fresh | full | lookup | 16 | 3 | 0 | 0 | 0 | 0 |
+| fresh | full | game | 23 | 5 | 0 | 0 | 0 | 0 |
+| reworded | full | arithmetic | 24 | 1 | 0 | 0 | 0 | 0 |
+| reworded | full | order | 22 | 0 | 0 | 0 | 0 | 0 |
+| reworded | full | riddle | 32 | 8 | 0 | 0 | 0 | 0 |
+| reworded | full | grid | 22 | 0 | 0 | 0 | 0 | 0 |
+| reworded | full | reading | 26 | 3 | 0 | 0 | 0 | 0 |
+| reworded | full | lookup | 8 | 2 | 0 | 0 | 0 | 0 |
+| reworded | full | game | 15 | 3 | 0 | 0 | 0 | 0 |
+| fresh | edge | arithmetic | 35 | 11 | 0 | 0 | 0 | 0 |
+| fresh | edge | order | 23 | 3 | 0 | 0 | 0 | 0 |
+| fresh | edge | riddle | 31 | 8 | 0 | 0 | 0 | 0 |
+| fresh | edge | grid | 15 | 0 | 0 | 0 | 0 | 0 |
+| fresh | edge | reading | 30 | 6 | 0 | 0 | 0 | 0 |
+| fresh | edge | lookup | 16 | 3 | 0 | 0 | 0 | 0 |
+| fresh | edge | game | 23 | 5 | 0 | 0 | 0 | 0 |
+| reworded | edge | arithmetic | 24 | 1 | 0 | 0 | 0 | 0 |
+| reworded | edge | order | 22 | 0 | 0 | 0 | 0 | 0 |
+| reworded | edge | riddle | 32 | 8 | 0 | 0 | 0 | 0 |
+| reworded | edge | grid | 22 | 0 | 0 | 0 | 0 | 0 |
+| reworded | edge | reading | 26 | 3 | 0 | 0 | 0 | 0 |
+| reworded | edge | lookup | 8 | 2 | 0 | 0 | 0 | 0 |
+| reworded | edge | game | 15 | 3 | 0 | 0 | 0 | 0 |
+| fresh | buffer | arithmetic | 35 | 11 | 0 | 0 | 0 | 0 |
+| fresh | buffer | order | 23 | 3 | 0 | 0 | 0 | 0 |
+| fresh | buffer | riddle | 31 | 8 | 0 | 0 | 0 | 0 |
+| fresh | buffer | grid | 15 | 0 | 0 | 0 | 0 | 0 |
+| fresh | buffer | reading | 30 | 6 | 0 | 0 | 0 | 0 |
+| fresh | buffer | lookup | 16 | 3 | 0 | 0 | 0 | 0 |
+| fresh | buffer | game | 23 | 5 | 0 | 0 | 0 | 0 |
+| reworded | buffer | arithmetic | 24 | 1 | 0 | 0 | 0 | 0 |
+| reworded | buffer | order | 22 | 0 | 0 | 0 | 0 | 0 |
+| reworded | buffer | riddle | 32 | 8 | 0 | 0 | 0 | 0 |
+| reworded | buffer | grid | 22 | 0 | 0 | 0 | 0 | 0 |
+| reworded | buffer | reading | 26 | 3 | 0 | 0 | 0 | 0 |
+| reworded | buffer | lookup | 8 | 2 | 0 | 0 | 0 | 0 |
+| reworded | buffer | game | 15 | 3 | 0 | 0 | 0 | 0 |
+| fresh | restore | arithmetic | 35 | 11 | 0 | 0 | 0 | 0 |
+| fresh | restore | order | 23 | 3 | 0 | 0 | 0 | 0 |
+| fresh | restore | riddle | 31 | 8 | 0 | 0 | 0 | 0 |
+| fresh | restore | grid | 15 | 0 | 0 | 0 | 0 | 0 |
+| fresh | restore | reading | 30 | 6 | 0 | 0 | 0 | 0 |
+| fresh | restore | lookup | 16 | 3 | 0 | 0 | 0 | 0 |
+| fresh | restore | game | 23 | 5 | 0 | 0 | 0 | 0 |
+| reworded | restore | arithmetic | 24 | 1 | 0 | 0 | 0 | 0 |
+| reworded | restore | order | 22 | 0 | 0 | 0 | 0 | 0 |
+| reworded | restore | riddle | 32 | 8 | 0 | 0 | 0 | 0 |
+| reworded | restore | grid | 22 | 0 | 0 | 0 | 0 | 0 |
+| reworded | restore | reading | 26 | 3 | 0 | 0 | 0 | 0 |
+| reworded | restore | lookup | 8 | 2 | 0 | 0 | 0 | 0 |
+| reworded | restore | game | 15 | 3 | 0 | 0 | 0 | 0 |
+
+**Can one set of action weights work across two backends?** [Protocol](ACTIVATIONS.md#can-one-set-of-action-weights-work-across-two-backends).
+
+<a id="can-one-set-of-action-weights-work-across-two-backends"></a>
+
+Training uses 324 matched decisions. Bias translates the input mean. CPU-fit switches to CPU activations. Pool gives equal weight to both device traces. Project removes the span of their prompt-specific differences. Shuffled mismatches those differences within the same skill and turn. Max gap is the largest absolute score difference on the paired training states.
+
+| Weights | CPU matches | GPU matches | Same action | Max gap |
+|---|---:|---:|---:|---:|
+| original | 180 | 300 | 174 | 2.2971 |
+| bias | 229 | 232 | 202 | 2.2971 |
+| cpu-fit | 319 | 162 | 163 | 1.0761 |
+| pool | 305 | 291 | 302 | 0.35354 |
+| project | 293 | 293 | 324 | 2.4405e-08 |
+| shuffled | 233 | 235 | 215 | 0.31133 |
+
+Changes within each backend use the original GPU-trained weights as the reference. CPU 15 uses stored states. GPU 11 runs the shortened model in a new process. Each system earns its observations from its own opening actions. The two backends also differ in depth, so interpret any cross-device gaps alongside the independent depth checks.
+
+| Backend | Weights | Test | Right | Pairs | Gained | Lost | Pairs gained | Pairs lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| CPU 15 | original | fresh | 144 | 19 | 0 | 0 | 0 | 0 |
+| CPU 15 | original | reworded | 147 | 15 | 0 | 0 | 0 | 0 |
+| CPU 15 | bias | fresh | 146 | 31 | 57 | 55 | 27 | 15 |
+| CPU 15 | bias | reworded | 138 | 17 | 35 | 44 | 15 | 13 |
+| CPU 15 | cpu-fit | fresh | 159 | 39 | 74 | 59 | 32 | 12 |
+| CPU 15 | cpu-fit | reworded | 127 | 17 | 42 | 62 | 13 | 11 |
+| CPU 15 | pool | fresh | 168 | 41 | 83 | 59 | 36 | 14 |
+| CPU 15 | pool | reworded | 141 | 25 | 51 | 57 | 19 | 9 |
+| CPU 15 | project | fresh | 174 | 38 | 91 | 61 | 32 | 13 |
+| CPU 15 | project | reworded | 148 | 12 | 68 | 67 | 9 | 12 |
+| CPU 15 | shuffled | fresh | 159 | 27 | 76 | 61 | 24 | 16 |
+| CPU 15 | shuffled | reworded | 135 | 11 | 53 | 65 | 10 | 14 |
+| GPU 11 | original | fresh | 173 | 36 | 0 | 0 | 0 | 0 |
+| GPU 11 | original | reworded | 149 | 17 | 0 | 0 | 0 | 0 |
+| GPU 11 | bias | fresh | 142 | 21 | 25 | 56 | 5 | 20 |
+| GPU 11 | bias | reworded | 115 | 11 | 26 | 60 | 5 | 11 |
+| GPU 11 | cpu-fit | fresh | 113 | 11 | 25 | 85 | 4 | 29 |
+| GPU 11 | cpu-fit | reworded | 130 | 21 | 44 | 63 | 16 | 12 |
+| GPU 11 | pool | fresh | 159 | 36 | 18 | 32 | 7 | 7 |
+| GPU 11 | pool | reworded | 143 | 27 | 23 | 29 | 12 | 2 |
+| GPU 11 | project | fresh | 175 | 44 | 33 | 31 | 12 | 4 |
+| GPU 11 | project | reworded | 151 | 15 | 43 | 41 | 6 | 8 |
+| GPU 11 | shuffled | fresh | 165 | 26 | 52 | 60 | 13 | 23 |
+| GPU 11 | shuffled | reworded | 145 | 9 | 55 | 59 | 3 | 11 |
+
+| Backend | Weights | Test | Skill | Right | Pairs | Gained | Lost | Pairs gained | Pairs lost | Open |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| CPU 15 | original | fresh | arithmetic | 24 | 0 | 0 | 0 | 0 | 0 |  |
+| CPU 15 | original | fresh | order | 20 | 1 | 0 | 0 | 0 | 0 |  |
+| CPU 15 | original | fresh | riddle | 27 | 3 | 0 | 0 | 0 | 0 |  |
+| CPU 15 | original | fresh | grid | 15 | 0 | 0 | 0 | 0 | 0 |  |
+| CPU 15 | original | fresh | reading | 36 | 12 | 0 | 0 | 0 | 0 |  |
+| CPU 15 | original | fresh | lookup | 10 | 3 | 0 | 0 | 0 | 0 | 11 |
+| CPU 15 | original | fresh | game | 12 | 0 | 0 | 0 | 0 | 0 | 12 |
+| CPU 15 | original | reworded | arithmetic | 25 | 1 | 0 | 0 | 0 | 0 |  |
+| CPU 15 | original | reworded | order | 25 | 3 | 0 | 0 | 0 | 0 |  |
+| CPU 15 | original | reworded | riddle | 29 | 5 | 0 | 0 | 0 | 0 |  |
+| CPU 15 | original | reworded | grid | 23 | 0 | 0 | 0 | 0 | 0 |  |
+| CPU 15 | original | reworded | reading | 28 | 5 | 0 | 0 | 0 | 0 |  |
+| CPU 15 | original | reworded | lookup | 4 | 0 | 0 | 0 | 0 | 0 | 8 |
+| CPU 15 | original | reworded | game | 13 | 1 | 0 | 0 | 0 | 0 | 12 |
+| CPU 15 | bias | fresh | arithmetic | 33 | 11 | 20 | 11 | 11 | 0 |  |
+| CPU 15 | bias | fresh | order | 26 | 4 | 13 | 7 | 4 | 1 |  |
+| CPU 15 | bias | fresh | riddle | 32 | 8 | 12 | 7 | 7 | 2 |  |
+| CPU 15 | bias | fresh | grid | 0 | 0 | 0 | 15 | 0 | 0 |  |
+| CPU 15 | bias | fresh | reading | 29 | 5 | 3 | 10 | 2 | 9 |  |
+| CPU 15 | bias | fresh | lookup | 14 | 3 | 9 | 5 | 3 | 3 | 12 |
+| CPU 15 | bias | fresh | game | 12 | 0 | 0 | 0 | 0 | 0 | 12 |
+| CPU 15 | bias | reworded | arithmetic | 21 | 2 | 3 | 7 | 2 | 1 |  |
+| CPU 15 | bias | reworded | order | 23 | 0 | 8 | 10 | 0 | 3 |  |
+| CPU 15 | bias | reworded | riddle | 31 | 8 | 9 | 7 | 7 | 4 |  |
+| CPU 15 | bias | reworded | grid | 12 | 0 | 0 | 11 | 0 | 0 |  |
+| CPU 15 | bias | reworded | reading | 28 | 4 | 4 | 4 | 3 | 4 |  |
+| CPU 15 | bias | reworded | lookup | 11 | 3 | 11 | 4 | 3 | 0 | 8 |
+| CPU 15 | bias | reworded | game | 12 | 0 | 0 | 1 | 0 | 1 | 12 |
+| CPU 15 | cpu-fit | fresh | arithmetic | 36 | 12 | 24 | 12 | 12 | 0 |  |
+| CPU 15 | cpu-fit | fresh | order | 22 | 2 | 13 | 11 | 2 | 1 |  |
+| CPU 15 | cpu-fit | fresh | riddle | 32 | 9 | 10 | 5 | 8 | 2 |  |
+| CPU 15 | cpu-fit | fresh | grid | 1 | 0 | 1 | 15 | 0 | 0 |  |
+| CPU 15 | cpu-fit | fresh | reading | 31 | 7 | 3 | 8 | 2 | 7 |  |
+| CPU 15 | cpu-fit | fresh | lookup | 19 | 5 | 11 | 2 | 4 | 2 | 14 |
+| CPU 15 | cpu-fit | fresh | game | 18 | 4 | 12 | 6 | 4 | 0 | 17 |
+| CPU 15 | cpu-fit | reworded | arithmetic | 29 | 6 | 7 | 3 | 5 | 0 |  |
+| CPU 15 | cpu-fit | reworded | order | 25 | 2 | 11 | 11 | 2 | 3 |  |
+| CPU 15 | cpu-fit | reworded | riddle | 28 | 4 | 3 | 4 | 2 | 3 |  |
+| CPU 15 | cpu-fit | reworded | grid | 0 | 0 | 0 | 23 | 0 | 0 |  |
+| CPU 15 | cpu-fit | reworded | reading | 27 | 3 | 4 | 5 | 2 | 4 |  |
+| CPU 15 | cpu-fit | reworded | lookup | 6 | 0 | 6 | 4 | 0 | 0 | 6 |
+| CPU 15 | cpu-fit | reworded | game | 12 | 2 | 11 | 12 | 2 | 1 | 13 |
+| CPU 15 | pool | fresh | arithmetic | 38 | 14 | 24 | 10 | 14 | 0 |  |
+| CPU 15 | pool | fresh | order | 21 | 2 | 10 | 9 | 2 | 1 |  |
+| CPU 15 | pool | fresh | riddle | 29 | 6 | 10 | 8 | 6 | 3 |  |
+| CPU 15 | pool | fresh | grid | 9 | 0 | 9 | 15 | 0 | 0 |  |
+| CPU 15 | pool | fresh | reading | 30 | 6 | 3 | 9 | 2 | 8 |  |
+| CPU 15 | pool | fresh | lookup | 20 | 7 | 13 | 3 | 6 | 2 | 13 |
+| CPU 15 | pool | fresh | game | 21 | 6 | 14 | 5 | 6 | 0 | 18 |
+| CPU 15 | pool | reworded | arithmetic | 29 | 6 | 7 | 3 | 5 | 0 |  |
+| CPU 15 | pool | reworded | order | 27 | 4 | 10 | 8 | 4 | 3 |  |
+| CPU 15 | pool | reworded | riddle | 33 | 9 | 7 | 3 | 5 | 1 |  |
+| CPU 15 | pool | reworded | grid | 7 | 0 | 7 | 23 | 0 | 0 |  |
+| CPU 15 | pool | reworded | reading | 27 | 3 | 3 | 4 | 2 | 4 |  |
+| CPU 15 | pool | reworded | lookup | 4 | 0 | 4 | 4 | 0 | 0 | 4 |
+| CPU 15 | pool | reworded | game | 14 | 3 | 13 | 12 | 3 | 1 | 16 |
+| CPU 15 | project | fresh | arithmetic | 34 | 12 | 22 | 12 | 12 | 0 |  |
+| CPU 15 | project | fresh | order | 22 | 3 | 9 | 7 | 2 | 0 |  |
+| CPU 15 | project | fresh | riddle | 32 | 8 | 13 | 8 | 8 | 3 |  |
+| CPU 15 | project | fresh | grid | 18 | 0 | 18 | 15 | 0 | 0 |  |
+| CPU 15 | project | fresh | reading | 31 | 7 | 4 | 9 | 3 | 8 |  |
+| CPU 15 | project | fresh | lookup | 18 | 5 | 13 | 5 | 4 | 2 | 13 |
+| CPU 15 | project | fresh | game | 19 | 3 | 12 | 5 | 3 | 0 | 18 |
+| CPU 15 | project | reworded | arithmetic | 24 | 0 | 1 | 2 | 0 | 1 |  |
+| CPU 15 | project | reworded | order | 24 | 2 | 6 | 7 | 1 | 2 |  |
+| CPU 15 | project | reworded | riddle | 24 | 1 | 13 | 18 | 1 | 5 |  |
+| CPU 15 | project | reworded | grid | 24 | 0 | 24 | 23 | 0 | 0 |  |
+| CPU 15 | project | reworded | reading | 27 | 3 | 2 | 3 | 1 | 3 |  |
+| CPU 15 | project | reworded | lookup | 10 | 4 | 10 | 4 | 4 | 0 | 6 |
+| CPU 15 | project | reworded | game | 15 | 2 | 12 | 10 | 2 | 1 | 15 |
+| CPU 15 | shuffled | fresh | arithmetic | 33 | 10 | 22 | 13 | 10 | 0 |  |
+| CPU 15 | shuffled | fresh | order | 21 | 2 | 10 | 9 | 1 | 0 |  |
+| CPU 15 | shuffled | fresh | riddle | 29 | 6 | 10 | 8 | 5 | 2 |  |
+| CPU 15 | shuffled | fresh | grid | 24 | 1 | 10 | 1 | 1 | 0 |  |
+| CPU 15 | shuffled | fresh | reading | 24 | 3 | 3 | 15 | 2 | 11 |  |
+| CPU 15 | shuffled | fresh | lookup | 12 | 3 | 9 | 7 | 3 | 3 | 12 |
+| CPU 15 | shuffled | fresh | game | 16 | 2 | 12 | 8 | 2 | 0 | 14 |
+| CPU 15 | shuffled | reworded | arithmetic | 23 | 2 | 4 | 6 | 2 | 1 |  |
+| CPU 15 | shuffled | reworded | order | 24 | 0 | 9 | 10 | 0 | 3 |  |
+| CPU 15 | shuffled | reworded | riddle | 26 | 3 | 13 | 16 | 2 | 4 |  |
+| CPU 15 | shuffled | reworded | grid | 24 | 0 | 1 | 0 | 0 | 0 |  |
+| CPU 15 | shuffled | reworded | reading | 17 | 1 | 7 | 18 | 1 | 5 |  |
+| CPU 15 | shuffled | reworded | lookup | 8 | 2 | 7 | 3 | 2 | 0 | 7 |
+| CPU 15 | shuffled | reworded | game | 13 | 3 | 12 | 12 | 3 | 1 | 12 |
+| GPU 11 | original | fresh | arithmetic | 35 | 11 | 0 | 0 | 0 | 0 |  |
+| GPU 11 | original | fresh | order | 23 | 3 | 0 | 0 | 0 | 0 |  |
+| GPU 11 | original | fresh | riddle | 31 | 8 | 0 | 0 | 0 | 0 |  |
+| GPU 11 | original | fresh | grid | 15 | 0 | 0 | 0 | 0 | 0 |  |
+| GPU 11 | original | fresh | reading | 30 | 6 | 0 | 0 | 0 | 0 |  |
+| GPU 11 | original | fresh | lookup | 16 | 3 | 0 | 0 | 0 | 0 | 13 |
+| GPU 11 | original | fresh | game | 23 | 5 | 0 | 0 | 0 | 0 | 19 |
+| GPU 11 | original | reworded | arithmetic | 24 | 1 | 0 | 0 | 0 | 0 |  |
+| GPU 11 | original | reworded | order | 22 | 0 | 0 | 0 | 0 | 0 |  |
+| GPU 11 | original | reworded | riddle | 32 | 8 | 0 | 0 | 0 | 0 |  |
+| GPU 11 | original | reworded | grid | 22 | 0 | 0 | 0 | 0 | 0 |  |
+| GPU 11 | original | reworded | reading | 26 | 3 | 0 | 0 | 0 | 0 |  |
+| GPU 11 | original | reworded | lookup | 8 | 2 | 0 | 0 | 0 | 0 | 6 |
+| GPU 11 | original | reworded | game | 15 | 3 | 0 | 0 | 0 | 0 | 14 |
+| GPU 11 | bias | fresh | arithmetic | 32 | 8 | 4 | 7 | 2 | 5 |  |
+| GPU 11 | bias | fresh | order | 23 | 1 | 9 | 9 | 1 | 3 |  |
+| GPU 11 | bias | fresh | riddle | 22 | 0 | 5 | 14 | 0 | 8 |  |
+| GPU 11 | bias | fresh | grid | 0 | 0 | 0 | 15 | 0 | 0 |  |
+| GPU 11 | bias | fresh | reading | 28 | 4 | 1 | 3 | 1 | 3 |  |
+| GPU 11 | bias | fresh | lookup | 14 | 3 | 4 | 6 | 1 | 1 | 11 |
+| GPU 11 | bias | fresh | game | 23 | 5 | 2 | 2 | 0 | 0 | 19 |
+| GPU 11 | bias | reworded | arithmetic | 15 | 0 | 3 | 12 | 0 | 1 |  |
+| GPU 11 | bias | reworded | order | 24 | 0 | 6 | 4 | 0 | 0 |  |
+| GPU 11 | bias | reworded | riddle | 23 | 2 | 4 | 13 | 1 | 7 |  |
+| GPU 11 | bias | reworded | grid | 1 | 0 | 0 | 21 | 0 | 0 |  |
+| GPU 11 | bias | reworded | reading | 29 | 5 | 4 | 1 | 3 | 1 |  |
+| GPU 11 | bias | reworded | lookup | 9 | 1 | 8 | 7 | 1 | 2 | 8 |
+| GPU 11 | bias | reworded | game | 14 | 3 | 1 | 2 | 0 | 0 | 12 |
+| GPU 11 | cpu-fit | fresh | arithmetic | 26 | 2 | 4 | 13 | 2 | 11 |  |
+| GPU 11 | cpu-fit | fresh | order | 23 | 2 | 7 | 7 | 1 | 2 |  |
+| GPU 11 | cpu-fit | fresh | riddle | 23 | 0 | 6 | 14 | 0 | 8 |  |
+| GPU 11 | cpu-fit | fresh | grid | 0 | 0 | 0 | 15 | 0 | 0 |  |
+| GPU 11 | cpu-fit | fresh | reading | 28 | 5 | 1 | 3 | 1 | 2 |  |
+| GPU 11 | cpu-fit | fresh | lookup | 13 | 2 | 7 | 10 | 0 | 1 | 11 |
+| GPU 11 | cpu-fit | fresh | game | 0 | 0 | 0 | 23 | 0 | 5 | 7 |
+| GPU 11 | cpu-fit | reworded | arithmetic | 34 | 10 | 19 | 9 | 10 | 1 |  |
+| GPU 11 | cpu-fit | reworded | order | 25 | 1 | 6 | 3 | 1 | 0 |  |
+| GPU 11 | cpu-fit | reworded | riddle | 26 | 4 | 3 | 9 | 1 | 5 |  |
+| GPU 11 | cpu-fit | reworded | grid | 0 | 0 | 0 | 22 | 0 | 0 |  |
+| GPU 11 | cpu-fit | reworded | reading | 28 | 5 | 6 | 4 | 4 | 2 |  |
+| GPU 11 | cpu-fit | reworded | lookup | 6 | 1 | 4 | 6 | 0 | 1 | 5 |
+| GPU 11 | cpu-fit | reworded | game | 11 | 0 | 6 | 10 | 0 | 3 | 12 |
+| GPU 11 | pool | fresh | arithmetic | 38 | 14 | 4 | 1 | 3 | 0 |  |
+| GPU 11 | pool | fresh | order | 20 | 1 | 3 | 6 | 0 | 2 |  |
+| GPU 11 | pool | fresh | riddle | 30 | 6 | 3 | 4 | 1 | 3 |  |
+| GPU 11 | pool | fresh | grid | 0 | 0 | 0 | 15 | 0 | 0 |  |
+| GPU 11 | pool | fresh | reading | 29 | 5 | 0 | 1 | 0 | 1 |  |
+| GPU 11 | pool | fresh | lookup | 19 | 5 | 7 | 4 | 3 | 1 | 15 |
+| GPU 11 | pool | fresh | game | 23 | 5 | 1 | 1 | 0 | 0 | 19 |
+| GPU 11 | pool | reworded | arithmetic | 25 | 1 | 1 | 0 | 0 | 0 |  |
+| GPU 11 | pool | reworded | order | 30 | 7 | 9 | 1 | 7 | 0 |  |
+| GPU 11 | pool | reworded | riddle | 33 | 9 | 5 | 4 | 3 | 2 |  |
+| GPU 11 | pool | reworded | grid | 4 | 0 | 4 | 22 | 0 | 0 |  |
+| GPU 11 | pool | reworded | reading | 29 | 5 | 3 | 0 | 2 | 0 |  |
+| GPU 11 | pool | reworded | lookup | 8 | 2 | 0 | 0 | 0 | 0 | 6 |
+| GPU 11 | pool | reworded | game | 14 | 3 | 1 | 2 | 0 | 0 | 13 |
+| GPU 11 | project | fresh | arithmetic | 37 | 13 | 4 | 2 | 3 | 1 |  |
+| GPU 11 | project | fresh | order | 20 | 3 | 4 | 7 | 1 | 1 |  |
+| GPU 11 | project | fresh | riddle | 33 | 9 | 3 | 1 | 2 | 1 |  |
+| GPU 11 | project | fresh | grid | 13 | 0 | 13 | 15 | 0 | 0 |  |
+| GPU 11 | project | fresh | reading | 30 | 6 | 0 | 0 | 0 | 0 |  |
+| GPU 11 | project | fresh | lookup | 18 | 6 | 5 | 3 | 4 | 1 | 12 |
+| GPU 11 | project | fresh | game | 24 | 7 | 4 | 3 | 2 | 0 | 19 |
+| GPU 11 | project | reworded | arithmetic | 24 | 0 | 2 | 2 | 0 | 1 |  |
+| GPU 11 | project | reworded | order | 25 | 3 | 7 | 4 | 3 | 0 |  |
+| GPU 11 | project | reworded | riddle | 25 | 2 | 4 | 11 | 1 | 7 |  |
+| GPU 11 | project | reworded | grid | 24 | 0 | 24 | 22 | 0 | 0 |  |
+| GPU 11 | project | reworded | reading | 28 | 4 | 2 | 0 | 1 | 0 |  |
+| GPU 11 | project | reworded | lookup | 10 | 3 | 2 | 0 | 1 | 0 | 7 |
+| GPU 11 | project | reworded | game | 15 | 3 | 2 | 2 | 0 | 0 | 16 |
+| GPU 11 | shuffled | fresh | arithmetic | 30 | 7 | 4 | 9 | 1 | 5 |  |
+| GPU 11 | shuffled | fresh | order | 20 | 1 | 8 | 11 | 1 | 3 |  |
+| GPU 11 | shuffled | fresh | riddle | 30 | 6 | 6 | 7 | 4 | 6 |  |
+| GPU 11 | shuffled | fresh | grid | 25 | 2 | 14 | 4 | 2 | 0 |  |
+| GPU 11 | shuffled | fresh | reading | 24 | 2 | 1 | 7 | 1 | 5 |  |
+| GPU 11 | shuffled | fresh | lookup | 15 | 3 | 10 | 11 | 3 | 3 | 16 |
+| GPU 11 | shuffled | fresh | game | 21 | 5 | 9 | 11 | 1 | 1 | 17 |
+| GPU 11 | shuffled | reworded | arithmetic | 24 | 0 | 2 | 2 | 0 | 1 |  |
+| GPU 11 | shuffled | reworded | order | 24 | 0 | 20 | 18 | 0 | 0 |  |
+| GPU 11 | shuffled | reworded | riddle | 30 | 6 | 8 | 10 | 2 | 4 |  |
+| GPU 11 | shuffled | reworded | grid | 24 | 0 | 2 | 0 | 0 | 0 |  |
+| GPU 11 | shuffled | reworded | reading | 18 | 1 | 6 | 14 | 1 | 3 |  |
+| GPU 11 | shuffled | reworded | lookup | 8 | 0 | 6 | 6 | 0 | 2 | 10 |
+| GPU 11 | shuffled | reworded | game | 17 | 2 | 11 | 9 | 0 | 1 | 16 |
+
+Both requires success on the same question in both wordings. For pairs this means four correct decisions. Kept compares successes common to student and teacher. Missing counts teacher successes lost. Extra counts successes unique to the student.
+
+| Backend | Weights | Teacher | Test | Right | Teacher | Kept | Missing | Extra | Pairs | Teacher pairs | Kept pairs | Missing pairs | Extra pairs |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| CPU 15 | original | direct | fresh | 144 | 240 | 71 | 169 | 73 | 19 | 72 | 9 | 63 | 10 |
+| CPU 15 | original | direct | reworded | 147 | 246 | 73 | 173 | 74 | 15 | 78 | 7 | 71 | 8 |
+| CPU 15 | original | direct | both | 118 | 236 | 53 | 183 | 65 | 6 | 68 | 1 | 67 | 5 |
+| CPU 15 | original | deliberating | fresh | 144 | 283 | 130 | 153 | 14 | 19 | 141 | 19 | 122 | 0 |
+| CPU 15 | original | deliberating | reworded | 147 | 284 | 125 | 159 | 22 | 15 | 141 | 15 | 126 | 0 |
+| CPU 15 | original | deliberating | both | 118 | 277 | 104 | 173 | 14 | 6 | 138 | 6 | 132 | 0 |
+| CPU 15 | bias | direct | fresh | 146 | 240 | 115 | 125 | 31 | 31 | 72 | 10 | 62 | 21 |
+| CPU 15 | bias | direct | reworded | 138 | 246 | 94 | 152 | 44 | 17 | 78 | 6 | 72 | 11 |
+| CPU 15 | bias | direct | both | 109 | 236 | 83 | 153 | 26 | 11 | 68 | 4 | 64 | 7 |
+| CPU 15 | bias | deliberating | fresh | 146 | 283 | 146 | 137 | 0 | 31 | 141 | 31 | 110 | 0 |
+| CPU 15 | bias | deliberating | reworded | 138 | 284 | 124 | 160 | 14 | 17 | 141 | 16 | 125 | 1 |
+| CPU 15 | bias | deliberating | both | 109 | 277 | 107 | 170 | 2 | 11 | 138 | 11 | 127 | 0 |
+| CPU 15 | cpu-fit | direct | fresh | 159 | 240 | 123 | 117 | 36 | 39 | 72 | 16 | 56 | 23 |
+| CPU 15 | cpu-fit | direct | reworded | 127 | 246 | 85 | 161 | 42 | 17 | 78 | 6 | 72 | 11 |
+| CPU 15 | cpu-fit | direct | both | 95 | 236 | 66 | 170 | 29 | 8 | 68 | 3 | 65 | 5 |
+| CPU 15 | cpu-fit | deliberating | fresh | 159 | 283 | 157 | 126 | 2 | 39 | 141 | 39 | 102 | 0 |
+| CPU 15 | cpu-fit | deliberating | reworded | 127 | 284 | 126 | 158 | 1 | 17 | 141 | 17 | 124 | 0 |
+| CPU 15 | cpu-fit | deliberating | both | 95 | 277 | 93 | 184 | 2 | 8 | 138 | 8 | 130 | 0 |
+| CPU 15 | pool | direct | fresh | 168 | 240 | 138 | 102 | 30 | 41 | 72 | 21 | 51 | 20 |
+| CPU 15 | pool | direct | reworded | 141 | 246 | 101 | 145 | 40 | 25 | 78 | 9 | 69 | 16 |
+| CPU 15 | pool | direct | both | 106 | 236 | 78 | 158 | 28 | 10 | 68 | 2 | 66 | 8 |
+| CPU 15 | pool | deliberating | fresh | 168 | 283 | 158 | 125 | 10 | 41 | 141 | 41 | 100 | 0 |
+| CPU 15 | pool | deliberating | reworded | 141 | 284 | 133 | 151 | 8 | 25 | 141 | 25 | 116 | 0 |
+| CPU 15 | pool | deliberating | both | 106 | 277 | 98 | 179 | 8 | 10 | 138 | 10 | 128 | 0 |
+| CPU 15 | project | direct | fresh | 174 | 240 | 145 | 95 | 29 | 38 | 72 | 17 | 55 | 21 |
+| CPU 15 | project | direct | reworded | 148 | 246 | 119 | 127 | 29 | 12 | 78 | 11 | 67 | 1 |
+| CPU 15 | project | direct | both | 109 | 236 | 92 | 144 | 17 | 6 | 68 | 5 | 63 | 1 |
+| CPU 15 | project | deliberating | fresh | 174 | 283 | 155 | 128 | 19 | 38 | 141 | 38 | 103 | 0 |
+| CPU 15 | project | deliberating | reworded | 148 | 284 | 121 | 163 | 27 | 12 | 141 | 11 | 130 | 1 |
+| CPU 15 | project | deliberating | both | 109 | 277 | 87 | 190 | 22 | 6 | 138 | 5 | 133 | 1 |
+| CPU 15 | shuffled | direct | fresh | 159 | 240 | 110 | 130 | 49 | 27 | 72 | 10 | 62 | 17 |
+| CPU 15 | shuffled | direct | reworded | 135 | 246 | 78 | 168 | 57 | 11 | 78 | 6 | 72 | 5 |
+| CPU 15 | shuffled | direct | both | 93 | 236 | 52 | 184 | 41 | 3 | 68 | 1 | 67 | 2 |
+| CPU 15 | shuffled | deliberating | fresh | 159 | 283 | 135 | 148 | 24 | 27 | 141 | 26 | 115 | 1 |
+| CPU 15 | shuffled | deliberating | reworded | 135 | 284 | 109 | 175 | 26 | 11 | 141 | 9 | 132 | 2 |
+| CPU 15 | shuffled | deliberating | both | 93 | 277 | 68 | 209 | 25 | 3 | 138 | 3 | 135 | 0 |
+| GPU 11 | original | direct | fresh | 173 | 240 | 127 | 113 | 46 | 36 | 72 | 16 | 56 | 20 |
+| GPU 11 | original | direct | reworded | 149 | 246 | 90 | 156 | 59 | 17 | 78 | 8 | 70 | 9 |
+| GPU 11 | original | direct | both | 119 | 236 | 76 | 160 | 43 | 13 | 68 | 6 | 62 | 7 |
+| GPU 11 | original | deliberating | fresh | 173 | 283 | 159 | 124 | 14 | 36 | 141 | 36 | 105 | 0 |
+| GPU 11 | original | deliberating | reworded | 149 | 284 | 125 | 159 | 24 | 17 | 141 | 16 | 125 | 1 |
+| GPU 11 | original | deliberating | both | 119 | 277 | 102 | 175 | 17 | 13 | 138 | 12 | 126 | 1 |
+| GPU 11 | bias | direct | fresh | 142 | 240 | 132 | 108 | 10 | 21 | 72 | 13 | 59 | 8 |
+| GPU 11 | bias | direct | reworded | 115 | 246 | 99 | 147 | 16 | 11 | 78 | 8 | 70 | 3 |
+| GPU 11 | bias | direct | both | 102 | 236 | 92 | 144 | 10 | 4 | 68 | 4 | 64 | 0 |
+| GPU 11 | bias | deliberating | fresh | 142 | 283 | 141 | 142 | 1 | 21 | 141 | 21 | 120 | 0 |
+| GPU 11 | bias | deliberating | reworded | 115 | 284 | 113 | 171 | 2 | 11 | 141 | 11 | 130 | 0 |
+| GPU 11 | bias | deliberating | both | 102 | 277 | 100 | 177 | 2 | 4 | 138 | 4 | 134 | 0 |
+| GPU 11 | cpu-fit | direct | fresh | 113 | 240 | 107 | 133 | 6 | 11 | 72 | 9 | 63 | 2 |
+| GPU 11 | cpu-fit | direct | reworded | 130 | 246 | 110 | 136 | 20 | 21 | 78 | 7 | 71 | 14 |
+| GPU 11 | cpu-fit | direct | both | 94 | 236 | 91 | 145 | 3 | 6 | 68 | 6 | 62 | 0 |
+| GPU 11 | cpu-fit | deliberating | fresh | 113 | 283 | 112 | 171 | 1 | 11 | 141 | 11 | 130 | 0 |
+| GPU 11 | cpu-fit | deliberating | reworded | 130 | 284 | 129 | 155 | 1 | 21 | 141 | 21 | 120 | 0 |
+| GPU 11 | cpu-fit | deliberating | both | 94 | 277 | 93 | 184 | 1 | 6 | 138 | 6 | 132 | 0 |
+| GPU 11 | pool | direct | fresh | 159 | 240 | 126 | 114 | 33 | 36 | 72 | 15 | 57 | 21 |
+| GPU 11 | pool | direct | reworded | 143 | 246 | 103 | 143 | 40 | 27 | 78 | 16 | 62 | 11 |
+| GPU 11 | pool | direct | both | 108 | 236 | 78 | 158 | 30 | 15 | 68 | 8 | 60 | 7 |
+| GPU 11 | pool | deliberating | fresh | 159 | 283 | 158 | 125 | 1 | 36 | 141 | 36 | 105 | 0 |
+| GPU 11 | pool | deliberating | reworded | 143 | 284 | 136 | 148 | 7 | 27 | 141 | 26 | 115 | 1 |
+| GPU 11 | pool | deliberating | both | 108 | 277 | 105 | 172 | 3 | 15 | 138 | 15 | 123 | 0 |
+| GPU 11 | project | direct | fresh | 175 | 240 | 144 | 96 | 31 | 44 | 72 | 22 | 50 | 22 |
+| GPU 11 | project | direct | reworded | 151 | 246 | 120 | 126 | 31 | 15 | 78 | 11 | 67 | 4 |
+| GPU 11 | project | direct | both | 109 | 236 | 89 | 147 | 20 | 10 | 68 | 7 | 61 | 3 |
+| GPU 11 | project | deliberating | fresh | 175 | 283 | 161 | 122 | 14 | 44 | 141 | 44 | 97 | 0 |
+| GPU 11 | project | deliberating | reworded | 151 | 284 | 124 | 160 | 27 | 15 | 141 | 14 | 127 | 1 |
+| GPU 11 | project | deliberating | both | 109 | 277 | 93 | 184 | 16 | 10 | 138 | 10 | 128 | 0 |
+| GPU 11 | shuffled | direct | fresh | 165 | 240 | 120 | 120 | 45 | 26 | 72 | 10 | 62 | 16 |
+| GPU 11 | shuffled | direct | reworded | 145 | 246 | 81 | 165 | 64 | 9 | 78 | 3 | 75 | 6 |
+| GPU 11 | shuffled | direct | both | 87 | 236 | 51 | 185 | 36 | 2 | 68 | 0 | 68 | 2 |
+| GPU 11 | shuffled | deliberating | fresh | 165 | 283 | 139 | 144 | 26 | 26 | 141 | 24 | 117 | 2 |
+| GPU 11 | shuffled | deliberating | reworded | 145 | 284 | 121 | 163 | 24 | 9 | 141 | 9 | 132 | 0 |
+| GPU 11 | shuffled | deliberating | both | 87 | 277 | 73 | 204 | 14 | 2 | 138 | 2 | 136 | 0 |
+
+Requiring both wordings against the deliberating teacher, by skill.
+
+| Backend | Weights | Skill | Right | Teacher | Kept | Missing | Extra | Pairs | Teacher pairs | Kept pairs | Missing pairs | Extra pairs |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| CPU 15 | original | arithmetic | 23 | 48 | 23 | 25 | 0 | 0 | 24 | 0 | 24 | 0 |
+| CPU 15 | original | order | 14 | 48 | 14 | 34 | 0 | 0 | 24 | 0 | 24 | 0 |
+| CPU 15 | original | riddle | 26 | 48 | 26 | 22 | 0 | 2 | 24 | 2 | 22 | 0 |
+| CPU 15 | original | grid | 14 | 1 | 1 | 0 | 13 | 0 | 0 | 0 | 0 | 0 |
+| CPU 15 | original | reading | 26 | 48 | 26 | 22 | 0 | 4 | 24 | 4 | 20 | 0 |
+| CPU 15 | original | lookup | 3 | 40 | 2 | 38 | 1 | 0 | 20 | 0 | 20 | 0 |
+| CPU 15 | original | game | 12 | 44 | 12 | 32 | 0 | 0 | 22 | 0 | 22 | 0 |
+| CPU 15 | bias | arithmetic | 15 | 48 | 15 | 33 | 0 | 0 | 24 | 0 | 24 | 0 |
+| CPU 15 | bias | order | 17 | 48 | 17 | 31 | 0 | 0 | 24 | 0 | 24 | 0 |
+| CPU 15 | bias | riddle | 29 | 48 | 29 | 19 | 0 | 6 | 24 | 6 | 18 | 0 |
+| CPU 15 | bias | grid | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| CPU 15 | bias | reading | 27 | 48 | 27 | 21 | 0 | 3 | 24 | 3 | 21 | 0 |
+| CPU 15 | bias | lookup | 9 | 40 | 7 | 33 | 2 | 2 | 20 | 2 | 18 | 0 |
+| CPU 15 | bias | game | 12 | 44 | 12 | 32 | 0 | 0 | 22 | 0 | 22 | 0 |
+| CPU 15 | cpu-fit | arithmetic | 20 | 48 | 20 | 28 | 0 | 3 | 24 | 3 | 21 | 0 |
+| CPU 15 | cpu-fit | order | 14 | 48 | 14 | 34 | 0 | 0 | 24 | 0 | 24 | 0 |
+| CPU 15 | cpu-fit | riddle | 24 | 48 | 24 | 24 | 0 | 2 | 24 | 2 | 22 | 0 |
+| CPU 15 | cpu-fit | grid | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| CPU 15 | cpu-fit | reading | 26 | 48 | 26 | 22 | 0 | 2 | 24 | 2 | 22 | 0 |
+| CPU 15 | cpu-fit | lookup | 4 | 40 | 4 | 36 | 0 | 0 | 20 | 0 | 20 | 0 |
+| CPU 15 | cpu-fit | game | 7 | 44 | 5 | 39 | 2 | 1 | 22 | 1 | 21 | 0 |
+| CPU 15 | pool | arithmetic | 23 | 48 | 23 | 25 | 0 | 4 | 24 | 4 | 20 | 0 |
+| CPU 15 | pool | order | 13 | 48 | 13 | 35 | 0 | 0 | 24 | 0 | 24 | 0 |
+| CPU 15 | pool | riddle | 27 | 48 | 27 | 21 | 0 | 4 | 24 | 4 | 20 | 0 |
+| CPU 15 | pool | grid | 6 | 1 | 0 | 1 | 6 | 0 | 0 | 0 | 0 | 0 |
+| CPU 15 | pool | reading | 26 | 48 | 26 | 22 | 0 | 2 | 24 | 2 | 22 | 0 |
+| CPU 15 | pool | lookup | 3 | 40 | 3 | 37 | 0 | 0 | 20 | 0 | 20 | 0 |
+| CPU 15 | pool | game | 8 | 44 | 6 | 38 | 2 | 0 | 22 | 0 | 22 | 0 |
+| CPU 15 | project | arithmetic | 12 | 48 | 12 | 36 | 0 | 0 | 24 | 0 | 24 | 0 |
+| CPU 15 | project | order | 15 | 48 | 15 | 33 | 0 | 0 | 24 | 0 | 24 | 0 |
+| CPU 15 | project | riddle | 21 | 48 | 21 | 27 | 0 | 1 | 24 | 1 | 23 | 0 |
+| CPU 15 | project | grid | 18 | 1 | 0 | 1 | 18 | 0 | 0 | 0 | 0 | 0 |
+| CPU 15 | project | reading | 27 | 48 | 27 | 21 | 0 | 3 | 24 | 3 | 21 | 0 |
+| CPU 15 | project | lookup | 7 | 40 | 5 | 35 | 2 | 2 | 20 | 1 | 19 | 1 |
+| CPU 15 | project | game | 9 | 44 | 7 | 37 | 2 | 0 | 22 | 0 | 22 | 0 |
+| CPU 15 | shuffled | arithmetic | 14 | 48 | 14 | 34 | 0 | 1 | 24 | 1 | 23 | 0 |
+| CPU 15 | shuffled | order | 10 | 48 | 10 | 38 | 0 | 0 | 24 | 0 | 24 | 0 |
+| CPU 15 | shuffled | riddle | 21 | 48 | 21 | 27 | 0 | 1 | 24 | 1 | 23 | 0 |
+| CPU 15 | shuffled | grid | 23 | 1 | 1 | 0 | 22 | 0 | 0 | 0 | 0 | 0 |
+| CPU 15 | shuffled | reading | 13 | 48 | 13 | 35 | 0 | 0 | 24 | 0 | 24 | 0 |
+| CPU 15 | shuffled | lookup | 4 | 40 | 2 | 38 | 2 | 0 | 20 | 0 | 20 | 0 |
+| CPU 15 | shuffled | game | 8 | 44 | 7 | 37 | 1 | 1 | 22 | 1 | 21 | 0 |
+| GPU 11 | original | arithmetic | 17 | 48 | 17 | 31 | 0 | 1 | 24 | 1 | 23 | 0 |
+| GPU 11 | original | order | 14 | 48 | 14 | 34 | 0 | 0 | 24 | 0 | 24 | 0 |
+| GPU 11 | original | riddle | 29 | 48 | 29 | 19 | 0 | 6 | 24 | 6 | 18 | 0 |
+| GPU 11 | original | grid | 15 | 1 | 1 | 0 | 14 | 0 | 0 | 0 | 0 | 0 |
+| GPU 11 | original | reading | 25 | 48 | 25 | 23 | 0 | 2 | 24 | 2 | 22 | 0 |
+| GPU 11 | original | lookup | 7 | 40 | 5 | 35 | 2 | 2 | 20 | 1 | 19 | 1 |
+| GPU 11 | original | game | 12 | 44 | 11 | 33 | 1 | 2 | 22 | 2 | 20 | 0 |
+| GPU 11 | bias | arithmetic | 13 | 48 | 13 | 35 | 0 | 0 | 24 | 0 | 24 | 0 |
+| GPU 11 | bias | order | 22 | 48 | 22 | 26 | 0 | 0 | 24 | 0 | 24 | 0 |
+| GPU 11 | bias | riddle | 21 | 48 | 21 | 27 | 0 | 0 | 24 | 0 | 24 | 0 |
+| GPU 11 | bias | grid | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| GPU 11 | bias | reading | 26 | 48 | 26 | 22 | 0 | 2 | 24 | 2 | 22 | 0 |
+| GPU 11 | bias | lookup | 8 | 40 | 8 | 32 | 0 | 0 | 20 | 0 | 20 | 0 |
+| GPU 11 | bias | game | 12 | 44 | 10 | 34 | 2 | 2 | 22 | 2 | 20 | 0 |
+| GPU 11 | cpu-fit | arithmetic | 23 | 48 | 23 | 25 | 0 | 0 | 24 | 0 | 24 | 0 |
+| GPU 11 | cpu-fit | order | 19 | 48 | 19 | 29 | 0 | 0 | 24 | 0 | 24 | 0 |
+| GPU 11 | cpu-fit | riddle | 20 | 48 | 20 | 28 | 0 | 0 | 24 | 0 | 24 | 0 |
+| GPU 11 | cpu-fit | grid | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| GPU 11 | cpu-fit | reading | 28 | 48 | 28 | 20 | 0 | 5 | 24 | 5 | 19 | 0 |
+| GPU 11 | cpu-fit | lookup | 4 | 40 | 3 | 37 | 1 | 1 | 20 | 1 | 19 | 0 |
+| GPU 11 | cpu-fit | game | 0 | 44 | 0 | 44 | 0 | 0 | 22 | 0 | 22 | 0 |
+| GPU 11 | pool | arithmetic | 17 | 48 | 17 | 31 | 0 | 1 | 24 | 1 | 23 | 0 |
+| GPU 11 | pool | order | 16 | 48 | 16 | 32 | 0 | 1 | 24 | 1 | 23 | 0 |
+| GPU 11 | pool | riddle | 30 | 48 | 30 | 18 | 0 | 6 | 24 | 6 | 18 | 0 |
+| GPU 11 | pool | grid | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| GPU 11 | pool | reading | 28 | 48 | 28 | 20 | 0 | 4 | 24 | 4 | 20 | 0 |
+| GPU 11 | pool | lookup | 5 | 40 | 4 | 36 | 1 | 1 | 20 | 1 | 19 | 0 |
+| GPU 11 | pool | game | 12 | 44 | 10 | 34 | 2 | 2 | 22 | 2 | 20 | 0 |
+| GPU 11 | project | arithmetic | 13 | 48 | 13 | 35 | 0 | 0 | 24 | 0 | 24 | 0 |
+| GPU 11 | project | order | 14 | 48 | 14 | 34 | 0 | 1 | 24 | 1 | 23 | 0 |
+| GPU 11 | project | riddle | 21 | 48 | 21 | 27 | 0 | 2 | 24 | 2 | 22 | 0 |
+| GPU 11 | project | grid | 13 | 1 | 0 | 1 | 13 | 0 | 0 | 0 | 0 | 0 |
+| GPU 11 | project | reading | 27 | 48 | 27 | 21 | 0 | 3 | 24 | 3 | 21 | 0 |
+| GPU 11 | project | lookup | 8 | 40 | 7 | 33 | 1 | 2 | 20 | 2 | 18 | 0 |
+| GPU 11 | project | game | 13 | 44 | 11 | 33 | 2 | 2 | 22 | 2 | 20 | 0 |
+| GPU 11 | shuffled | arithmetic | 13 | 48 | 13 | 35 | 0 | 0 | 24 | 0 | 24 | 0 |
+| GPU 11 | shuffled | order | 10 | 48 | 10 | 38 | 0 | 0 | 24 | 0 | 24 | 0 |
+| GPU 11 | shuffled | riddle | 22 | 48 | 22 | 26 | 0 | 2 | 24 | 2 | 22 | 0 |
+| GPU 11 | shuffled | grid | 13 | 1 | 1 | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
+| GPU 11 | shuffled | reading | 14 | 48 | 14 | 34 | 0 | 0 | 24 | 0 | 24 | 0 |
+| GPU 11 | shuffled | lookup | 5 | 40 | 3 | 37 | 2 | 0 | 20 | 0 | 20 | 0 |
+| GPU 11 | shuffled | game | 10 | 44 | 10 | 34 | 0 | 0 | 22 | 0 | 22 | 0 |
+
+| Weights | Test | Agree of 288 | CPU right | GPU right | Shared | GPU only | CPU only | CPU pairs | GPU pairs | Shared pairs | GPU only pairs | CPU only pairs |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| original | fresh | 171 | 144 | 173 | 96 | 77 | 48 | 19 | 36 | 6 | 30 | 13 |
+| original | reworded | 202 | 147 | 149 | 108 | 41 | 39 | 15 | 17 | 4 | 13 | 11 |
+| bias | fresh | 200 | 146 | 142 | 101 | 41 | 45 | 31 | 21 | 10 | 11 | 21 |
+| bias | reworded | 183 | 138 | 115 | 83 | 32 | 55 | 17 | 11 | 6 | 5 | 11 |
+| cpu-fit | fresh | 202 | 159 | 113 | 89 | 24 | 70 | 39 | 11 | 9 | 2 | 30 |
+| cpu-fit | reworded | 218 | 127 | 130 | 92 | 38 | 35 | 17 | 21 | 4 | 17 | 13 |
+| pool | fresh | 237 | 168 | 159 | 139 | 20 | 29 | 41 | 36 | 27 | 9 | 14 |
+| pool | reworded | 252 | 141 | 143 | 125 | 18 | 16 | 25 | 27 | 17 | 10 | 8 |
+| project | fresh | 256 | 174 | 175 | 158 | 17 | 16 | 38 | 44 | 33 | 11 | 5 |
+| project | reworded | 281 | 148 | 151 | 143 | 8 | 5 | 12 | 15 | 10 | 5 | 2 |
+| shuffled | fresh | 223 | 159 | 165 | 123 | 42 | 36 | 27 | 26 | 14 | 12 | 13 |
+| shuffled | reworded | 257 | 135 | 145 | 120 | 25 | 15 | 11 | 9 | 5 | 4 | 6 |
+
+Additional arithmetic checks on CPU. Each condition has 384 questions, 64 switch pairs and 128 stable controls.
+
+| Weights | Test | Right | Switch | Stable | False changes | Reversed | Other |
+|---|---|---:|---:|---:|---:|---:|---:|
+| original | repeat | 192 | 1 | 61 | 8 | 3 | 0 |
+| original | transfer | 192 | 0 | 64 | 0 | 0 | 0 |
+| bias | repeat | 198 | 6 | 54 | 25 | 5 | 0 |
+| bias | transfer | 192 | 0 | 64 | 0 | 0 | 0 |
+| cpu-fit | repeat | 195 | 2 | 59 | 13 | 2 | 0 |
+| cpu-fit | transfer | 192 | 0 | 64 | 0 | 0 | 1 |
+| pool | repeat | 195 | 3 | 58 | 16 | 4 | 0 |
+| pool | transfer | 192 | 0 | 64 | 0 | 0 | 0 |
+| project | repeat | 197 | 4 | 58 | 16 | 3 | 0 |
+| project | transfer | 192 | 0 | 64 | 0 | 0 | 0 |
+| shuffled | repeat | 207 | 13 | 48 | 41 | 7 | 0 |
+| shuffled | transfer | 198 | 4 | 59 | 15 | 3 | 0 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

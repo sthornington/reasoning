@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 336 MB version repeated all 48 actions of the 431 MB model in a CPU trial.](#can-we-cut-four-blocks-from-the-431-mb-student)** Removing four blocks saved 21.9% of the bytes in nine-action mode. The earlier 431 MB model kept only 44 of the deliberating teacher’s 141 complete pairs.
+**[The 336 MB model matched all 768 GPU actions of the 431 MB model.](#can-we-cut-four-blocks-from-the-431-mb-student)** Removing four blocks saved 21.9% of the bytes in nine-action mode. With both wordings required, this policy retained 12 of the deliberating teacher’s 138 complete pairs.
 
 ## How the student reached 712.7 MB
 
@@ -3176,7 +3176,7 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 ### Can we cut four blocks from the 431 MB student?
 
-**Yes, in a small CPU test of its nine-action mode.** That decision uses the state after the eleventh block. We removed all weights and adapter entries for the four blocks that come later. A second version retains one extra block so the runtime still treats the decision block as an intermediate layer.
+**Yes, on both CPU and GPU in nine-action mode.** That decision uses the state after the eleventh block. We removed all weights and adapter entries for the four blocks that come later. A second version retains one extra block so the runtime still treats the decision block as an intermediate layer.
 
 Each new file ran in a separate process on the same 48 prompts, covering every skill and some follow-ups. All 48 actions matched the original for both cuts. These are matches to the student, including any wrong answers. Comparing against the teacher remains essential.
 
@@ -3189,7 +3189,18 @@ Each new file ran in a separate process on the same 48 prompts, covering every s
 
 The 11-block file saved **21.9% of the bytes**. The largest score change was about 0.00000006. At 12 blocks even the scores matched exactly. Restoring the full model reproduced its files and scores exactly. Each timing is one run on a busy machine with two repeats included. The experiment keeps the vocabulary weights and computes the regular logits. It has not established that free text generation survives the cut.
 
-**Does changing the hardware matter?** On the full 15-block model, CPU replay and the earlier GPU run agreed on only 171 of 288 first actions. With the same prompts and the same weights fitted on GPU states, CPU replay solved 144 of 336 decisions and the GPU solved 173. In the interactive game only seven successes overlapped. We need to measure whether the projection relies on features that change between backends. A separate GPU check covers 768 requests on the original and shortened models.
+**The GPU repeated all 768 actions.** The test included both wordings, all initial requests and every possible follow-up. Each interactive path kept its earned observations, correct decisions and errors. At 11 blocks the largest absolute score difference was 0.003282. At 12 blocks the scores matched exactly. The restored 15-block model reproduced the original files and scores.
+
+| GPU file | Actions matched | Milliseconds per action | Peak process memory |
+|---|---:|---:|---:|
+| Original, 15 blocks | 768 | 7.22 | 744.2 MiB |
+| End at 11 | 768 | 5.43 | 742.4 MiB |
+| End at 12 | 768 | 5.77 | 690.1 MiB |
+| Restore 15 | 768 | 7.16 | 744.4 MiB |
+
+These are single passes with setup excluded and 32 repeat requests included. At 11 blocks, host process memory barely changed. The memory column excludes separate GPU allocations.
+
+**Does changing the hardware matter?** On the full 15-block model, CPU replay and the earlier GPU run agreed on only 171 of 288 first actions. With the same prompts and the same weights fitted on GPU states, CPU replay solved 144 of 336 decisions and the GPU solved 173. In the interactive game only seven successes overlapped. We need to measure whether the projection relies on features that change between backends. Each backend therefore has its own baseline.
 
 **What about the arithmetic edit?** On the CPU, protecting the training margins still lost 17 previously correct non-math decisions and gained 23 others on fresh problems. After rewording it lost 49 and gained 38. When every parcel response was NO, we gave the comparison a further advantage. Even picking the best possible YES versus NO threshold with the answers in hand could reach only 214 of 384 with the protected edit. A constant bias correction cannot make this comparison reliable.
 
@@ -3207,7 +3218,16 @@ The 11-block file saved **21.9% of the bytes**. The largest score change was abo
 
 The 431 MB system retained 11 of 24 arithmetic pairs, 2 of 24 ordering pairs, 8 of 24 riddle pairs and 14 of 24 reading pairs. It kept 4 of 22 lookup pairs and 5 of 23 game pairs. **The grid comparison is inconclusive.** The teacher ran out of tokens on 47 of 48 grid prompts. It solved one decision and no pairs. The student’s 24 correct grid answers also yielded no complete pair.
 
-These measurements use the original held wording. Teacher decisions vary with the token budget. All retained counts compare a specific student against the successes of a specific teacher run.
+**Which gains survived both wordings?** The longer teacher run has now finished both panels. It solved 284 of 336 reworded decisions and 141 of 168 pairs. It hit the token limit on 46 reworded grid questions. Comparing a pair across wordings requires all four decisions to be correct.
+
+| Model | Teacher pairs retained in original wording of 141 | In changed wording of 141 | In both wordings of 138 |
+|---|---:|---:|---:|
+| Original 3B, free replies | 26 | 22 | 17 |
+| 491 MB, longer teacher actions | 50 | 17 | 10 |
+| 431 MB, longer teacher actions | 44 | 21 | 13 |
+| 431 MB, 324 shared teacher inputs | 36 | 16 | 12 |
+
+The first wording alone favored the compact action layers. The original 3B model retained more pairs when the same answers had to survive both phrasings. The 336 MB cut reproduces the last row. That row uses the narrower set of 324 shared training inputs, so it has a different baseline from the 44-pair result.
 
 **How does the comparison change with a short budget?** The 120B teacher answered the same fresh problems twice with a 24-token limit, once in the original wording and once after changes to wording or clue order. We count an answer as retained only when both models got that decision right. A complete pair requires success on both versions of a problem where one relevant detail changes.
 
@@ -3222,6 +3242,27 @@ These compact layers learned from the longer teacher replies on the training set
 **What broke?** On fresh lookup tasks the 431 MB system kept 16 of the teacher’s 45 successes. After the register clues changed order it kept 8 of 43. In the interactive game it kept 23 of 48 and then 15 of 48. The teacher solved all 24 game pairs in both wordings. The student kept five and three, respectively. These are closed simulations with nine available outputs for the compact model. General tool use remains unproven.
 
 The direct teacher also failed to solve both sides of any arithmetic pair, so matching that reference alone would be a poor arithmetic goal. We test the students against exact answers as well. [Inspect the results by skill](reports/cognition.md#can-one-small-layer-learn-when-to-act-from-teacher-decisions).
+
+### Did matching the two machines preserve more reasoning?
+
+We froze the 324 teacher decisions and fitted the action layer six ways. Each version saw the same prompts and labels. What changed was how it used the CPU and GPU states.
+
+**Matching training behavior was easy.** We measured the change in the internal state of each prompt between CPU and GPU. We then fitted weights that ignored every one of those directions. This made all 324 training actions identical on both machines. The previous weights agreed on 174. The table below asks a harder question. Of the 138 complete pairs the deliberating teacher solved under both wordings, how many did each version retain under both wordings?
+
+| Fit | CPU replay, 15 blocks | GPU run, 11 blocks |
+|---|---:|---:|
+| Original GPU fit | 6 | 12 |
+| Adjust the bias to the CPU mean | 11 | 4 |
+| CPU fit | 8 | 6 |
+| Pool both sets of states | 10 | 15 |
+| Ignore differences between matched states | 5 | 10 |
+| Ignore differences between mismatched states | 3 | 2 |
+
+Pooling gave the highest GPU count. It picked up five teacher pairs and lost two that the original fit retained. On CPU it picked up ten and lost all six earlier pairs. The gain on one set of problems came with losses on others. With so few retained pairs and several fits compared, the small lead needs an [independent replication](ACTIVATIONS.md#does-pooled-action-training-repeat-on-new-problems). The next test freezes the weights and adds a third wording to every problem.
+
+On the 336 MB model, pooling kept one lookup pair and two game pairs under both wordings. That is still a severe shortfall for interactive reasoning. Removing all differences between devices improved agreement in training and reduced the number of teacher pairs retained on both tests.
+
+[Compare the weights and outcomes](reports/cognition.md#can-one-set-of-action-weights-work-across-two-backends) · [See how we fitted them](ACTIVATIONS.md#can-one-set-of-action-weights-work-across-two-backends)
 
 ### Can two edited rows repair a shortcut?
 
@@ -3242,9 +3283,11 @@ We took the 431 MB student trained on the 324 shared teacher turns and changed o
 
 After seeing this result we added a stricter test. For each quantity, can the model get the switch and both stable controls right together? The protected edit passed only 4 of 64 such groups. These gains are too brittle to count as reliable arithmetic.
 
-**The gain disappeared on parcels.** All five edits and the original answered NO on all 384 questions. The test was balanced, so each scored 192 of 384 and solved zero of 64 switches. This test changed the numbers and the wording together. A follow-up holds the numbers fixed while changing the wording.
+**The gain disappeared on parcels.** All five edits and the original answered NO on all 384 questions. The test was balanced, so each scored 192 of 384 and solved zero of 64 switches. This test changed the numbers and the wording together.
 
-This is a fixed nine-action model. The edit saves no bytes and changes no transformer blocks. A separate GPU test reopens the edited weights, runs complete interactions and checks that restoring the original file restores the scores. [Read the intervention protocol](ACTIVATIONS.md#can-an-edit-make-the-model-use-all-four-quantities) or [see the measurements](reports/cognition.md#can-an-edit-make-the-model-use-all-four-quantities).
+**Does wording alone cause the collapse?** We then crossed the two wordings with the same two sets of numbers. The protected edit got 238 and 216 correct using tiles. With identical quantities expressed as deliveries, it got 192 on each set. Every version answered NO on all 768 parcel prompts. On the first set the protected edit lost 117 correct decisions and gained 71 solely from the change of wording. This implicates the way the problem was expressed. The comparison changed several words at once, so it cannot identify a single trigger.
+
+This is a fixed nine-action model. The edit saves no bytes and changes no transformer blocks. The independent GPU run raised the tile score from 194 to 212 of 384 with the protected edit. It still answered NO on all 384 parcel questions. Across the broader tasks, the GPU lost 14 non-math decisions and gained 10 on the original wording. It lost 42 and gained 25 on the revised wording. Restoring the original files restored the scores. [Read the intervention protocol](ACTIVATIONS.md#can-an-edit-make-the-model-use-all-four-quantities) or [see the measurements](reports/cognition.md#can-an-edit-make-the-model-use-all-four-quantities).
 
 ### Did the compact model learn to reason or to follow a cue?
 
