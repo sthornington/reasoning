@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[Sorting found directions that reliably changed answers. Amplifying them lost ten of eleven successes.](#does-amplifying-the-response-to-a-changed-premise-help)** On new problems the nine-block student picked up five riddles, leaving six consistent pairs. Its smaller correction retained seven of the eleven and added two.
+
 **[Removing three directions erased every consistent pair at four depths.](#what-do-the-three-directions-in-the-action-weights-do)** Keeping those directions alone failed too. At nine blocks a small correction preserved all five consistent pairs and added two. We need another test to know whether that gain repeats.
 
 **[We cut the action model from 336.25 MB to 237.54 MB.](#how-much-does-the-four-block-model-retain)** The smaller file ran in less than half the time. In a seven-skill pilot it kept seven of the deliberating teacher’s 36 repeatable decisions and none of its 18 complete pairs.
@@ -3187,6 +3189,33 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Does amplifying the response to a changed premise help?
+
+**We ranked directions in the student’s internal state.** A high rank means the direction responds strongly when a premise changes under two phrasings, compared with how much it varies across the training requests in general. We used the 138 earlier pairs where the 120B teacher consistently changed its decision. We wrote the change into the nine action rows of each model, preserving average scores on the training set. At inference each request stands alone.
+
+**The earlier problems showed a difference between finding a response and using it.** At nine blocks, exchanging the top 16 directions between two final states reversed both answers in 68 of 119 initially correct cases. Exchanging the weakest 16 did that zero times. Shuffling the families during fitting gave 38 reversals. These counts include repeated wordings and final observations supplied for diagnosis.
+
+Multiplying the contribution of the leading directions by four increased the number of pairs where each answer beat its counterpart from seven to 13. Only seven beat all the other available actions. Four finished both tasks under all three descriptions, down from five. A second layer that kept the original action group raised four to six, losing three earlier successes. [The routing test](ACTIVATIONS.md#can-we-keep-tool-routing-fixed-while-changing-the-answer) fixes each opening action once the original layer has selected it. The two layers together cost 101,425 bytes more than one, including the group table.
+
+**The sorting result repeated on 168 new problems.** With three wordings, the nine-block model got both final answers right 141 times before exchange. Swapping the leading directions reversed both answers 79 times. The weakest directions did that zero times, the wording control twice and the shuffled control 41 times. These are interventions on repeated versions of the same families. The [protocol](ACTIVATIONS.md#can-sorting-by-a-repeatable-response-preserve-a-decision-across-wording-changes) specifies how the training pairs were selected.
+
+The table counts complete pairs out of 168 on the new families. Each requires six correct decisions, including correct opening actions to earn any observations.
+
+| Blocks | Pooled | Fourfold gain | Gain with fixed routing | Three-direction correction |
+|---|---:|---:|---:|---:|
+| 4 | 1 | 4 | 4 | 2 |
+| 7 | 5 | 2 | 2 | 4 |
+| 9 | 11 | 6 | 6 | 9 |
+| 11 | 9 | 6 | 6 | 7 |
+
+At nine blocks, the gain kept just one of the original eleven pairs and added five. All six successes were riddles. Fixing the action group eliminated 40 changes between groups but left the same total. The smaller correction kept seven and gained two. Its earlier two-pair improvement failed to repeat. The paired 95% interval for its net change here runs from a loss of six pairs to a gain of two.
+
+**Which wrong answers won?** With amplification, 21 pairs passed the two-answer comparison. Only eight beat the full set of nine actions. In ten arithmetic pairs, UNKNOWN won under the third wording despite the instruction to answer YES or NO. Two lookup pairs lost to NO in the second wording and one game lost to YES in the third. Another two lookup pairs failed at the opening action. This motivates the [test of learning which actions are available](ACTIVATIONS.md#can-the-weights-learn-which-actions-are-available).
+
+The [sorting protocol](ACTIVATIONS.md#can-sorting-by-a-repeatable-response-preserve-a-decision-across-wording-changes) fixes the nine-block model as the main comparison. [The detailed results](reports/cognition.md#can-sorting-by-a-repeatable-response-preserve-a-decision-across-wording-changes) separate teacher retention from total correct pairs. The independent 120B comparison is queued. These student scores use saved activations and a fixed action set. None of these edits reduces model size by itself.
+
+**How accurate is replay?** In the earlier [seven-block deployment check](reports/cognition.md#can-the-smaller-student-learn-from-the-decisions-of-its-deeper-version), all 1,728 actions matched the reopened files across nine sets of weights. Only one variant finished a single pair consistently on this small pilot of 28 pairs. The comparison gives us a cheaper way to test edits confined to this action layer.
 
 ### What do the three directions in the action weights do?
 

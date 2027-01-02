@@ -1160,6 +1160,7 @@ def sequence_jobs():
                             import dense_three_request_probe as request_probe
                             import dense_three_request_trace as request_trace
                             import dense_three_request_trial as request_trial
+                            import dense_three_response_serve as response_trials
                             import dense_three_roles as record_roles
                             import dense_three_roles_data as record_calibration
                             import dense_three_route_tools as route_tools
@@ -2805,6 +2806,9 @@ def sequence_jobs():
                                             yield exit_teacher.shared(teacher_job)
                                             yield from (j for j in exits[1:] if j.key != "portable-exit-teacher")
                                             yield from action_mentors.jobs()
+                                            response_order = list(response_trials.jobs())
+                                            yield from (trial for trial in response_order if trial.key != "portable-exit-sort-teacher")
+                                            yield from (trial for trial in response_order if trial.key == "portable-exit-sort-teacher")
                                             balance_trials = list(balance_receipts.jobs())
                                             yield from balance_trials[:-2]
                                             yield inspect_receipts.job()

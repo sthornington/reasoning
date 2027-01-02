@@ -885,6 +885,38 @@ def overview():
 <a href="runs.html">How did each run perform?<span>All pilot conditions, abstentions, truncations and paired changes.</span></a></div>"""
 
 
+EXTENSIONS = ["tables", "fenced_code", "toc", "sane_lists"]
+
+
+def aggregate_html(md, text):
+    """Keep the Markdown DOM small by rendering isolated result tables separately."""
+    tag = "REPORTTABLEFRAGMENT{}END"
+    pattern = r'(?:^\|[^\n]*\|\n){3,}(?=\n|\Z)'
+    # Only split plain tables in this generated archive. Keep references,
+    # embedded HTML and code under the original full-document parser.
+    if any(s in text for s in ("REPORTTABLEFRAGMENT", "```", "~~~", "<pre")):
+        return md.convert(text)
+    tables = []
+    parser = markdown.Markdown(extensions=EXTENSIONS)
+
+    def reserve(match):
+        block = match[0]
+        if (match.start() and text[match.start() - 2:match.start()] != "\n\n") or any(
+            s in block for s in ("[", "<", "`")
+        ):
+            return block
+        tables.append(parser.reset().convert(block))
+        return tag.format(len(tables) - 1) + "\n"
+
+    document = md.convert(re.sub(pattern, reserve, text, flags=re.MULTILINE))
+    rendered, count = re.subn(
+        "<p>" + tag.format(r"(\d+)") + "</p>", lambda m: tables[int(m[1])], document
+    )
+    if count != len(tables):
+        raise ValueError("Incomplete aggregate table rendering")
+    return rendered
+
+
 def render(key, title, src):
     text = Path(src).read_text()
     if key in ("comparison", "small", "runs"):
@@ -898,8 +930,8 @@ def render(key, title, src):
         r"\1 (`\2`)",
         text,
     )
-    md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists"])
-    body = md.convert(text)
+    md = markdown.Markdown(extensions=EXTENSIONS)
+    body = aggregate_html(md, text) if key == "cognition" else md.convert(text)
     body = body.replace("<table>", '<div class="scroll" tabindex="0"><table>').replace(
         "</table>", "</table></div>"
     )

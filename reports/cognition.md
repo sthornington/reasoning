@@ -100462,6 +100462,1298 @@ Replay uses independent decisions from saved activations. Each phrasing column c
 | replay | 11 | random-repair | direct | lookup | 7 | 0 | 7 |
 | replay | 11 | random-repair | direct | game | 24 | 2 | 22 |
 
+Independent seven-block deployment on 4 families per skill across three phrasings. One action layer is included in each size. Peak RSS measures host memory. Timing includes repeat checks. Replay agreement counts all possible inputs, including unearned turns. The original file reproduced its scores when reopened.
+
+| Run | Depth | Fit | Parameters | Bytes | Seconds | ms per request | Peak RSS MiB | Requests | Same action | Max score error |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| cpu | 7 | pooled | 595613705 | 279074600 | 81.474 | 424.3 | 508.5 | 192 | 192 | 2.22e-14 |
+| cpu | 7 | deep | 595613705 | 279074600 | 63.850 | 332.6 | 507.8 | 192 | 192 | 6.88e-15 |
+| cpu | 7 | self | 595613705 | 279074600 | 63.934 | 333.0 | 508.6 | 192 | 192 | 9.55e-15 |
+| cpu | 7 | shuffled | 595613705 | 279074600 | 71.214 | 370.9 | 508.3 | 192 | 192 | 8.1e-15 |
+| cpu | 7 | oriented | 595613705 | 279074600 | 77.889 | 405.7 | 508.3 | 192 | 192 | 1.64e-14 |
+| cpu | 7 | drop | 595613705 | 279074600 | 79.741 | 415.3 | 508.5 | 192 | 192 | 1.18e-14 |
+| cpu | 7 | random | 595613705 | 279074600 | 79.333 | 413.2 | 508.7 | 192 | 192 | 1.33e-14 |
+| cpu | 7 | norm | 595613705 | 279074600 | 81.124 | 422.5 | 508.7 | 192 | 192 | 1.51e-14 |
+| cpu | 7 | repair | 595613705 | 279074600 | 80.651 | 420.1 | 508.6 | 192 | 192 | 1.33e-14 |
+
+| Run | Depth | Fit | replication | rephrased | third | Right | Pairs | Arithmetic | Order | Riddle | Grid | Reading | Lookup | Game |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| cpu | 7 | pooled | 6 | 7 | 3 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | 7 | deep | 6 | 6 | 3 | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | 7 | self | 5 | 6 | 3 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | 7 | shuffled | 6 | 5 | 2 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | 7 | oriented | 8 | 3 | 4 | 14 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| cpu | 7 | drop | 1 | 0 | 0 | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | 7 | random | 5 | 6 | 4 | 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | 7 | norm | 4 | 2 | 1 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | 7 | repair | 6 | 6 | 3 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+| Run | Depth | Fit | Kept from pooled | Gained | Lost | Net | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| cpu | 7 | deep | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | 7 | self | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | 7 | shuffled | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | 7 | oriented | 0 | 1 | 0 | 1 | 0 | 3 |
+| cpu | 7 | drop | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | 7 | random | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | 7 | norm | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | 7 | repair | 0 | 0 | 0 | 0 | 0 | 0 |
+
+| Run | Depth | Fit | Teacher | Right | Kept | Lost | Pairs | Kept | Lost | Extra pairs |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| cpu | 7 | pooled | direct | 34 | 8 | 26 | 7 | 0 | 7 | 0 |
+| cpu | 7 | deep | direct | 34 | 9 | 25 | 7 | 0 | 7 | 0 |
+| cpu | 7 | self | direct | 34 | 10 | 24 | 7 | 0 | 7 | 0 |
+| cpu | 7 | shuffled | direct | 34 | 9 | 25 | 7 | 0 | 7 | 0 |
+| cpu | 7 | oriented | direct | 34 | 7 | 27 | 7 | 1 | 6 | 0 |
+| cpu | 7 | drop | direct | 34 | 4 | 30 | 7 | 0 | 7 | 0 |
+| cpu | 7 | random | direct | 34 | 10 | 24 | 7 | 0 | 7 | 0 |
+| cpu | 7 | norm | direct | 34 | 7 | 27 | 7 | 0 | 7 | 0 |
+| cpu | 7 | repair | direct | 34 | 8 | 26 | 7 | 0 | 7 | 0 |
+
+| Run | Depth | Teacher | Deep compared with | Kept | Gained | Lost | Net | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| cpu | 7 | direct | pooled | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | 7 | direct | self | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | 7 | direct | shuffled | 0 | 0 | 0 | 0 | 0 | 0 |
+
+| Run | Depth | Fit | Teacher | Skill | Teacher pairs | Kept | Lost |
+|---|---|---|---|---|---:|---:|---:|
+| cpu | 7 | pooled | direct | arithmetic | 0 | 0 | 0 |
+| cpu | 7 | pooled | direct | order | 1 | 0 | 1 |
+| cpu | 7 | pooled | direct | riddle | 0 | 0 | 0 |
+| cpu | 7 | pooled | direct | grid | 0 | 0 | 0 |
+| cpu | 7 | pooled | direct | reading | 0 | 0 | 0 |
+| cpu | 7 | pooled | direct | lookup | 2 | 0 | 2 |
+| cpu | 7 | pooled | direct | game | 4 | 0 | 4 |
+| cpu | 7 | deep | direct | arithmetic | 0 | 0 | 0 |
+| cpu | 7 | deep | direct | order | 1 | 0 | 1 |
+| cpu | 7 | deep | direct | riddle | 0 | 0 | 0 |
+| cpu | 7 | deep | direct | grid | 0 | 0 | 0 |
+| cpu | 7 | deep | direct | reading | 0 | 0 | 0 |
+| cpu | 7 | deep | direct | lookup | 2 | 0 | 2 |
+| cpu | 7 | deep | direct | game | 4 | 0 | 4 |
+| cpu | 7 | self | direct | arithmetic | 0 | 0 | 0 |
+| cpu | 7 | self | direct | order | 1 | 0 | 1 |
+| cpu | 7 | self | direct | riddle | 0 | 0 | 0 |
+| cpu | 7 | self | direct | grid | 0 | 0 | 0 |
+| cpu | 7 | self | direct | reading | 0 | 0 | 0 |
+| cpu | 7 | self | direct | lookup | 2 | 0 | 2 |
+| cpu | 7 | self | direct | game | 4 | 0 | 4 |
+| cpu | 7 | shuffled | direct | arithmetic | 0 | 0 | 0 |
+| cpu | 7 | shuffled | direct | order | 1 | 0 | 1 |
+| cpu | 7 | shuffled | direct | riddle | 0 | 0 | 0 |
+| cpu | 7 | shuffled | direct | grid | 0 | 0 | 0 |
+| cpu | 7 | shuffled | direct | reading | 0 | 0 | 0 |
+| cpu | 7 | shuffled | direct | lookup | 2 | 0 | 2 |
+| cpu | 7 | shuffled | direct | game | 4 | 0 | 4 |
+| cpu | 7 | oriented | direct | arithmetic | 0 | 0 | 0 |
+| cpu | 7 | oriented | direct | order | 1 | 0 | 1 |
+| cpu | 7 | oriented | direct | riddle | 0 | 0 | 0 |
+| cpu | 7 | oriented | direct | grid | 0 | 0 | 0 |
+| cpu | 7 | oriented | direct | reading | 0 | 0 | 0 |
+| cpu | 7 | oriented | direct | lookup | 2 | 0 | 2 |
+| cpu | 7 | oriented | direct | game | 4 | 1 | 3 |
+| cpu | 7 | drop | direct | arithmetic | 0 | 0 | 0 |
+| cpu | 7 | drop | direct | order | 1 | 0 | 1 |
+| cpu | 7 | drop | direct | riddle | 0 | 0 | 0 |
+| cpu | 7 | drop | direct | grid | 0 | 0 | 0 |
+| cpu | 7 | drop | direct | reading | 0 | 0 | 0 |
+| cpu | 7 | drop | direct | lookup | 2 | 0 | 2 |
+| cpu | 7 | drop | direct | game | 4 | 0 | 4 |
+| cpu | 7 | random | direct | arithmetic | 0 | 0 | 0 |
+| cpu | 7 | random | direct | order | 1 | 0 | 1 |
+| cpu | 7 | random | direct | riddle | 0 | 0 | 0 |
+| cpu | 7 | random | direct | grid | 0 | 0 | 0 |
+| cpu | 7 | random | direct | reading | 0 | 0 | 0 |
+| cpu | 7 | random | direct | lookup | 2 | 0 | 2 |
+| cpu | 7 | random | direct | game | 4 | 0 | 4 |
+| cpu | 7 | norm | direct | arithmetic | 0 | 0 | 0 |
+| cpu | 7 | norm | direct | order | 1 | 0 | 1 |
+| cpu | 7 | norm | direct | riddle | 0 | 0 | 0 |
+| cpu | 7 | norm | direct | grid | 0 | 0 | 0 |
+| cpu | 7 | norm | direct | reading | 0 | 0 | 0 |
+| cpu | 7 | norm | direct | lookup | 2 | 0 | 2 |
+| cpu | 7 | norm | direct | game | 4 | 0 | 4 |
+| cpu | 7 | repair | direct | arithmetic | 0 | 0 | 0 |
+| cpu | 7 | repair | direct | order | 1 | 0 | 1 |
+| cpu | 7 | repair | direct | riddle | 0 | 0 | 0 |
+| cpu | 7 | repair | direct | grid | 0 | 0 | 0 |
+| cpu | 7 | repair | direct | reading | 0 | 0 | 0 |
+| cpu | 7 | repair | direct | lookup | 2 | 0 | 2 |
+| cpu | 7 | repair | direct | game | 4 | 0 | 4 |
+
+**Can sorting by a repeatable response preserve a decision across wording changes?** [Protocol](ACTIVATIONS.md#can-sorting-by-a-repeatable-response-preserve-a-decision-across-wording-changes).
+
+<a id="can-sorting-by-a-repeatable-response-preserve-a-decision-across-wording-changes"></a>
+
+Rank directions by how much they respond to a changed premise averaged across two wordings relative to all variation on 993 earlier teacher actions. Gain adds three times the leading 16 components. Drop removes them and reverse flips their sign. Weak uses the bottom 16. Wording uses the disagreement between descriptions. Shuffled pairs different families within each skill. Match the three positive controls by the size of the score change on training data including the penalty. Low and high here give the smallest and largest eigenvalues of each frame. Repair is the earlier three-direction correction.
+
+| Depth | Fit | Directions | Added factor | Size | Low | High |
+|---|---|---|---:|---:|---:|---:|
+| 4 | gain | leading | +3.000 | 10.6822 | 0.05597 | 0.40324 |
+| 4 | drop | leading | -1.000 | 3.5607 | 0.05597 | 0.40324 |
+| 4 | reverse | leading | -2.000 | 7.1215 | 0.05597 | 0.40324 |
+| 4 | weak | weak | +17.041 | 10.6822 | 0.00807 | 0.01049 |
+| 4 | wording | wording | +7.788 | 10.6822 | 0.03749 | 0.36970 |
+| 4 | shuffled | shuffled | +3.319 | 10.6822 | 0.04779 | 0.25655 |
+| 7 | gain | leading | +3.000 | 12.9867 | 0.07684 | 0.54860 |
+| 7 | drop | leading | -1.000 | 4.3289 | 0.07684 | 0.54860 |
+| 7 | reverse | leading | -2.000 | 8.6578 | 0.07684 | 0.54860 |
+| 7 | weak | weak | +21.421 | 12.9867 | 0.01191 | 0.01541 |
+| 7 | wording | wording | +8.243 | 12.9867 | 0.05162 | 0.48528 |
+| 7 | shuffled | shuffled | +3.499 | 12.9867 | 0.06351 | 0.36373 |
+| 9 | gain | leading | +3.000 | 16.0872 | 0.07577 | 0.61833 |
+| 9 | drop | leading | -1.000 | 5.3624 | 0.07577 | 0.61833 |
+| 9 | reverse | leading | -2.000 | 10.7248 | 0.07577 | 0.61833 |
+| 9 | weak | weak | +32.678 | 16.0872 | 0.01309 | 0.01610 |
+| 9 | wording | wording | +10.743 | 16.0872 | 0.05000 | 0.54272 |
+| 9 | shuffled | shuffled | +3.598 | 16.0872 | 0.06452 | 0.41813 |
+| 11 | gain | leading | +3.000 | 16.7646 | 0.08056 | 0.66467 |
+| 11 | drop | leading | -1.000 | 5.5882 | 0.08056 | 0.66467 |
+| 11 | reverse | leading | -2.000 | 11.1764 | 0.08056 | 0.66467 |
+| 11 | weak | weak | +27.177 | 16.7646 | 0.01344 | 0.01695 |
+| 11 | wording | wording | +11.241 | 16.7646 | 0.05233 | 0.58358 |
+| 11 | shuffled | shuffled | +3.520 | 16.7646 | 0.06578 | 0.45543 |
+
+<a id="can-we-keep-tool-routing-fixed-while-changing-the-answer"></a>
+
+**Can we keep tool routing fixed while changing the answer?** [Protocol](ACTIVATIONS.md#can-we-keep-tool-routing-fixed-while-changing-the-answer).
+
+Gated keeps the pooled winner’s group and uses the gain weights to choose a member. The training reversals connect YES, NO and UNKNOWN together and A with B. The four opening actions each stand alone. Gated-shuffled and gated-repair use the same routing with the indicated weights. Wrong-groups reassigns group membership. Changed actions and groups compare with pooled across all possible turns. Only earned observations can contribute to task success.
+
+Direction requires the correct shift in preference. Cross requires both answers to beat their counterpart, Pick requires both to beat every action and Finish also requires the correct opening. Phrasing columns score individual wordings. Right counts individual decisions and Pairs requires both sides. Gains and losses are paired. The 95% interval on the net change resamples 1,000 sets of family indices with all skills together. Primary tests use the independent nine-block model on pairs solved by the deliberating teacher in all three phrasings. Teacher comparisons appear when that budget is complete.
+
+**Earlier diagnostic set**. 3 of three phrasings verified. Each description uses the same 168 pairs. The swap table pools final turns, including unearned observations. The other comparisons require each success in every available phrasing. Score restoration was exact.
+
+| Depth | Directions | Both correct | Both reversed | Both moved |
+|---|---|---:|---:|---:|
+| 4 | leading | 77 | 46 | 280 |
+| 4 | weak | 77 | 0 | 278 |
+| 4 | wording | 77 | 2 | 260 |
+| 4 | shuffled | 77 | 35 | 268 |
+| 7 | leading | 108 | 54 | 304 |
+| 7 | weak | 108 | 0 | 263 |
+| 7 | wording | 108 | 9 | 255 |
+| 7 | shuffled | 108 | 38 | 290 |
+| 9 | leading | 119 | 68 | 336 |
+| 9 | weak | 119 | 0 | 268 |
+| 9 | wording | 119 | 2 | 273 |
+| 9 | shuffled | 119 | 38 | 319 |
+| 11 | leading | 127 | 66 | 350 |
+| 11 | weak | 127 | 0 | 278 |
+| 11 | wording | 127 | 0 | 282 |
+| 11 | shuffled | 127 | 34 | 339 |
+
+| Depth | Fit | Direction | Cross | Pick | Finish |
+|---|---|---:|---:|---:|---:|
+| 4 | pooled | 53 | 1 | 1 | 1 |
+| 4 | gain | 51 | 3 | 3 | 3 |
+| 4 | drop | 31 | 1 | 1 | 0 |
+| 4 | reverse | 35 | 2 | 2 | 1 |
+| 4 | weak | 51 | 4 | 4 | 3 |
+| 4 | wording | 29 | 0 | 0 | 0 |
+| 4 | shuffled | 47 | 1 | 1 | 1 |
+| 4 | repair | 50 | 2 | 2 | 2 |
+| 7 | pooled | 73 | 6 | 6 | 4 |
+| 7 | gain | 64 | 9 | 9 | 7 |
+| 7 | drop | 60 | 0 | 0 | 0 |
+| 7 | reverse | 49 | 1 | 1 | 1 |
+| 7 | weak | 63 | 5 | 5 | 4 |
+| 7 | wording | 35 | 3 | 2 | 2 |
+| 7 | shuffled | 58 | 6 | 5 | 4 |
+| 7 | repair | 73 | 6 | 6 | 4 |
+| 9 | pooled | 78 | 7 | 7 | 5 |
+| 9 | gain | 83 | 13 | 7 | 4 |
+| 9 | drop | 46 | 0 | 0 | 0 |
+| 9 | reverse | 31 | 0 | 0 | 0 |
+| 9 | weak | 84 | 4 | 4 | 4 |
+| 9 | wording | 43 | 1 | 1 | 1 |
+| 9 | shuffled | 70 | 6 | 3 | 2 |
+| 9 | repair | 78 | 9 | 9 | 7 |
+| 11 | pooled | 90 | 11 | 11 | 8 |
+| 11 | gain | 91 | 11 | 7 | 6 |
+| 11 | drop | 59 | 3 | 3 | 1 |
+| 11 | reverse | 33 | 2 | 2 | 1 |
+| 11 | weak | 70 | 7 | 7 | 5 |
+| 11 | wording | 53 | 0 | 0 | 0 |
+| 11 | shuffled | 80 | 7 | 5 | 4 |
+| 11 | repair | 89 | 8 | 8 | 6 |
+
+Among pairs that crossed but failed against all nine choices, count the competing actions that won at nine blocks. A pair may have more than one competitor or failing wording.
+
+| Depth | Fit | Skill | Form | Competing choice | Pairs |
+|---|---|---|---|---|---:|
+| 9 | gain | arithmetic | third | UNKNOWN | 4 |
+| 9 | gain | game | third | YES | 2 |
+| 9 | shuffled | game | third | YES | 2 |
+| 9 | shuffled | order | rephrased | UNKNOWN | 1 |
+| 9 | shuffled | order | replication | UNKNOWN | 1 |
+| 9 | shuffled | order | third | UNKNOWN | 1 |
+
+| Depth | Fit | replication | rephrased | third | Right | Pairs | Arithmetic | Order | Riddle | Grid | Reading | Lookup | Game |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 | pooled | 28 | 30 | 14 | 77 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 4 | gain | 28 | 31 | 15 | 78 | 3 | 0 | 1 | 2 | 0 | 0 | 0 | 0 |
+| 4 | drop | 24 | 17 | 9 | 74 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 4 | reverse | 12 | 12 | 16 | 83 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 4 | weak | 28 | 32 | 18 | 78 | 3 | 0 | 0 | 1 | 0 | 0 | 0 | 2 |
+| 4 | wording | 30 | 25 | 12 | 69 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 4 | shuffled | 20 | 30 | 14 | 77 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 4 | repair | 28 | 26 | 14 | 77 | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
+| 4 | gated | 28 | 32 | 15 | 78 | 3 | 0 | 1 | 2 | 0 | 0 | 0 | 0 |
+| 4 | gated-shuffled | 20 | 30 | 14 | 78 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| 4 | wrong-groups | 31 | 34 | 14 | 76 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 4 | gated-repair | 28 | 26 | 14 | 77 | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
+| 7 | pooled | 37 | 45 | 17 | 99 | 4 | 0 | 0 | 2 | 0 | 1 | 0 | 1 |
+| 7 | gain | 35 | 40 | 17 | 88 | 7 | 2 | 1 | 3 | 0 | 0 | 0 | 1 |
+| 7 | drop | 37 | 17 | 5 | 91 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 7 | reverse | 13 | 12 | 15 | 77 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 7 | weak | 34 | 33 | 12 | 83 | 4 | 0 | 0 | 3 | 0 | 0 | 0 | 1 |
+| 7 | wording | 38 | 37 | 19 | 67 | 2 | 0 | 0 | 0 | 0 | 1 | 0 | 1 |
+| 7 | shuffled | 33 | 45 | 17 | 81 | 4 | 0 | 0 | 3 | 0 | 0 | 0 | 1 |
+| 7 | repair | 38 | 41 | 17 | 98 | 4 | 0 | 0 | 2 | 0 | 0 | 0 | 2 |
+| 7 | gated | 34 | 40 | 18 | 90 | 7 | 2 | 1 | 3 | 0 | 0 | 0 | 1 |
+| 7 | gated-shuffled | 32 | 45 | 17 | 83 | 4 | 0 | 0 | 3 | 0 | 0 | 0 | 1 |
+| 7 | wrong-groups | 36 | 44 | 17 | 90 | 3 | 0 | 0 | 2 | 0 | 0 | 0 | 1 |
+| 7 | gated-repair | 38 | 41 | 17 | 98 | 4 | 0 | 0 | 2 | 0 | 0 | 0 | 2 |
+| 9 | pooled | 43 | 38 | 26 | 100 | 5 | 2 | 0 | 2 | 0 | 0 | 0 | 1 |
+| 9 | gain | 43 | 43 | 11 | 68 | 4 | 0 | 0 | 3 | 0 | 1 | 0 | 0 |
+| 9 | drop | 37 | 17 | 7 | 89 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 9 | reverse | 12 | 10 | 10 | 64 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 9 | weak | 41 | 43 | 22 | 94 | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
+| 9 | wording | 34 | 38 | 16 | 59 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| 9 | shuffled | 45 | 46 | 13 | 67 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| 9 | repair | 44 | 40 | 25 | 100 | 7 | 2 | 0 | 3 | 0 | 0 | 0 | 2 |
+| 9 | gated | 42 | 43 | 14 | 77 | 6 | 0 | 0 | 3 | 0 | 1 | 1 | 1 |
+| 9 | gated-shuffled | 45 | 46 | 14 | 71 | 3 | 0 | 0 | 2 | 0 | 0 | 0 | 1 |
+| 9 | wrong-groups | 42 | 41 | 20 | 81 | 3 | 0 | 0 | 2 | 0 | 0 | 0 | 1 |
+| 9 | gated-repair | 44 | 40 | 25 | 100 | 7 | 2 | 0 | 3 | 0 | 0 | 0 | 2 |
+| 11 | pooled | 51 | 43 | 18 | 108 | 8 | 0 | 0 | 3 | 0 | 2 | 1 | 2 |
+| 11 | gain | 45 | 37 | 15 | 69 | 6 | 0 | 1 | 2 | 0 | 3 | 0 | 0 |
+| 11 | drop | 40 | 17 | 9 | 91 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 11 | reverse | 12 | 5 | 9 | 46 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 11 | weak | 49 | 39 | 15 | 88 | 5 | 0 | 0 | 3 | 0 | 0 | 0 | 2 |
+| 11 | wording | 48 | 44 | 11 | 69 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 11 | shuffled | 42 | 40 | 18 | 80 | 4 | 0 | 0 | 1 | 0 | 2 | 0 | 1 |
+| 11 | repair | 46 | 41 | 18 | 104 | 6 | 0 | 0 | 3 | 0 | 2 | 0 | 1 |
+| 11 | gated | 45 | 37 | 17 | 74 | 7 | 0 | 1 | 2 | 0 | 3 | 0 | 1 |
+| 11 | gated-shuffled | 42 | 40 | 18 | 81 | 4 | 0 | 0 | 1 | 0 | 2 | 0 | 1 |
+| 11 | wrong-groups | 52 | 45 | 18 | 95 | 8 | 0 | 0 | 3 | 0 | 3 | 0 | 2 |
+| 11 | gated-repair | 46 | 41 | 18 | 104 | 6 | 0 | 0 | 3 | 0 | 2 | 0 | 1 |
+
+| Depth | Fit | Base depth | Base | Kept | Gained | Lost | Net | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| 4 | pooled | 11 | pooled | 0 | 1 | 8 | -7 | -12 | -2 |
+| 4 | gain | 4 | pooled | 0 | 3 | 1 | 2 | -2 | 6 |
+| 4 | gain | 11 | pooled | 0 | 3 | 8 | -5 | -11 | 1 |
+| 4 | drop | 4 | pooled | 0 | 0 | 1 | -1 | -3 | 0 |
+| 4 | reverse | 4 | pooled | 0 | 1 | 1 | 0 | -3 | 3 |
+| 4 | weak | 4 | pooled | 0 | 3 | 1 | 2 | -2 | 6 |
+| 4 | wording | 4 | pooled | 0 | 0 | 1 | -1 | -3 | 0 |
+| 4 | shuffled | 4 | pooled | 0 | 1 | 1 | 0 | -3 | 3 |
+| 4 | repair | 4 | pooled | 1 | 1 | 0 | 1 | 0 | 3 |
+| 4 | repair | 11 | pooled | 0 | 2 | 8 | -6 | -12 | -1 |
+| 4 | gated | 4 | pooled | 0 | 3 | 1 | 2 | -2 | 6 |
+| 4 | gated | 4 | gain | 3 | 0 | 0 | 0 | 0 | 0 |
+| 4 | gated | 4 | gated-shuffled | 0 | 3 | 1 | 2 | -2 | 6 |
+| 4 | gated | 11 | pooled | 0 | 3 | 8 | -5 | -11 | 1 |
+| 4 | gated-shuffled | 4 | pooled | 0 | 1 | 1 | 0 | -3 | 3 |
+| 4 | wrong-groups | 4 | pooled | 1 | 0 | 0 | 0 | 0 | 0 |
+| 4 | gated-repair | 4 | pooled | 1 | 1 | 0 | 1 | 0 | 3 |
+| 7 | pooled | 11 | pooled | 1 | 3 | 7 | -4 | -11 | 3 |
+| 7 | gain | 7 | pooled | 2 | 5 | 2 | 3 | -2 | 9 |
+| 7 | gain | 11 | pooled | 2 | 5 | 6 | -1 | -7 | 4 |
+| 7 | drop | 7 | pooled | 0 | 0 | 4 | -4 | -8 | -1 |
+| 7 | reverse | 7 | pooled | 0 | 1 | 4 | -3 | -7 | 1 |
+| 7 | weak | 7 | pooled | 3 | 1 | 1 | 0 | -3 | 3 |
+| 7 | wording | 7 | pooled | 1 | 1 | 3 | -2 | -6 | 2 |
+| 7 | shuffled | 7 | pooled | 2 | 2 | 2 | 0 | -4 | 4 |
+| 7 | repair | 7 | pooled | 3 | 1 | 1 | 0 | -3 | 3 |
+| 7 | repair | 11 | pooled | 2 | 2 | 6 | -4 | -10 | 1 |
+| 7 | gated | 7 | pooled | 2 | 5 | 2 | 3 | -2 | 9 |
+| 7 | gated | 7 | gain | 7 | 0 | 0 | 0 | 0 | 0 |
+| 7 | gated | 7 | gated-shuffled | 3 | 4 | 1 | 3 | -2 | 8 |
+| 7 | gated | 11 | pooled | 2 | 5 | 6 | -1 | -7 | 4 |
+| 7 | gated-shuffled | 7 | pooled | 2 | 2 | 2 | 0 | -4 | 4 |
+| 7 | wrong-groups | 7 | pooled | 3 | 0 | 1 | -1 | -3 | 0 |
+| 7 | gated-repair | 7 | pooled | 3 | 1 | 1 | 0 | -3 | 3 |
+| 9 | pooled | 11 | pooled | 3 | 2 | 5 | -3 | -6 | 0 |
+| 9 | gain | 9 | pooled | 1 | 3 | 4 | -1 | -7 | 5 |
+| 9 | gain | 11 | pooled | 2 | 2 | 6 | -4 | -10 | 2 |
+| 9 | drop | 9 | pooled | 0 | 0 | 5 | -5 | -10 | -1 |
+| 9 | reverse | 9 | pooled | 0 | 0 | 5 | -5 | -10 | -1 |
+| 9 | weak | 9 | pooled | 1 | 3 | 4 | -1 | -6 | 4 |
+| 9 | wording | 9 | pooled | 1 | 0 | 4 | -4 | -9 | 0 |
+| 9 | shuffled | 9 | pooled | 1 | 1 | 4 | -3 | -9 | 2 |
+| 9 | repair | 9 | pooled | 5 | 2 | 0 | 2 | 0 | 5 |
+| 9 | repair | 11 | pooled | 4 | 3 | 4 | -1 | -4 | 2 |
+| 9 | gated | 9 | pooled | 2 | 4 | 3 | 1 | -3 | 5 |
+| 9 | gated | 9 | gain | 4 | 2 | 0 | 2 | 0 | 5 |
+| 9 | gated | 9 | gated-shuffled | 3 | 3 | 0 | 3 | 0 | 6 |
+| 9 | gated | 11 | pooled | 4 | 2 | 4 | -2 | -7 | 3 |
+| 9 | gated-shuffled | 9 | pooled | 2 | 1 | 3 | -2 | -7 | 2 |
+| 9 | wrong-groups | 9 | pooled | 3 | 0 | 2 | -2 | -5 | 0 |
+| 9 | gated-repair | 9 | pooled | 5 | 2 | 0 | 2 | 0 | 5 |
+| 11 | gain | 11 | pooled | 3 | 3 | 5 | -2 | -8 | 3 |
+| 11 | drop | 11 | pooled | 0 | 1 | 8 | -7 | -12 | -2 |
+| 11 | reverse | 11 | pooled | 0 | 1 | 8 | -7 | -13 | -1 |
+| 11 | weak | 11 | pooled | 3 | 2 | 5 | -3 | -9 | 3 |
+| 11 | wording | 11 | pooled | 0 | 0 | 8 | -8 | -14 | -3 |
+| 11 | shuffled | 11 | pooled | 3 | 1 | 5 | -4 | -9 | 0 |
+| 11 | repair | 11 | pooled | 6 | 0 | 2 | -2 | -5 | 0 |
+| 11 | gated | 11 | pooled | 4 | 3 | 4 | -1 | -6 | 4 |
+| 11 | gated | 11 | gain | 6 | 1 | 0 | 1 | 0 | 3 |
+| 11 | gated | 11 | gated-shuffled | 3 | 4 | 1 | 3 | -1 | 7 |
+| 11 | gated-shuffled | 11 | pooled | 3 | 1 | 5 | -4 | -9 | 0 |
+| 11 | wrong-groups | 11 | pooled | 7 | 1 | 1 | 0 | -3 | 3 |
+| 11 | gated-repair | 11 | pooled | 6 | 0 | 2 | -2 | -5 | 0 |
+
+| Depth | Fit | Changed actions | Changed groups |
+|---|---|---:|---:|
+| 4 | pooled | 0 | 0 |
+| 4 | gain | 160 | 21 |
+| 4 | drop | 221 | 6 |
+| 4 | reverse | 479 | 10 |
+| 4 | weak | 175 | 12 |
+| 4 | wording | 225 | 34 |
+| 4 | shuffled | 158 | 11 |
+| 4 | repair | 28 | 0 |
+| 4 | gated | 139 | 0 |
+| 4 | gated-shuffled | 147 | 0 |
+| 4 | wrong-groups | 21 | 1 |
+| 4 | gated-repair | 28 | 0 |
+| 7 | pooled | 0 | 0 |
+| 7 | gain | 205 | 19 |
+| 7 | drop | 228 | 2 |
+| 7 | reverse | 440 | 8 |
+| 7 | weak | 191 | 17 |
+| 7 | wording | 299 | 24 |
+| 7 | shuffled | 277 | 26 |
+| 7 | repair | 16 | 0 |
+| 7 | gated | 187 | 0 |
+| 7 | gated-shuffled | 252 | 0 |
+| 7 | wrong-groups | 54 | 9 |
+| 7 | gated-repair | 16 | 0 |
+| 9 | pooled | 0 | 0 |
+| 9 | gain | 238 | 43 |
+| 9 | drop | 242 | 6 |
+| 9 | reverse | 491 | 10 |
+| 9 | weak | 256 | 20 |
+| 9 | wording | 355 | 18 |
+| 9 | shuffled | 259 | 30 |
+| 9 | repair | 28 | 0 |
+| 9 | gated | 199 | 0 |
+| 9 | gated-shuffled | 233 | 0 |
+| 9 | wrong-groups | 75 | 15 |
+| 9 | gated-repair | 28 | 0 |
+| 11 | pooled | 0 | 0 |
+| 11 | gain | 265 | 43 |
+| 11 | drop | 257 | 3 |
+| 11 | reverse | 546 | 8 |
+| 11 | weak | 204 | 30 |
+| 11 | wording | 285 | 31 |
+| 11 | shuffled | 227 | 25 |
+| 11 | repair | 17 | 0 |
+| 11 | gated | 223 | 0 |
+| 11 | gated-shuffled | 203 | 0 |
+| 11 | wrong-groups | 59 | 7 |
+| 11 | gated-repair | 17 | 0 |
+
+| Depth | Fit | Skill | Failed opening | Failed after opening | Completed |
+|---|---|---|---:|---:|---:|
+| 4 | pooled | lookup | 20 | 4 | 0 |
+| 4 | pooled | game | 16 | 8 | 0 |
+| 4 | gain | lookup | 18 | 6 | 0 |
+| 4 | gain | game | 16 | 8 | 0 |
+| 4 | drop | lookup | 18 | 6 | 0 |
+| 4 | drop | game | 16 | 8 | 0 |
+| 4 | reverse | lookup | 18 | 6 | 0 |
+| 4 | reverse | game | 16 | 8 | 0 |
+| 4 | weak | lookup | 18 | 6 | 0 |
+| 4 | weak | game | 15 | 7 | 2 |
+| 4 | wording | lookup | 21 | 3 | 0 |
+| 4 | wording | game | 16 | 8 | 0 |
+| 4 | shuffled | lookup | 20 | 4 | 0 |
+| 4 | shuffled | game | 16 | 8 | 0 |
+| 4 | repair | lookup | 20 | 4 | 0 |
+| 4 | repair | game | 16 | 8 | 0 |
+| 4 | gated | lookup | 20 | 4 | 0 |
+| 4 | gated | game | 16 | 8 | 0 |
+| 4 | gated-shuffled | lookup | 20 | 4 | 0 |
+| 4 | gated-shuffled | game | 16 | 8 | 0 |
+| 4 | wrong-groups | lookup | 20 | 4 | 0 |
+| 4 | wrong-groups | game | 16 | 8 | 0 |
+| 4 | gated-repair | lookup | 20 | 4 | 0 |
+| 4 | gated-repair | game | 16 | 8 | 0 |
+| 7 | pooled | lookup | 17 | 7 | 0 |
+| 7 | pooled | game | 16 | 7 | 1 |
+| 7 | gain | lookup | 22 | 2 | 0 |
+| 7 | gain | game | 16 | 7 | 1 |
+| 7 | drop | lookup | 18 | 6 | 0 |
+| 7 | drop | game | 16 | 8 | 0 |
+| 7 | reverse | lookup | 21 | 3 | 0 |
+| 7 | reverse | game | 16 | 8 | 0 |
+| 7 | weak | lookup | 22 | 2 | 0 |
+| 7 | weak | game | 15 | 8 | 1 |
+| 7 | wording | lookup | 19 | 5 | 0 |
+| 7 | wording | game | 16 | 7 | 1 |
+| 7 | shuffled | lookup | 21 | 3 | 0 |
+| 7 | shuffled | game | 15 | 8 | 1 |
+| 7 | repair | lookup | 17 | 7 | 0 |
+| 7 | repair | game | 16 | 6 | 2 |
+| 7 | gated | lookup | 17 | 7 | 0 |
+| 7 | gated | game | 16 | 7 | 1 |
+| 7 | gated-shuffled | lookup | 17 | 7 | 0 |
+| 7 | gated-shuffled | game | 16 | 7 | 1 |
+| 7 | wrong-groups | lookup | 19 | 5 | 0 |
+| 7 | wrong-groups | game | 16 | 7 | 1 |
+| 7 | gated-repair | lookup | 17 | 7 | 0 |
+| 7 | gated-repair | game | 16 | 6 | 2 |
+| 9 | pooled | lookup | 20 | 4 | 0 |
+| 9 | pooled | game | 15 | 8 | 1 |
+| 9 | gain | lookup | 24 | 0 | 0 |
+| 9 | gain | game | 15 | 9 | 0 |
+| 9 | drop | lookup | 20 | 4 | 0 |
+| 9 | drop | game | 15 | 9 | 0 |
+| 9 | reverse | lookup | 19 | 5 | 0 |
+| 9 | reverse | game | 15 | 9 | 0 |
+| 9 | weak | lookup | 18 | 6 | 0 |
+| 9 | weak | game | 14 | 10 | 0 |
+| 9 | wording | lookup | 20 | 4 | 0 |
+| 9 | wording | game | 15 | 8 | 1 |
+| 9 | shuffled | lookup | 23 | 1 | 0 |
+| 9 | shuffled | game | 15 | 9 | 0 |
+| 9 | repair | lookup | 20 | 4 | 0 |
+| 9 | repair | game | 15 | 7 | 2 |
+| 9 | gated | lookup | 20 | 3 | 1 |
+| 9 | gated | game | 15 | 8 | 1 |
+| 9 | gated-shuffled | lookup | 20 | 4 | 0 |
+| 9 | gated-shuffled | game | 15 | 8 | 1 |
+| 9 | wrong-groups | lookup | 23 | 1 | 0 |
+| 9 | wrong-groups | game | 15 | 8 | 1 |
+| 9 | gated-repair | lookup | 20 | 4 | 0 |
+| 9 | gated-repair | game | 15 | 7 | 2 |
+| 11 | pooled | lookup | 19 | 4 | 1 |
+| 11 | pooled | game | 15 | 7 | 2 |
+| 11 | gain | lookup | 23 | 1 | 0 |
+| 11 | gain | game | 15 | 9 | 0 |
+| 11 | drop | lookup | 19 | 5 | 0 |
+| 11 | drop | game | 14 | 10 | 0 |
+| 11 | reverse | lookup | 19 | 5 | 0 |
+| 11 | reverse | game | 14 | 10 | 0 |
+| 11 | weak | lookup | 22 | 2 | 0 |
+| 11 | weak | game | 16 | 6 | 2 |
+| 11 | wording | lookup | 23 | 1 | 0 |
+| 11 | wording | game | 13 | 11 | 0 |
+| 11 | shuffled | lookup | 23 | 1 | 0 |
+| 11 | shuffled | game | 15 | 8 | 1 |
+| 11 | repair | lookup | 19 | 5 | 0 |
+| 11 | repair | game | 15 | 8 | 1 |
+| 11 | gated | lookup | 19 | 5 | 0 |
+| 11 | gated | game | 15 | 8 | 1 |
+| 11 | gated-shuffled | lookup | 19 | 5 | 0 |
+| 11 | gated-shuffled | game | 15 | 8 | 1 |
+| 11 | wrong-groups | lookup | 21 | 3 | 0 |
+| 11 | wrong-groups | game | 15 | 7 | 2 |
+| 11 | gated-repair | lookup | 19 | 5 | 0 |
+| 11 | gated-repair | game | 15 | 8 | 1 |
+
+Same-case comparison with the direct 120B teacher. Extras are successes outside the teacher set. Gain and loss comparisons below count only teacher successes.
+
+| Depth | Fit | Teacher right | Kept | Lost | Teacher pairs | Kept | Lost | Extras |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 4 | pooled | 210 | 44 | 166 | 49 | 0 | 49 | 1 |
+| 4 | gain | 210 | 43 | 167 | 49 | 1 | 48 | 2 |
+| 4 | drop | 210 | 37 | 173 | 49 | 0 | 49 | 0 |
+| 4 | reverse | 210 | 34 | 176 | 49 | 0 | 49 | 1 |
+| 4 | weak | 210 | 43 | 167 | 49 | 2 | 47 | 1 |
+| 4 | wording | 210 | 38 | 172 | 49 | 0 | 49 | 0 |
+| 4 | shuffled | 210 | 42 | 168 | 49 | 0 | 49 | 1 |
+| 4 | repair | 210 | 43 | 167 | 49 | 1 | 48 | 1 |
+| 4 | gated | 210 | 44 | 166 | 49 | 1 | 48 | 2 |
+| 4 | gated-shuffled | 210 | 43 | 167 | 49 | 0 | 49 | 1 |
+| 4 | wrong-groups | 210 | 43 | 167 | 49 | 0 | 49 | 1 |
+| 4 | gated-repair | 210 | 43 | 167 | 49 | 1 | 48 | 1 |
+| 7 | pooled | 210 | 60 | 150 | 49 | 2 | 47 | 2 |
+| 7 | gain | 210 | 52 | 158 | 49 | 2 | 47 | 5 |
+| 7 | drop | 210 | 50 | 160 | 49 | 0 | 49 | 0 |
+| 7 | reverse | 210 | 34 | 176 | 49 | 0 | 49 | 1 |
+| 7 | weak | 210 | 47 | 163 | 49 | 1 | 48 | 3 |
+| 7 | wording | 210 | 30 | 180 | 49 | 1 | 48 | 1 |
+| 7 | shuffled | 210 | 35 | 175 | 49 | 1 | 48 | 3 |
+| 7 | repair | 210 | 59 | 151 | 49 | 2 | 47 | 2 |
+| 7 | gated | 210 | 54 | 156 | 49 | 2 | 47 | 5 |
+| 7 | gated-shuffled | 210 | 36 | 174 | 49 | 1 | 48 | 3 |
+| 7 | wrong-groups | 210 | 54 | 156 | 49 | 1 | 48 | 2 |
+| 7 | gated-repair | 210 | 59 | 151 | 49 | 2 | 47 | 2 |
+| 9 | pooled | 210 | 53 | 157 | 49 | 1 | 48 | 4 |
+| 9 | gain | 210 | 28 | 182 | 49 | 0 | 49 | 4 |
+| 9 | drop | 210 | 46 | 164 | 49 | 0 | 49 | 0 |
+| 9 | reverse | 210 | 33 | 177 | 49 | 0 | 49 | 0 |
+| 9 | weak | 210 | 45 | 165 | 49 | 0 | 49 | 4 |
+| 9 | wording | 210 | 15 | 195 | 49 | 1 | 48 | 0 |
+| 9 | shuffled | 210 | 31 | 179 | 49 | 0 | 49 | 2 |
+| 9 | repair | 210 | 53 | 157 | 49 | 2 | 47 | 5 |
+| 9 | gated | 210 | 35 | 175 | 49 | 1 | 48 | 5 |
+| 9 | gated-shuffled | 210 | 34 | 176 | 49 | 1 | 48 | 2 |
+| 9 | wrong-groups | 210 | 34 | 176 | 49 | 1 | 48 | 2 |
+| 9 | gated-repair | 210 | 53 | 157 | 49 | 2 | 47 | 5 |
+| 11 | pooled | 210 | 58 | 152 | 49 | 2 | 47 | 6 |
+| 11 | gain | 210 | 37 | 173 | 49 | 2 | 47 | 4 |
+| 11 | drop | 210 | 51 | 159 | 49 | 0 | 49 | 1 |
+| 11 | reverse | 210 | 31 | 179 | 49 | 0 | 49 | 1 |
+| 11 | weak | 210 | 51 | 159 | 49 | 2 | 47 | 3 |
+| 11 | wording | 210 | 27 | 183 | 49 | 0 | 49 | 0 |
+| 11 | shuffled | 210 | 35 | 175 | 49 | 2 | 47 | 2 |
+| 11 | repair | 210 | 54 | 156 | 49 | 1 | 48 | 5 |
+| 11 | gated | 210 | 41 | 169 | 49 | 3 | 46 | 4 |
+| 11 | gated-shuffled | 210 | 36 | 174 | 49 | 2 | 47 | 2 |
+| 11 | wrong-groups | 210 | 46 | 164 | 49 | 3 | 46 | 5 |
+| 11 | gated-repair | 210 | 54 | 156 | 49 | 1 | 48 | 5 |
+
+| Depth | Fit | Base depth | Base | Kept | Gained | Lost | Net | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| 4 | pooled | 11 | pooled | 0 | 0 | 2 | -2 | -5 | 0 |
+| 4 | gain | 4 | pooled | 0 | 1 | 0 | 1 | 0 | 3 |
+| 4 | gain | 11 | pooled | 0 | 1 | 2 | -1 | -4 | 2 |
+| 4 | drop | 4 | pooled | 0 | 0 | 0 | 0 | 0 | 0 |
+| 4 | reverse | 4 | pooled | 0 | 0 | 0 | 0 | 0 | 0 |
+| 4 | weak | 4 | pooled | 0 | 2 | 0 | 2 | 0 | 5 |
+| 4 | wording | 4 | pooled | 0 | 0 | 0 | 0 | 0 | 0 |
+| 4 | shuffled | 4 | pooled | 0 | 0 | 0 | 0 | 0 | 0 |
+| 4 | repair | 4 | pooled | 0 | 1 | 0 | 1 | 0 | 3 |
+| 4 | repair | 11 | pooled | 0 | 1 | 2 | -1 | -4 | 2 |
+| 4 | gated | 4 | pooled | 0 | 1 | 0 | 1 | 0 | 3 |
+| 4 | gated | 4 | gain | 1 | 0 | 0 | 0 | 0 | 0 |
+| 4 | gated | 4 | gated-shuffled | 0 | 1 | 0 | 1 | 0 | 3 |
+| 4 | gated | 11 | pooled | 0 | 1 | 2 | -1 | -4 | 2 |
+| 4 | gated-shuffled | 4 | pooled | 0 | 0 | 0 | 0 | 0 | 0 |
+| 4 | wrong-groups | 4 | pooled | 0 | 0 | 0 | 0 | 0 | 0 |
+| 4 | gated-repair | 4 | pooled | 0 | 1 | 0 | 1 | 0 | 3 |
+| 7 | pooled | 11 | pooled | 1 | 1 | 1 | 0 | -3 | 3 |
+| 7 | gain | 7 | pooled | 1 | 1 | 1 | 0 | -3 | 3 |
+| 7 | gain | 11 | pooled | 1 | 1 | 1 | 0 | -3 | 3 |
+| 7 | drop | 7 | pooled | 0 | 0 | 2 | -2 | -5 | 0 |
+| 7 | reverse | 7 | pooled | 0 | 0 | 2 | -2 | -5 | 0 |
+| 7 | weak | 7 | pooled | 1 | 0 | 1 | -1 | -3 | 0 |
+| 7 | wording | 7 | pooled | 1 | 0 | 1 | -1 | -3 | 0 |
+| 7 | shuffled | 7 | pooled | 1 | 0 | 1 | -1 | -3 | 0 |
+| 7 | repair | 7 | pooled | 1 | 1 | 1 | 0 | -3 | 3 |
+| 7 | repair | 11 | pooled | 2 | 0 | 0 | 0 | 0 | 0 |
+| 7 | gated | 7 | pooled | 1 | 1 | 1 | 0 | -3 | 3 |
+| 7 | gated | 7 | gain | 2 | 0 | 0 | 0 | 0 | 0 |
+| 7 | gated | 7 | gated-shuffled | 1 | 1 | 0 | 1 | 0 | 3 |
+| 7 | gated | 11 | pooled | 1 | 1 | 1 | 0 | -3 | 3 |
+| 7 | gated-shuffled | 7 | pooled | 1 | 0 | 1 | -1 | -3 | 0 |
+| 7 | wrong-groups | 7 | pooled | 1 | 0 | 1 | -1 | -3 | 0 |
+| 7 | gated-repair | 7 | pooled | 1 | 1 | 1 | 0 | -3 | 3 |
+| 9 | pooled | 11 | pooled | 1 | 0 | 1 | -1 | -3 | 0 |
+| 9 | gain | 9 | pooled | 0 | 0 | 1 | -1 | -3 | 0 |
+| 9 | gain | 11 | pooled | 0 | 0 | 2 | -2 | -5 | 0 |
+| 9 | drop | 9 | pooled | 0 | 0 | 1 | -1 | -3 | 0 |
+| 9 | reverse | 9 | pooled | 0 | 0 | 1 | -1 | -3 | 0 |
+| 9 | weak | 9 | pooled | 0 | 0 | 1 | -1 | -3 | 0 |
+| 9 | wording | 9 | pooled | 1 | 0 | 0 | 0 | 0 | 0 |
+| 9 | shuffled | 9 | pooled | 0 | 0 | 1 | -1 | -3 | 0 |
+| 9 | repair | 9 | pooled | 1 | 1 | 0 | 1 | 0 | 3 |
+| 9 | repair | 11 | pooled | 2 | 0 | 0 | 0 | 0 | 0 |
+| 9 | gated | 9 | pooled | 1 | 0 | 0 | 0 | 0 | 0 |
+| 9 | gated | 9 | gain | 0 | 1 | 0 | 1 | 0 | 3 |
+| 9 | gated | 9 | gated-shuffled | 1 | 0 | 0 | 0 | 0 | 0 |
+| 9 | gated | 11 | pooled | 1 | 0 | 1 | -1 | -3 | 0 |
+| 9 | gated-shuffled | 9 | pooled | 1 | 0 | 0 | 0 | 0 | 0 |
+| 9 | wrong-groups | 9 | pooled | 1 | 0 | 0 | 0 | 0 | 0 |
+| 9 | gated-repair | 9 | pooled | 1 | 1 | 0 | 1 | 0 | 3 |
+| 11 | gain | 11 | pooled | 0 | 2 | 2 | 0 | -4 | 4 |
+| 11 | drop | 11 | pooled | 0 | 0 | 2 | -2 | -5 | 0 |
+| 11 | reverse | 11 | pooled | 0 | 0 | 2 | -2 | -5 | 0 |
+| 11 | weak | 11 | pooled | 1 | 1 | 1 | 0 | -3 | 3 |
+| 11 | wording | 11 | pooled | 0 | 0 | 2 | -2 | -5 | 0 |
+| 11 | shuffled | 11 | pooled | 1 | 1 | 1 | 0 | 0 | 0 |
+| 11 | repair | 11 | pooled | 1 | 0 | 1 | -1 | -3 | 0 |
+| 11 | gated | 11 | pooled | 1 | 2 | 1 | 1 | -2 | 4 |
+| 11 | gated | 11 | gain | 2 | 1 | 0 | 1 | 0 | 3 |
+| 11 | gated | 11 | gated-shuffled | 1 | 2 | 1 | 1 | -2 | 4 |
+| 11 | gated-shuffled | 11 | pooled | 1 | 1 | 1 | 0 | 0 | 0 |
+| 11 | wrong-groups | 11 | pooled | 2 | 1 | 0 | 1 | 0 | 3 |
+| 11 | gated-repair | 11 | pooled | 1 | 0 | 1 | -1 | -3 | 0 |
+
+| Depth | Fit | Skill | Teacher pairs | Kept | Lost |
+|---|---|---|---:|---:|---:|
+| 4 | pooled | arithmetic | 0 | 0 | 0 |
+| 4 | pooled | order | 10 | 0 | 10 |
+| 4 | pooled | riddle | 0 | 0 | 0 |
+| 4 | pooled | grid | 1 | 0 | 1 |
+| 4 | pooled | reading | 7 | 0 | 7 |
+| 4 | pooled | lookup | 7 | 0 | 7 |
+| 4 | pooled | game | 24 | 0 | 24 |
+| 4 | gain | arithmetic | 0 | 0 | 0 |
+| 4 | gain | order | 10 | 1 | 9 |
+| 4 | gain | riddle | 0 | 0 | 0 |
+| 4 | gain | grid | 1 | 0 | 1 |
+| 4 | gain | reading | 7 | 0 | 7 |
+| 4 | gain | lookup | 7 | 0 | 7 |
+| 4 | gain | game | 24 | 0 | 24 |
+| 4 | drop | arithmetic | 0 | 0 | 0 |
+| 4 | drop | order | 10 | 0 | 10 |
+| 4 | drop | riddle | 0 | 0 | 0 |
+| 4 | drop | grid | 1 | 0 | 1 |
+| 4 | drop | reading | 7 | 0 | 7 |
+| 4 | drop | lookup | 7 | 0 | 7 |
+| 4 | drop | game | 24 | 0 | 24 |
+| 4 | reverse | arithmetic | 0 | 0 | 0 |
+| 4 | reverse | order | 10 | 0 | 10 |
+| 4 | reverse | riddle | 0 | 0 | 0 |
+| 4 | reverse | grid | 1 | 0 | 1 |
+| 4 | reverse | reading | 7 | 0 | 7 |
+| 4 | reverse | lookup | 7 | 0 | 7 |
+| 4 | reverse | game | 24 | 0 | 24 |
+| 4 | weak | arithmetic | 0 | 0 | 0 |
+| 4 | weak | order | 10 | 0 | 10 |
+| 4 | weak | riddle | 0 | 0 | 0 |
+| 4 | weak | grid | 1 | 0 | 1 |
+| 4 | weak | reading | 7 | 0 | 7 |
+| 4 | weak | lookup | 7 | 0 | 7 |
+| 4 | weak | game | 24 | 2 | 22 |
+| 4 | wording | arithmetic | 0 | 0 | 0 |
+| 4 | wording | order | 10 | 0 | 10 |
+| 4 | wording | riddle | 0 | 0 | 0 |
+| 4 | wording | grid | 1 | 0 | 1 |
+| 4 | wording | reading | 7 | 0 | 7 |
+| 4 | wording | lookup | 7 | 0 | 7 |
+| 4 | wording | game | 24 | 0 | 24 |
+| 4 | shuffled | arithmetic | 0 | 0 | 0 |
+| 4 | shuffled | order | 10 | 0 | 10 |
+| 4 | shuffled | riddle | 0 | 0 | 0 |
+| 4 | shuffled | grid | 1 | 0 | 1 |
+| 4 | shuffled | reading | 7 | 0 | 7 |
+| 4 | shuffled | lookup | 7 | 0 | 7 |
+| 4 | shuffled | game | 24 | 0 | 24 |
+| 4 | repair | arithmetic | 0 | 0 | 0 |
+| 4 | repair | order | 10 | 1 | 9 |
+| 4 | repair | riddle | 0 | 0 | 0 |
+| 4 | repair | grid | 1 | 0 | 1 |
+| 4 | repair | reading | 7 | 0 | 7 |
+| 4 | repair | lookup | 7 | 0 | 7 |
+| 4 | repair | game | 24 | 0 | 24 |
+| 4 | gated | arithmetic | 0 | 0 | 0 |
+| 4 | gated | order | 10 | 1 | 9 |
+| 4 | gated | riddle | 0 | 0 | 0 |
+| 4 | gated | grid | 1 | 0 | 1 |
+| 4 | gated | reading | 7 | 0 | 7 |
+| 4 | gated | lookup | 7 | 0 | 7 |
+| 4 | gated | game | 24 | 0 | 24 |
+| 4 | gated-shuffled | arithmetic | 0 | 0 | 0 |
+| 4 | gated-shuffled | order | 10 | 0 | 10 |
+| 4 | gated-shuffled | riddle | 0 | 0 | 0 |
+| 4 | gated-shuffled | grid | 1 | 0 | 1 |
+| 4 | gated-shuffled | reading | 7 | 0 | 7 |
+| 4 | gated-shuffled | lookup | 7 | 0 | 7 |
+| 4 | gated-shuffled | game | 24 | 0 | 24 |
+| 4 | wrong-groups | arithmetic | 0 | 0 | 0 |
+| 4 | wrong-groups | order | 10 | 0 | 10 |
+| 4 | wrong-groups | riddle | 0 | 0 | 0 |
+| 4 | wrong-groups | grid | 1 | 0 | 1 |
+| 4 | wrong-groups | reading | 7 | 0 | 7 |
+| 4 | wrong-groups | lookup | 7 | 0 | 7 |
+| 4 | wrong-groups | game | 24 | 0 | 24 |
+| 4 | gated-repair | arithmetic | 0 | 0 | 0 |
+| 4 | gated-repair | order | 10 | 1 | 9 |
+| 4 | gated-repair | riddle | 0 | 0 | 0 |
+| 4 | gated-repair | grid | 1 | 0 | 1 |
+| 4 | gated-repair | reading | 7 | 0 | 7 |
+| 4 | gated-repair | lookup | 7 | 0 | 7 |
+| 4 | gated-repair | game | 24 | 0 | 24 |
+| 7 | pooled | arithmetic | 0 | 0 | 0 |
+| 7 | pooled | order | 10 | 0 | 10 |
+| 7 | pooled | riddle | 0 | 0 | 0 |
+| 7 | pooled | grid | 1 | 0 | 1 |
+| 7 | pooled | reading | 7 | 1 | 6 |
+| 7 | pooled | lookup | 7 | 0 | 7 |
+| 7 | pooled | game | 24 | 1 | 23 |
+| 7 | gain | arithmetic | 0 | 0 | 0 |
+| 7 | gain | order | 10 | 1 | 9 |
+| 7 | gain | riddle | 0 | 0 | 0 |
+| 7 | gain | grid | 1 | 0 | 1 |
+| 7 | gain | reading | 7 | 0 | 7 |
+| 7 | gain | lookup | 7 | 0 | 7 |
+| 7 | gain | game | 24 | 1 | 23 |
+| 7 | drop | arithmetic | 0 | 0 | 0 |
+| 7 | drop | order | 10 | 0 | 10 |
+| 7 | drop | riddle | 0 | 0 | 0 |
+| 7 | drop | grid | 1 | 0 | 1 |
+| 7 | drop | reading | 7 | 0 | 7 |
+| 7 | drop | lookup | 7 | 0 | 7 |
+| 7 | drop | game | 24 | 0 | 24 |
+| 7 | reverse | arithmetic | 0 | 0 | 0 |
+| 7 | reverse | order | 10 | 0 | 10 |
+| 7 | reverse | riddle | 0 | 0 | 0 |
+| 7 | reverse | grid | 1 | 0 | 1 |
+| 7 | reverse | reading | 7 | 0 | 7 |
+| 7 | reverse | lookup | 7 | 0 | 7 |
+| 7 | reverse | game | 24 | 0 | 24 |
+| 7 | weak | arithmetic | 0 | 0 | 0 |
+| 7 | weak | order | 10 | 0 | 10 |
+| 7 | weak | riddle | 0 | 0 | 0 |
+| 7 | weak | grid | 1 | 0 | 1 |
+| 7 | weak | reading | 7 | 0 | 7 |
+| 7 | weak | lookup | 7 | 0 | 7 |
+| 7 | weak | game | 24 | 1 | 23 |
+| 7 | wording | arithmetic | 0 | 0 | 0 |
+| 7 | wording | order | 10 | 0 | 10 |
+| 7 | wording | riddle | 0 | 0 | 0 |
+| 7 | wording | grid | 1 | 0 | 1 |
+| 7 | wording | reading | 7 | 0 | 7 |
+| 7 | wording | lookup | 7 | 0 | 7 |
+| 7 | wording | game | 24 | 1 | 23 |
+| 7 | shuffled | arithmetic | 0 | 0 | 0 |
+| 7 | shuffled | order | 10 | 0 | 10 |
+| 7 | shuffled | riddle | 0 | 0 | 0 |
+| 7 | shuffled | grid | 1 | 0 | 1 |
+| 7 | shuffled | reading | 7 | 0 | 7 |
+| 7 | shuffled | lookup | 7 | 0 | 7 |
+| 7 | shuffled | game | 24 | 1 | 23 |
+| 7 | repair | arithmetic | 0 | 0 | 0 |
+| 7 | repair | order | 10 | 0 | 10 |
+| 7 | repair | riddle | 0 | 0 | 0 |
+| 7 | repair | grid | 1 | 0 | 1 |
+| 7 | repair | reading | 7 | 0 | 7 |
+| 7 | repair | lookup | 7 | 0 | 7 |
+| 7 | repair | game | 24 | 2 | 22 |
+| 7 | gated | arithmetic | 0 | 0 | 0 |
+| 7 | gated | order | 10 | 1 | 9 |
+| 7 | gated | riddle | 0 | 0 | 0 |
+| 7 | gated | grid | 1 | 0 | 1 |
+| 7 | gated | reading | 7 | 0 | 7 |
+| 7 | gated | lookup | 7 | 0 | 7 |
+| 7 | gated | game | 24 | 1 | 23 |
+| 7 | gated-shuffled | arithmetic | 0 | 0 | 0 |
+| 7 | gated-shuffled | order | 10 | 0 | 10 |
+| 7 | gated-shuffled | riddle | 0 | 0 | 0 |
+| 7 | gated-shuffled | grid | 1 | 0 | 1 |
+| 7 | gated-shuffled | reading | 7 | 0 | 7 |
+| 7 | gated-shuffled | lookup | 7 | 0 | 7 |
+| 7 | gated-shuffled | game | 24 | 1 | 23 |
+| 7 | wrong-groups | arithmetic | 0 | 0 | 0 |
+| 7 | wrong-groups | order | 10 | 0 | 10 |
+| 7 | wrong-groups | riddle | 0 | 0 | 0 |
+| 7 | wrong-groups | grid | 1 | 0 | 1 |
+| 7 | wrong-groups | reading | 7 | 0 | 7 |
+| 7 | wrong-groups | lookup | 7 | 0 | 7 |
+| 7 | wrong-groups | game | 24 | 1 | 23 |
+| 7 | gated-repair | arithmetic | 0 | 0 | 0 |
+| 7 | gated-repair | order | 10 | 0 | 10 |
+| 7 | gated-repair | riddle | 0 | 0 | 0 |
+| 7 | gated-repair | grid | 1 | 0 | 1 |
+| 7 | gated-repair | reading | 7 | 0 | 7 |
+| 7 | gated-repair | lookup | 7 | 0 | 7 |
+| 7 | gated-repair | game | 24 | 2 | 22 |
+| 9 | pooled | arithmetic | 0 | 0 | 0 |
+| 9 | pooled | order | 10 | 0 | 10 |
+| 9 | pooled | riddle | 0 | 0 | 0 |
+| 9 | pooled | grid | 1 | 0 | 1 |
+| 9 | pooled | reading | 7 | 0 | 7 |
+| 9 | pooled | lookup | 7 | 0 | 7 |
+| 9 | pooled | game | 24 | 1 | 23 |
+| 9 | gain | arithmetic | 0 | 0 | 0 |
+| 9 | gain | order | 10 | 0 | 10 |
+| 9 | gain | riddle | 0 | 0 | 0 |
+| 9 | gain | grid | 1 | 0 | 1 |
+| 9 | gain | reading | 7 | 0 | 7 |
+| 9 | gain | lookup | 7 | 0 | 7 |
+| 9 | gain | game | 24 | 0 | 24 |
+| 9 | drop | arithmetic | 0 | 0 | 0 |
+| 9 | drop | order | 10 | 0 | 10 |
+| 9 | drop | riddle | 0 | 0 | 0 |
+| 9 | drop | grid | 1 | 0 | 1 |
+| 9 | drop | reading | 7 | 0 | 7 |
+| 9 | drop | lookup | 7 | 0 | 7 |
+| 9 | drop | game | 24 | 0 | 24 |
+| 9 | reverse | arithmetic | 0 | 0 | 0 |
+| 9 | reverse | order | 10 | 0 | 10 |
+| 9 | reverse | riddle | 0 | 0 | 0 |
+| 9 | reverse | grid | 1 | 0 | 1 |
+| 9 | reverse | reading | 7 | 0 | 7 |
+| 9 | reverse | lookup | 7 | 0 | 7 |
+| 9 | reverse | game | 24 | 0 | 24 |
+| 9 | weak | arithmetic | 0 | 0 | 0 |
+| 9 | weak | order | 10 | 0 | 10 |
+| 9 | weak | riddle | 0 | 0 | 0 |
+| 9 | weak | grid | 1 | 0 | 1 |
+| 9 | weak | reading | 7 | 0 | 7 |
+| 9 | weak | lookup | 7 | 0 | 7 |
+| 9 | weak | game | 24 | 0 | 24 |
+| 9 | wording | arithmetic | 0 | 0 | 0 |
+| 9 | wording | order | 10 | 0 | 10 |
+| 9 | wording | riddle | 0 | 0 | 0 |
+| 9 | wording | grid | 1 | 0 | 1 |
+| 9 | wording | reading | 7 | 0 | 7 |
+| 9 | wording | lookup | 7 | 0 | 7 |
+| 9 | wording | game | 24 | 1 | 23 |
+| 9 | shuffled | arithmetic | 0 | 0 | 0 |
+| 9 | shuffled | order | 10 | 0 | 10 |
+| 9 | shuffled | riddle | 0 | 0 | 0 |
+| 9 | shuffled | grid | 1 | 0 | 1 |
+| 9 | shuffled | reading | 7 | 0 | 7 |
+| 9 | shuffled | lookup | 7 | 0 | 7 |
+| 9 | shuffled | game | 24 | 0 | 24 |
+| 9 | repair | arithmetic | 0 | 0 | 0 |
+| 9 | repair | order | 10 | 0 | 10 |
+| 9 | repair | riddle | 0 | 0 | 0 |
+| 9 | repair | grid | 1 | 0 | 1 |
+| 9 | repair | reading | 7 | 0 | 7 |
+| 9 | repair | lookup | 7 | 0 | 7 |
+| 9 | repair | game | 24 | 2 | 22 |
+| 9 | gated | arithmetic | 0 | 0 | 0 |
+| 9 | gated | order | 10 | 0 | 10 |
+| 9 | gated | riddle | 0 | 0 | 0 |
+| 9 | gated | grid | 1 | 0 | 1 |
+| 9 | gated | reading | 7 | 0 | 7 |
+| 9 | gated | lookup | 7 | 0 | 7 |
+| 9 | gated | game | 24 | 1 | 23 |
+| 9 | gated-shuffled | arithmetic | 0 | 0 | 0 |
+| 9 | gated-shuffled | order | 10 | 0 | 10 |
+| 9 | gated-shuffled | riddle | 0 | 0 | 0 |
+| 9 | gated-shuffled | grid | 1 | 0 | 1 |
+| 9 | gated-shuffled | reading | 7 | 0 | 7 |
+| 9 | gated-shuffled | lookup | 7 | 0 | 7 |
+| 9 | gated-shuffled | game | 24 | 1 | 23 |
+| 9 | wrong-groups | arithmetic | 0 | 0 | 0 |
+| 9 | wrong-groups | order | 10 | 0 | 10 |
+| 9 | wrong-groups | riddle | 0 | 0 | 0 |
+| 9 | wrong-groups | grid | 1 | 0 | 1 |
+| 9 | wrong-groups | reading | 7 | 0 | 7 |
+| 9 | wrong-groups | lookup | 7 | 0 | 7 |
+| 9 | wrong-groups | game | 24 | 1 | 23 |
+| 9 | gated-repair | arithmetic | 0 | 0 | 0 |
+| 9 | gated-repair | order | 10 | 0 | 10 |
+| 9 | gated-repair | riddle | 0 | 0 | 0 |
+| 9 | gated-repair | grid | 1 | 0 | 1 |
+| 9 | gated-repair | reading | 7 | 0 | 7 |
+| 9 | gated-repair | lookup | 7 | 0 | 7 |
+| 9 | gated-repair | game | 24 | 2 | 22 |
+| 11 | pooled | arithmetic | 0 | 0 | 0 |
+| 11 | pooled | order | 10 | 0 | 10 |
+| 11 | pooled | riddle | 0 | 0 | 0 |
+| 11 | pooled | grid | 1 | 0 | 1 |
+| 11 | pooled | reading | 7 | 0 | 7 |
+| 11 | pooled | lookup | 7 | 0 | 7 |
+| 11 | pooled | game | 24 | 2 | 22 |
+| 11 | gain | arithmetic | 0 | 0 | 0 |
+| 11 | gain | order | 10 | 1 | 9 |
+| 11 | gain | riddle | 0 | 0 | 0 |
+| 11 | gain | grid | 1 | 0 | 1 |
+| 11 | gain | reading | 7 | 1 | 6 |
+| 11 | gain | lookup | 7 | 0 | 7 |
+| 11 | gain | game | 24 | 0 | 24 |
+| 11 | drop | arithmetic | 0 | 0 | 0 |
+| 11 | drop | order | 10 | 0 | 10 |
+| 11 | drop | riddle | 0 | 0 | 0 |
+| 11 | drop | grid | 1 | 0 | 1 |
+| 11 | drop | reading | 7 | 0 | 7 |
+| 11 | drop | lookup | 7 | 0 | 7 |
+| 11 | drop | game | 24 | 0 | 24 |
+| 11 | reverse | arithmetic | 0 | 0 | 0 |
+| 11 | reverse | order | 10 | 0 | 10 |
+| 11 | reverse | riddle | 0 | 0 | 0 |
+| 11 | reverse | grid | 1 | 0 | 1 |
+| 11 | reverse | reading | 7 | 0 | 7 |
+| 11 | reverse | lookup | 7 | 0 | 7 |
+| 11 | reverse | game | 24 | 0 | 24 |
+| 11 | weak | arithmetic | 0 | 0 | 0 |
+| 11 | weak | order | 10 | 0 | 10 |
+| 11 | weak | riddle | 0 | 0 | 0 |
+| 11 | weak | grid | 1 | 0 | 1 |
+| 11 | weak | reading | 7 | 0 | 7 |
+| 11 | weak | lookup | 7 | 0 | 7 |
+| 11 | weak | game | 24 | 2 | 22 |
+| 11 | wording | arithmetic | 0 | 0 | 0 |
+| 11 | wording | order | 10 | 0 | 10 |
+| 11 | wording | riddle | 0 | 0 | 0 |
+| 11 | wording | grid | 1 | 0 | 1 |
+| 11 | wording | reading | 7 | 0 | 7 |
+| 11 | wording | lookup | 7 | 0 | 7 |
+| 11 | wording | game | 24 | 0 | 24 |
+| 11 | shuffled | arithmetic | 0 | 0 | 0 |
+| 11 | shuffled | order | 10 | 0 | 10 |
+| 11 | shuffled | riddle | 0 | 0 | 0 |
+| 11 | shuffled | grid | 1 | 0 | 1 |
+| 11 | shuffled | reading | 7 | 1 | 6 |
+| 11 | shuffled | lookup | 7 | 0 | 7 |
+| 11 | shuffled | game | 24 | 1 | 23 |
+| 11 | repair | arithmetic | 0 | 0 | 0 |
+| 11 | repair | order | 10 | 0 | 10 |
+| 11 | repair | riddle | 0 | 0 | 0 |
+| 11 | repair | grid | 1 | 0 | 1 |
+| 11 | repair | reading | 7 | 0 | 7 |
+| 11 | repair | lookup | 7 | 0 | 7 |
+| 11 | repair | game | 24 | 1 | 23 |
+| 11 | gated | arithmetic | 0 | 0 | 0 |
+| 11 | gated | order | 10 | 1 | 9 |
+| 11 | gated | riddle | 0 | 0 | 0 |
+| 11 | gated | grid | 1 | 0 | 1 |
+| 11 | gated | reading | 7 | 1 | 6 |
+| 11 | gated | lookup | 7 | 0 | 7 |
+| 11 | gated | game | 24 | 1 | 23 |
+| 11 | gated-shuffled | arithmetic | 0 | 0 | 0 |
+| 11 | gated-shuffled | order | 10 | 0 | 10 |
+| 11 | gated-shuffled | riddle | 0 | 0 | 0 |
+| 11 | gated-shuffled | grid | 1 | 0 | 1 |
+| 11 | gated-shuffled | reading | 7 | 1 | 6 |
+| 11 | gated-shuffled | lookup | 7 | 0 | 7 |
+| 11 | gated-shuffled | game | 24 | 1 | 23 |
+| 11 | wrong-groups | arithmetic | 0 | 0 | 0 |
+| 11 | wrong-groups | order | 10 | 0 | 10 |
+| 11 | wrong-groups | riddle | 0 | 0 | 0 |
+| 11 | wrong-groups | grid | 1 | 0 | 1 |
+| 11 | wrong-groups | reading | 7 | 1 | 6 |
+| 11 | wrong-groups | lookup | 7 | 0 | 7 |
+| 11 | wrong-groups | game | 24 | 2 | 22 |
+| 11 | gated-repair | arithmetic | 0 | 0 | 0 |
+| 11 | gated-repair | order | 10 | 0 | 10 |
+| 11 | gated-repair | riddle | 0 | 0 | 0 |
+| 11 | gated-repair | grid | 1 | 0 | 1 |
+| 11 | gated-repair | reading | 7 | 0 | 7 |
+| 11 | gated-repair | lookup | 7 | 0 | 7 |
+| 11 | gated-repair | game | 24 | 1 | 23 |
+
+**Independent families**. 3 of three phrasings verified. Each description uses the same 168 pairs. The swap table pools final turns, including unearned observations. The other comparisons require each success in every available phrasing. Score restoration was exact.
+
+| Depth | Directions | Both correct | Both reversed | Both moved |
+|---|---|---:|---:|---:|
+| 4 | leading | 85 | 51 | 284 |
+| 4 | weak | 85 | 1 | 232 |
+| 4 | wording | 85 | 3 | 266 |
+| 4 | shuffled | 85 | 32 | 299 |
+| 7 | leading | 101 | 46 | 311 |
+| 7 | weak | 101 | 0 | 242 |
+| 7 | wording | 101 | 5 | 256 |
+| 7 | shuffled | 101 | 21 | 295 |
+| 9 | leading | 141 | 79 | 343 |
+| 9 | weak | 141 | 0 | 263 |
+| 9 | wording | 141 | 2 | 260 |
+| 9 | shuffled | 141 | 41 | 348 |
+| 11 | leading | 141 | 73 | 358 |
+| 11 | weak | 141 | 0 | 263 |
+| 11 | wording | 141 | 3 | 270 |
+| 11 | shuffled | 141 | 40 | 346 |
+
+| Depth | Fit | Direction | Cross | Pick | Finish |
+|---|---|---:|---:|---:|---:|
+| 4 | pooled | 44 | 1 | 1 | 1 |
+| 4 | gain | 57 | 4 | 4 | 4 |
+| 4 | drop | 28 | 2 | 2 | 2 |
+| 4 | reverse | 31 | 0 | 0 | 0 |
+| 4 | weak | 36 | 3 | 3 | 3 |
+| 4 | wording | 25 | 0 | 0 | 0 |
+| 4 | shuffled | 52 | 5 | 5 | 5 |
+| 4 | repair | 46 | 2 | 2 | 2 |
+| 7 | pooled | 69 | 5 | 5 | 5 |
+| 7 | gain | 72 | 3 | 3 | 2 |
+| 7 | drop | 58 | 0 | 0 | 0 |
+| 7 | reverse | 52 | 2 | 2 | 2 |
+| 7 | weak | 64 | 1 | 1 | 1 |
+| 7 | wording | 40 | 2 | 2 | 2 |
+| 7 | shuffled | 64 | 8 | 5 | 4 |
+| 7 | repair | 69 | 4 | 4 | 4 |
+| 9 | pooled | 81 | 11 | 11 | 11 |
+| 9 | gain | 88 | 21 | 8 | 6 |
+| 9 | drop | 59 | 2 | 2 | 2 |
+| 9 | reverse | 33 | 2 | 2 | 2 |
+| 9 | weak | 80 | 3 | 3 | 3 |
+| 9 | wording | 47 | 1 | 1 | 0 |
+| 9 | shuffled | 82 | 10 | 8 | 2 |
+| 9 | repair | 82 | 13 | 9 | 9 |
+| 11 | pooled | 88 | 13 | 13 | 9 |
+| 11 | gain | 95 | 8 | 6 | 6 |
+| 11 | drop | 69 | 1 | 1 | 1 |
+| 11 | reverse | 36 | 1 | 1 | 1 |
+| 11 | weak | 75 | 2 | 2 | 1 |
+| 11 | wording | 58 | 0 | 0 | 0 |
+| 11 | shuffled | 88 | 17 | 6 | 5 |
+| 11 | repair | 89 | 12 | 12 | 7 |
+
+Among pairs that crossed but failed against all nine choices, count the competing actions that won at nine blocks. A pair may have more than one competitor or failing wording.
+
+| Depth | Fit | Skill | Form | Competing choice | Pairs |
+|---|---|---|---|---|---:|
+| 9 | gain | arithmetic | third | UNKNOWN | 10 |
+| 9 | gain | game | third | YES | 1 |
+| 9 | gain | lookup | rephrased | NO | 2 |
+| 9 | shuffled | lookup | rephrased | NO | 1 |
+| 9 | shuffled | lookup | replication | NO | 1 |
+| 9 | shuffled | riddle | replication | UNKNOWN | 1 |
+| 9 | repair | arithmetic | third | UNKNOWN | 4 |
+
+| Depth | Fit | replication | rephrased | third | Right | Pairs | Arithmetic | Order | Riddle | Grid | Reading | Lookup | Game |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 | pooled | 27 | 34 | 14 | 86 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 4 | gain | 34 | 29 | 17 | 88 | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
+| 4 | drop | 24 | 15 | 13 | 75 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
+| 4 | reverse | 9 | 7 | 11 | 67 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 4 | weak | 27 | 30 | 11 | 81 | 3 | 0 | 1 | 2 | 0 | 0 | 0 | 0 |
+| 4 | wording | 29 | 30 | 6 | 70 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 4 | shuffled | 32 | 30 | 18 | 77 | 5 | 1 | 1 | 3 | 0 | 0 | 0 | 0 |
+| 4 | repair | 26 | 32 | 13 | 86 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| 4 | gated | 34 | 29 | 17 | 88 | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
+| 4 | gated-shuffled | 32 | 30 | 17 | 79 | 5 | 1 | 1 | 3 | 0 | 0 | 0 | 0 |
+| 4 | wrong-groups | 29 | 32 | 14 | 86 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 4 | gated-repair | 26 | 32 | 13 | 86 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| 7 | pooled | 42 | 38 | 17 | 107 | 5 | 0 | 0 | 3 | 0 | 1 | 0 | 1 |
+| 7 | gain | 32 | 39 | 16 | 90 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| 7 | drop | 41 | 25 | 14 | 84 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 7 | reverse | 22 | 16 | 11 | 76 | 2 | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
+| 7 | weak | 34 | 30 | 14 | 87 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 7 | wording | 29 | 34 | 18 | 62 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| 7 | shuffled | 32 | 37 | 20 | 78 | 4 | 2 | 0 | 2 | 0 | 0 | 0 | 0 |
+| 7 | repair | 42 | 33 | 17 | 103 | 4 | 0 | 0 | 3 | 0 | 0 | 0 | 1 |
+| 7 | gated | 32 | 39 | 15 | 93 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| 7 | gated-shuffled | 32 | 38 | 20 | 81 | 4 | 2 | 0 | 2 | 0 | 0 | 0 | 0 |
+| 7 | wrong-groups | 41 | 37 | 16 | 96 | 4 | 0 | 0 | 3 | 0 | 0 | 0 | 1 |
+| 7 | gated-repair | 42 | 33 | 17 | 103 | 4 | 0 | 0 | 3 | 0 | 0 | 0 | 1 |
+| 9 | pooled | 47 | 47 | 34 | 117 | 11 | 8 | 0 | 2 | 0 | 0 | 0 | 1 |
+| 9 | gain | 37 | 44 | 17 | 77 | 6 | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
+| 9 | drop | 30 | 25 | 10 | 82 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
+| 9 | reverse | 9 | 9 | 5 | 53 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+| 9 | weak | 36 | 38 | 21 | 92 | 3 | 0 | 0 | 0 | 0 | 1 | 1 | 1 |
+| 9 | wording | 38 | 36 | 17 | 59 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 9 | shuffled | 36 | 48 | 22 | 69 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| 9 | repair | 47 | 47 | 27 | 113 | 9 | 4 | 1 | 3 | 0 | 0 | 0 | 1 |
+| 9 | gated | 37 | 44 | 18 | 81 | 6 | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
+| 9 | gated-shuffled | 37 | 48 | 25 | 71 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| 9 | wrong-groups | 45 | 46 | 21 | 96 | 3 | 0 | 0 | 2 | 0 | 0 | 0 | 1 |
+| 9 | gated-repair | 47 | 47 | 27 | 113 | 9 | 4 | 1 | 3 | 0 | 0 | 0 | 1 |
+| 11 | pooled | 48 | 48 | 23 | 114 | 9 | 0 | 1 | 4 | 0 | 1 | 2 | 1 |
+| 11 | gain | 39 | 39 | 24 | 77 | 6 | 0 | 0 | 3 | 0 | 3 | 0 | 0 |
+| 11 | drop | 39 | 31 | 6 | 84 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| 11 | reverse | 17 | 8 | 1 | 37 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
+| 11 | weak | 41 | 39 | 8 | 82 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| 11 | wording | 49 | 42 | 15 | 74 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 11 | shuffled | 38 | 50 | 24 | 82 | 5 | 0 | 0 | 2 | 0 | 3 | 0 | 0 |
+| 11 | repair | 45 | 47 | 23 | 111 | 7 | 0 | 0 | 3 | 0 | 1 | 2 | 1 |
+| 11 | gated | 39 | 40 | 25 | 83 | 6 | 0 | 0 | 3 | 0 | 3 | 0 | 0 |
+| 11 | gated-shuffled | 38 | 50 | 25 | 87 | 5 | 0 | 0 | 2 | 0 | 3 | 0 | 0 |
+| 11 | wrong-groups | 49 | 50 | 21 | 102 | 9 | 0 | 1 | 4 | 0 | 1 | 2 | 1 |
+| 11 | gated-repair | 45 | 47 | 23 | 111 | 7 | 0 | 0 | 3 | 0 | 1 | 2 | 1 |
+
+| Depth | Fit | Base depth | Base | Kept | Gained | Lost | Net | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| 4 | pooled | 11 | pooled | 1 | 0 | 8 | -8 | -15 | -2 |
+| 4 | gain | 4 | pooled | 1 | 3 | 0 | 3 | 0 | 7 |
+| 4 | gain | 11 | pooled | 2 | 2 | 7 | -5 | -12 | 1 |
+| 4 | drop | 4 | pooled | 1 | 1 | 0 | 1 | 0 | 3 |
+| 4 | reverse | 4 | pooled | 0 | 0 | 1 | -1 | -3 | 0 |
+| 4 | weak | 4 | pooled | 1 | 2 | 0 | 2 | 0 | 5 |
+| 4 | wording | 4 | pooled | 0 | 0 | 1 | -1 | -3 | 0 |
+| 4 | shuffled | 4 | pooled | 1 | 4 | 0 | 4 | 0 | 9 |
+| 4 | repair | 4 | pooled | 1 | 1 | 0 | 1 | 0 | 3 |
+| 4 | repair | 11 | pooled | 1 | 1 | 8 | -7 | -14 | -1 |
+| 4 | gated | 4 | pooled | 1 | 3 | 0 | 3 | 0 | 7 |
+| 4 | gated | 4 | gain | 4 | 0 | 0 | 0 | 0 | 0 |
+| 4 | gated | 4 | gated-shuffled | 2 | 2 | 3 | -1 | -5 | 3 |
+| 4 | gated | 11 | pooled | 2 | 2 | 7 | -5 | -12 | 1 |
+| 4 | gated-shuffled | 4 | pooled | 1 | 4 | 0 | 4 | 0 | 9 |
+| 4 | wrong-groups | 4 | pooled | 1 | 0 | 0 | 0 | 0 | 0 |
+| 4 | gated-repair | 4 | pooled | 1 | 1 | 0 | 1 | 0 | 3 |
+| 7 | pooled | 11 | pooled | 3 | 2 | 6 | -4 | -11 | 2 |
+| 7 | gain | 7 | pooled | 1 | 1 | 4 | -3 | -7 | 0 |
+| 7 | gain | 11 | pooled | 1 | 1 | 8 | -7 | -15 | 0 |
+| 7 | drop | 7 | pooled | 0 | 0 | 5 | -5 | -9 | -2 |
+| 7 | reverse | 7 | pooled | 0 | 2 | 5 | -3 | -8 | 2 |
+| 7 | weak | 7 | pooled | 1 | 0 | 4 | -4 | -8 | -1 |
+| 7 | wording | 7 | pooled | 2 | 0 | 3 | -3 | -6 | 0 |
+| 7 | shuffled | 7 | pooled | 1 | 3 | 4 | -1 | -6 | 3 |
+| 7 | repair | 7 | pooled | 4 | 0 | 1 | -1 | -3 | 0 |
+| 7 | repair | 11 | pooled | 3 | 1 | 6 | -5 | -12 | 0 |
+| 7 | gated | 7 | pooled | 1 | 1 | 4 | -3 | -7 | 0 |
+| 7 | gated | 7 | gain | 2 | 0 | 0 | 0 | 0 | 0 |
+| 7 | gated | 7 | gated-shuffled | 2 | 0 | 2 | -2 | -5 | 0 |
+| 7 | gated | 11 | pooled | 1 | 1 | 8 | -7 | -15 | 0 |
+| 7 | gated-shuffled | 7 | pooled | 1 | 3 | 4 | -1 | -6 | 3 |
+| 7 | wrong-groups | 7 | pooled | 4 | 0 | 1 | -1 | -3 | 0 |
+| 7 | gated-repair | 7 | pooled | 4 | 0 | 1 | -1 | -3 | 0 |
+| 9 | pooled | 11 | pooled | 3 | 8 | 6 | 2 | -5 | 9 |
+| 9 | gain | 9 | pooled | 1 | 5 | 10 | -5 | -15 | 3 |
+| 9 | gain | 11 | pooled | 3 | 3 | 6 | -3 | -11 | 4 |
+| 9 | drop | 9 | pooled | 0 | 2 | 11 | -9 | -18 | -2 |
+| 9 | reverse | 9 | pooled | 0 | 2 | 11 | -9 | -18 | -2 |
+| 9 | weak | 9 | pooled | 1 | 2 | 10 | -8 | -15 | -3 |
+| 9 | wording | 9 | pooled | 0 | 0 | 11 | -11 | -19 | -5 |
+| 9 | shuffled | 9 | pooled | 1 | 1 | 10 | -9 | -18 | -3 |
+| 9 | repair | 9 | pooled | 7 | 2 | 4 | -2 | -6 | 2 |
+| 9 | repair | 11 | pooled | 4 | 5 | 5 | 0 | -7 | 6 |
+| 9 | gated | 9 | pooled | 1 | 5 | 10 | -5 | -15 | 3 |
+| 9 | gated | 9 | gain | 6 | 0 | 0 | 0 | 0 | 0 |
+| 9 | gated | 9 | gated-shuffled | 2 | 4 | 0 | 4 | 1 | 8 |
+| 9 | gated | 11 | pooled | 3 | 3 | 6 | -3 | -11 | 4 |
+| 9 | gated-shuffled | 9 | pooled | 1 | 1 | 10 | -9 | -18 | -3 |
+| 9 | wrong-groups | 9 | pooled | 3 | 0 | 8 | -8 | -13 | -4 |
+| 9 | gated-repair | 9 | pooled | 7 | 2 | 4 | -2 | -6 | 2 |
+| 11 | gain | 11 | pooled | 2 | 4 | 7 | -3 | -10 | 4 |
+| 11 | drop | 11 | pooled | 0 | 1 | 9 | -8 | -16 | -1 |
+| 11 | reverse | 11 | pooled | 0 | 1 | 9 | -8 | -16 | -1 |
+| 11 | weak | 11 | pooled | 1 | 0 | 8 | -8 | -15 | -2 |
+| 11 | wording | 11 | pooled | 0 | 0 | 9 | -9 | -16 | -2 |
+| 11 | shuffled | 11 | pooled | 3 | 2 | 6 | -4 | -11 | 2 |
+| 11 | repair | 11 | pooled | 7 | 0 | 2 | -2 | -5 | 0 |
+| 11 | gated | 11 | pooled | 2 | 4 | 7 | -3 | -10 | 4 |
+| 11 | gated | 11 | gain | 6 | 0 | 0 | 0 | 0 | 0 |
+| 11 | gated | 11 | gated-shuffled | 4 | 2 | 1 | 1 | -2 | 5 |
+| 11 | gated-shuffled | 11 | pooled | 3 | 2 | 6 | -4 | -11 | 2 |
+| 11 | wrong-groups | 11 | pooled | 9 | 0 | 0 | 0 | 0 | 0 |
+| 11 | gated-repair | 11 | pooled | 7 | 0 | 2 | -2 | -5 | 0 |
+
+| Depth | Fit | Changed actions | Changed groups |
+|---|---|---:|---:|
+| 4 | pooled | 0 | 0 |
+| 4 | gain | 156 | 16 |
+| 4 | drop | 212 | 5 |
+| 4 | reverse | 490 | 10 |
+| 4 | weak | 156 | 13 |
+| 4 | wording | 238 | 38 |
+| 4 | shuffled | 163 | 11 |
+| 4 | repair | 27 | 0 |
+| 4 | gated | 140 | 0 |
+| 4 | gated-shuffled | 152 | 0 |
+| 4 | wrong-groups | 18 | 0 |
+| 4 | gated-repair | 27 | 0 |
+| 7 | pooled | 0 | 0 |
+| 7 | gain | 202 | 23 |
+| 7 | drop | 208 | 7 |
+| 7 | reverse | 451 | 10 |
+| 7 | weak | 189 | 17 |
+| 7 | wording | 299 | 31 |
+| 7 | shuffled | 262 | 25 |
+| 7 | repair | 19 | 2 |
+| 7 | gated | 179 | 0 |
+| 7 | gated-shuffled | 237 | 0 |
+| 7 | wrong-groups | 49 | 9 |
+| 7 | gated-repair | 17 | 0 |
+| 9 | pooled | 0 | 0 |
+| 9 | gain | 233 | 40 |
+| 9 | drop | 229 | 9 |
+| 9 | reverse | 484 | 11 |
+| 9 | weak | 228 | 16 |
+| 9 | wording | 323 | 19 |
+| 9 | shuffled | 264 | 30 |
+| 9 | repair | 20 | 0 |
+| 9 | gated | 199 | 0 |
+| 9 | gated-shuffled | 237 | 0 |
+| 9 | wrong-groups | 62 | 12 |
+| 9 | gated-repair | 20 | 0 |
+| 11 | pooled | 0 | 0 |
+| 11 | gain | 252 | 43 |
+| 11 | drop | 237 | 0 |
+| 11 | reverse | 528 | 2 |
+| 11 | weak | 233 | 23 |
+| 11 | wording | 279 | 28 |
+| 11 | shuffled | 233 | 25 |
+| 11 | repair | 15 | 0 |
+| 11 | gated | 214 | 0 |
+| 11 | gated-shuffled | 208 | 0 |
+| 11 | wrong-groups | 68 | 10 |
+| 11 | gated-repair | 15 | 0 |
+
+| Depth | Fit | Skill | Failed opening | Failed after opening | Completed |
+|---|---|---|---:|---:|---:|
+| 4 | pooled | lookup | 15 | 9 | 0 |
+| 4 | pooled | game | 20 | 4 | 0 |
+| 4 | gain | lookup | 19 | 5 | 0 |
+| 4 | gain | game | 20 | 4 | 0 |
+| 4 | drop | lookup | 15 | 9 | 0 |
+| 4 | drop | game | 20 | 3 | 1 |
+| 4 | reverse | lookup | 17 | 7 | 0 |
+| 4 | reverse | game | 20 | 4 | 0 |
+| 4 | weak | lookup | 16 | 8 | 0 |
+| 4 | weak | game | 20 | 4 | 0 |
+| 4 | wording | lookup | 16 | 8 | 0 |
+| 4 | wording | game | 20 | 4 | 0 |
+| 4 | shuffled | lookup | 18 | 6 | 0 |
+| 4 | shuffled | game | 20 | 4 | 0 |
+| 4 | repair | lookup | 15 | 9 | 0 |
+| 4 | repair | game | 20 | 4 | 0 |
+| 4 | gated | lookup | 15 | 9 | 0 |
+| 4 | gated | game | 20 | 4 | 0 |
+| 4 | gated-shuffled | lookup | 15 | 9 | 0 |
+| 4 | gated-shuffled | game | 20 | 4 | 0 |
+| 4 | wrong-groups | lookup | 15 | 9 | 0 |
+| 4 | wrong-groups | game | 20 | 4 | 0 |
+| 4 | gated-repair | lookup | 15 | 9 | 0 |
+| 4 | gated-repair | game | 20 | 4 | 0 |
+| 7 | pooled | lookup | 19 | 5 | 0 |
+| 7 | pooled | game | 16 | 7 | 1 |
+| 7 | gain | lookup | 23 | 1 | 0 |
+| 7 | gain | game | 17 | 7 | 0 |
+| 7 | drop | lookup | 19 | 5 | 0 |
+| 7 | drop | game | 16 | 8 | 0 |
+| 7 | reverse | lookup | 20 | 4 | 0 |
+| 7 | reverse | game | 16 | 7 | 1 |
+| 7 | weak | lookup | 22 | 2 | 0 |
+| 7 | weak | game | 17 | 7 | 0 |
+| 7 | wording | lookup | 15 | 9 | 0 |
+| 7 | wording | game | 19 | 5 | 0 |
+| 7 | shuffled | lookup | 21 | 3 | 0 |
+| 7 | shuffled | game | 17 | 7 | 0 |
+| 7 | repair | lookup | 20 | 4 | 0 |
+| 7 | repair | game | 16 | 7 | 1 |
+| 7 | gated | lookup | 19 | 5 | 0 |
+| 7 | gated | game | 16 | 8 | 0 |
+| 7 | gated-shuffled | lookup | 19 | 5 | 0 |
+| 7 | gated-shuffled | game | 16 | 8 | 0 |
+| 7 | wrong-groups | lookup | 20 | 4 | 0 |
+| 7 | wrong-groups | game | 16 | 7 | 1 |
+| 7 | gated-repair | lookup | 19 | 5 | 0 |
+| 7 | gated-repair | game | 16 | 7 | 1 |
+| 9 | pooled | lookup | 18 | 6 | 0 |
+| 9 | pooled | game | 17 | 6 | 1 |
+| 9 | gain | lookup | 24 | 0 | 0 |
+| 9 | gain | game | 16 | 8 | 0 |
+| 9 | drop | lookup | 17 | 7 | 0 |
+| 9 | drop | game | 17 | 6 | 1 |
+| 9 | reverse | lookup | 17 | 7 | 0 |
+| 9 | reverse | game | 17 | 5 | 2 |
+| 9 | weak | lookup | 19 | 4 | 1 |
+| 9 | weak | game | 18 | 5 | 1 |
+| 9 | wording | lookup | 21 | 3 | 0 |
+| 9 | wording | game | 17 | 7 | 0 |
+| 9 | shuffled | lookup | 22 | 2 | 0 |
+| 9 | shuffled | game | 16 | 8 | 0 |
+| 9 | repair | lookup | 18 | 6 | 0 |
+| 9 | repair | game | 17 | 6 | 1 |
+| 9 | gated | lookup | 18 | 6 | 0 |
+| 9 | gated | game | 17 | 7 | 0 |
+| 9 | gated-shuffled | lookup | 18 | 6 | 0 |
+| 9 | gated-shuffled | game | 17 | 7 | 0 |
+| 9 | wrong-groups | lookup | 21 | 3 | 0 |
+| 9 | wrong-groups | game | 17 | 6 | 1 |
+| 9 | gated-repair | lookup | 18 | 6 | 0 |
+| 9 | gated-repair | game | 17 | 6 | 1 |
+| 11 | pooled | lookup | 15 | 7 | 2 |
+| 11 | pooled | game | 17 | 6 | 1 |
+| 11 | gain | lookup | 21 | 3 | 0 |
+| 11 | gain | game | 18 | 6 | 0 |
+| 11 | drop | lookup | 15 | 9 | 0 |
+| 11 | drop | game | 17 | 6 | 1 |
+| 11 | reverse | lookup | 16 | 8 | 0 |
+| 11 | reverse | game | 17 | 6 | 1 |
+| 11 | weak | lookup | 22 | 2 | 0 |
+| 11 | weak | game | 19 | 5 | 0 |
+| 11 | wording | lookup | 22 | 2 | 0 |
+| 11 | wording | game | 17 | 7 | 0 |
+| 11 | shuffled | lookup | 22 | 2 | 0 |
+| 11 | shuffled | game | 18 | 6 | 0 |
+| 11 | repair | lookup | 15 | 7 | 2 |
+| 11 | repair | game | 17 | 6 | 1 |
+| 11 | gated | lookup | 15 | 9 | 0 |
+| 11 | gated | game | 17 | 7 | 0 |
+| 11 | gated-shuffled | lookup | 15 | 9 | 0 |
+| 11 | gated-shuffled | game | 17 | 7 | 0 |
+| 11 | wrong-groups | lookup | 17 | 5 | 2 |
+| 11 | wrong-groups | game | 17 | 6 | 1 |
+| 11 | gated-repair | lookup | 15 | 7 | 2 |
+| 11 | gated-repair | game | 17 | 6 | 1 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

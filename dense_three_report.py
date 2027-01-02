@@ -132,6 +132,7 @@ import dense_three_repetition_report as repetition
 import dense_three_rephrase_report as learned_wording
 import dense_three_request_report as request_transfer
 import dense_three_request_rows_report as initial_requests
+import dense_three_response_report as response_sort
 import dense_three_roles_report as roles
 import dense_three_route_fit_report as route_fit
 import dense_three_route_report as route
@@ -339,6 +340,7 @@ def milestones():
     yield from receipt_balance.milestones()
     yield from action_exits.milestones()
     yield from exit_mentor.milestones()
+    yield from response_sort.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -745,4 +747,5 @@ def report():
         *receipt_balance.report(),
         *action_exits.report(),
         *exit_mentor.report(),
+        *response_sort.report(),
     ]
