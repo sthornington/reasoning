@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**[Asking first moved the student from nine to 20 correct pairs out of 24.](#why-did-asking-first-change-the-answer)** The question order changed where the model represented the choice. Editing the same query weights helped in one order and hurt in the other. A second phrasing yielded zero correct pairs in either order.
+
+**[Reading the prompt again raised a small pilot from four successes to 24 out of 48.](#can-prompt-attention-recover-the-decision)** The student recovered copying and kept 23 of the 120B teacher’s 47 successes. It still failed to follow both sides of a changed decision outside copying.
+
 **[The 337 MB student produced 384 well-formed replies but solved only 27 cases.](#what-happens-when-the-student-has-to-write-its-own-answer)** The original 3B model solved 279 of the same 384 cases. The edited student kept 20 copies, five register choices, two readings and no two-turn decisions.
 
 ## How the student reached 712.7 MB
@@ -3176,6 +3180,53 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### Why did asking first change the answer?
+
+**On new problems, moving the question ahead of the evidence improved complete answers in one wording.** The model was the same 336.5 MB student in every order. For each pair it had to return one three-digit register number for one site and a different number for the other. We exchanged only the order of the question and list. We repeated this comparison with different phrasing and reversed listing.
+
+| CPU test with frozen attention | Right out of 48 | Both right out of 24 | Both source positions correct |
+|---|---:|---:|---:|
+| Familiar wording, list first | 31 | 9 | 11 |
+| Familiar wording, question first | 44 | 20 | 20 |
+| Alternate wording, list first | 24 | 0 | 0 |
+| Alternate wording, question first | 24 | 0 | 1 |
+
+The question-first version kept all nine earlier pairs and gained eleven in familiar wording. Resampling the 24 families gave a 95% interval of six to sixteen extra pairs. The model generated three digits and stopped on all 192 openings. The alternate wording illustrates the limit of the result. Getting one answer right in each pair can mean the model ignores which site was requested.
+
+**We could change where attention went by changing different parts of the computation.** A query represents what the model is looking for at the start of the answer. Each position in the prompt has a key that the query can match. We exchanged one kind of activation at a time between questions about opposite sites. We left the numbers themselves in place.
+
+* With the **list first**, all 11 pairs that located both register numbers correctly switched to the other register in both directions when we swapped queries. Swapping the source keys changed none. In a causal decoder these earlier positions cannot see the question that comes later.
+* With the **question first**, a query swap redirected zero of 20 such pairs. Swapping only the two keys at the starts of the register numbers redirected 18. Swapping the two immediately preceding keys redirected none.
+
+The query and key interventions measure the location of the first digit. The complete-code scores come from independent free generation. Restoring the original attention file reproduced every answer token on all 192 requests. These are absolute scores. The separate teacher comparison on the new prompts is queued. The change in the relative influence of keys and queries also appeared in the alternate wording, yet the first-digit preference seldom changed enough to choose both sources correctly. We need to test which weight changes preserve this dependence on evidence across unfamiliar language.
+
+**The query edit helped in one order and hurt in the other.** On these new pairs we changed just the query weights using the earlier exchange training. With the list first, the number of complete pairs rose from nine to 13. Five pairs were gained and one lost. With the question first, the same edit took the score from 20 to 13, gaining one and losing eight. The alternate wording stayed at zero in both orders. We see no reason to replace the original file with this edit.
+
+**The tradeoff also appeared across tasks.** On the earlier 48-case mixed pilot, the original attention model solved 24, ordinary continued training solved 22, and training the query to reverse on paired questions solved 20. An unrelated-query control solved 18. The paired edit improved the number of correct source pairs on one register test from five to eight, while lowering it from 16 to one on the openings of the two-turn task. Forcing all selection through the last query can damage a decision already carried by the earlier keys.
+
+[Order test and controls](ACTIVATIONS.md#does-the-order-of-question-and-evidence-change-which-activation-matters) · [Activation swaps](reports/cognition.md#does-a-change-of-question-redirect-attention) · [Complete replies and costs](reports/cognition.md#does-the-order-of-question-and-evidence-change-which-activation-matters)
+
+### Can prompt attention recover the decision?
+
+**On a 48-case CPU pilot, reading the prompt again lifted the student from four correct answers to 24.** We gave the 11-block model a small attention layer that can look back at every input position. It learns where to look from 200 training examples. When the student writes an answer, the layer adds a weighted average of the corresponding vocabulary vectors to its last hidden state. It still chooses each token from the entire vocabulary.
+
+The 120B teacher answered 47 correctly under the same short budget. The new student retained 23 of those 47 and solved one additional copy. It missed 24 teacher successes. These are three families tested twice, once per wording. Each column covers twelve decisions.
+
+| CPU model or control | Copy | Find register | Read evidence | Request and decide | Total |
+|---|---:|---:|---:|---:|---:|
+| Previous next-token correction | 4 | 0 | 0 | 0 | 4 |
+| Read block five | 12 | 6 | 3 | 2 | 23 |
+| Read block ten | 12 | 6 | 3 | 3 | 24 |
+| Favor continuing the span | 12 | 6 | 3 | 3 | 24 |
+| Use the same initial query everywhere | 12 | 6 | 3 | 0 | 21 |
+| Shift token values by one position | 0 | 0 | 0 | 0 | 0 |
+
+**The model can copy a code while ignoring which one was requested.** On the alternate wording, the block ten version chose the first listed register six times out of six. It earned five observations with the original wording and none with the alternate. Across both wordings it kept two of the teacher’s two complete copy pairs and zero of nine complete pairs for the other skills. Each complete pair requires four correct decisions.
+
+The attention version occupies **336,507,024 bytes** including 90,176 additional parameters. The CPU process peaked at about 580 MiB. Its two decoding runs took 30.6 seconds together for 48 openings, five earned follow-ups and repeat checks. The unedited model reproduced every token after rollback. These pilot cases were already used to compare the earlier corrections. The 24-family GPU trial is queued.
+
+[Attention protocol](ACTIVATIONS.md#can-the-student-retrieve-an-answer-from-its-own-prompt) · [Measured changes and teacher retention](reports/cognition.md#can-the-student-retrieve-an-answer-from-its-own-prompt)
+
 ### What happens when the student has to write its own answer?
 
 **A model can match every action after a cut and still fail at ordinary generation.** Our [336 MB deployment check](#can-we-cut-four-blocks-from-the-431-mb-student) used a layer with nine possible outputs. We removed it and tested the full 131,072-token vocabulary. Each task now needs a new three-digit code. The model must choose its own tokens and decide when to stop. We withheld all test codes from training.
@@ -3190,6 +3241,8 @@ We tested four skills. First, copy a code. Second, choose the right register num
 
 | GPU model | Three digits and stop | Copy | Register | Reading | Request and decision |
 |---|---:|---:|---:|---:|---:|
+| 120B teacher, direct | 379 | 91 | 96 | 96 | 94 |
+| 120B teacher, deliberating | 299 | 96 | 96 | 96 | 11 |
 | Original 3B | 354 | 96 | 96 | 61 | 26 |
 | 15 blocks | 0 | 0 | 0 | 0 | 0 |
 | 11 blocks | 0 | 0 | 0 | 0 | 0 |
@@ -3197,6 +3250,8 @@ We tested four skills. First, copy a code. Second, choose the right register num
 | 11 blocks, learn the next token | 384 | 20 | 5 | 2 | 0 |
 | Four times the target length | 384 | 20 | 4 | 2 | 0 |
 | Mismatched targets | 384 | 0 | 0 | 0 | 0 |
+
+**The short-budget 120B teacher solved 377 of 384.** The unit-length update kept 27 and missed 350. It completed none of the 94 two-turn cases the teacher solved. The deliberating teacher solved 299. It got every copy, register choice and supplied reading right, yet earned only 11 of 96 observations under the exact request format. Of the remaining 85 opening replies, 24 did not finish and 61 stopped without providing just the required three digits. The two teacher modes set very different standards for this particular interaction.
 
 **The edited model kept 27 of the original 3B model’s 279 successes and lost 252.** It solved no additional cases. Both versions had the same 24-token budget. The compact 15-block model already failed every case, so the difference from the original reflects more than the final four-block cut.
 

@@ -507,6 +507,23 @@ elif [[ "${1:-}" == "--open-receipts" ]]; then
     mounts=(-v "$HOME/.cache/reasoning/models:/models:ro")
     ram=900m
     shift
+elif [[ "${1:-}" == "--receipt-query" || "${1:-}" == "--receipt-query-test" || "${1:-}" == "--receipt-channels" || "${1:-}" == "--receipt-order" ]]; then
+    script=dense_three_receipts_refit.py
+    if [[ "$1" == "--receipt-query-test" ]]; then
+        script=dense_three_receipts_swap.py
+    elif [[ "$1" == "--receipt-channels" ]]; then
+        script=dense_three_receipts_channels.py
+    elif [[ "$1" == "--receipt-order" ]]; then
+        script=dense_three_receipts_position.py
+    fi
+    mounts=(-v "$HOME/.cache/reasoning/models:/models:ro")
+    ram=1800m
+    shift
+elif [[ "${1:-}" == "--receipt-attention" ]]; then
+    script=dense_three_receipts_attention.py
+    mounts=(-v "$HOME/.cache/reasoning/models:/models:ro")
+    ram=1800m
+    shift
 elif [[ "${1:-}" == "--receipt-tokens" ]]; then
     script=dense_three_receipts_tokens.py
     mounts=(-v "$HOME/.cache/reasoning/models:/models:ro")
@@ -1160,7 +1177,7 @@ elif [[ "${1:-}" == "--card-union" ]]; then
     shift
 fi
 workers=2
-if [[ "$script" == dense_three_receipts_map.py || "$script" == dense_three_receipts_tokens.py ]]; then
+if [[ "$script" == dense_three_receipts_map.py || "$script" == dense_three_receipts_tokens.py || "$script" == dense_three_receipts_attention.py ]]; then
     workers=1
 fi
 if [[ "$script" == dense_three_action_backends.py || "$script" == dense_three_action_port.py || "$script" == dense_three_action_repeat.py ]]; then

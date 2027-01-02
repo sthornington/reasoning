@@ -97210,7 +97210,11 @@ Each open test covers copying, routing, reading and requesting a record. The sma
 | Device | Weights | Wording | Starts | Empty | Unfinished | Three digits | Open | Copy | Route | Read | Request | Pairs |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 3B | original | fresh | 192 | 0 | 0 | 165 | 8 | 48 | 48 | 37 | 6 | 62 |
+| 120B | direct | fresh | 192 | 0 | 0 | 187 | 48 | 43 | 48 | 48 | 48 | 91 |
+| 120B | deliberating | fresh | 192 | 20 | 23 | 154 | 10 | 48 | 48 | 48 | 10 | 73 |
 | 3B | original | alternate | 192 | 0 | 2 | 189 | 37 | 48 | 48 | 24 | 20 | 51 |
+| 120B | direct | alternate | 192 | 0 | 0 | 192 | 48 | 48 | 48 | 48 | 46 | 94 |
+| 120B | deliberating | alternate | 192 | 1 | 1 | 145 | 1 | 48 | 48 | 48 | 1 | 72 |
 | cpu | all15 | fresh | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | cpu | all15 | alternate | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | cpu | only11 | fresh | 24 | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -97225,6 +97229,22 @@ Each open test covers copying, routing, reading and requesting a record. The sma
 | cpu | gain | alternate | 24 | 0 | 0 | 24 | 0 | 1 | 0 | 0 | 0 | 0 |
 | cpu | permuted | fresh | 24 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
 | cpu | permuted | alternate | 24 | 0 | 0 | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | early | fresh | 24 | 0 | 0 | 24 | 4 | 6 | 3 | 3 | 2 | 3 |
+| cpu | early | alternate | 24 | 0 | 0 | 23 | 0 | 6 | 3 | 0 | 0 | 3 |
+| cpu | late | fresh | 24 | 0 | 0 | 24 | 5 | 6 | 3 | 3 | 3 | 3 |
+| cpu | late | alternate | 24 | 0 | 0 | 24 | 0 | 6 | 3 | 0 | 0 | 3 |
+| cpu | carry | fresh | 24 | 0 | 0 | 24 | 5 | 6 | 3 | 3 | 3 | 3 |
+| cpu | carry | alternate | 24 | 0 | 0 | 24 | 0 | 6 | 3 | 0 | 0 | 3 |
+| cpu | mean | fresh | 24 | 0 | 0 | 24 | 5 | 6 | 3 | 3 | 0 | 3 |
+| cpu | mean | alternate | 24 | 0 | 0 | 24 | 0 | 6 | 3 | 0 | 0 | 3 |
+| cpu | rotate | fresh | 24 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | rotate | alternate | 24 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | resume | fresh | 24 | 0 | 0 | 24 | 5 | 6 | 4 | 2 | 1 | 4 |
+| cpu | resume | alternate | 24 | 0 | 0 | 22 | 0 | 6 | 3 | 0 | 0 | 3 |
+| cpu | exchange | fresh | 24 | 0 | 0 | 24 | 2 | 6 | 2 | 2 | 1 | 3 |
+| cpu | exchange | alternate | 24 | 0 | 0 | 24 | 0 | 6 | 3 | 0 | 0 | 3 |
+| cpu | unrelated | fresh | 24 | 0 | 0 | 24 | 2 | 6 | 0 | 2 | 1 | 3 |
+| cpu | unrelated | alternate | 24 | 0 | 0 | 23 | 0 | 6 | 3 | 0 | 0 | 3 |
 | gpu | all15 | fresh | 192 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | gpu | all15 | alternate | 192 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | gpu | swap11 | fresh | 192 | 0 | 192 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -97327,6 +97347,22 @@ Costs exclude the old nine-action head. Seconds include repeated prompts in the 
 | cpu | gain | alternate | 709748768 | 336878596 | 24 | 10.968 | 564.1 |
 | cpu | permuted | fresh | 709748768 | 336878596 | 24 | 10.302 | 563.9 |
 | cpu | permuted | alternate | 709748768 | 336878596 | 24 | 10.516 | 564.0 |
+| cpu | early | fresh | 709655872 | 336507024 | 28 | 16.658 | 579.7 |
+| cpu | early | alternate | 709655872 | 336507024 | 24 | 12.993 | 579.8 |
+| cpu | late | fresh | 709655872 | 336507024 | 29 | 17.376 | 579.8 |
+| cpu | late | alternate | 709655872 | 336507024 | 24 | 13.215 | 579.8 |
+| cpu | carry | fresh | 709655872 | 336507024 | 29 | 17.956 | 579.7 |
+| cpu | carry | alternate | 709655872 | 336507024 | 24 | 13.384 | 579.8 |
+| cpu | mean | fresh | 709655872 | 336507024 | 29 | 17.594 | 579.8 |
+| cpu | mean | alternate | 709655872 | 336507024 | 24 | 13.742 | 579.7 |
+| cpu | rotate | fresh | 709655872 | 336507024 | 24 | 26.575 | 579.7 |
+| cpu | rotate | alternate | 709655872 | 336507024 | 24 | 23.560 | 579.7 |
+| cpu | resume | fresh | 709655872 | 336507024 | 29 | 18.339 | 579.5 |
+| cpu | resume | alternate | 709655872 | 336507024 | 24 | 13.672 | 579.5 |
+| cpu | exchange | fresh | 709655872 | 336507024 | 26 | 15.324 | 579.5 |
+| cpu | exchange | alternate | 709655872 | 336507024 | 24 | 14.344 | 579.4 |
+| cpu | unrelated | fresh | 709655872 | 336507024 | 26 | 15.833 | 579.5 |
+| cpu | unrelated | alternate | 709655872 | 336507024 | 24 | 13.964 | 579.5 |
 | gpu | all15 | fresh | 908158208 | 430473984 | 192 | 1.422 | 743.4 |
 | gpu | all15 | alternate | 908158208 | 430473984 | 192 | 1.445 | 743.7 |
 | gpu | swap11 | fresh | 908158208 | 430473984 | 192 | 17.935 | 750.2 |
@@ -97349,6 +97385,823 @@ Costs exclude the old nine-action head. Seconds include repeated prompts in the 
 | gpu | gain | alternate | 709748768 | 336878596 | 192 | 2.951 | 748.9 |
 | gpu | permuted | fresh | 709748768 | 336878596 | 192 | 2.912 | 749.2 |
 | gpu | permuted | alternate | 709748768 | 336878596 | 192 | 2.910 | 749.2 |
+
+| Device | Weights | Wording | Teacher | Skill | Teacher right | Kept | Lost | Extra | Teacher pairs | Kept pairs |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| 3B | original | fresh | direct | copy | 43 | 43 | 0 | 5 | 19 | 19 |
+| 3B | original | fresh | direct | route | 48 | 48 | 0 | 0 | 24 | 24 |
+| 3B | original | fresh | direct | read | 48 | 37 | 11 | 0 | 24 | 13 |
+| 3B | original | fresh | direct | request | 48 | 6 | 42 | 0 | 24 | 1 |
+| 3B | original | fresh | deliberating | copy | 48 | 48 | 0 | 0 | 24 | 24 |
+| 3B | original | fresh | deliberating | route | 48 | 48 | 0 | 0 | 24 | 24 |
+| 3B | original | fresh | deliberating | read | 48 | 37 | 11 | 0 | 24 | 13 |
+| 3B | original | fresh | deliberating | request | 10 | 0 | 10 | 6 | 1 | 0 |
+| 3B | original | alternate | direct | copy | 48 | 48 | 0 | 0 | 24 | 24 |
+| 3B | original | alternate | direct | route | 48 | 48 | 0 | 0 | 24 | 24 |
+| 3B | original | alternate | direct | read | 48 | 24 | 24 | 0 | 24 | 0 |
+| 3B | original | alternate | direct | request | 46 | 20 | 26 | 0 | 22 | 3 |
+| 3B | original | alternate | deliberating | copy | 48 | 48 | 0 | 0 | 24 | 24 |
+| 3B | original | alternate | deliberating | route | 48 | 48 | 0 | 0 | 24 | 24 |
+| 3B | original | alternate | deliberating | read | 48 | 24 | 24 | 0 | 24 | 0 |
+| 3B | original | alternate | deliberating | request | 1 | 1 | 0 | 19 | 0 | 0 |
+| cpu | all15 | fresh | direct | copy | 5 | 0 | 5 | 0 | 2 | 0 |
+| cpu | all15 | fresh | direct | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | all15 | fresh | direct | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | all15 | fresh | direct | request | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | all15 | fresh | deliberating | copy | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | all15 | fresh | deliberating | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | all15 | fresh | deliberating | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | all15 | fresh | deliberating | request | 2 | 0 | 2 | 0 | 1 | 0 |
+| cpu | all15 | alternate | direct | copy | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | all15 | alternate | direct | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | all15 | alternate | direct | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | all15 | alternate | direct | request | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | all15 | alternate | deliberating | copy | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | all15 | alternate | deliberating | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | all15 | alternate | deliberating | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | all15 | alternate | deliberating | request | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | only11 | fresh | direct | copy | 5 | 0 | 5 | 0 | 2 | 0 |
+| cpu | only11 | fresh | direct | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | only11 | fresh | direct | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | only11 | fresh | direct | request | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | only11 | fresh | deliberating | copy | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | only11 | fresh | deliberating | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | only11 | fresh | deliberating | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | only11 | fresh | deliberating | request | 2 | 0 | 2 | 0 | 1 | 0 |
+| cpu | only11 | alternate | direct | copy | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | only11 | alternate | direct | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | only11 | alternate | direct | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | only11 | alternate | direct | request | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | only11 | alternate | deliberating | copy | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | only11 | alternate | deliberating | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | only11 | alternate | deliberating | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | only11 | alternate | deliberating | request | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | rank32 | fresh | direct | copy | 5 | 0 | 5 | 0 | 2 | 0 |
+| cpu | rank32 | fresh | direct | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | rank32 | fresh | direct | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | rank32 | fresh | direct | request | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | rank32 | fresh | deliberating | copy | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | rank32 | fresh | deliberating | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | rank32 | fresh | deliberating | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | rank32 | fresh | deliberating | request | 2 | 0 | 2 | 0 | 1 | 0 |
+| cpu | rank32 | alternate | direct | copy | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | rank32 | alternate | direct | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | rank32 | alternate | direct | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | rank32 | alternate | direct | request | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | rank32 | alternate | deliberating | copy | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | rank32 | alternate | deliberating | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | rank32 | alternate | deliberating | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | rank32 | alternate | deliberating | request | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | swap11 | fresh | direct | copy | 5 | 0 | 5 | 0 | 2 | 0 |
+| cpu | swap11 | fresh | direct | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | swap11 | fresh | direct | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | swap11 | fresh | direct | request | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | swap11 | fresh | deliberating | copy | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | swap11 | fresh | deliberating | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | swap11 | fresh | deliberating | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | swap11 | fresh | deliberating | request | 2 | 0 | 2 | 0 | 1 | 0 |
+| cpu | swap11 | alternate | direct | copy | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | swap11 | alternate | direct | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | swap11 | alternate | direct | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | swap11 | alternate | direct | request | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | swap11 | alternate | deliberating | copy | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | swap11 | alternate | deliberating | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | swap11 | alternate | deliberating | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | swap11 | alternate | deliberating | request | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | unit | fresh | direct | copy | 5 | 3 | 2 | 0 | 2 | 0 |
+| cpu | unit | fresh | direct | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | unit | fresh | direct | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | unit | fresh | direct | request | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | unit | fresh | deliberating | copy | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | unit | fresh | deliberating | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | unit | fresh | deliberating | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | unit | fresh | deliberating | request | 2 | 0 | 2 | 0 | 1 | 0 |
+| cpu | unit | alternate | direct | copy | 6 | 1 | 5 | 0 | 3 | 0 |
+| cpu | unit | alternate | direct | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | unit | alternate | direct | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | unit | alternate | direct | request | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | unit | alternate | deliberating | copy | 6 | 1 | 5 | 0 | 3 | 0 |
+| cpu | unit | alternate | deliberating | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | unit | alternate | deliberating | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | unit | alternate | deliberating | request | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | gain | fresh | direct | copy | 5 | 3 | 2 | 0 | 2 | 0 |
+| cpu | gain | fresh | direct | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | gain | fresh | direct | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | gain | fresh | direct | request | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | gain | fresh | deliberating | copy | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | gain | fresh | deliberating | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | gain | fresh | deliberating | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | gain | fresh | deliberating | request | 2 | 0 | 2 | 0 | 1 | 0 |
+| cpu | gain | alternate | direct | copy | 6 | 1 | 5 | 0 | 3 | 0 |
+| cpu | gain | alternate | direct | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | gain | alternate | direct | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | gain | alternate | direct | request | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | gain | alternate | deliberating | copy | 6 | 1 | 5 | 0 | 3 | 0 |
+| cpu | gain | alternate | deliberating | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | gain | alternate | deliberating | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | gain | alternate | deliberating | request | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | permuted | fresh | direct | copy | 5 | 0 | 5 | 0 | 2 | 0 |
+| cpu | permuted | fresh | direct | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | permuted | fresh | direct | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | permuted | fresh | direct | request | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | permuted | fresh | deliberating | copy | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | permuted | fresh | deliberating | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | permuted | fresh | deliberating | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | permuted | fresh | deliberating | request | 2 | 0 | 2 | 0 | 1 | 0 |
+| cpu | permuted | alternate | direct | copy | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | permuted | alternate | direct | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | permuted | alternate | direct | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | permuted | alternate | direct | request | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | permuted | alternate | deliberating | copy | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | permuted | alternate | deliberating | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | permuted | alternate | deliberating | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | permuted | alternate | deliberating | request | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | early | fresh | direct | copy | 5 | 5 | 0 | 1 | 2 | 2 |
+| cpu | early | fresh | direct | route | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | early | fresh | direct | read | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | early | fresh | direct | request | 6 | 2 | 4 | 0 | 3 | 0 |
+| cpu | early | fresh | deliberating | copy | 6 | 6 | 0 | 0 | 3 | 3 |
+| cpu | early | fresh | deliberating | route | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | early | fresh | deliberating | read | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | early | fresh | deliberating | request | 2 | 1 | 1 | 1 | 1 | 0 |
+| cpu | early | alternate | direct | copy | 6 | 6 | 0 | 0 | 3 | 3 |
+| cpu | early | alternate | direct | route | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | early | alternate | direct | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | early | alternate | direct | request | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | early | alternate | deliberating | copy | 6 | 6 | 0 | 0 | 3 | 3 |
+| cpu | early | alternate | deliberating | route | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | early | alternate | deliberating | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | early | alternate | deliberating | request | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | late | fresh | direct | copy | 5 | 5 | 0 | 1 | 2 | 2 |
+| cpu | late | fresh | direct | route | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | late | fresh | direct | read | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | late | fresh | direct | request | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | late | fresh | deliberating | copy | 6 | 6 | 0 | 0 | 3 | 3 |
+| cpu | late | fresh | deliberating | route | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | late | fresh | deliberating | read | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | late | fresh | deliberating | request | 2 | 1 | 1 | 2 | 1 | 0 |
+| cpu | late | alternate | direct | copy | 6 | 6 | 0 | 0 | 3 | 3 |
+| cpu | late | alternate | direct | route | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | late | alternate | direct | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | late | alternate | direct | request | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | late | alternate | deliberating | copy | 6 | 6 | 0 | 0 | 3 | 3 |
+| cpu | late | alternate | deliberating | route | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | late | alternate | deliberating | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | late | alternate | deliberating | request | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | carry | fresh | direct | copy | 5 | 5 | 0 | 1 | 2 | 2 |
+| cpu | carry | fresh | direct | route | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | carry | fresh | direct | read | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | carry | fresh | direct | request | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | carry | fresh | deliberating | copy | 6 | 6 | 0 | 0 | 3 | 3 |
+| cpu | carry | fresh | deliberating | route | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | carry | fresh | deliberating | read | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | carry | fresh | deliberating | request | 2 | 1 | 1 | 2 | 1 | 0 |
+| cpu | carry | alternate | direct | copy | 6 | 6 | 0 | 0 | 3 | 3 |
+| cpu | carry | alternate | direct | route | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | carry | alternate | direct | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | carry | alternate | direct | request | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | carry | alternate | deliberating | copy | 6 | 6 | 0 | 0 | 3 | 3 |
+| cpu | carry | alternate | deliberating | route | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | carry | alternate | deliberating | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | carry | alternate | deliberating | request | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | mean | fresh | direct | copy | 5 | 5 | 0 | 1 | 2 | 2 |
+| cpu | mean | fresh | direct | route | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | mean | fresh | direct | read | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | mean | fresh | direct | request | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | mean | fresh | deliberating | copy | 6 | 6 | 0 | 0 | 3 | 3 |
+| cpu | mean | fresh | deliberating | route | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | mean | fresh | deliberating | read | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | mean | fresh | deliberating | request | 2 | 0 | 2 | 0 | 1 | 0 |
+| cpu | mean | alternate | direct | copy | 6 | 6 | 0 | 0 | 3 | 3 |
+| cpu | mean | alternate | direct | route | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | mean | alternate | direct | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | mean | alternate | direct | request | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | mean | alternate | deliberating | copy | 6 | 6 | 0 | 0 | 3 | 3 |
+| cpu | mean | alternate | deliberating | route | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | mean | alternate | deliberating | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | mean | alternate | deliberating | request | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | rotate | fresh | direct | copy | 5 | 0 | 5 | 0 | 2 | 0 |
+| cpu | rotate | fresh | direct | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | rotate | fresh | direct | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | rotate | fresh | direct | request | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | rotate | fresh | deliberating | copy | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | rotate | fresh | deliberating | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | rotate | fresh | deliberating | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | rotate | fresh | deliberating | request | 2 | 0 | 2 | 0 | 1 | 0 |
+| cpu | rotate | alternate | direct | copy | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | rotate | alternate | direct | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | rotate | alternate | direct | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | rotate | alternate | direct | request | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | rotate | alternate | deliberating | copy | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | rotate | alternate | deliberating | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | rotate | alternate | deliberating | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | rotate | alternate | deliberating | request | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | resume | fresh | direct | copy | 5 | 5 | 0 | 1 | 2 | 2 |
+| cpu | resume | fresh | direct | route | 6 | 4 | 2 | 0 | 3 | 1 |
+| cpu | resume | fresh | direct | read | 6 | 2 | 4 | 0 | 3 | 0 |
+| cpu | resume | fresh | direct | request | 6 | 1 | 5 | 0 | 3 | 0 |
+| cpu | resume | fresh | deliberating | copy | 6 | 6 | 0 | 0 | 3 | 3 |
+| cpu | resume | fresh | deliberating | route | 6 | 4 | 2 | 0 | 3 | 1 |
+| cpu | resume | fresh | deliberating | read | 6 | 2 | 4 | 0 | 3 | 0 |
+| cpu | resume | fresh | deliberating | request | 2 | 0 | 2 | 1 | 1 | 0 |
+| cpu | resume | alternate | direct | copy | 6 | 6 | 0 | 0 | 3 | 3 |
+| cpu | resume | alternate | direct | route | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | resume | alternate | direct | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | resume | alternate | direct | request | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | resume | alternate | deliberating | copy | 6 | 6 | 0 | 0 | 3 | 3 |
+| cpu | resume | alternate | deliberating | route | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | resume | alternate | deliberating | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | resume | alternate | deliberating | request | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | exchange | fresh | direct | copy | 5 | 5 | 0 | 1 | 2 | 2 |
+| cpu | exchange | fresh | direct | route | 6 | 2 | 4 | 0 | 3 | 0 |
+| cpu | exchange | fresh | direct | read | 6 | 2 | 4 | 0 | 3 | 0 |
+| cpu | exchange | fresh | direct | request | 6 | 1 | 5 | 0 | 3 | 0 |
+| cpu | exchange | fresh | deliberating | copy | 6 | 6 | 0 | 0 | 3 | 3 |
+| cpu | exchange | fresh | deliberating | route | 6 | 2 | 4 | 0 | 3 | 0 |
+| cpu | exchange | fresh | deliberating | read | 6 | 2 | 4 | 0 | 3 | 0 |
+| cpu | exchange | fresh | deliberating | request | 2 | 0 | 2 | 1 | 1 | 0 |
+| cpu | exchange | alternate | direct | copy | 6 | 6 | 0 | 0 | 3 | 3 |
+| cpu | exchange | alternate | direct | route | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | exchange | alternate | direct | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | exchange | alternate | direct | request | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | exchange | alternate | deliberating | copy | 6 | 6 | 0 | 0 | 3 | 3 |
+| cpu | exchange | alternate | deliberating | route | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | exchange | alternate | deliberating | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | exchange | alternate | deliberating | request | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | unrelated | fresh | direct | copy | 5 | 5 | 0 | 1 | 2 | 2 |
+| cpu | unrelated | fresh | direct | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | unrelated | fresh | direct | read | 6 | 2 | 4 | 0 | 3 | 0 |
+| cpu | unrelated | fresh | direct | request | 6 | 1 | 5 | 0 | 3 | 0 |
+| cpu | unrelated | fresh | deliberating | copy | 6 | 6 | 0 | 0 | 3 | 3 |
+| cpu | unrelated | fresh | deliberating | route | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | unrelated | fresh | deliberating | read | 6 | 2 | 4 | 0 | 3 | 0 |
+| cpu | unrelated | fresh | deliberating | request | 2 | 0 | 2 | 1 | 1 | 0 |
+| cpu | unrelated | alternate | direct | copy | 6 | 6 | 0 | 0 | 3 | 3 |
+| cpu | unrelated | alternate | direct | route | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | unrelated | alternate | direct | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | unrelated | alternate | direct | request | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | unrelated | alternate | deliberating | copy | 6 | 6 | 0 | 0 | 3 | 3 |
+| cpu | unrelated | alternate | deliberating | route | 6 | 3 | 3 | 0 | 3 | 0 |
+| cpu | unrelated | alternate | deliberating | read | 6 | 0 | 6 | 0 | 3 | 0 |
+| cpu | unrelated | alternate | deliberating | request | 0 | 0 | 0 | 0 | 0 | 0 |
+| gpu | all15 | fresh | direct | copy | 43 | 0 | 43 | 0 | 19 | 0 |
+| gpu | all15 | fresh | direct | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | all15 | fresh | direct | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | all15 | fresh | direct | request | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | all15 | fresh | deliberating | copy | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | all15 | fresh | deliberating | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | all15 | fresh | deliberating | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | all15 | fresh | deliberating | request | 10 | 0 | 10 | 0 | 1 | 0 |
+| gpu | all15 | alternate | direct | copy | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | all15 | alternate | direct | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | all15 | alternate | direct | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | all15 | alternate | direct | request | 46 | 0 | 46 | 0 | 22 | 0 |
+| gpu | all15 | alternate | deliberating | copy | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | all15 | alternate | deliberating | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | all15 | alternate | deliberating | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | all15 | alternate | deliberating | request | 1 | 0 | 1 | 0 | 0 | 0 |
+| gpu | swap11 | fresh | direct | copy | 43 | 0 | 43 | 0 | 19 | 0 |
+| gpu | swap11 | fresh | direct | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | swap11 | fresh | direct | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | swap11 | fresh | direct | request | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | swap11 | fresh | deliberating | copy | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | swap11 | fresh | deliberating | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | swap11 | fresh | deliberating | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | swap11 | fresh | deliberating | request | 10 | 0 | 10 | 0 | 1 | 0 |
+| gpu | swap11 | alternate | direct | copy | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | swap11 | alternate | direct | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | swap11 | alternate | direct | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | swap11 | alternate | direct | request | 46 | 0 | 46 | 0 | 22 | 0 |
+| gpu | swap11 | alternate | deliberating | copy | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | swap11 | alternate | deliberating | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | swap11 | alternate | deliberating | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | swap11 | alternate | deliberating | request | 1 | 0 | 1 | 0 | 0 | 0 |
+| gpu | only11 | fresh | direct | copy | 43 | 0 | 43 | 0 | 19 | 0 |
+| gpu | only11 | fresh | direct | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | only11 | fresh | direct | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | only11 | fresh | direct | request | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | only11 | fresh | deliberating | copy | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | only11 | fresh | deliberating | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | only11 | fresh | deliberating | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | only11 | fresh | deliberating | request | 10 | 0 | 10 | 0 | 1 | 0 |
+| gpu | only11 | alternate | direct | copy | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | only11 | alternate | direct | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | only11 | alternate | direct | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | only11 | alternate | direct | request | 46 | 0 | 46 | 0 | 22 | 0 |
+| gpu | only11 | alternate | deliberating | copy | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | only11 | alternate | deliberating | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | only11 | alternate | deliberating | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | only11 | alternate | deliberating | request | 1 | 0 | 1 | 0 | 0 | 0 |
+| gpu | constant | fresh | direct | copy | 43 | 0 | 43 | 0 | 19 | 0 |
+| gpu | constant | fresh | direct | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | constant | fresh | direct | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | constant | fresh | direct | request | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | constant | fresh | deliberating | copy | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | constant | fresh | deliberating | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | constant | fresh | deliberating | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | constant | fresh | deliberating | request | 10 | 0 | 10 | 0 | 1 | 0 |
+| gpu | constant | alternate | direct | copy | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | constant | alternate | direct | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | constant | alternate | direct | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | constant | alternate | direct | request | 46 | 0 | 46 | 0 | 22 | 0 |
+| gpu | constant | alternate | deliberating | copy | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | constant | alternate | deliberating | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | constant | alternate | deliberating | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | constant | alternate | deliberating | request | 1 | 0 | 1 | 0 | 0 | 0 |
+| gpu | rank32 | fresh | direct | copy | 43 | 0 | 43 | 0 | 19 | 0 |
+| gpu | rank32 | fresh | direct | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | rank32 | fresh | direct | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | rank32 | fresh | direct | request | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | rank32 | fresh | deliberating | copy | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | rank32 | fresh | deliberating | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | rank32 | fresh | deliberating | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | rank32 | fresh | deliberating | request | 10 | 0 | 10 | 0 | 1 | 0 |
+| gpu | rank32 | alternate | direct | copy | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | rank32 | alternate | direct | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | rank32 | alternate | direct | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | rank32 | alternate | direct | request | 46 | 0 | 46 | 0 | 22 | 0 |
+| gpu | rank32 | alternate | deliberating | copy | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | rank32 | alternate | deliberating | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | rank32 | alternate | deliberating | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | rank32 | alternate | deliberating | request | 1 | 0 | 1 | 0 | 0 | 0 |
+| gpu | first16 | fresh | direct | copy | 43 | 0 | 43 | 0 | 19 | 0 |
+| gpu | first16 | fresh | direct | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | first16 | fresh | direct | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | first16 | fresh | direct | request | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | first16 | fresh | deliberating | copy | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | first16 | fresh | deliberating | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | first16 | fresh | deliberating | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | first16 | fresh | deliberating | request | 10 | 0 | 10 | 0 | 1 | 0 |
+| gpu | first16 | alternate | direct | copy | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | first16 | alternate | direct | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | first16 | alternate | direct | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | first16 | alternate | direct | request | 46 | 0 | 46 | 0 | 22 | 0 |
+| gpu | first16 | alternate | deliberating | copy | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | first16 | alternate | deliberating | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | first16 | alternate | deliberating | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | first16 | alternate | deliberating | request | 1 | 0 | 1 | 0 | 0 | 0 |
+| gpu | last16 | fresh | direct | copy | 43 | 0 | 43 | 0 | 19 | 0 |
+| gpu | last16 | fresh | direct | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | last16 | fresh | direct | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | last16 | fresh | direct | request | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | last16 | fresh | deliberating | copy | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | last16 | fresh | deliberating | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | last16 | fresh | deliberating | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | last16 | fresh | deliberating | request | 10 | 0 | 10 | 0 | 1 | 0 |
+| gpu | last16 | alternate | direct | copy | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | last16 | alternate | direct | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | last16 | alternate | direct | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | last16 | alternate | direct | request | 46 | 0 | 46 | 0 | 22 | 0 |
+| gpu | last16 | alternate | deliberating | copy | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | last16 | alternate | deliberating | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | last16 | alternate | deliberating | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | last16 | alternate | deliberating | request | 1 | 0 | 1 | 0 | 0 | 0 |
+| gpu | mismatch | fresh | direct | copy | 43 | 0 | 43 | 0 | 19 | 0 |
+| gpu | mismatch | fresh | direct | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | mismatch | fresh | direct | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | mismatch | fresh | direct | request | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | mismatch | fresh | deliberating | copy | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | mismatch | fresh | deliberating | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | mismatch | fresh | deliberating | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | mismatch | fresh | deliberating | request | 10 | 0 | 10 | 0 | 1 | 0 |
+| gpu | mismatch | alternate | direct | copy | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | mismatch | alternate | direct | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | mismatch | alternate | direct | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | mismatch | alternate | direct | request | 46 | 0 | 46 | 0 | 22 | 0 |
+| gpu | mismatch | alternate | deliberating | copy | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | mismatch | alternate | deliberating | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | mismatch | alternate | deliberating | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | mismatch | alternate | deliberating | request | 1 | 0 | 1 | 0 | 0 | 0 |
+| gpu | unit | fresh | direct | copy | 43 | 14 | 29 | 0 | 19 | 1 |
+| gpu | unit | fresh | direct | route | 48 | 3 | 45 | 0 | 24 | 0 |
+| gpu | unit | fresh | direct | read | 48 | 1 | 47 | 0 | 24 | 0 |
+| gpu | unit | fresh | direct | request | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | unit | fresh | deliberating | copy | 48 | 14 | 34 | 0 | 24 | 1 |
+| gpu | unit | fresh | deliberating | route | 48 | 3 | 45 | 0 | 24 | 0 |
+| gpu | unit | fresh | deliberating | read | 48 | 1 | 47 | 0 | 24 | 0 |
+| gpu | unit | fresh | deliberating | request | 10 | 0 | 10 | 0 | 1 | 0 |
+| gpu | unit | alternate | direct | copy | 48 | 6 | 42 | 0 | 24 | 0 |
+| gpu | unit | alternate | direct | route | 48 | 2 | 46 | 0 | 24 | 0 |
+| gpu | unit | alternate | direct | read | 48 | 1 | 47 | 0 | 24 | 0 |
+| gpu | unit | alternate | direct | request | 46 | 0 | 46 | 0 | 22 | 0 |
+| gpu | unit | alternate | deliberating | copy | 48 | 6 | 42 | 0 | 24 | 0 |
+| gpu | unit | alternate | deliberating | route | 48 | 2 | 46 | 0 | 24 | 0 |
+| gpu | unit | alternate | deliberating | read | 48 | 1 | 47 | 0 | 24 | 0 |
+| gpu | unit | alternate | deliberating | request | 1 | 0 | 1 | 0 | 0 | 0 |
+| gpu | gain | fresh | direct | copy | 43 | 14 | 29 | 0 | 19 | 1 |
+| gpu | gain | fresh | direct | route | 48 | 2 | 46 | 0 | 24 | 0 |
+| gpu | gain | fresh | direct | read | 48 | 1 | 47 | 0 | 24 | 0 |
+| gpu | gain | fresh | direct | request | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | gain | fresh | deliberating | copy | 48 | 14 | 34 | 0 | 24 | 1 |
+| gpu | gain | fresh | deliberating | route | 48 | 2 | 46 | 0 | 24 | 0 |
+| gpu | gain | fresh | deliberating | read | 48 | 1 | 47 | 0 | 24 | 0 |
+| gpu | gain | fresh | deliberating | request | 10 | 0 | 10 | 0 | 1 | 0 |
+| gpu | gain | alternate | direct | copy | 48 | 6 | 42 | 0 | 24 | 0 |
+| gpu | gain | alternate | direct | route | 48 | 2 | 46 | 0 | 24 | 0 |
+| gpu | gain | alternate | direct | read | 48 | 1 | 47 | 0 | 24 | 0 |
+| gpu | gain | alternate | direct | request | 46 | 0 | 46 | 0 | 22 | 0 |
+| gpu | gain | alternate | deliberating | copy | 48 | 6 | 42 | 0 | 24 | 0 |
+| gpu | gain | alternate | deliberating | route | 48 | 2 | 46 | 0 | 24 | 0 |
+| gpu | gain | alternate | deliberating | read | 48 | 1 | 47 | 0 | 24 | 0 |
+| gpu | gain | alternate | deliberating | request | 1 | 0 | 1 | 0 | 0 | 0 |
+| gpu | permuted | fresh | direct | copy | 43 | 0 | 43 | 0 | 19 | 0 |
+| gpu | permuted | fresh | direct | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | permuted | fresh | direct | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | permuted | fresh | direct | request | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | permuted | fresh | deliberating | copy | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | permuted | fresh | deliberating | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | permuted | fresh | deliberating | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | permuted | fresh | deliberating | request | 10 | 0 | 10 | 0 | 1 | 0 |
+| gpu | permuted | alternate | direct | copy | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | permuted | alternate | direct | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | permuted | alternate | direct | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | permuted | alternate | direct | request | 46 | 0 | 46 | 0 | 22 | 0 |
+| gpu | permuted | alternate | deliberating | copy | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | permuted | alternate | deliberating | route | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | permuted | alternate | deliberating | read | 48 | 0 | 48 | 0 | 24 | 0 |
+| gpu | permuted | alternate | deliberating | request | 1 | 0 | 1 | 0 | 0 | 0 |
+
+**Can the student retrieve an answer from its own prompt?** [Protocol](ACTIVATIONS.md#can-the-student-retrieve-an-answer-from-its-own-prompt).
+
+<a id="can-the-student-retrieve-an-answer-from-its-own-prompt"></a>
+
+Training counts measure whether attention peaked on the correct source position, given earlier correct tokens. Each column has 200 opportunities. Free generation results and costs appear above.
+
+| Keys | First | Second | Third | Stop |
+|---|---:|---:|---:|---:|
+| early | 139 | 181 | 200 | 200 |
+| late | 150 | 191 | 200 | 200 |
+
+Early and late read positions at blocks five and ten. Carry adds a preference for the next position. Mean replaces the initial query with a fixed training average. Rotate shifts the token values by one place in the prompt. Both controls keep the carry rule. Token changes refer to the opening reply. Kept, gained and lost count complete decisions.
+
+| Device | Wording | Before | After | Starts | First changed | Any changed | Kept | Gained | Lost |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| cpu | fresh | unit | late | 24 | 17 | 21 | 3 | 12 | 0 |
+| cpu | alternate | unit | late | 24 | 22 | 23 | 1 | 8 | 0 |
+| cpu | fresh | early | late | 24 | 2 | 6 | 12 | 3 | 2 |
+| cpu | alternate | early | late | 24 | 2 | 10 | 9 | 0 | 0 |
+| cpu | fresh | late | carry | 24 | 0 | 1 | 15 | 0 | 0 |
+| cpu | alternate | late | carry | 24 | 0 | 1 | 9 | 0 | 0 |
+| cpu | fresh | carry | mean | 24 | 2 | 2 | 11 | 1 | 4 |
+| cpu | alternate | carry | mean | 24 | 3 | 3 | 9 | 0 | 0 |
+| cpu | fresh | carry | rotate | 24 | 24 | 24 | 0 | 0 | 15 |
+| cpu | alternate | carry | rotate | 24 | 22 | 24 | 0 | 0 | 9 |
+| cpu | fresh | late | resume | 24 | 4 | 6 | 11 | 2 | 4 |
+| cpu | alternate | late | resume | 24 | 4 | 7 | 9 | 0 | 0 |
+| cpu | fresh | late | exchange | 24 | 7 | 11 | 9 | 2 | 6 |
+| cpu | alternate | late | exchange | 24 | 7 | 8 | 9 | 0 | 0 |
+| cpu | fresh | late | unrelated | 24 | 9 | 11 | 8 | 1 | 7 |
+| cpu | alternate | late | unrelated | 24 | 6 | 10 | 8 | 1 | 1 |
+
+The next table requires four correct decisions per pair across two wordings. Both steps must succeed for each interactive decision. CPU covers only three families. Extra counts pairs the student alone solved under this criterion.
+
+| Device | Weights | Teacher | Skill | Teacher pairs | Kept | Lost | Extra |
+|---|---|---|---|---:|---:|---:|---:|
+| 3B | original | direct | copy | 19 | 19 | 0 | 5 |
+| 3B | original | direct | route | 24 | 24 | 0 | 0 |
+| 3B | original | direct | read | 24 | 0 | 24 | 0 |
+| 3B | original | direct | request | 22 | 1 | 21 | 0 |
+| 3B | original | deliberating | copy | 24 | 24 | 0 | 0 |
+| 3B | original | deliberating | route | 24 | 24 | 0 | 0 |
+| 3B | original | deliberating | read | 24 | 0 | 24 | 0 |
+| 3B | original | deliberating | request | 0 | 0 | 0 | 1 |
+| cpu | all15 | direct | copy | 2 | 0 | 2 | 0 |
+| cpu | all15 | direct | route | 3 | 0 | 3 | 0 |
+| cpu | all15 | direct | read | 3 | 0 | 3 | 0 |
+| cpu | all15 | direct | request | 3 | 0 | 3 | 0 |
+| cpu | all15 | deliberating | copy | 3 | 0 | 3 | 0 |
+| cpu | all15 | deliberating | route | 3 | 0 | 3 | 0 |
+| cpu | all15 | deliberating | read | 3 | 0 | 3 | 0 |
+| cpu | all15 | deliberating | request | 0 | 0 | 0 | 0 |
+| cpu | only11 | direct | copy | 2 | 0 | 2 | 0 |
+| cpu | only11 | direct | route | 3 | 0 | 3 | 0 |
+| cpu | only11 | direct | read | 3 | 0 | 3 | 0 |
+| cpu | only11 | direct | request | 3 | 0 | 3 | 0 |
+| cpu | only11 | deliberating | copy | 3 | 0 | 3 | 0 |
+| cpu | only11 | deliberating | route | 3 | 0 | 3 | 0 |
+| cpu | only11 | deliberating | read | 3 | 0 | 3 | 0 |
+| cpu | only11 | deliberating | request | 0 | 0 | 0 | 0 |
+| cpu | rank32 | direct | copy | 2 | 0 | 2 | 0 |
+| cpu | rank32 | direct | route | 3 | 0 | 3 | 0 |
+| cpu | rank32 | direct | read | 3 | 0 | 3 | 0 |
+| cpu | rank32 | direct | request | 3 | 0 | 3 | 0 |
+| cpu | rank32 | deliberating | copy | 3 | 0 | 3 | 0 |
+| cpu | rank32 | deliberating | route | 3 | 0 | 3 | 0 |
+| cpu | rank32 | deliberating | read | 3 | 0 | 3 | 0 |
+| cpu | rank32 | deliberating | request | 0 | 0 | 0 | 0 |
+| cpu | swap11 | direct | copy | 2 | 0 | 2 | 0 |
+| cpu | swap11 | direct | route | 3 | 0 | 3 | 0 |
+| cpu | swap11 | direct | read | 3 | 0 | 3 | 0 |
+| cpu | swap11 | direct | request | 3 | 0 | 3 | 0 |
+| cpu | swap11 | deliberating | copy | 3 | 0 | 3 | 0 |
+| cpu | swap11 | deliberating | route | 3 | 0 | 3 | 0 |
+| cpu | swap11 | deliberating | read | 3 | 0 | 3 | 0 |
+| cpu | swap11 | deliberating | request | 0 | 0 | 0 | 0 |
+| cpu | unit | direct | copy | 2 | 0 | 2 | 0 |
+| cpu | unit | direct | route | 3 | 0 | 3 | 0 |
+| cpu | unit | direct | read | 3 | 0 | 3 | 0 |
+| cpu | unit | direct | request | 3 | 0 | 3 | 0 |
+| cpu | unit | deliberating | copy | 3 | 0 | 3 | 0 |
+| cpu | unit | deliberating | route | 3 | 0 | 3 | 0 |
+| cpu | unit | deliberating | read | 3 | 0 | 3 | 0 |
+| cpu | unit | deliberating | request | 0 | 0 | 0 | 0 |
+| cpu | gain | direct | copy | 2 | 0 | 2 | 0 |
+| cpu | gain | direct | route | 3 | 0 | 3 | 0 |
+| cpu | gain | direct | read | 3 | 0 | 3 | 0 |
+| cpu | gain | direct | request | 3 | 0 | 3 | 0 |
+| cpu | gain | deliberating | copy | 3 | 0 | 3 | 0 |
+| cpu | gain | deliberating | route | 3 | 0 | 3 | 0 |
+| cpu | gain | deliberating | read | 3 | 0 | 3 | 0 |
+| cpu | gain | deliberating | request | 0 | 0 | 0 | 0 |
+| cpu | permuted | direct | copy | 2 | 0 | 2 | 0 |
+| cpu | permuted | direct | route | 3 | 0 | 3 | 0 |
+| cpu | permuted | direct | read | 3 | 0 | 3 | 0 |
+| cpu | permuted | direct | request | 3 | 0 | 3 | 0 |
+| cpu | permuted | deliberating | copy | 3 | 0 | 3 | 0 |
+| cpu | permuted | deliberating | route | 3 | 0 | 3 | 0 |
+| cpu | permuted | deliberating | read | 3 | 0 | 3 | 0 |
+| cpu | permuted | deliberating | request | 0 | 0 | 0 | 0 |
+| cpu | early | direct | copy | 2 | 2 | 0 | 1 |
+| cpu | early | direct | route | 3 | 0 | 3 | 0 |
+| cpu | early | direct | read | 3 | 0 | 3 | 0 |
+| cpu | early | direct | request | 3 | 0 | 3 | 0 |
+| cpu | early | deliberating | copy | 3 | 3 | 0 | 0 |
+| cpu | early | deliberating | route | 3 | 0 | 3 | 0 |
+| cpu | early | deliberating | read | 3 | 0 | 3 | 0 |
+| cpu | early | deliberating | request | 0 | 0 | 0 | 0 |
+| cpu | late | direct | copy | 2 | 2 | 0 | 1 |
+| cpu | late | direct | route | 3 | 0 | 3 | 0 |
+| cpu | late | direct | read | 3 | 0 | 3 | 0 |
+| cpu | late | direct | request | 3 | 0 | 3 | 0 |
+| cpu | late | deliberating | copy | 3 | 3 | 0 | 0 |
+| cpu | late | deliberating | route | 3 | 0 | 3 | 0 |
+| cpu | late | deliberating | read | 3 | 0 | 3 | 0 |
+| cpu | late | deliberating | request | 0 | 0 | 0 | 0 |
+| cpu | carry | direct | copy | 2 | 2 | 0 | 1 |
+| cpu | carry | direct | route | 3 | 0 | 3 | 0 |
+| cpu | carry | direct | read | 3 | 0 | 3 | 0 |
+| cpu | carry | direct | request | 3 | 0 | 3 | 0 |
+| cpu | carry | deliberating | copy | 3 | 3 | 0 | 0 |
+| cpu | carry | deliberating | route | 3 | 0 | 3 | 0 |
+| cpu | carry | deliberating | read | 3 | 0 | 3 | 0 |
+| cpu | carry | deliberating | request | 0 | 0 | 0 | 0 |
+| cpu | mean | direct | copy | 2 | 2 | 0 | 1 |
+| cpu | mean | direct | route | 3 | 0 | 3 | 0 |
+| cpu | mean | direct | read | 3 | 0 | 3 | 0 |
+| cpu | mean | direct | request | 3 | 0 | 3 | 0 |
+| cpu | mean | deliberating | copy | 3 | 3 | 0 | 0 |
+| cpu | mean | deliberating | route | 3 | 0 | 3 | 0 |
+| cpu | mean | deliberating | read | 3 | 0 | 3 | 0 |
+| cpu | mean | deliberating | request | 0 | 0 | 0 | 0 |
+| cpu | rotate | direct | copy | 2 | 0 | 2 | 0 |
+| cpu | rotate | direct | route | 3 | 0 | 3 | 0 |
+| cpu | rotate | direct | read | 3 | 0 | 3 | 0 |
+| cpu | rotate | direct | request | 3 | 0 | 3 | 0 |
+| cpu | rotate | deliberating | copy | 3 | 0 | 3 | 0 |
+| cpu | rotate | deliberating | route | 3 | 0 | 3 | 0 |
+| cpu | rotate | deliberating | read | 3 | 0 | 3 | 0 |
+| cpu | rotate | deliberating | request | 0 | 0 | 0 | 0 |
+| cpu | resume | direct | copy | 2 | 2 | 0 | 1 |
+| cpu | resume | direct | route | 3 | 0 | 3 | 0 |
+| cpu | resume | direct | read | 3 | 0 | 3 | 0 |
+| cpu | resume | direct | request | 3 | 0 | 3 | 0 |
+| cpu | resume | deliberating | copy | 3 | 3 | 0 | 0 |
+| cpu | resume | deliberating | route | 3 | 0 | 3 | 0 |
+| cpu | resume | deliberating | read | 3 | 0 | 3 | 0 |
+| cpu | resume | deliberating | request | 0 | 0 | 0 | 0 |
+| cpu | exchange | direct | copy | 2 | 2 | 0 | 1 |
+| cpu | exchange | direct | route | 3 | 0 | 3 | 0 |
+| cpu | exchange | direct | read | 3 | 0 | 3 | 0 |
+| cpu | exchange | direct | request | 3 | 0 | 3 | 0 |
+| cpu | exchange | deliberating | copy | 3 | 3 | 0 | 0 |
+| cpu | exchange | deliberating | route | 3 | 0 | 3 | 0 |
+| cpu | exchange | deliberating | read | 3 | 0 | 3 | 0 |
+| cpu | exchange | deliberating | request | 0 | 0 | 0 | 0 |
+| cpu | unrelated | direct | copy | 2 | 2 | 0 | 1 |
+| cpu | unrelated | direct | route | 3 | 0 | 3 | 0 |
+| cpu | unrelated | direct | read | 3 | 0 | 3 | 0 |
+| cpu | unrelated | direct | request | 3 | 0 | 3 | 0 |
+| cpu | unrelated | deliberating | copy | 3 | 3 | 0 | 0 |
+| cpu | unrelated | deliberating | route | 3 | 0 | 3 | 0 |
+| cpu | unrelated | deliberating | read | 3 | 0 | 3 | 0 |
+| cpu | unrelated | deliberating | request | 0 | 0 | 0 | 0 |
+| gpu | all15 | direct | copy | 19 | 0 | 19 | 0 |
+| gpu | all15 | direct | route | 24 | 0 | 24 | 0 |
+| gpu | all15 | direct | read | 24 | 0 | 24 | 0 |
+| gpu | all15 | direct | request | 22 | 0 | 22 | 0 |
+| gpu | all15 | deliberating | copy | 24 | 0 | 24 | 0 |
+| gpu | all15 | deliberating | route | 24 | 0 | 24 | 0 |
+| gpu | all15 | deliberating | read | 24 | 0 | 24 | 0 |
+| gpu | all15 | deliberating | request | 0 | 0 | 0 | 0 |
+| gpu | swap11 | direct | copy | 19 | 0 | 19 | 0 |
+| gpu | swap11 | direct | route | 24 | 0 | 24 | 0 |
+| gpu | swap11 | direct | read | 24 | 0 | 24 | 0 |
+| gpu | swap11 | direct | request | 22 | 0 | 22 | 0 |
+| gpu | swap11 | deliberating | copy | 24 | 0 | 24 | 0 |
+| gpu | swap11 | deliberating | route | 24 | 0 | 24 | 0 |
+| gpu | swap11 | deliberating | read | 24 | 0 | 24 | 0 |
+| gpu | swap11 | deliberating | request | 0 | 0 | 0 | 0 |
+| gpu | only11 | direct | copy | 19 | 0 | 19 | 0 |
+| gpu | only11 | direct | route | 24 | 0 | 24 | 0 |
+| gpu | only11 | direct | read | 24 | 0 | 24 | 0 |
+| gpu | only11 | direct | request | 22 | 0 | 22 | 0 |
+| gpu | only11 | deliberating | copy | 24 | 0 | 24 | 0 |
+| gpu | only11 | deliberating | route | 24 | 0 | 24 | 0 |
+| gpu | only11 | deliberating | read | 24 | 0 | 24 | 0 |
+| gpu | only11 | deliberating | request | 0 | 0 | 0 | 0 |
+| gpu | constant | direct | copy | 19 | 0 | 19 | 0 |
+| gpu | constant | direct | route | 24 | 0 | 24 | 0 |
+| gpu | constant | direct | read | 24 | 0 | 24 | 0 |
+| gpu | constant | direct | request | 22 | 0 | 22 | 0 |
+| gpu | constant | deliberating | copy | 24 | 0 | 24 | 0 |
+| gpu | constant | deliberating | route | 24 | 0 | 24 | 0 |
+| gpu | constant | deliberating | read | 24 | 0 | 24 | 0 |
+| gpu | constant | deliberating | request | 0 | 0 | 0 | 0 |
+| gpu | rank32 | direct | copy | 19 | 0 | 19 | 0 |
+| gpu | rank32 | direct | route | 24 | 0 | 24 | 0 |
+| gpu | rank32 | direct | read | 24 | 0 | 24 | 0 |
+| gpu | rank32 | direct | request | 22 | 0 | 22 | 0 |
+| gpu | rank32 | deliberating | copy | 24 | 0 | 24 | 0 |
+| gpu | rank32 | deliberating | route | 24 | 0 | 24 | 0 |
+| gpu | rank32 | deliberating | read | 24 | 0 | 24 | 0 |
+| gpu | rank32 | deliberating | request | 0 | 0 | 0 | 0 |
+| gpu | first16 | direct | copy | 19 | 0 | 19 | 0 |
+| gpu | first16 | direct | route | 24 | 0 | 24 | 0 |
+| gpu | first16 | direct | read | 24 | 0 | 24 | 0 |
+| gpu | first16 | direct | request | 22 | 0 | 22 | 0 |
+| gpu | first16 | deliberating | copy | 24 | 0 | 24 | 0 |
+| gpu | first16 | deliberating | route | 24 | 0 | 24 | 0 |
+| gpu | first16 | deliberating | read | 24 | 0 | 24 | 0 |
+| gpu | first16 | deliberating | request | 0 | 0 | 0 | 0 |
+| gpu | last16 | direct | copy | 19 | 0 | 19 | 0 |
+| gpu | last16 | direct | route | 24 | 0 | 24 | 0 |
+| gpu | last16 | direct | read | 24 | 0 | 24 | 0 |
+| gpu | last16 | direct | request | 22 | 0 | 22 | 0 |
+| gpu | last16 | deliberating | copy | 24 | 0 | 24 | 0 |
+| gpu | last16 | deliberating | route | 24 | 0 | 24 | 0 |
+| gpu | last16 | deliberating | read | 24 | 0 | 24 | 0 |
+| gpu | last16 | deliberating | request | 0 | 0 | 0 | 0 |
+| gpu | mismatch | direct | copy | 19 | 0 | 19 | 0 |
+| gpu | mismatch | direct | route | 24 | 0 | 24 | 0 |
+| gpu | mismatch | direct | read | 24 | 0 | 24 | 0 |
+| gpu | mismatch | direct | request | 22 | 0 | 22 | 0 |
+| gpu | mismatch | deliberating | copy | 24 | 0 | 24 | 0 |
+| gpu | mismatch | deliberating | route | 24 | 0 | 24 | 0 |
+| gpu | mismatch | deliberating | read | 24 | 0 | 24 | 0 |
+| gpu | mismatch | deliberating | request | 0 | 0 | 0 | 0 |
+| gpu | unit | direct | copy | 19 | 0 | 19 | 0 |
+| gpu | unit | direct | route | 24 | 0 | 24 | 0 |
+| gpu | unit | direct | read | 24 | 0 | 24 | 0 |
+| gpu | unit | direct | request | 22 | 0 | 22 | 0 |
+| gpu | unit | deliberating | copy | 24 | 0 | 24 | 0 |
+| gpu | unit | deliberating | route | 24 | 0 | 24 | 0 |
+| gpu | unit | deliberating | read | 24 | 0 | 24 | 0 |
+| gpu | unit | deliberating | request | 0 | 0 | 0 | 0 |
+| gpu | gain | direct | copy | 19 | 0 | 19 | 0 |
+| gpu | gain | direct | route | 24 | 0 | 24 | 0 |
+| gpu | gain | direct | read | 24 | 0 | 24 | 0 |
+| gpu | gain | direct | request | 22 | 0 | 22 | 0 |
+| gpu | gain | deliberating | copy | 24 | 0 | 24 | 0 |
+| gpu | gain | deliberating | route | 24 | 0 | 24 | 0 |
+| gpu | gain | deliberating | read | 24 | 0 | 24 | 0 |
+| gpu | gain | deliberating | request | 0 | 0 | 0 | 0 |
+| gpu | permuted | direct | copy | 19 | 0 | 19 | 0 |
+| gpu | permuted | direct | route | 24 | 0 | 24 | 0 |
+| gpu | permuted | direct | read | 24 | 0 | 24 | 0 |
+| gpu | permuted | direct | request | 22 | 0 | 22 | 0 |
+| gpu | permuted | deliberating | copy | 24 | 0 | 24 | 0 |
+| gpu | permuted | deliberating | route | 24 | 0 | 24 | 0 |
+| gpu | permuted | deliberating | read | 24 | 0 | 24 | 0 |
+| gpu | permuted | deliberating | request | 0 | 0 | 0 | 0 |
+
+**Does a change of question redirect attention?** [Protocol](ACTIVATIONS.md#does-a-change-of-question-redirect-attention).
+
+<a id="does-a-change-of-question-redirect-attention"></a>
+
+These are attention peaks at the opening step, measured on CPU traces. Right and pairs refer to the correct first source position with the original question. Swap and unrelated count selections of the opposite position with the paired query or a query from a different family. For copying the position stays the same. Both counts correct selections before and after the paired swap. Complete requires both directions in a pair. The margin measures the shift toward the opposite position compared with an unrelated query. Limits resample whole pairs.
+
+| Weights | Wording | Skill | Cases | Right | Pairs | Swap | Unrelated | Both | Complete | Margin | Lower | Upper |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| late | fresh | copy | 48 | 48 | 24 | 48 | 48 | 48 | 24 | 0.0000 | 0.0000 | 0.0000 |
+| late | fresh | route | 48 | 29 | 5 | 29 | 24 | 10 | 5 | 0.5240 | 0.0961 | 0.9785 |
+| late | fresh | read | 48 | 24 | 0 | 24 | 24 | 0 | 0 | -0.0345 | -0.0851 | 0.0129 |
+| late | fresh | request | 48 | 40 | 16 | 8 | 8 | 0 | 0 | 0.0525 | -0.0387 | 0.1345 |
+| late | alternate | copy | 48 | 48 | 24 | 48 | 48 | 48 | 24 | 0.0000 | 0.0000 | 0.0000 |
+| late | alternate | route | 48 | 24 | 0 | 24 | 24 | 0 | 0 | -0.0232 | -0.1063 | 0.0626 |
+| late | alternate | read | 48 | 0 | 0 | 0 | 0 | 0 | 0 | -0.0062 | -0.0699 | 0.0524 |
+| late | alternate | request | 48 | 1 | 0 | 1 | 0 | 0 | 0 | -0.0654 | -0.1241 | -0.0014 |
+| resume | fresh | copy | 48 | 48 | 24 | 48 | 48 | 48 | 24 | 0.0000 | 0.0000 | 0.0000 |
+| resume | fresh | route | 48 | 29 | 7 | 29 | 22 | 14 | 7 | 1.3086 | 0.4885 | 2.1620 |
+| resume | fresh | read | 48 | 22 | 0 | 22 | 26 | 0 | 0 | -0.0152 | -0.0559 | 0.0245 |
+| resume | fresh | request | 48 | 43 | 19 | 5 | 5 | 0 | 0 | 0.0634 | -0.0838 | 0.1981 |
+| resume | alternate | copy | 48 | 48 | 24 | 48 | 48 | 48 | 24 | 0.0000 | 0.0000 | 0.0000 |
+| resume | alternate | route | 48 | 24 | 0 | 24 | 24 | 0 | 0 | 0.1280 | -0.0378 | 0.2849 |
+| resume | alternate | read | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0564 | -0.0693 | 0.1763 |
+| resume | alternate | request | 48 | 0 | 0 | 0 | 0 | 0 | 0 | -0.0838 | -0.1668 | 0.0034 |
+| exchange | fresh | copy | 48 | 48 | 24 | 48 | 48 | 48 | 24 | 0.0000 | 0.0000 | 0.0000 |
+| exchange | fresh | route | 48 | 29 | 8 | 29 | 22 | 16 | 8 | 1.2580 | 0.4853 | 2.0688 |
+| exchange | fresh | read | 48 | 22 | 0 | 22 | 24 | 0 | 0 | -0.0368 | -0.0845 | 0.0066 |
+| exchange | fresh | request | 48 | 19 | 1 | 31 | 33 | 4 | 0 | 0.1801 | 0.0140 | 0.3443 |
+| exchange | alternate | copy | 48 | 48 | 24 | 48 | 48 | 48 | 24 | 0.0000 | 0.0000 | 0.0000 |
+| exchange | alternate | route | 48 | 24 | 0 | 24 | 24 | 0 | 0 | 0.1510 | 0.0011 | 0.2909 |
+| exchange | alternate | read | 48 | 0 | 0 | 0 | 0 | 0 | 0 | -0.0210 | -0.1573 | 0.1078 |
+| exchange | alternate | request | 48 | 0 | 0 | 0 | 0 | 0 | 0 | -0.0746 | -0.1547 | 0.0053 |
+| unrelated | fresh | copy | 48 | 48 | 24 | 48 | 48 | 48 | 24 | 0.0000 | 0.0000 | 0.0000 |
+| unrelated | fresh | route | 48 | 26 | 4 | 26 | 25 | 8 | 4 | 0.1866 | -0.0923 | 0.4773 |
+| unrelated | fresh | read | 48 | 24 | 1 | 24 | 26 | 2 | 1 | -0.0374 | -0.0723 | -0.0079 |
+| unrelated | fresh | request | 48 | 17 | 0 | 30 | 34 | 1 | 0 | 0.0073 | -0.1252 | 0.1256 |
+| unrelated | alternate | copy | 48 | 48 | 24 | 48 | 48 | 48 | 24 | 0.0000 | 0.0000 | 0.0000 |
+| unrelated | alternate | route | 48 | 24 | 0 | 24 | 23 | 0 | 0 | -0.0385 | -0.1190 | 0.0343 |
+| unrelated | alternate | read | 48 | 0 | 0 | 0 | 0 | 0 | 0 | -0.0280 | -0.1184 | 0.0586 |
+| unrelated | alternate | request | 48 | 0 | 0 | 0 | 0 | 0 | 0 | -0.0591 | -0.1259 | 0.0021 |
+
+For pairs that selected both register positions correctly, we switched only the projected query, only the two source keys, the preceding keys as a control, or the query and source keys together. Each count requires redirection in both directions. The last three columns include all pairs and compare swapping the source keys with swapping the preceding keys.
+
+| Weights | Wording | Skill | Eligible | Query | Keys | Preceding | Joint | Margin | Lower | Upper |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| late | fresh | route | 5 | 5 | 0 | 0 | 5 | 0.0000 | 0.0000 | 0.0000 |
+| late | fresh | request | 16 | 0 | 16 | 0 | 16 | 8.1770 | 7.0125 | 9.2721 |
+| late | alternate | route | 0 | 0 | 0 | 0 | 0 | 0.0000 | 0.0000 | 0.0000 |
+| late | alternate | request | 0 | 0 | 0 | 0 | 0 | 0.0000 | 0.0000 | 0.0000 |
+| resume | fresh | route | 7 | 7 | 0 | 0 | 7 | 0.0000 | 0.0000 | 0.0000 |
+| resume | fresh | request | 19 | 0 | 19 | 0 | 19 | 11.7665 | 10.2545 | 13.2283 |
+| resume | alternate | route | 0 | 0 | 0 | 0 | 0 | 0.0000 | 0.0000 | 0.0000 |
+| resume | alternate | request | 0 | 0 | 0 | 0 | 0 | 0.0000 | 0.0000 | 0.0000 |
+| exchange | fresh | route | 8 | 8 | 0 | 0 | 8 | 0.0000 | 0.0000 | 0.0000 |
+| exchange | fresh | request | 1 | 0 | 0 | 0 | 1 | -0.9864 | -1.4105 | -0.5375 |
+| exchange | alternate | route | 0 | 0 | 0 | 0 | 0 | 0.0000 | 0.0000 | 0.0000 |
+| exchange | alternate | request | 0 | 0 | 0 | 0 | 0 | 0.0000 | 0.0000 | 0.0000 |
+| unrelated | fresh | route | 4 | 4 | 0 | 0 | 4 | 0.0000 | 0.0000 | 0.0000 |
+| unrelated | fresh | request | 0 | 0 | 0 | 0 | 0 | -1.1152 | -1.5551 | -0.6592 |
+| unrelated | alternate | route | 0 | 0 | 0 | 0 | 0 | 0.0000 | 0.0000 | 0.0000 |
+| unrelated | alternate | request | 0 | 0 | 0 | 0 | 0 | 0.0000 | 0.0000 | 0.0000 |
+
+**Does the order of question and evidence change which activation matters?** [Protocol](ACTIVATIONS.md#does-the-order-of-question-and-evidence-change-which-activation-matters).
+
+<a id="does-the-order-of-question-and-evidence-change-which-activation-matters"></a>
+
+These are independent cases. Each wording uses the same 24 pairs. Right counts correct source positions among 48 requests. Eligible pairs selected both positions correctly. Query, keys, preceding and joint count eligible pairs that reversed in both directions after each swap. Advantage compares the source-key effect with the query effect on all pairs. Change compares question first to list first in the same wording. The baseline row is zero by construction.
+
+| Weights | Order | Right | Eligible | Query | Keys | Preceding | Joint | Advantage | Change | Lower | Upper |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| late | list-first | 33 | 11 | 11 | 0 | 0 | 11 | -0.7250 | 0.0000 | 0.0000 | 0.0000 |
+| late | ask-first | 44 | 20 | 0 | 18 | 0 | 20 | 5.6051 | 6.3301 | 5.5970 | 7.1568 |
+| late | new-list-first | 24 | 0 | 0 | 0 | 0 | 0 | -0.1591 | 0.0000 | 0.0000 | 0.0000 |
+| late | new-ask-first | 25 | 1 | 0 | 1 | 0 | 1 | 7.1322 | 7.2913 | 6.8093 | 7.7609 |
+| resume | list-first | 36 | 13 | 13 | 0 | 0 | 13 | -2.1868 | 0.0000 | 0.0000 | 0.0000 |
+| resume | ask-first | 43 | 19 | 0 | 19 | 0 | 19 | 7.0580 | 9.2448 | 8.0379 | 10.5745 |
+| resume | new-list-first | 24 | 0 | 0 | 0 | 0 | 0 | -0.5271 | 0.0000 | 0.0000 | 0.0000 |
+| resume | new-ask-first | 28 | 4 | 0 | 4 | 0 | 4 | 9.7962 | 10.3233 | 9.5117 | 11.0692 |
+| exchange | list-first | 35 | 12 | 12 | 0 | 0 | 12 | -1.9965 | 0.0000 | 0.0000 | 0.0000 |
+| exchange | ask-first | 38 | 15 | 0 | 11 | 0 | 15 | 2.1864 | 4.1829 | 3.0928 | 5.2950 |
+| exchange | new-list-first | 24 | 0 | 0 | 0 | 0 | 0 | -0.5303 | 0.0000 | 0.0000 | 0.0000 |
+| exchange | new-ask-first | 24 | 0 | 0 | 0 | 0 | 0 | 4.2700 | 4.8003 | 4.2189 | 5.3612 |
+| unrelated | list-first | 24 | 2 | 2 | 0 | 0 | 2 | 0.3002 | 0.0000 | 0.0000 | 0.0000 |
+| unrelated | ask-first | 36 | 13 | 0 | 11 | 0 | 13 | 2.2955 | 1.9954 | 1.3474 | 2.6728 |
+| unrelated | new-list-first | 24 | 0 | 0 | 0 | 0 | 0 | -0.0949 | 0.0000 | 0.0000 | 0.0000 |
+| unrelated | new-ask-first | 29 | 5 | 0 | 5 | 0 | 5 | 2.9405 | 3.0354 | 2.5851 | 3.5018 |
+
+Independent generation uses all 48 requests per condition, with each model choosing and terminating the full code. Student results require the final rollback. Teacher overlap requires a completed reference for the same wording and order.
+
+| Device | Weights | Order | Starts | Three digits | Right | Pairs |
+|---|---|---|---:|---:|---:|---:|
+| cpu | late | list-first | 48 | 48 | 31 | 9 |
+| cpu | late | ask-first | 48 | 48 | 44 | 20 |
+| cpu | late | new-list-first | 48 | 48 | 24 | 0 |
+| cpu | late | new-ask-first | 48 | 48 | 24 | 0 |
+| cpu | exchange | list-first | 48 | 48 | 36 | 13 |
+| cpu | exchange | ask-first | 48 | 48 | 36 | 13 |
+| cpu | exchange | new-list-first | 48 | 48 | 24 | 0 |
+| cpu | exchange | new-ask-first | 48 | 48 | 24 | 0 |
+
+Changes refer to complete pairs after moving the question first. Limits on the net change resample the same 24 paired families 1,000 times.
+
+| Device | Weights | Order | Kept | Gained | Lost | Net | Lower | Upper |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| cpu | late | ask-first | 9 | 11 | 0 | 11 | 6 | 16 |
+| cpu | late | new-ask-first | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | exchange | ask-first | 8 | 5 | 5 | 0 | -6 | 6 |
+| cpu | exchange | new-ask-first | 0 | 0 | 0 | 0 | 0 | 0 |
+
+The following comparison holds question order fixed and changes the query weights. Counts are relative to the original late attention file on the same device.
+
+| Device | Edit | Order | Kept | Gained | Lost | Net | Lower | Upper |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| cpu | exchange | list-first | 8 | 5 | 1 | 4 | -1 | 9 |
+| cpu | exchange | ask-first | 12 | 1 | 8 | -7 | -12 | -2 |
+| cpu | exchange | new-list-first | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | exchange | new-ask-first | 0 | 0 | 0 | 0 | 0 | 0 |
+
+| Device | Weights | Order | Parameters | Bytes | Seconds | RSS MiB |
+|---|---|---|---:|---:|---:|---:|
+| cpu | late | list-first | 709655872 | 336507024 | 23.293 | 579.5 |
+| cpu | late | ask-first | 709655872 | 336507024 | 22.599 | 579.4 |
+| cpu | late | new-list-first | 709655872 | 336507024 | 25.113 | 579.4 |
+| cpu | late | new-ask-first | 709655872 | 336507024 | 25.766 | 579.5 |
+| cpu | exchange | list-first | 709655872 | 336507024 | 23.137 | 579.5 |
+| cpu | exchange | ask-first | 709655872 | 336507024 | 22.525 | 579.5 |
+| cpu | exchange | new-list-first | 709655872 | 336507024 | 24.674 | 579.5 |
+| cpu | exchange | new-ask-first | 709655872 | 336507024 | 26.082 | 579.5 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

@@ -1,10 +1,16 @@
 """Full-vocabulary answers, independent teacher references, and causal transfer fidelity."""
 
+import random
 import re
 
+import dense_three_receipts_channels as channels
 import dense_three_receipts_disconnect as width
+import dense_three_receipts_position_trial as layout
+import dense_three_receipts_query as refit
+import dense_three_receipts_retrieve as retrieval
 import dense_three_receipts_source as original
 import dense_three_receipts_supervised as supervised
+import dense_three_receipts_swap as swap
 from dense_channel_report import table
 from followups import row
 
@@ -20,7 +26,17 @@ def milestones():
     for model in t.n.MODELS:
         for a in width.ORDER:
             yield width.stage(model).marker(t.GPU, a)
-    for m in (t, supervised.stage()):
+    yield retrieval.fit.DONE
+    yield swap.DONE
+    yield channels.DONE
+    yield layout.pos.DONE
+    for dev in t.BACKENDS:
+        for arm in layout.stage().arms(dev):
+            yield layout.stage().marker(dev, arm)
+    for form in layout.p.TEST:
+        for mode in q.p.ref.MODES:
+            yield layout.p.study().reference(form).marker(mode)
+    for m in (t, supervised.stage(), retrieval.stage(), refit.stage()):
         for device in t.BACKENDS:
             for a in m.arms(device):
                 yield m.marker(device, a)
@@ -75,17 +91,255 @@ def records():
             if teacher.marker(mode).is_file():
                 results["120B", mode, s] = teacher.checked(mode)
     for dev in t.BACKENDS:
-        for m in (t, supervised.stage()):
+        for m, reader in (
+            (t, t),
+            (supervised.stage(), supervised.stage()),
+            (retrieval.stage(), retrieval),
+            (refit.stage(), refit),
+        ):
             if not m.marker(dev, t.RESTORE).is_file():
                 continue
-            m.checked(dev, t.RESTORE)
+            reader.checked(dev, t.RESTORE)
             for a in m.arms(dev)[:-1]:
-                for s, data in m.checked(dev, a).items():
+                for s, data in reader.checked(dev, a).items():
                     key = dev, a, s
                     if key in results and results[key][:5] != data[:5]:
                         raise ValueError("Baseline drift")
                     results.setdefault(key, data)
     return results
+
+
+def pair_retention(data, device, a, ref, kind):
+    """A pair requires two correct decisions under each wording, with earned observations."""
+
+    def common(d, arm):
+        return set.intersection(*(sets(data[d, arm, s][0], kind)[1] for s in q.TEST))
+
+    wins = common(device, a)
+    target = common("120B", ref)
+    if device == t.CPU:
+        target = {i for i in target if i < t.SAMPLE}
+    return len(target), len(target & wins), len(target - wins), len(wins - target)
+
+
+def memory_tables(data):
+    f = retrieval.fit
+    if not f.DONE.is_file():
+        return []
+    counts = f.checked()["counts"]
+    changes, pairs = [], []
+    for d in t.BACKENDS:
+        if (d, f.LATE, q.SHIFT) not in data:
+            continue
+        for a, b in (
+            (supervised.fit.UNIT, f.LATE),
+            (f.EARLY, f.LATE),
+            (f.LATE, f.CARRY),
+            (f.CARRY, f.MEAN),
+            (f.CARRY, f.ROLL),
+            *((f.LATE, edit) for edit in refit.fit.ARMS),
+        ):
+            for s in q.TEST:
+                if (d, a, s) not in data or (d, b, s) not in data:
+                    continue
+                before, after = data[d, a, s], data[d, b, s]
+                starts, first, entire = matched(s, {s: before}, {s: after})
+                old = {k for k, (_, ok) in before[0].items() if ok}
+                new = {k for k, (_, ok) in after[0].items() if ok}
+                changes.append(
+                    row(
+                        d,
+                        s,
+                        a,
+                        b,
+                        starts,
+                        starts - first,
+                        starts - entire,
+                        len(old & new),
+                        len(new - old),
+                        len(old - new),
+                    )
+                )
+    for d, a, s in data:
+        if d == "120B" or s != q.SHIFT or (d, a, q.FRESH) not in data:
+            continue
+        for ref in q.p.ref.MODES:
+            if not all(("120B", ref, form) in data for form in q.TEST):
+                continue
+            for kind in q.TASKS:
+                pairs.append(
+                    row(d, a, ref, kind, *pair_retention(data, d, a, ref, kind))
+                )
+    return [
+        "**Can the student retrieve an answer from its own prompt?** [Protocol](ACTIVATIONS.md#can-the-student-retrieve-an-answer-from-its-own-prompt).",
+        "",
+        '<a id="can-the-student-retrieve-an-answer-from-its-own-prompt"></a>',
+        "",
+        "Training counts measure whether attention peaked on the correct source position, given earlier correct tokens. Each column has 200 opportunities. Free generation results and costs appear above.",
+        "",
+        *table(
+            "Keys/First/Second/Third/Stop",
+            [row(a, *counts[a]) for a in (f.EARLY, f.LATE)],
+            1,
+        ),
+        "Early and late read positions at blocks five and ten. Carry adds a preference for the next position. Mean replaces the initial query with a fixed training average. Rotate shifts the token values by one place in the prompt. Both controls keep the carry rule. Token changes refer to the opening reply. Kept, gained and lost count complete decisions.",
+        "",
+        *table(
+            "Device/Wording/Before/After/Starts/First changed/Any changed/Kept/Gained/Lost",
+            changes,
+            4,
+        ),
+        "The next table requires four correct decisions per pair across two wordings. Both steps must succeed for each interactive decision. CPU covers only three families. Extra counts pairs the student alone solved under this criterion.",
+        "",
+        *table("Device/Weights/Teacher/Skill/Teacher pairs/Kept/Lost/Extra", pairs, 4),
+        *swap_tables(),
+        *channel_tables(),
+        *order_tables(),
+    ]
+
+
+def order_change(left, right):
+    size = layout.p.SIZE
+    if not (left | right) <= set(range(size)):
+        raise ValueError("Unmatched order families")
+    differences = [int(i in right) - int(i in left) for i in range(size)]
+    rng = random.Random(315209)
+    draws = sorted(sum(rng.choices(differences, k=size)) for _ in range(1000))
+    return (
+        len(left & right),
+        len(right - left),
+        len(left - right),
+        sum(differences),
+        draws[24],
+        draws[974],
+    )
+
+
+def order_tables():
+    if not layout.pos.DONE.is_file():
+        return []
+    rows = [
+        row(*values[:-4], *(f"{x:.4f}" for x in values[-4:]))
+        for values in layout.pos.checked()
+    ]
+    p = layout.p
+    m = layout.stage()
+    answers, shared, cost, changes, edits = [], [], [], [], []
+    refs = {}
+    observations = {}
+    for form in p.TEST:
+        teacher = p.study().reference(form)
+        for mode in q.p.ref.MODES:
+            if teacher.marker(mode).is_file():
+                refs[mode, form] = teacher.checked(mode)
+                observations["120B", mode, form] = refs[mode, form]
+    for dev in t.BACKENDS:
+        if not m.marker(dev, t.RESTORE).is_file():
+            continue
+        layout.checked(dev, t.RESTORE)
+        for a in m.arms(dev)[:-1]:
+            for form, x in layout.checked(dev, a).items():
+                observations[dev, a, form] = x
+                cost.append(row(dev, a, form, *m.cost(a), f"{x[5]:.3f}", f"{x[6]:.1f}"))
+    for (dev, a, form), x in observations.items():
+        right, pairs = sets(x[0], q.ROUTE)
+        answers.append(
+            row(dev, a, form, len(x[1]), summary(x)[3], len(right), len(pairs))
+        )
+        for before, after in p.PAIRS:
+            if form == after and (dev, a, before) in observations:
+                prior = sets(observations[dev, a, before][0], q.ROUTE)[1]
+                changes.append(row(dev, a, after, *order_change(prior, pairs)))
+        if dev == "120B":
+            continue
+        if a != retrieval.fit.LATE:
+            original = sets(observations[dev, retrieval.fit.LATE, form][0], q.ROUTE)[1]
+            edits.append(row(dev, a, form, *order_change(original, pairs)))
+        for mode in q.p.ref.MODES:
+            if (mode, form) in refs:
+                good, both = sets(refs[mode, form][0], q.ROUTE)
+                shared.append(
+                    row(
+                        dev,
+                        a,
+                        form,
+                        mode,
+                        len(good),
+                        len(good & right),
+                        len(good - right),
+                        len(right - good),
+                        len(both),
+                        len(both & pairs),
+                    )
+                )
+    return [
+        "**Does the order of question and evidence change which activation matters?** [Protocol](ACTIVATIONS.md#does-the-order-of-question-and-evidence-change-which-activation-matters).",
+        "",
+        '<a id="does-the-order-of-question-and-evidence-change-which-activation-matters"></a>',
+        "",
+        "These are independent cases. Each wording uses the same 24 pairs. Right counts correct source positions among 48 requests. Eligible pairs selected both positions correctly. Query, keys, preceding and joint count eligible pairs that reversed in both directions after each swap. Advantage compares the source-key effect with the query effect on all pairs. Change compares question first to list first in the same wording. The baseline row is zero by construction.",
+        "",
+        *table(
+            "Weights/Order/Right/Eligible/Query/Keys/Preceding/Joint/Advantage/Change/Lower/Upper",
+            rows,
+            2,
+        ),
+        "Independent generation uses all 48 requests per condition, with each model choosing and terminating the full code. Student results require the final rollback. Teacher overlap requires a completed reference for the same wording and order.",
+        "",
+        *table("Device/Weights/Order/Starts/Three digits/Right/Pairs", answers, 3),
+        "Changes refer to complete pairs after moving the question first. Limits on the net change resample the same 24 paired families 1,000 times.",
+        "",
+        *table("Device/Weights/Order/Kept/Gained/Lost/Net/Lower/Upper", changes, 3),
+        "The following comparison holds question order fixed and changes the query weights. Counts are relative to the original late attention file on the same device.",
+        "",
+        *table("Device/Edit/Order/Kept/Gained/Lost/Net/Lower/Upper", edits, 3),
+        *table(
+            "Device/Weights/Order/Teacher/Right/Kept/Lost/Extra/Teacher pairs/Kept pairs",
+            shared,
+            4,
+        ),
+        *table("Device/Weights/Order/Parameters/Bytes/Seconds/RSS MiB", cost, 3),
+    ]
+
+
+def channel_tables():
+    if not channels.DONE.is_file():
+        return []
+    rows = [
+        row(*values[:-3], *(f"{x:.4f}" for x in values[-3:]))
+        for values in channels.checked()
+    ]
+    return [
+        "For pairs that selected both register positions correctly, we switched only the projected query, only the two source keys, the preceding keys as a control, or the query and source keys together. Each count requires redirection in both directions. The last three columns include all pairs and compare swapping the source keys with swapping the preceding keys.",
+        "",
+        *table(
+            "Weights/Wording/Skill/Eligible/Query/Keys/Preceding/Joint/Margin/Lower/Upper",
+            rows,
+            3,
+        ),
+    ]
+
+
+def swap_tables():
+    if not swap.DONE.is_file():
+        return []
+    rows = [
+        row(*values[:-3], *(f"{x:.4f}" for x in values[-3:]))
+        for values in swap.checked()
+    ]
+    return [
+        "**Does a change of question redirect attention?** [Protocol](ACTIVATIONS.md#does-a-change-of-question-redirect-attention).",
+        "",
+        '<a id="does-a-change-of-question-redirect-attention"></a>',
+        "",
+        "These are attention peaks at the opening step, measured on CPU traces. Right and pairs refer to the correct first source position with the original question. Swap and unrelated count selections of the opposite position with the paired query or a query from a different family. For copying the position stays the same. Both counts correct selections before and after the paired swap. Complete requires both directions in a pair. The margin measures the shift toward the opposite position compared with an unrelated query. Limits resample whole pairs.",
+        "",
+        *table(
+            "Weights/Wording/Skill/Cases/Right/Pairs/Swap/Unrelated/Both/Complete/Margin/Lower/Upper",
+            rows,
+            3,
+        ),
+    ]
 
 
 def report():
@@ -120,6 +374,10 @@ def report():
             )
         if device in t.BACKENDS:
             m = supervised.stage() if a in supervised.fit.ARMS else t
+            if a in retrieval.fit.ARMS:
+                m = retrieval.stage()
+            if a in refit.fit.ARMS:
+                m = refit.stage()
             resources.append(
                 row(
                     device,
@@ -218,4 +476,5 @@ def report():
             reference,
             5,
         ),
+        *memory_tables(data),
     ]
