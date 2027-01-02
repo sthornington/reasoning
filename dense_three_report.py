@@ -11,6 +11,7 @@ import dense_three_answer_steps_report as answer_steps
 import dense_three_axis_report as selector_axis
 import dense_three_balance_report as balance
 import dense_three_binding_report as binding
+import dense_three_blind_report as independent_skills
 import dense_three_boundary_report as boundary
 import dense_three_bridge_report as bridge
 import dense_three_budget_guard as thought_guard
@@ -315,6 +316,7 @@ def milestones():
     yield from calendar_link.milestones()
     yield from subset_results.milestones()
     yield from schema_results.milestones()
+    yield from independent_skills.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -709,4 +711,5 @@ def report():
         *calendar_link.report(),
         *subset_results.report(),
         *schema_results.report(),
+        *independent_skills.report(),
     ]

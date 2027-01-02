@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[At 431 MB, joint channel selection recovered 768 of 960 complete replies. Individual sorting recovered 320.](#what-survived-inside-the-431-mb-model)** Both received the same controller edit and answer formatting. The 491 MB reference completed 953. These comparisons supplied the evidence.
+**[The 431 MB reader completed 768 of 960 familiar comparisons and 0 of 336 fresh decisions.](#does-the-smaller-reader-still-reason-and-play)** It gave no valid first reply on the new tasks. Even the 491 MB reference failed to open a lookup or start a game.
 
 ## How the student reached 712.7 MB
+
+**[At 431 MB, joint channel selection recovered 768 of 960 complete replies. Individual sorting recovered 320.](#what-survived-inside-the-431-mb-model)** Both received the same controller edit and answer formatting. The 491 MB reference completed 953. These comparisons supplied the evidence.
 
 **[The 491 MB student completed 953 of 960 comparisons. At 461 MB and 431 MB it completed zero.](#can-the-student-survive-removing-another-30-or-60-mb)** The failure repeated with two ways of selecting channels and on a CPU pilot. Restoring the original weights recovered every reply.
 
@@ -3165,6 +3167,33 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Does the smaller reader still reason and play?
+
+**The 431 MB repair failed all 336 fresh decisions.** We froze the model and the answer format before generating these questions. On 288 distinct opening prompts it ended 137 replies within the 24-token limit. None of those replies was an allowed answer or action. The unrepaired 431 MB joint model also made zero valid first moves. We cannot tell from these zeros how many correct choices the model could rank above the alternatives.
+
+| New task | 491 MB reference | 431 MB joint with both changes |
+|---|---:|---:|
+| Arithmetic | 0/48 | 0/48 |
+| Finishing order | 25/48 | 0/48 |
+| Riddles | 0/48 | 0/48 |
+| Grid rules | 0/48 | 0/48 |
+| Read a supplied register | 5/48 | 0/48 |
+| Request the register and decide | 0/48 | 0/48 |
+| Scan and choose an exit | 0/48 | 0/48 |
+
+The 491 MB reference got both versions of 9 of 24 ordering problems right. None of its five successful readings survived the paired change. Neither model made a valid request or scanner choice in any of the 24 openings per interactive task. Each failed opening costs two possible outcomes. The models never saw the resulting observations. This was an offline simulation.
+
+**The earlier success was specific to the task and the size.** On the same 960 comparisons with records provided, we changed how groups of weights were selected for removal while keeping the model dimensions, detector scaling and answer format fixed within each row.
+
+| Stored weights | Joint selection | Individual sorting | Joint advantage |
+|---|---:|---:|---:|
+| 461 MB | 678 | 699 | −21 |
+| 431 MB | 768 | 320 | +448 |
+
+At 461 MB, joint selection gained 83 correct opening tokens but lost 21 complete replies relative to individual sorting. The uncertainty intervals for all three panels at that size include zero. At 431 MB, every panel favored joint selection. Even that system missed 189 of the 491 MB reference’s 953 successes. The 431 MB score required both the detector edit and code that writes the answer fields.
+
+[Measurements and teacher comparisons](reports/cognition.md#does-the-431-mb-repair-generalize-to-new-reasoning-and-interactive-tasks) · [Intervention protocol](ACTIVATIONS.md#does-the-431-mb-repair-generalize-to-new-reasoning-and-interactive-tasks) · [How the repair worked](#what-survived-inside-the-431-mb-model)
 
 ### What survived inside the 431 MB model?
 

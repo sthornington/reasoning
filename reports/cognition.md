@@ -93646,13 +93646,392 @@ The first token can be correct even if later text runs into it. Lost word counts
 | single64 | both | 49.19 | 752.0 |
 | single64 | restore | 20.24 | 753.5 |
 
+Exact baseline and restoration verified for joint32.
+
+The first token can be correct even if later text runs into it. Lost word counts correct initial tokens that no longer form the correct standalone word. Verdict scores that word in the final decoded reply.
+
+| Model | Panel | Arm | YES or NO token | Correct token | Lost word | Verdict |
+|---|---|---|---:|---:|---:|---:|
+| joint32 | crossed | replay | 162 | 83 | 0 | 83 |
+| joint32 | crossed | weight | 384 | 362 | 2 | 360 |
+| joint32 | crossed | format | 162 | 83 | 0 | 83 |
+| joint32 | crossed | both | 384 | 362 | 0 | 362 |
+| joint32 | digit | replay | 246 | 122 | 0 | 122 |
+| joint32 | digit | weight | 384 | 340 | 0 | 340 |
+| joint32 | digit | format | 246 | 122 | 0 | 122 |
+| joint32 | digit | both | 384 | 340 | 0 | 340 |
+| joint32 | distractor | replay | 50 | 28 | 0 | 28 |
+| joint32 | distractor | weight | 176 | 172 | 0 | 172 |
+| joint32 | distractor | format | 50 | 28 | 0 | 28 |
+| joint32 | distractor | both | 176 | 172 | 0 | 172 |
+
+| Model | Panel | Arm | Count | Verdict | Value | Complete | Both months | Lost vs 491 MB | New vs 491 MB |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| joint32 | crossed | replay | 384 | 83 | 0 | 0 | 0 | 384 | 0 |
+| joint32 | crossed | weight | 384 | 360 | 0 | 0 | 0 | 384 | 0 |
+| joint32 | crossed | format | 384 | 83 | 0 | 0 | 0 | 384 | 0 |
+| joint32 | crossed | both | 384 | 362 | 344 | 300 | 142 | 84 | 0 |
+| joint32 | digit | replay | 384 | 122 | 0 | 0 | 0 | 379 | 0 |
+| joint32 | digit | weight | 384 | 340 | 0 | 0 | 0 | 379 | 0 |
+| joint32 | digit | format | 384 | 122 | 0 | 0 | 0 | 379 | 0 |
+| joint32 | digit | both | 384 | 340 | 290 | 226 | 90 | 156 | 3 |
+| joint32 | distractor | replay | 192 | 28 | 0 | 0 | 0 | 190 | 0 |
+| joint32 | distractor | weight | 192 | 172 | 0 | 0 | 0 | 190 | 0 |
+| joint32 | distractor | format | 192 | 28 | 0 | 0 | 0 | 190 | 0 |
+| joint32 | distractor | both | 192 | 172 | 172 | 152 | 72 | 40 | 2 |
+
+| Model | Panel | Arm | Against | Lost | Gained | Change | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| joint32 | crossed | weight | replay | 0 | 0 | 0 | 0 | 0 |
+| joint32 | crossed | format | replay | 0 | 0 | 0 | 0 | 0 |
+| joint32 | crossed | both | replay | 0 | 300 | 300 | 226 | 366 |
+| joint32 | crossed | both | weight | 0 | 300 | 300 | 226 | 366 |
+| joint32 | crossed | both | format | 0 | 300 | 300 | 226 | 366 |
+| joint32 | digit | weight | replay | 0 | 0 | 0 | 0 | 0 |
+| joint32 | digit | format | replay | 0 | 0 | 0 | 0 | 0 |
+| joint32 | digit | both | replay | 0 | 226 | 226 | 152 | 300 |
+| joint32 | digit | both | weight | 0 | 226 | 226 | 152 | 300 |
+| joint32 | digit | both | format | 0 | 226 | 226 | 152 | 300 |
+| joint32 | distractor | weight | replay | 0 | 0 | 0 | 0 | 0 |
+| joint32 | distractor | format | replay | 0 | 0 | 0 | 0 | 0 |
+| joint32 | distractor | both | replay | 0 | 152 | 152 | 108 | 188 |
+| joint32 | distractor | both | weight | 0 | 152 | 152 | 108 | 188 |
+| joint32 | distractor | both | format | 0 | 152 | 152 | 108 | 188 |
+
+| Model | Arm | Seconds | RSS MiB |
+|---|---|---:|---:|
+| joint32 | replay | 42.65 | 767.4 |
+| joint32 | weight | 36.26 | 767.6 |
+| joint32 | format | 42.00 | 767.6 |
+| joint32 | both | 52.39 | 767.5 |
+| joint32 | restore | 42.92 | 767.4 |
+
+Exact baseline and restoration verified for single32.
+
+The first token can be correct even if later text runs into it. Lost word counts correct initial tokens that no longer form the correct standalone word. Verdict scores that word in the final decoded reply.
+
+| Model | Panel | Arm | YES or NO token | Correct token | Lost word | Verdict |
+|---|---|---|---:|---:|---:|---:|
+| single32 | crossed | replay | 346 | 174 | 0 | 174 |
+| single32 | crossed | weight | 384 | 332 | 7 | 325 |
+| single32 | crossed | format | 346 | 174 | 0 | 174 |
+| single32 | crossed | both | 384 | 332 | 0 | 332 |
+| single32 | digit | replay | 344 | 168 | 0 | 168 |
+| single32 | digit | weight | 384 | 293 | 10 | 283 |
+| single32 | digit | format | 344 | 168 | 0 | 168 |
+| single32 | digit | both | 384 | 293 | 0 | 293 |
+| single32 | distractor | replay | 115 | 56 | 0 | 56 |
+| single32 | distractor | weight | 176 | 166 | 8 | 158 |
+| single32 | distractor | format | 115 | 56 | 0 | 56 |
+| single32 | distractor | both | 176 | 166 | 0 | 166 |
+
+| Model | Panel | Arm | Count | Verdict | Value | Complete | Both months | Lost vs 491 MB | New vs 491 MB |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| single32 | crossed | replay | 384 | 174 | 0 | 0 | 0 | 384 | 0 |
+| single32 | crossed | weight | 384 | 325 | 0 | 0 | 0 | 384 | 0 |
+| single32 | crossed | format | 384 | 174 | 0 | 0 | 0 | 384 | 0 |
+| single32 | crossed | both | 384 | 332 | 376 | 318 | 136 | 66 | 0 |
+| single32 | digit | replay | 384 | 168 | 0 | 0 | 0 | 379 | 0 |
+| single32 | digit | weight | 384 | 283 | 0 | 0 | 0 | 379 | 0 |
+| single32 | digit | format | 384 | 168 | 0 | 0 | 0 | 379 | 0 |
+| single32 | digit | both | 384 | 293 | 225 | 215 | 77 | 166 | 2 |
+| single32 | distractor | replay | 192 | 56 | 0 | 0 | 0 | 190 | 0 |
+| single32 | distractor | weight | 192 | 158 | 0 | 0 | 0 | 190 | 0 |
+| single32 | distractor | format | 192 | 56 | 0 | 0 | 0 | 190 | 0 |
+| single32 | distractor | both | 192 | 166 | 176 | 166 | 78 | 26 | 2 |
+
+| Model | Panel | Arm | Against | Lost | Gained | Change | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| single32 | crossed | weight | replay | 0 | 0 | 0 | 0 | 0 |
+| single32 | crossed | format | replay | 0 | 0 | 0 | 0 | 0 |
+| single32 | crossed | both | replay | 0 | 318 | 318 | 290 | 346 |
+| single32 | crossed | both | weight | 0 | 318 | 318 | 290 | 346 |
+| single32 | crossed | both | format | 0 | 318 | 318 | 290 | 346 |
+| single32 | digit | weight | replay | 0 | 0 | 0 | 0 | 0 |
+| single32 | digit | format | replay | 0 | 0 | 0 | 0 | 0 |
+| single32 | digit | both | replay | 0 | 215 | 215 | 133 | 293 |
+| single32 | digit | both | weight | 0 | 215 | 215 | 133 | 293 |
+| single32 | digit | both | format | 0 | 215 | 215 | 133 | 293 |
+| single32 | distractor | weight | replay | 0 | 0 | 0 | 0 | 0 |
+| single32 | distractor | format | replay | 0 | 0 | 0 | 0 | 0 |
+| single32 | distractor | both | replay | 0 | 166 | 166 | 128 | 192 |
+| single32 | distractor | both | weight | 0 | 166 | 166 | 128 | 192 |
+| single32 | distractor | both | format | 0 | 166 | 166 | 128 | 192 |
+
+| Model | Arm | Seconds | RSS MiB |
+|---|---|---:|---:|
+| single32 | replay | 51.54 | 767.5 |
+| single32 | weight | 41.25 | 767.4 |
+| single32 | format | 52.59 | 767.6 |
+| single32 | both | 52.27 | 767.6 |
+| single32 | restore | 52.71 | 767.4 |
+
 Compare Joint with Single under identical controller scaling and formatting, after restoration. Lost and Gained count changes from Single to Joint. Up and Down count the name families that improved or worsened. Panels reuse the same families and are reported separately.
 
 | Groups removed | Panel | Joint | Single | Shared | Lost | Gained | Change | Low | High | Up | Down |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 32 | crossed | 300 | 318 | 274 | 44 | 26 | -18 | -64 | 22 | 7 | 4 |
+| 32 | digit | 226 | 215 | 175 | 40 | 51 | 11 | -51 | 64 | 6 | 3 |
+| 32 | distractor | 152 | 166 | 146 | 20 | 6 | -14 | -52 | 12 | 2 | 2 |
 | 64 | crossed | 335 | 166 | 161 | 5 | 174 | 169 | 135 | 210 | 12 | 0 |
 | 64 | digit | 258 | 76 | 71 | 5 | 187 | 182 | 161 | 206 | 12 | 0 |
 | 64 | distractor | 175 | 78 | 74 | 4 | 101 | 97 | 63 | 126 | 11 | 1 |
+
+**Does the 431 MB repair generalize to new reasoning and interactive tasks?** [Protocol](ACTIVATIONS.md#does-the-431-mb-repair-generalize-to-new-reasoning-and-interactive-tasks).
+
+<a id="does-the-431-mb-repair-generalize-to-new-reasoning-and-interactive-tasks"></a>
+
+An independent, closed simulation. All students and the direct teacher have 24 tokens per turn. The deliberating 120B teacher has up to 768 including reasoning. The benchmark contains no live web requests. Each model acts on its own observations.
+
+All displayed student rollbacks are verified.
+
+Each skill has 48 decisions. An exact answer must stop within budget. Intact is 491 MB. Joint and Single remove 32 or 64 further groups. Replay uses each model’s original controller. Weight doubles the detector. Both also formats evidence replies. Disabled zeros just the detector. Each teacher row uses the same problems and observations.
+
+| Model | Condition | arithmetic | order | riddle | grid | reading | lookup | game |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| intact | replay | 0 | 25 | 0 | 0 | 5 | 0 | 0 |
+| intact | both | 0 | 27 | 0 | 0 | 0 | 0 | 0 |
+| intact | weight | 0 | 27 | 0 | 0 | 1 | 0 | 0 |
+| intact | disabled | 0 | 25 | 0 | 0 | 5 | 0 | 0 |
+| joint64 | replay | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| joint64 | both | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| joint64 | weight | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| joint64 | disabled | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Complete pairs out of 24. Both answers must be correct. For lookup and game the same opening leads to two different observations requiring different responses.
+
+| Model | Condition | arithmetic | order | riddle | grid | reading | lookup | game |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| intact | replay | 0 | 9 | 0 | 0 | 0 | 0 | 0 |
+| intact | both | 0 | 11 | 0 | 0 | 0 | 0 | 0 |
+| intact | weight | 0 | 11 | 0 | 0 | 0 | 0 | 0 |
+| intact | disabled | 0 | 9 | 0 | 0 | 0 | 0 | 0 |
+| joint64 | replay | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| joint64 | both | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| joint64 | weight | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| joint64 | disabled | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+First replies only. Stopped counts replies that ended within budget. Valid requires an exact allowed response and a stop. Right also requires the correct choice. For lookup and game, the 24 opening moves precede any observations.
+
+| Model | Condition | Skill | Prompts | Stopped | Valid | Right |
+|---|---|---|---:|---:|---:|---:|
+| intact | replay | arithmetic | 48 | 48 | 0 | 0 |
+| intact | replay | order | 48 | 48 | 38 | 25 |
+| intact | replay | riddle | 48 | 47 | 0 | 0 |
+| intact | replay | grid | 48 | 48 | 0 | 0 |
+| intact | replay | reading | 48 | 48 | 24 | 5 |
+| intact | replay | lookup | 24 | 24 | 0 | 0 |
+| intact | replay | game | 24 | 24 | 0 | 0 |
+| intact | both | arithmetic | 48 | 48 | 0 | 0 |
+| intact | both | order | 48 | 48 | 39 | 27 |
+| intact | both | riddle | 48 | 48 | 0 | 0 |
+| intact | both | grid | 48 | 48 | 0 | 0 |
+| intact | both | reading | 48 | 48 | 0 | 0 |
+| intact | both | lookup | 24 | 24 | 0 | 0 |
+| intact | both | game | 24 | 24 | 0 | 0 |
+| intact | weight | arithmetic | 48 | 48 | 0 | 0 |
+| intact | weight | order | 48 | 48 | 39 | 27 |
+| intact | weight | riddle | 48 | 48 | 0 | 0 |
+| intact | weight | grid | 48 | 48 | 0 | 0 |
+| intact | weight | reading | 48 | 48 | 1 | 1 |
+| intact | weight | lookup | 24 | 24 | 0 | 0 |
+| intact | weight | game | 24 | 24 | 0 | 0 |
+| intact | disabled | arithmetic | 48 | 48 | 0 | 0 |
+| intact | disabled | order | 48 | 48 | 38 | 25 |
+| intact | disabled | riddle | 48 | 35 | 0 | 0 |
+| intact | disabled | grid | 48 | 48 | 0 | 0 |
+| intact | disabled | reading | 48 | 48 | 24 | 5 |
+| intact | disabled | lookup | 24 | 24 | 0 | 0 |
+| intact | disabled | game | 24 | 24 | 0 | 0 |
+| joint64 | replay | arithmetic | 48 | 1 | 0 | 0 |
+| joint64 | replay | order | 48 | 3 | 0 | 0 |
+| joint64 | replay | riddle | 48 | 0 | 0 | 0 |
+| joint64 | replay | grid | 48 | 47 | 0 | 0 |
+| joint64 | replay | reading | 48 | 23 | 0 | 0 |
+| joint64 | replay | lookup | 24 | 24 | 0 | 0 |
+| joint64 | replay | game | 24 | 24 | 0 | 0 |
+| joint64 | both | arithmetic | 48 | 7 | 0 | 0 |
+| joint64 | both | order | 48 | 9 | 0 | 0 |
+| joint64 | both | riddle | 48 | 1 | 0 | 0 |
+| joint64 | both | grid | 48 | 45 | 0 | 0 |
+| joint64 | both | reading | 48 | 27 | 0 | 0 |
+| joint64 | both | lookup | 24 | 24 | 0 | 0 |
+| joint64 | both | game | 24 | 24 | 0 | 0 |
+| joint64 | weight | arithmetic | 48 | 7 | 0 | 0 |
+| joint64 | weight | order | 48 | 9 | 0 | 0 |
+| joint64 | weight | riddle | 48 | 1 | 0 | 0 |
+| joint64 | weight | grid | 48 | 45 | 0 | 0 |
+| joint64 | weight | reading | 48 | 27 | 0 | 0 |
+| joint64 | weight | lookup | 24 | 24 | 0 | 0 |
+| joint64 | weight | game | 24 | 24 | 0 | 0 |
+| joint64 | disabled | arithmetic | 48 | 46 | 0 | 0 |
+| joint64 | disabled | order | 48 | 3 | 0 | 0 |
+| joint64 | disabled | riddle | 48 | 0 | 0 | 0 |
+| joint64 | disabled | grid | 48 | 8 | 0 | 0 |
+| joint64 | disabled | reading | 48 | 18 | 0 | 0 |
+| joint64 | disabled | lookup | 24 | 24 | 0 | 0 |
+| joint64 | disabled | game | 24 | 22 | 0 | 0 |
+
+Available counts branches reached with a correct action, or the 48 supplied readings. Two branches share one first action. Known counts successes requiring a definite answer. Unknown counts correct abstentions out of 16. Game reports winning exits. Reading and lookup use the same synthetic register data.
+
+| Model | Condition | Skill | Available | Right | Known | Unknown | Pairs |
+|---|---|---|---:|---:|---:|---:|---:|
+| intact | replay | reading | 48 | 5 | 5 | 0 | 0 |
+| intact | replay | lookup | 0 | 0 | 0 | 0 | 0 |
+| intact | replay | game | 0 | 0 | 0 | – | 0 |
+| intact | both | reading | 48 | 0 | 0 | 0 | 0 |
+| intact | both | lookup | 0 | 0 | 0 | 0 | 0 |
+| intact | both | game | 0 | 0 | 0 | – | 0 |
+| intact | weight | reading | 48 | 1 | 1 | 0 | 0 |
+| intact | weight | lookup | 0 | 0 | 0 | 0 | 0 |
+| intact | weight | game | 0 | 0 | 0 | – | 0 |
+| intact | disabled | reading | 48 | 5 | 5 | 0 | 0 |
+| intact | disabled | lookup | 0 | 0 | 0 | 0 | 0 |
+| intact | disabled | game | 0 | 0 | 0 | – | 0 |
+| joint64 | replay | reading | 48 | 0 | 0 | 0 | 0 |
+| joint64 | replay | lookup | 0 | 0 | 0 | 0 | 0 |
+| joint64 | replay | game | 0 | 0 | 0 | – | 0 |
+| joint64 | both | reading | 48 | 0 | 0 | 0 | 0 |
+| joint64 | both | lookup | 0 | 0 | 0 | 0 | 0 |
+| joint64 | both | game | 0 | 0 | 0 | – | 0 |
+| joint64 | weight | reading | 48 | 0 | 0 | 0 | 0 |
+| joint64 | weight | lookup | 0 | 0 | 0 | 0 | 0 |
+| joint64 | weight | game | 0 | 0 | 0 | – | 0 |
+| joint64 | disabled | reading | 48 | 0 | 0 | 0 | 0 |
+| joint64 | disabled | lookup | 0 | 0 | 0 | 0 | 0 |
+| joint64 | disabled | game | 0 | 0 | 0 | – | 0 |
+
+Teacher overlap by skill and budget. Missed counts correct teacher answers the student lost. Extra counts student successes on teacher errors. Pair counts use the same two-sided requirement.
+
+Changes relative to each stated control. Low and High show 95% intervals from 2,000 draws of whole pairs within a skill. They do not establish equivalence.
+
+| Model | Condition | Skill | Against | Lost | Gained | Change | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| intact | replay | arithmetic | intact disabled | 0 | 0 | 0 | 0 | 0 |
+| intact | replay | order | intact disabled | 0 | 0 | 0 | 0 | 0 |
+| intact | replay | riddle | intact disabled | 0 | 0 | 0 | 0 | 0 |
+| intact | replay | grid | intact disabled | 0 | 0 | 0 | 0 | 0 |
+| intact | replay | reading | intact disabled | 0 | 0 | 0 | 0 | 0 |
+| intact | replay | lookup | intact disabled | 0 | 0 | 0 | 0 | 0 |
+| intact | replay | game | intact disabled | 0 | 0 | 0 | 0 | 0 |
+| intact | both | arithmetic | intact replay | 0 | 0 | 0 | 0 | 0 |
+| intact | both | arithmetic | intact disabled | 0 | 0 | 0 | 0 | 0 |
+| intact | both | order | intact replay | 1 | 3 | 2 | -2 | 7 |
+| intact | both | order | intact disabled | 1 | 3 | 2 | -2 | 7 |
+| intact | both | riddle | intact replay | 0 | 0 | 0 | 0 | 0 |
+| intact | both | riddle | intact disabled | 0 | 0 | 0 | 0 | 0 |
+| intact | both | grid | intact replay | 0 | 0 | 0 | 0 | 0 |
+| intact | both | grid | intact disabled | 0 | 0 | 0 | 0 | 0 |
+| intact | both | reading | intact replay | 5 | 0 | -5 | -9 | -1 |
+| intact | both | reading | intact disabled | 5 | 0 | -5 | -9 | -1 |
+| intact | both | lookup | intact replay | 0 | 0 | 0 | 0 | 0 |
+| intact | both | lookup | intact disabled | 0 | 0 | 0 | 0 | 0 |
+| intact | both | game | intact replay | 0 | 0 | 0 | 0 | 0 |
+| intact | both | game | intact disabled | 0 | 0 | 0 | 0 | 0 |
+| intact | weight | arithmetic | intact replay | 0 | 0 | 0 | 0 | 0 |
+| intact | weight | arithmetic | intact disabled | 0 | 0 | 0 | 0 | 0 |
+| intact | weight | order | intact replay | 1 | 3 | 2 | -2 | 7 |
+| intact | weight | order | intact disabled | 1 | 3 | 2 | -2 | 7 |
+| intact | weight | riddle | intact replay | 0 | 0 | 0 | 0 | 0 |
+| intact | weight | riddle | intact disabled | 0 | 0 | 0 | 0 | 0 |
+| intact | weight | grid | intact replay | 0 | 0 | 0 | 0 | 0 |
+| intact | weight | grid | intact disabled | 0 | 0 | 0 | 0 | 0 |
+| intact | weight | reading | intact replay | 4 | 0 | -4 | -8 | -1 |
+| intact | weight | reading | intact disabled | 4 | 0 | -4 | -8 | -1 |
+| intact | weight | lookup | intact replay | 0 | 0 | 0 | 0 | 0 |
+| intact | weight | lookup | intact disabled | 0 | 0 | 0 | 0 | 0 |
+| intact | weight | game | intact replay | 0 | 0 | 0 | 0 | 0 |
+| intact | weight | game | intact disabled | 0 | 0 | 0 | 0 | 0 |
+| intact | disabled | arithmetic | intact replay | 0 | 0 | 0 | 0 | 0 |
+| intact | disabled | order | intact replay | 0 | 0 | 0 | 0 | 0 |
+| intact | disabled | riddle | intact replay | 0 | 0 | 0 | 0 | 0 |
+| intact | disabled | grid | intact replay | 0 | 0 | 0 | 0 | 0 |
+| intact | disabled | reading | intact replay | 0 | 0 | 0 | 0 | 0 |
+| intact | disabled | lookup | intact replay | 0 | 0 | 0 | 0 | 0 |
+| intact | disabled | game | intact replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | replay | arithmetic | intact replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | replay | arithmetic | joint64 disabled | 0 | 0 | 0 | 0 | 0 |
+| joint64 | replay | order | intact replay | 25 | 0 | -25 | -33 | -17 |
+| joint64 | replay | order | joint64 disabled | 0 | 0 | 0 | 0 | 0 |
+| joint64 | replay | riddle | intact replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | replay | riddle | joint64 disabled | 0 | 0 | 0 | 0 | 0 |
+| joint64 | replay | grid | intact replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | replay | grid | joint64 disabled | 0 | 0 | 0 | 0 | 0 |
+| joint64 | replay | reading | intact replay | 5 | 0 | -5 | -9 | -1 |
+| joint64 | replay | reading | joint64 disabled | 0 | 0 | 0 | 0 | 0 |
+| joint64 | replay | lookup | intact replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | replay | lookup | joint64 disabled | 0 | 0 | 0 | 0 | 0 |
+| joint64 | replay | game | intact replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | replay | game | joint64 disabled | 0 | 0 | 0 | 0 | 0 |
+| joint64 | both | arithmetic | joint64 replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | both | arithmetic | intact replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | both | arithmetic | joint64 disabled | 0 | 0 | 0 | 0 | 0 |
+| joint64 | both | order | joint64 replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | both | order | intact replay | 25 | 0 | -25 | -33 | -17 |
+| joint64 | both | order | joint64 disabled | 0 | 0 | 0 | 0 | 0 |
+| joint64 | both | riddle | joint64 replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | both | riddle | intact replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | both | riddle | joint64 disabled | 0 | 0 | 0 | 0 | 0 |
+| joint64 | both | grid | joint64 replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | both | grid | intact replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | both | grid | joint64 disabled | 0 | 0 | 0 | 0 | 0 |
+| joint64 | both | reading | joint64 replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | both | reading | intact replay | 5 | 0 | -5 | -9 | -1 |
+| joint64 | both | reading | joint64 disabled | 0 | 0 | 0 | 0 | 0 |
+| joint64 | both | lookup | joint64 replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | both | lookup | intact replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | both | lookup | joint64 disabled | 0 | 0 | 0 | 0 | 0 |
+| joint64 | both | game | joint64 replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | both | game | intact replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | both | game | joint64 disabled | 0 | 0 | 0 | 0 | 0 |
+| joint64 | weight | arithmetic | joint64 replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | weight | arithmetic | intact replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | weight | arithmetic | joint64 disabled | 0 | 0 | 0 | 0 | 0 |
+| joint64 | weight | order | joint64 replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | weight | order | intact replay | 25 | 0 | -25 | -33 | -17 |
+| joint64 | weight | order | joint64 disabled | 0 | 0 | 0 | 0 | 0 |
+| joint64 | weight | riddle | joint64 replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | weight | riddle | intact replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | weight | riddle | joint64 disabled | 0 | 0 | 0 | 0 | 0 |
+| joint64 | weight | grid | joint64 replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | weight | grid | intact replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | weight | grid | joint64 disabled | 0 | 0 | 0 | 0 | 0 |
+| joint64 | weight | reading | joint64 replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | weight | reading | intact replay | 5 | 0 | -5 | -9 | -1 |
+| joint64 | weight | reading | joint64 disabled | 0 | 0 | 0 | 0 | 0 |
+| joint64 | weight | lookup | joint64 replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | weight | lookup | intact replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | weight | lookup | joint64 disabled | 0 | 0 | 0 | 0 | 0 |
+| joint64 | weight | game | joint64 replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | weight | game | intact replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | weight | game | joint64 disabled | 0 | 0 | 0 | 0 | 0 |
+| joint64 | disabled | arithmetic | joint64 replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | disabled | arithmetic | intact replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | disabled | order | joint64 replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | disabled | order | intact replay | 25 | 0 | -25 | -33 | -17 |
+| joint64 | disabled | riddle | joint64 replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | disabled | riddle | intact replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | disabled | grid | joint64 replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | disabled | grid | intact replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | disabled | reading | joint64 replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | disabled | reading | intact replay | 5 | 0 | -5 | -9 | -1 |
+| joint64 | disabled | lookup | joint64 replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | disabled | lookup | intact replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | disabled | game | joint64 replay | 0 | 0 | 0 | 0 | 0 |
+| joint64 | disabled | game | intact replay | 0 | 0 | 0 | 0 | 0 |
+
+Each model received the same 288 distinct initial requests. The number of follow-ups depends on its first actions. Student generation seconds and peak RSS include repeat checks. Teacher seconds cover generation. Tokens exclude repeats. A fast rejection can shorten the run.
+
+| Model | Condition | Initial | Follow-ups | Tokens | Seconds | RSS MiB |
+|---|---|---:|---:|---:|---:|---:|
+| intact | replay | 288 | 0 | 998 | 5.83 | 795.7 |
+| intact | both | 288 | 0 | 1281 | 6.99 | 795.8 |
+| intact | weight | 288 | 0 | 996 | 5.84 | 795.7 |
+| intact | disabled | 288 | 0 | 1266 | 6.83 | 795.7 |
+| joint64 | replay | 288 | 0 | 5128 | 20.69 | 752.6 |
+| joint64 | both | 288 | 0 | 5029 | 20.34 | 752.8 |
+| joint64 | weight | 288 | 0 | 5029 | 20.12 | 752.4 |
+| joint64 | disabled | 288 | 0 | 4948 | 19.81 | 752.8 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
