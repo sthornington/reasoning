@@ -172,3 +172,16 @@ class ActionTests(TestCase):
             self.assertNotEqual(
                 control.marker(control.FULL, split), control.source.DONE
             )
+
+    def test_conservation_counts_keep_distinct_skills_and_pairs(self):
+        full = {(r.skill, r.pair, r.version): (True, True) for r in p.panel(p.FRESH)}
+        partial = dict(full)
+        partial[q.MATH, 0, 0] = (True, False)
+        partial[q.ORDER, 0, 0] = (True, False)
+        full[q.GRID, 0, 0] = (True, False)
+        out = report.metrics(
+            {("3B", "free", "fresh"): (full,), ("intact", "long", "fresh"): (partial,)}
+        )
+        self.assertIn(
+            "| intact | long | fresh | 335 | 333 | 2 | 1 | 167 | 165 | 2 | 1 |", out
+        )

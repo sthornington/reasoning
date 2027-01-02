@@ -94734,6 +94734,10 @@ Decisions out of 48 per skill. The learned action layers have nine possible outp
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
 | intact | free | fresh | 0 | 14 | 0 | 0 | 5 | 0 | 0 |
 | intact | free | reworded | 0 | 9 | 4 | 0 | 12 | 0 | 0 |
+| joint64 | free | fresh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| joint64 | free | reworded | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3B | free | fresh | 24 | 42 | 24 | 25 | 26 | 12 | 1 |
+| 3B | free | reworded | 24 | 41 | 24 | 25 | 23 | 14 | 0 |
 | intact | same-direct | fresh | 24 | 25 | 24 | 14 | 33 | 19 | 24 |
 | intact | same-direct | reworded | 21 | 20 | 24 | 24 | 28 | 9 | 16 |
 | intact | same-long | fresh | 36 | 26 | 32 | 19 | 34 | 21 | 23 |
@@ -94750,6 +94754,14 @@ Decisions out of 48 per skill. The learned action layers have nine possible outp
 | intact | shuffled | reworded | 24 | 24 | 24 | 0 | 11 | 0 | 0 |
 | intact | long | fresh | 36 | 26 | 33 | 21 | 35 | 21 | 23 |
 | intact | long | reworded | 24 | 24 | 30 | 24 | 29 | 10 | 17 |
+| joint64 | same-direct | fresh | 24 | 20 | 24 | 17 | 27 | 15 | 21 |
+| joint64 | same-direct | reworded | 24 | 21 | 24 | 18 | 26 | 7 | 13 |
+| joint64 | same-long | fresh | 35 | 23 | 31 | 15 | 30 | 16 | 23 |
+| joint64 | same-long | reworded | 24 | 22 | 32 | 22 | 26 | 8 | 15 |
+| joint64 | last-long | fresh | 37 | 24 | 32 | 24 | 29 | 17 | 22 |
+| joint64 | last-long | reworded | 24 | 25 | 32 | 24 | 20 | 11 | 17 |
+| joint64 | permuted | fresh | 30 | 22 | 21 | 0 | 12 | 11 | 15 |
+| joint64 | permuted | reworded | 27 | 25 | 25 | 2 | 12 | 11 | 12 |
 | joint64 | selected | fresh | 24 | 19 | 24 | 24 | 27 | 13 | 21 |
 | joint64 | selected | reworded | 24 | 22 | 24 | 24 | 25 | 7 | 13 |
 | joint64 | last | fresh | 24 | 24 | 24 | 24 | 28 | 16 | 19 |
@@ -94765,6 +94777,10 @@ Both variants correct out of 24 pairs. Fresh changes the examples. Reworded asks
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
 | intact | free | fresh | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
 | intact | free | reworded | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| joint64 | free | fresh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| joint64 | free | reworded | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 3B | free | fresh | 0 | 18 | 0 | 1 | 5 | 3 | 0 |
+| 3B | free | reworded | 0 | 17 | 0 | 1 | 2 | 3 | 0 |
 | intact | same-direct | fresh | 0 | 5 | 0 | 0 | 9 | 5 | 4 |
 | intact | same-direct | reworded | 0 | 4 | 0 | 0 | 6 | 1 | 4 |
 | intact | same-long | fresh | 12 | 6 | 10 | 0 | 10 | 6 | 5 |
@@ -94781,6 +94797,14 @@ Both variants correct out of 24 pairs. Fresh changes the examples. Reworded asks
 | intact | shuffled | reworded | 0 | 2 | 0 | 0 | 1 | 0 | 0 |
 | intact | long | fresh | 12 | 6 | 10 | 0 | 11 | 6 | 5 |
 | intact | long | reworded | 0 | 0 | 6 | 0 | 6 | 3 | 4 |
+| joint64 | same-direct | fresh | 0 | 3 | 0 | 0 | 5 | 3 | 5 |
+| joint64 | same-direct | reworded | 0 | 7 | 0 | 0 | 4 | 2 | 3 |
+| joint64 | same-long | fresh | 11 | 3 | 8 | 0 | 6 | 3 | 5 |
+| joint64 | same-long | reworded | 1 | 0 | 8 | 0 | 3 | 2 | 3 |
+| joint64 | last-long | fresh | 14 | 4 | 8 | 0 | 5 | 4 | 4 |
+| joint64 | last-long | reworded | 0 | 2 | 8 | 0 | 1 | 4 | 3 |
+| joint64 | permuted | fresh | 7 | 0 | 0 | 0 | 0 | 1 | 2 |
+| joint64 | permuted | reworded | 4 | 2 | 1 | 0 | 1 | 1 | 0 |
 | joint64 | selected | fresh | 0 | 2 | 0 | 0 | 5 | 1 | 5 |
 | joint64 | selected | reworded | 0 | 6 | 0 | 0 | 3 | 2 | 2 |
 | joint64 | last | fresh | 0 | 4 | 0 | 0 | 6 | 4 | 3 |
@@ -94790,6 +94814,47 @@ Both variants correct out of 24 pairs. Fresh changes the examples. Reworded asks
 | joint64 | long | fresh | 11 | 2 | 8 | 0 | 14 | 4 | 5 |
 | joint64 | long | reworded | 0 | 0 | 11 | 0 | 6 | 2 | 3 |
 
+Overlap with the original 3B model on these exact cases. Its free responses have up to 24 tokens. These are descriptive counts across the seven skills. Every lost answer or pair remains a loss even if the compact system solved other problems.
+
+| Model | Weights | Panel | 3B right | Kept | Lost | Gained | 3B pairs | Kept | Lost | Gained |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| intact | free | fresh | 154 | 15 | 139 | 4 | 27 | 1 | 26 | 3 |
+| intact | free | reworded | 151 | 20 | 131 | 5 | 23 | 0 | 23 | 0 |
+| joint64 | free | fresh | 154 | 0 | 154 | 0 | 27 | 0 | 27 | 0 |
+| joint64 | free | reworded | 151 | 0 | 151 | 0 | 23 | 0 | 23 | 0 |
+| intact | same-direct | fresh | 154 | 93 | 61 | 70 | 27 | 3 | 24 | 20 |
+| intact | same-direct | reworded | 151 | 81 | 70 | 61 | 23 | 5 | 18 | 10 |
+| intact | same-long | fresh | 154 | 82 | 72 | 109 | 27 | 2 | 25 | 47 |
+| intact | same-long | reworded | 151 | 71 | 80 | 84 | 23 | 2 | 21 | 14 |
+| intact | last-long | fresh | 154 | 97 | 57 | 87 | 27 | 2 | 25 | 37 |
+| intact | last-long | reworded | 151 | 88 | 63 | 73 | 23 | 0 | 23 | 27 |
+| intact | permuted | fresh | 154 | 55 | 99 | 90 | 27 | 2 | 25 | 14 |
+| intact | permuted | reworded | 151 | 33 | 118 | 69 | 23 | 1 | 22 | 2 |
+| intact | selected | fresh | 154 | 116 | 38 | 56 | 27 | 3 | 24 | 21 |
+| intact | selected | reworded | 151 | 108 | 43 | 38 | 23 | 3 | 20 | 9 |
+| intact | last | fresh | 154 | 113 | 41 | 55 | 27 | 2 | 25 | 17 |
+| intact | last | reworded | 151 | 104 | 47 | 38 | 23 | 0 | 23 | 8 |
+| intact | shuffled | fresh | 154 | 103 | 51 | 5 | 27 | 0 | 27 | 0 |
+| intact | shuffled | reworded | 151 | 76 | 75 | 7 | 23 | 2 | 21 | 1 |
+| intact | long | fresh | 154 | 83 | 71 | 112 | 27 | 3 | 24 | 47 |
+| intact | long | reworded | 151 | 71 | 80 | 87 | 23 | 1 | 22 | 18 |
+| joint64 | same-direct | fresh | 154 | 101 | 53 | 47 | 27 | 2 | 25 | 14 |
+| joint64 | same-direct | reworded | 151 | 101 | 50 | 32 | 23 | 4 | 19 | 12 |
+| joint64 | same-long | fresh | 154 | 75 | 79 | 98 | 27 | 1 | 26 | 35 |
+| joint64 | same-long | reworded | 151 | 56 | 95 | 93 | 23 | 0 | 23 | 17 |
+| joint64 | last-long | fresh | 154 | 99 | 55 | 86 | 27 | 3 | 24 | 36 |
+| joint64 | last-long | reworded | 151 | 94 | 57 | 59 | 23 | 2 | 21 | 16 |
+| joint64 | permuted | fresh | 154 | 51 | 103 | 60 | 27 | 0 | 27 | 10 |
+| joint64 | permuted | reworded | 151 | 61 | 90 | 53 | 23 | 1 | 22 | 8 |
+| joint64 | selected | fresh | 154 | 108 | 46 | 44 | 27 | 2 | 25 | 11 |
+| joint64 | selected | reworded | 151 | 108 | 43 | 31 | 23 | 3 | 20 | 10 |
+| joint64 | last | fresh | 154 | 116 | 38 | 43 | 27 | 4 | 23 | 13 |
+| joint64 | last | reworded | 151 | 96 | 55 | 34 | 23 | 4 | 19 | 4 |
+| joint64 | shuffled | fresh | 154 | 103 | 51 | 2 | 27 | 0 | 27 | 0 |
+| joint64 | shuffled | reworded | 151 | 47 | 104 | 18 | 23 | 0 | 23 | 0 |
+| joint64 | long | fresh | 154 | 80 | 74 | 109 | 27 | 2 | 25 | 42 |
+| joint64 | long | reworded | 151 | 48 | 103 | 99 | 23 | 1 | 22 | 21 |
+
 Interactive tasks require an independent opening. Each successful opening leads to two possible continuations.
 
 | Model | Weights | Panel | Skill | Openings | Right | Pairs |
@@ -94798,6 +94863,14 @@ Interactive tasks require an independent opening. Each successful opening leads 
 | intact | free | fresh | game | 0 | 0 | 0 |
 | intact | free | reworded | lookup | 0 | 0 | 0 |
 | intact | free | reworded | game | 0 | 0 | 0 |
+| joint64 | free | fresh | lookup | 0 | 0 | 0 |
+| joint64 | free | fresh | game | 0 | 0 | 0 |
+| joint64 | free | reworded | lookup | 0 | 0 | 0 |
+| joint64 | free | reworded | game | 0 | 0 | 0 |
+| 3B | free | fresh | lookup | 9 | 12 | 3 |
+| 3B | free | fresh | game | 24 | 1 | 0 |
+| 3B | free | reworded | lookup | 11 | 14 | 3 |
+| 3B | free | reworded | game | 22 | 0 | 0 |
 | intact | same-direct | fresh | lookup | 15 | 19 | 5 |
 | intact | same-direct | fresh | game | 20 | 24 | 4 |
 | intact | same-direct | reworded | lookup | 8 | 9 | 1 |
@@ -94830,6 +94903,22 @@ Interactive tasks require an independent opening. Each successful opening leads 
 | intact | long | fresh | game | 20 | 23 | 5 |
 | intact | long | reworded | lookup | 7 | 10 | 3 |
 | intact | long | reworded | game | 16 | 17 | 4 |
+| joint64 | same-direct | fresh | lookup | 13 | 15 | 3 |
+| joint64 | same-direct | fresh | game | 19 | 21 | 5 |
+| joint64 | same-direct | reworded | lookup | 6 | 7 | 2 |
+| joint64 | same-direct | reworded | game | 14 | 13 | 3 |
+| joint64 | same-long | fresh | lookup | 13 | 16 | 3 |
+| joint64 | same-long | fresh | game | 19 | 23 | 5 |
+| joint64 | same-long | reworded | lookup | 6 | 8 | 2 |
+| joint64 | same-long | reworded | game | 14 | 15 | 3 |
+| joint64 | last-long | fresh | lookup | 13 | 17 | 4 |
+| joint64 | last-long | fresh | game | 19 | 22 | 4 |
+| joint64 | last-long | reworded | lookup | 9 | 11 | 4 |
+| joint64 | last-long | reworded | game | 14 | 17 | 3 |
+| joint64 | permuted | fresh | lookup | 14 | 11 | 1 |
+| joint64 | permuted | fresh | game | 14 | 15 | 2 |
+| joint64 | permuted | reworded | lookup | 13 | 11 | 1 |
+| joint64 | permuted | reworded | game | 13 | 12 | 0 |
 | joint64 | selected | fresh | lookup | 13 | 13 | 1 |
 | joint64 | selected | fresh | game | 19 | 21 | 5 |
 | joint64 | selected | reworded | lookup | 6 | 7 | 2 |
@@ -94893,6 +94982,48 @@ Same-long compared with three controls on the identical training turns. Lost and
 | intact | reworded | reading | permuted | 4 | 16 | 12 | 6 | 18 | 0 | 5 |
 | intact | reworded | lookup | permuted | 5 | 6 | 1 | -6 | 7 | 0 | 0 |
 | intact | reworded | game | permuted | 5 | 14 | 9 | 0 | 18 | 0 | 4 |
+| joint64 | fresh | arithmetic | same-direct | 4 | 15 | 11 | 6 | 16 | 0 | 11 |
+| joint64 | fresh | order | same-direct | 4 | 7 | 3 | -2 | 8 | 2 | 2 |
+| joint64 | fresh | riddle | same-direct | 8 | 15 | 7 | 2 | 12 | 0 | 8 |
+| joint64 | fresh | grid | same-direct | 17 | 15 | -2 | -8 | 5 | 0 | 0 |
+| joint64 | fresh | reading | same-direct | 1 | 4 | 3 | -1 | 7 | 1 | 2 |
+| joint64 | fresh | lookup | same-direct | 4 | 5 | 1 | -3 | 5 | 2 | 2 |
+| joint64 | fresh | game | same-direct | 0 | 2 | 2 | 0 | 5 | 0 | 0 |
+| joint64 | fresh | arithmetic | last-long | 5 | 3 | -2 | -7 | 4 | 4 | 1 |
+| joint64 | fresh | order | last-long | 9 | 8 | -1 | -6 | 4 | 2 | 1 |
+| joint64 | fresh | riddle | last-long | 6 | 5 | -1 | -7 | 5 | 4 | 4 |
+| joint64 | fresh | grid | last-long | 24 | 15 | -9 | -13 | -4 | 0 | 0 |
+| joint64 | fresh | reading | last-long | 1 | 2 | 1 | -2 | 4 | 1 | 2 |
+| joint64 | fresh | lookup | last-long | 6 | 5 | -1 | -7 | 4 | 3 | 2 |
+| joint64 | fresh | game | last-long | 1 | 2 | 1 | -2 | 4 | 0 | 1 |
+| joint64 | fresh | arithmetic | permuted | 7 | 12 | 5 | -1 | 11 | 3 | 7 |
+| joint64 | fresh | order | permuted | 11 | 12 | 1 | -5 | 7 | 0 | 3 |
+| joint64 | fresh | riddle | permuted | 7 | 17 | 10 | 4 | 16 | 0 | 8 |
+| joint64 | fresh | grid | permuted | 0 | 15 | 15 | 11 | 20 | 0 | 0 |
+| joint64 | fresh | reading | permuted | 1 | 19 | 18 | 13 | 23 | 0 | 6 |
+| joint64 | fresh | lookup | permuted | 5 | 10 | 5 | -2 | 12 | 0 | 2 |
+| joint64 | fresh | game | permuted | 6 | 14 | 8 | 0 | 17 | 1 | 4 |
+| joint64 | reworded | arithmetic | same-direct | 22 | 22 | 0 | -3 | 3 | 0 | 1 |
+| joint64 | reworded | order | same-direct | 7 | 8 | 1 | -7 | 8 | 7 | 0 |
+| joint64 | reworded | riddle | same-direct | 8 | 16 | 8 | 4 | 12 | 0 | 8 |
+| joint64 | reworded | grid | same-direct | 18 | 22 | 4 | -1 | 9 | 0 | 0 |
+| joint64 | reworded | reading | same-direct | 1 | 1 | 0 | -3 | 3 | 1 | 0 |
+| joint64 | reworded | lookup | same-direct | 3 | 4 | 1 | -2 | 4 | 1 | 1 |
+| joint64 | reworded | game | same-direct | 1 | 3 | 2 | -2 | 6 | 1 | 1 |
+| joint64 | reworded | arithmetic | last-long | 22 | 22 | 0 | -3 | 3 | 0 | 1 |
+| joint64 | reworded | order | last-long | 6 | 3 | -3 | -7 | 1 | 2 | 0 |
+| joint64 | reworded | riddle | last-long | 4 | 4 | 0 | -5 | 5 | 3 | 3 |
+| joint64 | reworded | grid | last-long | 24 | 22 | -2 | -5 | 0 | 0 | 0 |
+| joint64 | reworded | reading | last-long | 2 | 8 | 6 | 1 | 11 | 1 | 3 |
+| joint64 | reworded | lookup | last-long | 4 | 1 | -3 | -10 | 2 | 2 | 0 |
+| joint64 | reworded | game | last-long | 5 | 3 | -2 | -7 | 3 | 1 | 1 |
+| joint64 | reworded | arithmetic | permuted | 9 | 6 | -3 | -7 | 1 | 4 | 1 |
+| joint64 | reworded | order | permuted | 10 | 7 | -3 | -7 | 1 | 2 | 0 |
+| joint64 | reworded | riddle | permuted | 10 | 17 | 7 | 2 | 12 | 1 | 8 |
+| joint64 | reworded | grid | permuted | 1 | 21 | 20 | 15 | 24 | 0 | 0 |
+| joint64 | reworded | reading | permuted | 4 | 18 | 14 | 7 | 20 | 1 | 3 |
+| joint64 | reworded | lookup | permuted | 7 | 4 | -3 | -10 | 4 | 1 | 2 |
+| joint64 | reworded | game | permuted | 6 | 9 | 3 | -4 | 10 | 0 | 3 |
 
 Overlap with the teacher on the same decisions. Extras do not cancel missed teacher successes.
 
@@ -94955,6 +95086,16 @@ Timing includes repeated inferences and excludes loading. The full vocabulary pr
 | intact | long | reworded | 288 | 46 | 2.90 | 795.8 |
 | intact | restore | fresh | 288 | 70 | 3.09 | 795.8 |
 | intact | restore | reworded | 288 | 46 | 2.89 | 795.8 |
+| joint64 | same-direct | fresh | 288 | 64 | 2.73 | 744.8 |
+| joint64 | same-direct | reworded | 288 | 40 | 2.56 | 744.8 |
+| joint64 | same-long | fresh | 288 | 64 | 2.74 | 744.8 |
+| joint64 | same-long | reworded | 288 | 40 | 2.55 | 744.8 |
+| joint64 | last-long | fresh | 288 | 64 | 2.73 | 744.7 |
+| joint64 | last-long | reworded | 288 | 46 | 2.59 | 744.8 |
+| joint64 | permuted | fresh | 288 | 56 | 2.73 | 744.7 |
+| joint64 | permuted | reworded | 288 | 52 | 2.69 | 744.9 |
+| joint64 | restore | fresh | 288 | 64 | 2.79 | 744.6 |
+| joint64 | restore | reworded | 288 | 40 | 2.59 | 744.7 |
 | joint64 | selected | fresh | 288 | 64 | 2.78 | 744.8 |
 | joint64 | selected | reworded | 288 | 40 | 2.61 | 744.8 |
 | joint64 | last | fresh | 288 | 64 | 2.80 | 744.8 |
@@ -94985,6 +95126,14 @@ The removal-only rule answers YES when at most nine tiles were removed. This sim
 | intact | last-long | reworded | 48 | 36 | 12 | 12 | 42 |
 | intact | permuted | fresh | 48 | 34 | 10 | 10 | 22 |
 | intact | permuted | reworded | 48 | 0 | 0 | 2 | 0 |
+| joint64 | same-direct | fresh | 48 | 24 | 0 | 0 | 36 |
+| joint64 | same-direct | reworded | 48 | 24 | 0 | 0 | 36 |
+| joint64 | same-long | fresh | 48 | 35 | 11 | 11 | 41 |
+| joint64 | same-long | reworded | 48 | 24 | 1 | 3 | 14 |
+| joint64 | last-long | fresh | 48 | 37 | 14 | 15 | 43 |
+| joint64 | last-long | reworded | 48 | 24 | 0 | 0 | 36 |
+| joint64 | permuted | fresh | 48 | 30 | 7 | 8 | 30 |
+| joint64 | permuted | reworded | 48 | 27 | 4 | 5 | 27 |
 
 On the counterfactual tests, each pair changes a single number. Changing red, blue or the threshold must reverse the conclusion with the removal count fixed. The other conditions move the removal count across nine while the conclusion stays YES, switches or stays NO. Every control uses the same frozen files.
 
@@ -95050,6 +95199,54 @@ On the counterfactual tests, each pair changes a single number. Changing red, bl
 | intact | permuted | reworded | same yes | 48 | 2 | 0 | 2 | 2 |
 | intact | permuted | reworded | switch | 48 | 3 | 0 | 2 | 3 |
 | intact | permuted | reworded | same no | 48 | 0 | 0 | 1 | 0 |
+| joint64 | same-direct | fresh | red | 96 | 48 | 0 | 0 | 48 |
+| joint64 | same-direct | fresh | blue | 96 | 48 | 0 | 0 | 48 |
+| joint64 | same-direct | fresh | threshold | 96 | 48 | 0 | 0 | 48 |
+| joint64 | same-direct | fresh | same yes | 48 | 0 | 0 | 0 | 24 |
+| joint64 | same-direct | fresh | switch | 48 | 24 | 0 | 0 | 24 |
+| joint64 | same-direct | fresh | same no | 48 | 48 | 24 | 0 | 24 |
+| joint64 | same-direct | reworded | red | 96 | 48 | 0 | 0 | 48 |
+| joint64 | same-direct | reworded | blue | 96 | 48 | 0 | 0 | 48 |
+| joint64 | same-direct | reworded | threshold | 96 | 48 | 0 | 0 | 48 |
+| joint64 | same-direct | reworded | same yes | 48 | 0 | 0 | 0 | 24 |
+| joint64 | same-direct | reworded | switch | 48 | 24 | 0 | 0 | 24 |
+| joint64 | same-direct | reworded | same no | 48 | 48 | 24 | 0 | 24 |
+| joint64 | same-long | fresh | red | 96 | 46 | 2 | 6 | 86 |
+| joint64 | same-long | fresh | blue | 96 | 44 | 0 | 4 | 90 |
+| joint64 | same-long | fresh | threshold | 96 | 47 | 1 | 3 | 89 |
+| joint64 | same-long | fresh | same yes | 48 | 29 | 5 | 19 | 43 |
+| joint64 | same-long | fresh | switch | 48 | 41 | 17 | 17 | 41 |
+| joint64 | same-long | fresh | same no | 48 | 20 | 0 | 20 | 44 |
+| joint64 | same-long | reworded | red | 96 | 47 | 0 | 2 | 51 |
+| joint64 | same-long | reworded | blue | 96 | 46 | 0 | 1 | 50 |
+| joint64 | same-long | reworded | threshold | 96 | 48 | 1 | 1 | 49 |
+| joint64 | same-long | reworded | same yes | 48 | 45 | 21 | 3 | 25 |
+| joint64 | same-long | reworded | switch | 48 | 25 | 1 | 3 | 25 |
+| joint64 | same-long | reworded | same no | 48 | 1 | 0 | 3 | 25 |
+| joint64 | last-long | fresh | red | 96 | 47 | 3 | 7 | 87 |
+| joint64 | last-long | fresh | blue | 96 | 46 | 0 | 2 | 88 |
+| joint64 | last-long | fresh | threshold | 96 | 49 | 2 | 3 | 87 |
+| joint64 | last-long | fresh | same yes | 48 | 30 | 6 | 18 | 42 |
+| joint64 | last-long | fresh | switch | 48 | 43 | 19 | 19 | 43 |
+| joint64 | last-long | fresh | same no | 48 | 18 | 0 | 18 | 42 |
+| joint64 | last-long | reworded | red | 96 | 48 | 0 | 2 | 48 |
+| joint64 | last-long | reworded | blue | 96 | 47 | 0 | 2 | 48 |
+| joint64 | last-long | reworded | threshold | 96 | 48 | 0 | 1 | 48 |
+| joint64 | last-long | reworded | same yes | 48 | 0 | 0 | 0 | 24 |
+| joint64 | last-long | reworded | switch | 48 | 24 | 0 | 1 | 24 |
+| joint64 | last-long | reworded | same no | 48 | 47 | 23 | 1 | 24 |
+| joint64 | permuted | fresh | red | 96 | 45 | 6 | 15 | 55 |
+| joint64 | permuted | fresh | blue | 96 | 43 | 3 | 11 | 53 |
+| joint64 | permuted | fresh | threshold | 96 | 54 | 9 | 12 | 54 |
+| joint64 | permuted | fresh | same yes | 48 | 37 | 15 | 7 | 25 |
+| joint64 | permuted | fresh | switch | 48 | 24 | 3 | 6 | 24 |
+| joint64 | permuted | fresh | same no | 48 | 19 | 7 | 5 | 25 |
+| joint64 | permuted | reworded | red | 96 | 50 | 7 | 12 | 56 |
+| joint64 | permuted | reworded | blue | 96 | 46 | 2 | 6 | 54 |
+| joint64 | permuted | reworded | threshold | 96 | 51 | 8 | 13 | 59 |
+| joint64 | permuted | reworded | same yes | 48 | 37 | 16 | 5 | 27 |
+| joint64 | permuted | reworded | switch | 48 | 27 | 3 | 3 | 27 |
+| joint64 | permuted | reworded | same no | 48 | 9 | 3 | 3 | 27 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

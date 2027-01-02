@@ -42,6 +42,7 @@ def decisions(result):
 def metrics(records):
     acc, pairs, actions, retained = [], [], [], []
     comparisons = []
+    original = []
     for (model, a, s), results in records.items():
         t0 = decisions(results)
         key = [model, a, s]
@@ -52,6 +53,21 @@ def metrics(records):
             actions.append(row(*key, k, opens, len(hits), len(both)))
         if a == "teacher":
             continue
+        if model in n.MODELS and (free.FULL, "free", s) in records:
+            before = decisions(records[free.FULL, "free", s])
+            overlap = []
+            for idx in (0, 1):
+                source = {(k, v) for k, r in before.items() for v in r[idx]}
+                current = {(k, v) for k, r in t0.items() for v in r[idx]}
+                overlap.extend(
+                    (
+                        len(source),
+                        len(source & current),
+                        len(source - current),
+                        len(current - source),
+                    )
+                )
+            original.append(row(*key, *overlap))
         if a == common.DEEP:
             for base in (common.DIRECT, common.FINAL, common.ORDERED):
                 control = decisions(records[model, base, s])
@@ -98,6 +114,13 @@ def metrics(records):
         "Both variants correct out of 24 pairs. Fresh changes the examples. Reworded asks the same new questions after a language or presentation change.",
         "",
         *table(fields, pairs, 3),
+        "Overlap with the original 3B model on these exact cases. Its free responses have up to 24 tokens. These are descriptive counts across the seven skills. Every lost answer or pair remains a loss even if the compact system solved other problems.",
+        "",
+        *table(
+            "Model/Weights/Panel/3B right/Kept/Lost/Gained/3B pairs/Kept/Lost/Gained",
+            original,
+            3,
+        ),
         "Interactive tasks require an independent opening. Each successful opening leads to two possible continuations.",
         "",
         *table("Model/Weights/Panel/Skill/Openings/Right/Pairs", actions, 4),

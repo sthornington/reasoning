@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 491 MB model completed 50 new pairs after action training, up from four. A shortcut explained much of the arithmetic result.](#did-the-compact-model-learn-to-reason-or-to-follow-a-cue)** When we fixed the number of tiles removed and changed another quantity, the matched model solved just 5 of 144 pairs.
+**[The 491 MB action model completed 50 new pairs, but kept only three of the original 3B model’s 27.](#did-the-compact-model-learn-to-reason-or-to-follow-a-cue)** When we fixed the number of tiles removed and changed another quantity, the matched model solved just 5 of 144 pairs.
 
 ## How the student reached 712.7 MB
 
@@ -3182,28 +3182,45 @@ We replaced the evidence controller with one 101,416-byte layer trained to choos
 
 | System | Fresh decisions out of 336 | Fresh pairs out of 168 | Reworded decisions out of 336 | Reworded pairs out of 168 |
 |---|---:|---:|---:|---:|
+| Original 3B, free replies | 154 | 27 | 151 | 23 |
 | 491 MB, earlier free replies | 19 | 4 | 25 | 0 |
 | 491 MB, direct teacher actions | 172 | 24 | 146 | 12 |
 | 491 MB, longer teacher actions | 195 | 50 | 158 | 19 |
+| 431 MB, earlier free replies | 0 | 0 | 0 | 0 |
 | 431 MB, direct teacher actions | 152 | 13 | 139 | 13 |
 | 431 MB, longer teacher actions | 189 | 44 | 147 | 22 |
 
-The 491 MB student trained on the longer teacher’s actions selected 15 of 24 requested registers and 20 of 24 working scanners on the fresh examples. It completed both possible responses on six lookup pairs and five game pairs. The 431 MB student completed four lookup pairs and five game pairs. With the order of the register and scanner clues reversed, those counts fell to two and three. The teacher comparison on these new examples is a separate run.
+The 491 MB student trained on the longer teacher’s actions selected 15 of 24 requested registers and 20 of 24 working scanners on the fresh examples. It completed both possible responses on six lookup pairs and five game pairs. The 431 MB student completed four lookup pairs and five game pairs. With the order of the register and scanner clues reversed, those counts fell to two and three.
 
-**Hold the training inputs fixed.** The longer and direct teachers supplied different numbers of usable actions. Keeping only the same 324 inputs for both fits gave the following complete pair counts for the 491 MB system.
+**Which successes carried over?** The original 3B model completed 27 fresh pairs. The longer-teacher action layer at 491 MB kept three of them, lost 24 and completed 47 others. At 431 MB it kept two, lost 25 and completed 42 others. Under rewording, each compact action layer kept only one of the original model’s 23 pairs. The new systems gained skills and lost others. Comparing totals alone would have hidden these losses.
 
-| Training targets and layer | Fresh | Reworded |
-|---|---:|---:|
-| Direct teacher, block 13 | 23 | 15 |
-| Longer teacher, block 13 | 49 | 16 |
-| Longer teacher, final block | 39 | 27 |
-| Longer teacher, shuffled within skill and turn | 16 | 3 |
+The original 3B model generated free replies with a 24-token limit. The two action layers always choose from nine moves. We cannot attribute differences from the 3B model solely to model size or distillation. The 120B teacher comparison on these new examples is a separate run.
 
-The advantage of the selected block reversed under rewording. We do not yet have a reliable way to choose the layer for unfamiliar prompts.
+**Hold the training inputs fixed.** The longer and direct teachers supplied different numbers of usable actions. Keeping only the same 324 inputs for both fits gave the following complete pair counts out of 168.
+
+| Training targets and layer | 491 MB fresh | 491 MB reworded | 431 MB fresh | 431 MB reworded |
+|---|---:|---:|---:|---:|
+| Direct teacher, selected block | 23 | 15 | 16 | 16 |
+| Longer teacher, selected block | 49 | 16 | 36 | 17 |
+| Longer teacher, final block | 39 | 27 | 39 | 18 |
+| Longer teacher, shuffled within skill and turn | 16 | 3 | 10 | 9 |
+
+At 491 MB, longer teacher labels gained 31 complete pairs and lost five on the fresh examples. Changing the wording left eight gains and seven losses. At 431 MB, the fresh comparison gained 25 and lost five. The wording change left 11 gains and ten losses. At both sizes the net gain fell to a single pair.
+
+The final block beat the selected block on reworded questions at both sizes. We do not yet have a reliable way to choose the layer for unfamiliar prompts.
 
 **Test the arithmetic directly.** The model saw the counts of red and blue tiles, how many were removed and a required minimum. On the fresh arithmetic examples, the matched longer-teacher layer at block 13 answered 36 of 48 correctly. We investigated a possible shortcut after seeing the scores. A rule fitted to the original training examples said YES whenever at most nine tiles were removed. It predicted all 48 of the student’s responses.
 
-On a new set of 432 decisions with familiar wording, the layer agreed with this rule 415 times. We fixed the removal count and changed one other number enough to reverse the answer in 144 pairs. The student completed only five pairs. When the removal crossed nine and the correct answer stayed fixed, it changed its answer in 45 of 48 pairs. The evidence supports a strong dependence on one quantity. It leaves open how the network encodes that dependence.
+On a new set of 432 decisions with familiar wording, the layer agreed with this rule 415 times. We fixed the removal count and changed one other number enough to reverse the answer in 144 pairs. The student completed only five pairs. When the removal crossed nine and the correct answer stayed fixed, it changed its answer in 45 of 48 pairs. The 431 MB repeat agreed with the shortcut on 393 of 432 decisions. It solved three of the 144 pairs when we held the removal fixed and changed its answer in 39 of 48 pairs when it should have kept it. The evidence supports a strong dependence on one quantity. It leaves open how the network encodes that dependence.
+
+**What runs locally?** The labels 491 MB and 431 MB identify the earlier systems. With the new action layer replacing the controller, body plus adapter plus one projection cost the following on this host. We measured the longer-teacher fits on the fresh examples. The times include repeat checks and exclude model loading. Both runs used 288 openings, and the number of follow-up turns differed because the model had to earn them.
+
+| System | Parameters | File bytes | Follow-ups | Inference seconds | Peak host RSS |
+|---|---:|---:|---:|---:|---:|
+| 491 MB | 1,046,641,673 | 490,141,480 | 70 | 3.10 | 795.8 MiB |
+| 431 MB | 908,183,561 | 430,575,400 | 64 | 2.74 | 745.1 MiB |
+
+File sizes exclude the software and local simulation. The runtime computes all 15 blocks. Host RSS omits device allocations. The timings cover different numbers of turns and cannot establish a per-request speedup.
 
 [Activation swaps](reports/cognition.md#can-the-compressed-body-still-distinguish-the-permitted-moves) · [Action results](reports/cognition.md#can-one-small-layer-learn-when-to-act-from-teacher-decisions) · [Arithmetic interventions](reports/cognition.md#did-the-student-compare-tile-counts-or-learn-a-shortcut) · [Methods](ACTIVATIONS.md#can-one-small-layer-learn-when-to-act-from-teacher-decisions)
 
