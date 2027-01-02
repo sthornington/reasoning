@@ -8,6 +8,12 @@ z = report.z
 
 
 class RenderTests(TestCase):
+    def test_paired_overlap_counts_each_family_once(self):
+        qs = [{"subject": i // 2} for i in range(24)]
+        fields = report.contrast(qs, {0, 1, 2, 6}, {2, 3, 7})
+        self.assertEqual(fields[:6], (4, 3, 1, 2, 3, 1))
+        self.assertEqual(fields[-2:], (1, 1))
+
     def test_correct_tokens_can_become_invalid_words(self):
         qs = [{"gold": "YES 123 4.5"}, {"gold": "NO 123 5.2"}]
         data = [([57445, 1049, 2], "YES1"), ([14089, 2], "NO")]

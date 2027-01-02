@@ -177,6 +177,56 @@ def transfer(c, p):
     ]
 
 
+def contrast(qs, joint, single):
+    by_family = [0] * 12
+    for i, q in enumerate(qs):
+        by_family[q["subject"]] += int(i in joint) - int(i in single)
+    return (
+        len(joint),
+        len(single),
+        len(joint & single),
+        *prior.change(qs, single, joint),
+        sum(d > 0 for d in by_family),
+        sum(d < 0 for d in by_family),
+    )
+
+
+def matched():
+    comparisons = []
+    for n in fit.plan.BUDGETS:
+        files = [m + str(n) for m in fit.plan.METHODS]
+        if not all(fit.marker(c, fit.RESET).is_file() for c in files):
+            continue
+        for c in files:
+            fit.checked(c, fit.RESET)
+        start = 0
+        for label, p in (
+            ("crossed", fit.trial.prior.dev.p),
+            ("digit", fit.trial.prior.cap.panel.p),
+            ("distractor", fit.trial.panel.p),
+        ):
+            qs = p.panel()
+            hits = [
+                prior.previous.score(
+                    qs, fit.checked(c, fit.BOTH)[0][start : start + len(qs)]
+                )[0]
+                for c in files
+            ]
+            comparisons.append(row(n, label, *contrast(qs, *hits)))
+            start += len(qs)
+    if not comparisons:
+        return []
+    return [
+        "Compare Joint with Single under identical controller scaling and formatting, after restoration. Lost and Gained count changes from Single to Joint. Up and Down count the name families that improved or worsened. Panels reuse the same families and are reported separately.",
+        "",
+        *table(
+            "Groups removed/Panel/Joint/Single/Shared/Lost/Gained/Change/Low/High/Up/Down",
+            comparisons,
+            2,
+        ),
+    ]
+
+
 def report():
     if not fit.READY.exists():
         return []
@@ -195,4 +245,4 @@ def report():
         rows.extend(reading(c))
         for p in z.PANELS:
             rows.extend(transfer(c, p))
-    return rows
+    return rows + matched()

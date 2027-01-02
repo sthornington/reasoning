@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 431 MB student recovered 768 of 960 complete answers.](#what-survived-inside-the-431-mb-model)** A change to one row restored 839 correct first tokens. Writing the model’s selected values in the required format made the answers usable. The 491 MB reference still completed 953.
+**[At 431 MB, joint channel selection recovered 768 of 960 complete replies. Individual sorting recovered 320.](#what-survived-inside-the-431-mb-model)** Both received the same controller edit and answer formatting. The 491 MB reference completed 953. These comparisons supplied the evidence.
 
 ## How the student reached 712.7 MB
 
@@ -3192,6 +3192,16 @@ The gate intervention restored some decisions. Telling the reader the evidence w
 | Both | 839 | 839 | 864 | 768 |
 
 The formatter preserved the exact first token on every prompt. Without formatting, 195 correct first tokens failed to form a separate word in the finished answer. The 768 complete replies are a result for the combined system. Restoring the original cut reproduced its replies exactly.
+
+**Which groups we kept mattered at exactly the same size.** Both 431 MB files used the same widths, controller scaling and answer format. They shared 51 of 64 removed groups. The other 13 selections differed. The joint method produced 839 correct decision tokens, versus 490 for individual sorting. It gained 462 complete answers and lost 14 compared with individual sorting. Restoration reproduced each cut’s original outputs.
+
+| Complete answers | Joint | Individual | Difference | 95% interval for difference | Families improving |
+|---|---:|---:|---:|---:|---:|
+| Earlier record swaps, of 384 | 335 | 166 | +169 | +135 to +210 | 12 of 12 |
+| One differing digit, of 384 | 258 | 76 | +182 | +161 to +206 | 12 of 12 |
+| Adding a distractor, of 192 | 175 | 78 | +97 | +63 to +126 | 11 of 12 |
+
+Each interval resamples whole families 2,000 times. The three panels reuse the families. This is evidence for choosing channels jointly in this particular model at this budget. It leaves open whether the method generalizes to other widths, students or tasks.
 
 **The loss still matters.** The combination completed 335 of 384 on the first panel, 258 of 384 on the one-digit comparisons and 175 of 192 on the distractor test. It lost 189 of the 491 MB reference’s 953 successes and recovered four of its seven failures. The combined run took 49.45 seconds including repeats, with 752.2 MiB peak process memory. Stored weights remained at 431,342,644 bytes. That count excludes the runtime.
 

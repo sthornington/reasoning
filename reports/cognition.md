@@ -93586,25 +93586,73 @@ The first token can be correct even if later text runs into it. Lost word counts
 | joint64 | both | 49.45 | 752.2 |
 | joint64 | restore | 49.64 | 753.7 |
 
-Pending restoration for single64.
+Exact baseline and restoration verified for single64.
 
 The first token can be correct even if later text runs into it. Lost word counts correct initial tokens that no longer form the correct standalone word. Verdict scores that word in the final decoded reply.
 
 | Model | Panel | Arm | YES or NO token | Correct token | Lost word | Verdict |
 |---|---|---|---:|---:|---:|---:|
 | single64 | crossed | replay | 0 | 0 | 0 | 0 |
+| single64 | crossed | weight | 350 | 184 | 105 | 79 |
+| single64 | crossed | format | 0 | 0 | 0 | 0 |
+| single64 | crossed | both | 350 | 184 | 0 | 184 |
 | single64 | digit | replay | 0 | 0 | 0 | 0 |
+| single64 | digit | weight | 380 | 195 | 44 | 151 |
+| single64 | digit | format | 0 | 0 | 0 | 0 |
+| single64 | digit | both | 380 | 195 | 0 | 195 |
 | single64 | distractor | replay | 0 | 0 | 0 | 0 |
+| single64 | distractor | weight | 192 | 111 | 25 | 86 |
+| single64 | distractor | format | 0 | 0 | 0 | 0 |
+| single64 | distractor | both | 192 | 111 | 0 | 111 |
 
 | Model | Panel | Arm | Count | Verdict | Value | Complete | Both months | Lost vs 491 MB | New vs 491 MB |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
 | single64 | crossed | replay | 384 | 0 | 0 | 0 | 0 | 384 | 0 |
+| single64 | crossed | weight | 384 | 79 | 0 | 0 | 0 | 384 | 0 |
+| single64 | crossed | format | 384 | 0 | 0 | 0 | 0 | 384 | 0 |
+| single64 | crossed | both | 384 | 184 | 327 | 166 | 20 | 218 | 0 |
 | single64 | digit | replay | 384 | 0 | 0 | 0 | 0 | 379 | 0 |
+| single64 | digit | weight | 384 | 151 | 0 | 0 | 0 | 379 | 0 |
+| single64 | digit | format | 384 | 0 | 0 | 0 | 0 | 379 | 0 |
+| single64 | digit | both | 384 | 195 | 148 | 76 | 0 | 305 | 2 |
 | single64 | distractor | replay | 192 | 0 | 0 | 0 | 0 | 190 | 0 |
+| single64 | distractor | weight | 192 | 86 | 0 | 0 | 0 | 190 | 0 |
+| single64 | distractor | format | 192 | 0 | 0 | 0 | 0 | 190 | 0 |
+| single64 | distractor | both | 192 | 111 | 132 | 78 | 14 | 113 | 1 |
+
+| Model | Panel | Arm | Against | Lost | Gained | Change | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| single64 | crossed | weight | replay | 0 | 0 | 0 | 0 | 0 |
+| single64 | crossed | format | replay | 0 | 0 | 0 | 0 | 0 |
+| single64 | crossed | both | replay | 0 | 166 | 166 | 134 | 196 |
+| single64 | crossed | both | weight | 0 | 166 | 166 | 134 | 196 |
+| single64 | crossed | both | format | 0 | 166 | 166 | 134 | 196 |
+| single64 | digit | weight | replay | 0 | 0 | 0 | 0 | 0 |
+| single64 | digit | format | replay | 0 | 0 | 0 | 0 | 0 |
+| single64 | digit | both | replay | 0 | 76 | 76 | 40 | 113 |
+| single64 | digit | both | weight | 0 | 76 | 76 | 40 | 113 |
+| single64 | digit | both | format | 0 | 76 | 76 | 40 | 113 |
+| single64 | distractor | weight | replay | 0 | 0 | 0 | 0 | 0 |
+| single64 | distractor | format | replay | 0 | 0 | 0 | 0 | 0 |
+| single64 | distractor | both | replay | 0 | 78 | 78 | 57 | 101 |
+| single64 | distractor | both | weight | 0 | 78 | 78 | 57 | 101 |
+| single64 | distractor | both | format | 0 | 78 | 78 | 57 | 101 |
 
 | Model | Arm | Seconds | RSS MiB |
 |---|---|---:|---:|
 | single64 | replay | 20.26 | 753.5 |
+| single64 | weight | 22.90 | 752.0 |
+| single64 | format | 20.33 | 753.5 |
+| single64 | both | 49.19 | 752.0 |
+| single64 | restore | 20.24 | 753.5 |
+
+Compare Joint with Single under identical controller scaling and formatting, after restoration. Lost and Gained count changes from Single to Joint. Up and Down count the name families that improved or worsened. Panels reuse the same families and are reported separately.
+
+| Groups removed | Panel | Joint | Single | Shared | Lost | Gained | Change | Low | High | Up | Down |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 64 | crossed | 335 | 166 | 161 | 5 | 174 | 169 | 135 | 210 | 12 | 0 |
+| 64 | digit | 258 | 76 | 71 | 5 | 187 | 182 | 161 | 206 | 12 | 0 |
+| 64 | distractor | 175 | 78 | 74 | 4 | 101 | 97 | 63 | 126 | 11 | 1 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
