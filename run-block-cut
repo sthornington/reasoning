@@ -429,6 +429,10 @@ elif [[ "${1:-}" == "--operator-depth" ]]; then
     script=dense_three_operator_probe.py
     ram=2800m
     shift
+elif [[ "${1:-}" == "--frozen-panel" ]]; then
+    script=dense_three_frozen_panel.py
+    ram=3500m
+    shift
 elif [[ "${1:-}" == "--polarity-sort" ]]; then
     script=dense_three_negation_sort.py
     ram=2800m

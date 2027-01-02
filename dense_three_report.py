@@ -52,6 +52,7 @@ import dense_three_fifth_report as fifth
 import dense_three_finish_report as finish
 import dense_three_finish_tools_report as finish_tools
 import dense_three_format_report as format_answers
+import dense_three_frozen_report as frozen_transfer
 import dense_three_gain as gain
 import dense_three_gap_fresh_report as fresh_late
 import dense_three_gap_repair as late_repair
@@ -287,6 +288,7 @@ def milestones():
     yield from contrast_reason.milestones()
     yield from polarity_transfer.milestones()
     yield from operator_depth.milestones()
+    yield from frozen_transfer.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -667,4 +669,5 @@ def report():
         *contrast_reason.report(),
         *polarity_transfer.report(),
         *operator_depth.report(),
+        *frozen_transfer.report(),
     ]

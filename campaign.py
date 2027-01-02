@@ -1000,6 +1000,7 @@ def sequence_jobs():
                             import dense_three_first_block as first_block
                             import dense_three_format_tools as format_tools
                             import dense_three_format_trial as format_trial
+                            import dense_three_frozen_trial as frozen_transfer
                             import dense_three_gain as three_gain
                             import dense_three_gap_fit as late_fit
                             import dense_three_gap_fresh as late_fresh
@@ -2568,8 +2569,22 @@ def sequence_jobs():
                                             polarity_checks = list(polarity_trial.jobs(new_states.CUTS[0]))
                                             yield from polarity_checks[:4]
                                             yield from rule_checks[3:7]
+                                            yield frozen_transfer.fresh.job()
+                                            paired_sizes = [
+                                                job
+                                                for pair in zip(
+                                                    frozen_transfer.jobs(frozen_transfer.NEW, frozen_transfer.SOURCE),
+                                                    frozen_transfer.jobs(frozen_transfer.NEW, frozen_transfer.SMALL),
+                                                    strict=True,
+                                                )
+                                                for job in pair
+                                            ]
+                                            yield from paired_sizes[:2]
                                             yield from transfer_replies[3:]
                                             yield from polarity_checks[4:9]
+                                            yield from paired_sizes[2:6]
+                                            recut = list(frozen_transfer.jobs(frozen_transfer.OLD, frozen_transfer.SMALL))
+                                            yield from recut[:3]
                                             yield depth_operator.fit.fit.s.job(new_states.CUTS[0])
                                             yield depth_operator.fit.fit.p.job(new_states.CUTS[0])
                                             yield depth_operator.fit.fit.job(new_states.CUTS[0])
@@ -2577,6 +2592,8 @@ def sequence_jobs():
                                             yield depth_operator.fit.job(new_states.CUTS[0])
                                             operator_tests = list(depth_operator.jobs(new_states.CUTS[0]))
                                             yield from operator_tests[:7]
+                                            yield from paired_sizes[6:]
+                                            yield from recut[3:]
                                             yield from subject_tests[9:18]
                                             yield polarity_teacher.job()
                                             yield from decision_jobs[7:14]
@@ -2585,6 +2602,7 @@ def sequence_jobs():
                                             yield from contrast_checks[7:14]
                                             yield from polarity_checks[9:18]
                                             yield from operator_tests[7:14]
+                                            yield frozen_transfer.fresh.teacher_job()
                                             yield subject_generate.reference()
                                             field_jobs = list(subject_generate.jobs(new_states.CUTS[0]))
                                             yield from field_jobs[:14]
