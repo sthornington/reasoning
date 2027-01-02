@@ -13,6 +13,7 @@ import dense_three_balance_report as balance
 import dense_three_binding_report as binding
 import dense_three_blind_report as independent_skills
 import dense_three_boundary_report as boundary
+import dense_three_branch_swap_report as branch_swaps
 import dense_three_bridge_report as bridge
 import dense_three_budget_guard as thought_guard
 import dense_three_budget_report as budget_study
@@ -317,6 +318,7 @@ def milestones():
     yield from subset_results.milestones()
     yield from schema_results.milestones()
     yield from independent_skills.milestones()
+    yield from branch_swaps.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -712,4 +714,5 @@ def report():
         *subset_results.report(),
         *schema_results.report(),
         *independent_skills.report(),
+        *branch_swaps.report(),
     ]

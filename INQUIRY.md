@@ -1,6 +1,6 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 431 MB reader completed 768 of 960 familiar comparisons and 0 of 336 fresh decisions.](#does-the-smaller-reader-still-reason-and-play)** It gave no valid first reply on the new tasks. Even the 491 MB reference failed to open a lookup or start a game.
+**[The 431 MB reader completed 768 of 960 familiar comparisons and 0 of 336 fresh decisions.](#does-the-smaller-reader-still-reason-and-play)** With the same 24-token budget the 120B teacher solved 241 new decisions. The 491 MB reference kept 28 of those successes.
 
 ## How the student reached 712.7 MB
 
@@ -3172,17 +3172,19 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **The 431 MB repair failed all 336 fresh decisions.** We froze the model and the answer format before generating these questions. On 288 distinct opening prompts it ended 137 replies within the 24-token limit. None of those replies was an allowed answer or action. The unrepaired 431 MB joint model also made zero valid first moves. We cannot tell from these zeros how many correct choices the model could rank above the alternatives.
 
-| New task | 491 MB reference | 431 MB joint with both changes |
-|---|---:|---:|
-| Arithmetic | 0/48 | 0/48 |
-| Finishing order | 25/48 | 0/48 |
-| Riddles | 0/48 | 0/48 |
-| Grid rules | 0/48 | 0/48 |
-| Read a supplied register | 5/48 | 0/48 |
-| Request the register and decide | 0/48 | 0/48 |
-| Scan and choose an exit | 0/48 | 0/48 |
+| New task | Direct 120B | 491 MB reference | 431 MB joint with both changes |
+|---|---:|---:|---:|
+| Arithmetic | 24/48 | 0/48 | 0/48 |
+| Finishing order | 43/48 | 25/48 | 0/48 |
+| Riddles | 24/48 | 0/48 | 0/48 |
+| Grid rules | 24/48 | 0/48 | 0/48 |
+| Read a supplied register | 34/48 | 5/48 | 0/48 |
+| Request the register and decide | 45/48 | 0/48 | 0/48 |
+| Scan and choose an exit | 47/48 | 0/48 | 0/48 |
 
-The 491 MB reference got both versions of 9 of 24 ordering problems right. None of its five successful readings survived the paired change. Neither model made a valid request or scanner choice in any of the 24 openings per interactive task. Each failed opening costs two possible outcomes. The models never saw the resulting observations. This was an offline simulation.
+**At the same 24-token allowance, the direct 120B teacher solved 241 decisions.** The 491 MB model kept 28 of those and solved two others. The repaired 431 MB model lost all 241. The teacher made the correct opening move on every lookup and game. It answered both branches correctly in 21 of 24 lookups and 23 of 24 games. It solved zero complete pairs on arithmetic, riddles and grids. The longer teacher run tests the effect of more time to think.
+
+The 491 MB reference got both versions of 9 of 24 ordering problems right. None of its five successful readings survived the paired change. Neither compact model made a valid request or scanner choice in any of the 24 openings per interactive task. Each failed opening costs two possible outcomes. The models never saw the resulting observations. This was an offline simulation.
 
 **The earlier success was specific to the task and the size.** On the same 960 comparisons with records provided, we changed how groups of weights were selected for removal while keeping the model dimensions, detector scaling and answer format fixed within each row.
 
@@ -3193,7 +3195,7 @@ The 491 MB reference got both versions of 9 of 24 ordering problems right. None 
 
 At 461 MB, joint selection gained 83 correct opening tokens but lost 21 complete replies relative to individual sorting. The uncertainty intervals for all three panels at that size include zero. At 431 MB, every panel favored joint selection. Even that system missed 189 of the 491 MB reference’s 953 successes. The 431 MB score required both the detector edit and code that writes the answer fields.
 
-[Measurements and teacher comparisons](reports/cognition.md#does-the-431-mb-repair-generalize-to-new-reasoning-and-interactive-tasks) · [Intervention protocol](ACTIVATIONS.md#does-the-431-mb-repair-generalize-to-new-reasoning-and-interactive-tasks) · [How the repair worked](#what-survived-inside-the-431-mb-model)
+[Measurements and teacher comparisons](reports/cognition.md#does-the-431-mb-repair-generalize-to-new-reasoning-and-interactive-tasks) · [Intervention protocol](ACTIVATIONS.md#does-the-431-mb-repair-generalize-to-new-reasoning-and-interactive-tasks) · [How the repair worked](#what-survived-inside-the-431-mb-model) · [Layer swap protocol](ACTIVATIONS.md#can-the-compressed-body-still-distinguish-the-permitted-moves)
 
 ### What survived inside the 431 MB model?
 

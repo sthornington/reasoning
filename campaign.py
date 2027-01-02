@@ -935,6 +935,7 @@ def sequence_jobs():
                             import dense_three_boundary as three_boundary
                             import dense_three_boundary_teacher as boundary_reference
                             import dense_three_boundary_trial as record_boundary
+                            import dense_three_branch_swap as branch_swap
                             import dense_three_bridge as three_bridge
                             import dense_three_bridge_tools as bridge_tools
                             import dense_three_budget_guard as thought_guard
@@ -2730,7 +2731,10 @@ def sequence_jobs():
                                             yield from challenge[:11]
                                             yield blind_reference.job()
                                             yield blind_source.job()
+                                            branch_controls = list(branch_swap.jobs())
+                                            yield from branch_controls[:7]
                                             yield from challenge[11:]
+                                            yield from branch_controls[7:]
                                             yield request_direct
                                             close_direct, close_long = calendar_panel.jobs()
                                             yield close_direct

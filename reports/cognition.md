@@ -93781,7 +93781,7 @@ Compare Joint with Single under identical controller scaling and formatting, aft
 
 <a id="does-the-431-mb-repair-generalize-to-new-reasoning-and-interactive-tasks"></a>
 
-An independent, closed simulation. All students and the direct teacher have 24 tokens per turn. The deliberating 120B teacher has up to 768 including reasoning. The benchmark contains no live web requests. Each model acts on its own observations.
+An independent, closed simulation. All students and the direct teacher have 24 tokens per turn. The deliberating 120B teacher has up to 768 including reasoning. The original 3B reference uses the unmodified Ministral checkpoint and its own runtime. The benchmark contains no live web requests. Each model acts on its own observations.
 
 All displayed student rollbacks are verified.
 
@@ -93789,6 +93789,7 @@ Each skill has 48 decisions. An exact answer must stop within budget. Intact is 
 
 | Model | Condition | arithmetic | order | riddle | grid | reading | lookup | game |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | teacher | 24 | 43 | 24 | 24 | 34 | 45 | 47 |
 | intact | replay | 0 | 25 | 0 | 0 | 5 | 0 | 0 |
 | intact | both | 0 | 27 | 0 | 0 | 0 | 0 | 0 |
 | intact | weight | 0 | 27 | 0 | 0 | 1 | 0 | 0 |
@@ -93802,6 +93803,7 @@ Complete pairs out of 24. Both answers must be correct. For lookup and game the 
 
 | Model | Condition | arithmetic | order | riddle | grid | reading | lookup | game |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
+| direct | teacher | 0 | 19 | 0 | 0 | 12 | 21 | 23 |
 | intact | replay | 0 | 9 | 0 | 0 | 0 | 0 | 0 |
 | intact | both | 0 | 11 | 0 | 0 | 0 | 0 | 0 |
 | intact | weight | 0 | 11 | 0 | 0 | 0 | 0 | 0 |
@@ -93815,6 +93817,13 @@ First replies only. Stopped counts replies that ended within budget. Valid requi
 
 | Model | Condition | Skill | Prompts | Stopped | Valid | Right |
 |---|---|---|---:|---:|---:|---:|
+| direct | teacher | arithmetic | 48 | 48 | 48 | 24 |
+| direct | teacher | order | 48 | 48 | 48 | 43 |
+| direct | teacher | riddle | 48 | 48 | 48 | 24 |
+| direct | teacher | grid | 48 | 48 | 48 | 24 |
+| direct | teacher | reading | 48 | 48 | 36 | 34 |
+| direct | teacher | lookup | 24 | 24 | 24 | 24 |
+| direct | teacher | game | 24 | 24 | 24 | 24 |
 | intact | replay | arithmetic | 48 | 48 | 0 | 0 |
 | intact | replay | order | 48 | 48 | 38 | 25 |
 | intact | replay | riddle | 48 | 47 | 0 | 0 |
@@ -93876,6 +93885,9 @@ Available counts branches reached with a correct action, or the 48 supplied read
 
 | Model | Condition | Skill | Available | Right | Known | Unknown | Pairs |
 |---|---|---|---:|---:|---:|---:|---:|
+| direct | teacher | reading | 48 | 34 | 20 | 14 | 12 |
+| direct | teacher | lookup | 48 | 45 | 32 | 13 | 21 |
+| direct | teacher | game | 48 | 47 | 47 | – | 23 |
 | intact | replay | reading | 48 | 5 | 5 | 0 | 0 |
 | intact | replay | lookup | 0 | 0 | 0 | 0 | 0 |
 | intact | replay | game | 0 | 0 | 0 | – | 0 |
@@ -93902,6 +93914,65 @@ Available counts branches reached with a correct action, or the 48 supplied read
 | joint64 | disabled | game | 0 | 0 | 0 | – | 0 |
 
 Teacher overlap by skill and budget. Missed counts correct teacher answers the student lost. Extra counts student successes on teacher errors. Pair counts use the same two-sided requirement.
+
+| Model | Condition | Skill | Teacher | Teacher right | Kept | Missed | Extra | Teacher pairs | Pairs kept |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| intact | replay | arithmetic | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| intact | replay | order | direct | 43 | 23 | 20 | 2 | 19 | 7 |
+| intact | replay | riddle | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| intact | replay | grid | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| intact | replay | reading | direct | 34 | 5 | 29 | 0 | 12 | 0 |
+| intact | replay | lookup | direct | 45 | 0 | 45 | 0 | 21 | 0 |
+| intact | replay | game | direct | 47 | 0 | 47 | 0 | 23 | 0 |
+| intact | both | arithmetic | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| intact | both | order | direct | 43 | 24 | 19 | 3 | 19 | 8 |
+| intact | both | riddle | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| intact | both | grid | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| intact | both | reading | direct | 34 | 0 | 34 | 0 | 12 | 0 |
+| intact | both | lookup | direct | 45 | 0 | 45 | 0 | 21 | 0 |
+| intact | both | game | direct | 47 | 0 | 47 | 0 | 23 | 0 |
+| intact | weight | arithmetic | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| intact | weight | order | direct | 43 | 24 | 19 | 3 | 19 | 8 |
+| intact | weight | riddle | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| intact | weight | grid | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| intact | weight | reading | direct | 34 | 1 | 33 | 0 | 12 | 0 |
+| intact | weight | lookup | direct | 45 | 0 | 45 | 0 | 21 | 0 |
+| intact | weight | game | direct | 47 | 0 | 47 | 0 | 23 | 0 |
+| intact | disabled | arithmetic | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| intact | disabled | order | direct | 43 | 23 | 20 | 2 | 19 | 7 |
+| intact | disabled | riddle | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| intact | disabled | grid | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| intact | disabled | reading | direct | 34 | 5 | 29 | 0 | 12 | 0 |
+| intact | disabled | lookup | direct | 45 | 0 | 45 | 0 | 21 | 0 |
+| intact | disabled | game | direct | 47 | 0 | 47 | 0 | 23 | 0 |
+| joint64 | replay | arithmetic | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| joint64 | replay | order | direct | 43 | 0 | 43 | 0 | 19 | 0 |
+| joint64 | replay | riddle | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| joint64 | replay | grid | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| joint64 | replay | reading | direct | 34 | 0 | 34 | 0 | 12 | 0 |
+| joint64 | replay | lookup | direct | 45 | 0 | 45 | 0 | 21 | 0 |
+| joint64 | replay | game | direct | 47 | 0 | 47 | 0 | 23 | 0 |
+| joint64 | both | arithmetic | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| joint64 | both | order | direct | 43 | 0 | 43 | 0 | 19 | 0 |
+| joint64 | both | riddle | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| joint64 | both | grid | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| joint64 | both | reading | direct | 34 | 0 | 34 | 0 | 12 | 0 |
+| joint64 | both | lookup | direct | 45 | 0 | 45 | 0 | 21 | 0 |
+| joint64 | both | game | direct | 47 | 0 | 47 | 0 | 23 | 0 |
+| joint64 | weight | arithmetic | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| joint64 | weight | order | direct | 43 | 0 | 43 | 0 | 19 | 0 |
+| joint64 | weight | riddle | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| joint64 | weight | grid | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| joint64 | weight | reading | direct | 34 | 0 | 34 | 0 | 12 | 0 |
+| joint64 | weight | lookup | direct | 45 | 0 | 45 | 0 | 21 | 0 |
+| joint64 | weight | game | direct | 47 | 0 | 47 | 0 | 23 | 0 |
+| joint64 | disabled | arithmetic | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| joint64 | disabled | order | direct | 43 | 0 | 43 | 0 | 19 | 0 |
+| joint64 | disabled | riddle | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| joint64 | disabled | grid | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| joint64 | disabled | reading | direct | 34 | 0 | 34 | 0 | 12 | 0 |
+| joint64 | disabled | lookup | direct | 45 | 0 | 45 | 0 | 21 | 0 |
+| joint64 | disabled | game | direct | 47 | 0 | 47 | 0 | 23 | 0 |
 
 Changes relative to each stated control. Low and High show 95% intervals from 2,000 draws of whole pairs within a skill. They do not establish equivalence.
 
@@ -94020,10 +94091,11 @@ Changes relative to each stated control. Low and High show 95% intervals from 2,
 | joint64 | disabled | game | joint64 replay | 0 | 0 | 0 | 0 | 0 |
 | joint64 | disabled | game | intact replay | 0 | 0 | 0 | 0 | 0 |
 
-Each model received the same 288 distinct initial requests. The number of follow-ups depends on its first actions. Student generation seconds and peak RSS include repeat checks. Teacher seconds cover generation. Tokens exclude repeats. A fast rejection can shorten the run.
+Each model received the same 288 distinct initial requests. The number of follow-ups depends on its first actions. Compact model generation seconds and peak RSS include repeat checks. Reference seconds cover generation. Tokens exclude repeats. A fast rejection can shorten the run.
 
 | Model | Condition | Initial | Follow-ups | Tokens | Seconds | RSS MiB |
 |---|---|---:|---:|---:|---:|---:|
+| direct | teacher | 288 | 96 | 852 | 33.10 | – |
 | intact | replay | 288 | 0 | 998 | 5.83 | 795.7 |
 | intact | both | 288 | 0 | 1281 | 6.99 | 795.8 |
 | intact | weight | 288 | 0 | 996 | 5.84 | 795.7 |
