@@ -90740,6 +90740,44 @@ Complete deployment size, generation time including repeats and peak host proces
 | plain80 | operator | 515088064 | 43.07 | 819.6 |
 | plain80 | space | 515088064 | 43.84 | 819.6 |
 
+**Can teacher contrasts teach an inequality independently of its wording?** [Protocol](ACTIVATIONS.md#can-teacher-contrasts-teach-an-inequality-independently-of-its-wording).
+
+<a id="can-teacher-contrasts-teach-an-inequality-independently-of-its-wording"></a>
+
+Both systems receive the evidence and have 24 tokens for a reply. Operator uses the previous 29 coefficients. Intent learns from teacher responses to hypothetical increases and decreases. Difference learns from its reaction to changed observations. Labels uses the true direction. Exchange swaps the intent targets for half the wording pairs. Word uses the intent targets and a single position.
+
+**plain80**. Calibration only. Of 768 histories, the student located the cutoff on 768 and the previous readout identified the correct direction on 404. Of 384 pairs, 384 had the same predicted location. In that subset, 0 changed a recorded coordinate by more than 0.000001 when the later observation changed.
+
+| Signal | Coefficients | Target agrees with label | Zero target | Fit agrees with label |
+|---|---:|---:|---:|---:|
+| intent | 529 | 760 | 4 | 768 |
+| difference | 529 | 768 | 0 | 768 |
+| labels | 529 | 768 | 0 | 768 |
+| exchange | 529 | 388 | 4 | 384 |
+| word | 177 | 760 | 4 | 762 |
+
+The main comparison covers 144 groups across three unseen wording pairs. Each requires the right decision, evidence and termination on all four combinations of direction and measurement. Gained and Lost count changes on teacher successes relative to the named comparator. Won and Dropped count changes on all groups. Up, Equal and Down count subjects by net group change. Both requires both orders for a subject and wording, out of 72.
+
+| File | Write | Compared with | Exact | Teacher | Kept | Missed | Gained | Lost | Won | Dropped | Up | Equal | Down | Both |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | direct | self | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 0 |
+
+Each wording covers 192 replies in 48 groups. Signs checks the first word. Exact includes the evidence and stop. Four requires success throughout a group. Gains and losses below compare with Operator on teacher successes.
+
+| File | Write | Wording | Signs | Exact | Four signs | Four exact | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | direct | Familiar | 132 | 132 | 5 | 5 | 5 | 5 | 0 | 0 | 0 |
+| 120B | direct | Excess or short | 119 | 119 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 120B | direct | Smaller with negation | 124 | 124 | 1 | 1 | 1 | 1 | 0 | 0 | 0 |
+| 120B | direct | Larger with negation | 121 | 121 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+All four wording pairs per subject and order, then across both orders.
+
+| File | Write | Units | Exact | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 120B | direct | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 120B | direct | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

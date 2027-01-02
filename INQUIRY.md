@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[On 768 fresh evidence questions the edited student completed 427 replies and the teacher 422. They shared only 231 successes.](#did-the-direction-edit-transfer-to-fresh-questions)** Changing one projection gained 96 teacher successes and lost 61. Results reversed across topics, and both local readers failed every four-answer group for one wording family.
+**[The 120B teacher’s confidence changes identified the rule in all 192 training groups.](#does-the-teacher-supply-a-consistent-rule)** On new wording the same teacher solved just one of 144 groups with a 24-token answer limit. The student tests compare learning from confidence changes with learning from correct labels.
 
 ## How the student reached 712.7 MB
+
+**[On 768 fresh evidence questions the edited student completed 427 replies and the teacher 422. They shared only 231 successes.](#did-the-direction-edit-transfer-to-fresh-questions)** Changing one projection gained 96 teacher successes and lost 61. Results reversed across topics, and both local readers failed every four-answer group for one wording family.
 
 **[A 29-coefficient readout raised complete verdicts from 81 to 145 of 192.](#can-a-smaller-local-readout-fix-the-comparison-direction)** On 768 supplied histories the student completed 503 replies but kept only 326 of the teacher’s 510 successes. These results use familiar wording. The next test changes the language and the evidence.
 
@@ -3129,6 +3131,25 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Does the teacher supply a consistent rule?
+
+**The direct 120B teacher got 496 of 768 replies right. It solved just one of 144 groups with unfamiliar wording.** On this new set, 24 subjects each have two evidence orders. Each wording requires four complete replies covering both directions of the rule and a measurement on either side of the cutoff. The teacher received all evidence, with reasoning mode off and a 24-token limit. These numbers describe its direct answers under that constraint.
+
+| Wording | Exact replies of 192 | Complete groups of 48 |
+|---|---:|---:|
+| Familiar | 132 | 5 |
+| Excess or short | 119 | 0 |
+| Smaller with negation | 124 | 1 |
+| Larger with negation | 121 | 0 |
+
+Every correct first decision also had correct evidence and termination. The bottleneck here was the decision. With only one successful teacher group on new wording, the fraction of complete teacher groups retained is too unstable to support a claim of equivalence. We also count correct groups against ground truth and track the teacher’s individual successes.
+
+**The teacher gave a clearer signal on separate training examples.** On 192 groups we measured how its YES versus NO log odds changed when an observation crossed the cutoff. After centering across opposite questions, the signal agreed with the true direction in all 192 groups. Asking instead about hypothetical increases and decreases gave 190 correct directions, one error and one tie. These are contrasts computed from several prompts per group. They give the student training targets without requiring the teacher to generate four correct answers.
+
+The [deployment comparison](reports/cognition.md#can-teacher-contrasts-teach-an-inequality-independently-of-its-wording) holds the student and the training examples fixed. Because the signs of the first signal match the labels, any advantage over learning the correct directions directly must come from the magnitudes. The paired control exchanges the teacher’s hypothetical targets for half the training wording pairs. The exported student has no teacher access.
+
+On calibration data the previous student read the direction correctly on 404 of 768 histories. Using the surrounding activations, both teacher targets and the labels each gave 768 correct directions. Exchanging half the hypothetical targets gave 384. Using just the operator position with the hypothetical targets gave 762. When the later measurement changed, none of the 384 pairs changed the selected cutoff position or shifted a recorded activation coordinate by more than 0.000001. These are training checks. They cannot establish transfer.
 
 ### Did the direction edit transfer to fresh questions?
 
