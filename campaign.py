@@ -937,6 +937,13 @@ def sequence_jobs():
                             import dense_three_budget_guard as thought_guard
                             import dense_three_budget_teacher as budget_teacher
                             import dense_three_budget_trial as reasoning_budget_trial
+                            import dense_three_calendar_capture as calendar_capture
+                            import dense_three_calendar_fit as calendar_fit
+                            import dense_three_calendar_panel as calendar_panel
+                            import dense_three_calendar_sessions as calendar_sessions
+                            import dense_three_calendar_swap as calendar_swap
+                            import dense_three_calendar_trial as calendar_trial
+                            import dense_three_calendar_write as calendar_write
                             import dense_three_card_prefix as card_prefix
                             import dense_three_card_tools as card_actions
                             import dense_three_card_trial as card_surgery
@@ -2691,16 +2698,26 @@ def sequence_jobs():
                                             yield observation_trial.job()
                                             move_month, request_direct, request_long = observation_order.jobs()
                                             yield move_month
+                                            yield from calendar_write.jobs()
+                                            yield from calendar_capture.jobs()
+                                            yield calendar_fit.job()
+                                            yield calendar_trial.job()
+                                            yield from calendar_swap.jobs()
                                             mobile_tools = list(mobile_trial.jobs(mobile_trial.TOOLS))
                                             yield from mobile_tools[:4]
                                             yield from unit_trial.jobs(unit_trial.LOGIC)
                                             yield mobile_long
                                             yield request_direct
+                                            close_direct, close_long = calendar_panel.jobs()
+                                            yield close_direct
                                             yield from mobile_tools[4:]
                                             yield from observation_sessions.jobs(observation_sessions.TOOLS)
+                                            yield from calendar_sessions.jobs(calendar_sessions.TOOLS)
                                             yield request_long
+                                            yield close_long
                                             yield from mobile_trial.jobs(mobile_trial.LOGIC)
                                             yield from observation_sessions.jobs(observation_sessions.LOGIC)
+                                            yield from calendar_sessions.jobs(calendar_sessions.LOGIC)
                                             yield from later_controls
                                             yield from subject_tests[9:18]
                                             yield polarity_teacher.job()

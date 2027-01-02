@@ -15,6 +15,7 @@ import dense_three_boundary_report as boundary
 import dense_three_bridge_report as bridge
 import dense_three_budget_guard as thought_guard
 import dense_three_budget_report as budget_study
+import dense_three_calendar_report as calendar_link
 import dense_three_card_prefix_report as card_prefix
 import dense_three_card_report as card
 import dense_three_command_fit_report as command_fit
@@ -309,6 +310,7 @@ def milestones():
     yield from unit_transfer.milestones()
     yield from mobile.milestones()
     yield from observation.milestones()
+    yield from calendar_link.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -700,4 +702,5 @@ def report():
         *unit_transfer.report(),
         *mobile.report(),
         *observation.report(),
+        *calendar_link.report(),
     ]

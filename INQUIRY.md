@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The student scored 322 of 384 when the requested measurement came last. Reordering the records exposed why.](#does-the-student-follow-the-month-or-the-last-value)** On a new test it completed 192 of 192 when the requested record came last and 7 of 192 when it came first.
+**[The 491 MB student improved from 191 to 379 complete answers on 384 new comparisons.](#can-four-weights-connect-a-date-to-the-right-record)** Swapping the early activation for one date digit made all 384 replies follow the other request. These tests supplied the records. Independent searches remain a separate challenge.
 
 ## How the student reached 712.7 MB
+
+**[The student scored 322 of 384 when the requested measurement came last. Reordering the records exposed why.](#does-the-student-follow-the-month-or-the-last-value)** On a new test it completed 192 of 192 when the requested record came last and 7 of 192 when it came first.
 
 **[Reading the comparison earlier raised the 491 MB student from 100 to 162 complete answers on 384 new questions.](#can-the-student-still-read-the-rule-when-the-words-move)** It solved all four variants of 20 problems, up from zero. It still struggled with an unfamiliar comparison word.
 
@@ -3159,6 +3161,31 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Can four weights connect a date to the right record?
+
+**With the records already supplied, the 491 MB student picked the right measurement in all 384 new cases.** It made the correct decision each time. In five replies it stopped after the first digit of the supporting measurement, omitting a nonzero decimal. All five were errors. The other 379 answers were complete, up from 191. None of the baseline successes were lost.
+
+The old reader [usually chose the last value](#does-the-student-follow-the-month-or-the-last-value). Its date reader could already find the requested month. We changed the inference code so the measurement reader can compare the activations at that date with those before each candidate value. We fitted four coefficients in unused slots on 768 histories from 24 different name families. The effect includes both the new computation and those weights.
+
+| Complete replies | Earlier baseline | Earlier edit | New baseline | New edit |
+|---|---:|---:|---:|---:|
+| Requested record first, of 192 | 7 | 192 | 8 | 189 |
+| Requested record last, of 192 | 192 | 192 | 183 | 190 |
+| Both requested months, of 192 pairs | 7 | 192 | 2 | 188 |
+| Both record orders, of 192 pairs | 7 | 192 | 3 | 189 |
+| All eight combinations, of 48 groups | 0 | 48 | 0 | 46 |
+| Total, of 384 | 199 | 384 | 191 | 379 |
+
+On the new panel a single digit distinguished the two months. The edit completed 190 of 192 replies when only the card gave the requested month and 189 of 192 when a lookup repeated it. The 95% interval for the gain was 182 to 192 answers, resampling the 12 held families. Both panels use those same families. This tests a specific relationship in synthetic histories with a fixed date format.
+
+**Which activations carried the distinction?** Keeping only the early block’s contribution gave 367 complete answers. Keeping only the late block’s gave 182. Reversing all four signs gave zero. Moving the start of the comparison forward by one token still included the distinguishing digit and also yielded 379.
+
+**A one-position swap changed all 384 answers.** We kept the input fixed and replaced just the early block’s query vector for the distinguishing digit with the one from the other request. Every generated reply matched the student’s original reply to the opposite request token for token, including the five incomplete measurements. Replacing that vector in the late block alone changed zero replies. Replacing the preceding digit’s vector in both blocks also changed zero. This locates a causal signal within the comparison we added. The late features still helped the reader select the measurement when both blocks were present.
+
+The body and adapter have 1,046,616,320 parameters. The model, adapter and decision weights stayed at 490,908,724 bytes, excluding the runtime binary. One local pass through both panels plus repeat cases took 43.82 seconds with the edit and 43.40 before it. Peak process memory was 795.5 and 795.9 MiB respectively. These single runs give no reliable speed difference. Restoring the original reader reproduced every baseline reply.
+
+This experiment isolates reading supplied records. It leaves open how much of the 120B teacher’s reasoning, independent search and judgment the smaller model preserves. [Measurements](reports/cognition.md#can-the-selected-month-retrieve-its-own-measurement) · [Protocol](ACTIVATIONS.md#can-the-selected-month-retrieve-its-own-measurement).
 
 ### Does the student follow the month or the last value?
 

@@ -92952,6 +92952,41 @@ Overlap with the 120B teacher's successes at 24 tokens per action for Direct and
 | reverse | deliberating | search | 29 | 188 | 27 | 161 | 35 | 17 | 35 | 18 |
 | reverse | deliberating | reading | 10 | 48 | 10 | 38 | 7 | 7 | 7 | 7 |
 
+Unaided control on the first wording of 1,536 reasoning decisions. Identical counts unchanged token histories. Timing and peak process memory include repeats.
+
+| Map | Teacher | Unit | Identical | Right | Teacher right | Kept | Missed | Shared lost | Teacher gains | Lost | Gained | Seconds | RSS MiB |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| receipt | direct | answer | 1536 | 1195 | 1233 | 1016 | 217 | 0 | 0 | 0 | 0 | 22.81 | 795.9 |
+| receipt | direct | flip | 1536 | 427 | 494 | 293 | 201 | 0 | 0 | 0 | 0 | 22.81 | 795.9 |
+| receipt | direct | stable | 1536 | 558 | 604 | 468 | 136 | 0 | 0 | 0 | 0 | 22.81 | 795.9 |
+| receipt | direct | both | 1536 | 141 | 185 | 55 | 130 | 0 | 0 | 0 | 0 | 22.81 | 795.9 |
+| receipt | direct | all | 1536 | 31 | 57 | 8 | 49 | 0 | 0 | 0 | 0 | 22.81 | 795.9 |
+| position | direct | answer | 1536 | 1195 | 1233 | 1016 | 217 | 0 | 0 | 0 | 0 | 22.80 | 795.9 |
+| position | direct | flip | 1536 | 427 | 494 | 293 | 201 | 0 | 0 | 0 | 0 | 22.80 | 795.9 |
+| position | direct | stable | 1536 | 558 | 604 | 468 | 136 | 0 | 0 | 0 | 0 | 22.80 | 795.9 |
+| position | direct | both | 1536 | 141 | 185 | 55 | 130 | 0 | 0 | 0 | 0 | 22.80 | 795.9 |
+| position | direct | all | 1536 | 31 | 57 | 8 | 49 | 0 | 0 | 0 | 0 | 22.80 | 795.9 |
+| words | direct | answer | 1536 | 1195 | 1233 | 1016 | 217 | 0 | 0 | 0 | 0 | 22.89 | 795.7 |
+| words | direct | flip | 1536 | 427 | 494 | 293 | 201 | 0 | 0 | 0 | 0 | 22.89 | 795.7 |
+| words | direct | stable | 1536 | 558 | 604 | 468 | 136 | 0 | 0 | 0 | 0 | 22.89 | 795.7 |
+| words | direct | both | 1536 | 141 | 185 | 55 | 130 | 0 | 0 | 0 | 0 | 22.89 | 795.7 |
+| words | direct | all | 1536 | 31 | 57 | 8 | 49 | 0 | 0 | 0 | 0 | 22.89 | 795.7 |
+| joint | direct | answer | 1536 | 1195 | 1233 | 1016 | 217 | 0 | 0 | 0 | 0 | 22.74 | 795.9 |
+| joint | direct | flip | 1536 | 427 | 494 | 293 | 201 | 0 | 0 | 0 | 0 | 22.74 | 795.9 |
+| joint | direct | stable | 1536 | 558 | 604 | 468 | 136 | 0 | 0 | 0 | 0 | 22.74 | 795.9 |
+| joint | direct | both | 1536 | 141 | 185 | 55 | 130 | 0 | 0 | 0 | 0 | 22.74 | 795.9 |
+| joint | direct | all | 1536 | 31 | 57 | 8 | 49 | 0 | 0 | 0 | 0 | 22.74 | 795.9 |
+| intent | direct | answer | 1536 | 1195 | 1233 | 1016 | 217 | 0 | 0 | 0 | 0 | 22.88 | 795.7 |
+| intent | direct | flip | 1536 | 427 | 494 | 293 | 201 | 0 | 0 | 0 | 0 | 22.88 | 795.7 |
+| intent | direct | stable | 1536 | 558 | 604 | 468 | 136 | 0 | 0 | 0 | 0 | 22.88 | 795.7 |
+| intent | direct | both | 1536 | 141 | 185 | 55 | 130 | 0 | 0 | 0 | 0 | 22.88 | 795.7 |
+| intent | direct | all | 1536 | 31 | 57 | 8 | 49 | 0 | 0 | 0 | 0 | 22.88 | 795.7 |
+| answer | direct | answer | 1536 | 1195 | 1233 | 1016 | 217 | 0 | 0 | 0 | 0 | 22.55 | 795.9 |
+| answer | direct | flip | 1536 | 427 | 494 | 293 | 201 | 0 | 0 | 0 | 0 | 22.55 | 795.9 |
+| answer | direct | stable | 1536 | 558 | 604 | 468 | 136 | 0 | 0 | 0 | 0 | 22.55 | 795.9 |
+| answer | direct | both | 1536 | 141 | 185 | 55 | 130 | 0 | 0 | 0 | 0 | 22.55 | 795.9 |
+| answer | direct | all | 1536 | 31 | 57 | 8 | 49 | 0 | 0 | 0 | 0 | 22.55 | 795.9 |
+
 **Can two local projections follow a comparison when its words move?** [Protocol](ACTIVATIONS.md#can-two-local-projections-follow-a-comparison-when-its-words-move).
 
 <a id="can-two-local-projections-follow-a-comparison-when-its-words-move"></a>
@@ -93077,6 +93112,8 @@ Autonomous requests and answers on 192 searches plus 48 supplied-record controls
 |---|---:|---:|---:|---:|---:|---:|---:|
 | joint | 139 | 139 | 57 | 57 | 11 | 14 | 24.87 |
 | window | 139 | 139 | 66 | 66 | 17 | 14 | 24.88 |
+| late | 139 | 139 | 62 | 62 | 15 | 14 | 25.19 |
+| early | 139 | 139 | 65 | 65 | 17 | 14 | 25.06 |
 
 | Map | Need | Count | First | Sufficient | Minimal | Lost | Gained |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -93086,6 +93123,12 @@ Autonomous requests and answers on 192 searches plus 48 supplied-record controls
 | window | catalog | 48 | 39 | 39 | 24 | 3 | 7 |
 | window | web | 48 | 20 | 20 | 5 | 0 | 0 |
 | window | both | 96 | 80 | 80 | 37 | 5 | 10 |
+| late | catalog | 48 | 39 | 39 | 23 | 1 | 4 |
+| late | web | 48 | 20 | 20 | 5 | 0 | 0 |
+| late | both | 96 | 80 | 80 | 34 | 3 | 5 |
+| early | catalog | 48 | 39 | 39 | 24 | 1 | 5 |
+| early | web | 48 | 20 | 20 | 5 | 0 | 0 |
+| early | both | 96 | 80 | 80 | 36 | 3 | 7 |
 
 On the 96 two-tool tasks, Ordered counts both exact calls in order. Formatted requires a parseable answer afterward. Decision, Card and Value count each correct field among formatted replies. All requires all three.
 
@@ -93093,6 +93136,8 @@ On the 96 two-tool tasks, Ordered counts both exact calls in order. Formatted re
 |---|---:|---:|---:|---:|---:|---:|
 | joint | 80 | 69 | 38 | 64 | 50 | 32 |
 | window | 80 | 69 | 45 | 64 | 50 | 37 |
+| late | 80 | 69 | 40 | 64 | 50 | 34 |
+| early | 80 | 69 | 43 | 64 | 50 | 36 |
 
 Each two-tool panel has 12 subjects and 24 pairs with opposite correct decisions. Sufficient and Minimal count individual tasks. Paired retrieval requires all necessary records on both sides. Paired success requires both grounded decisions with minimal calls. Subjects counts distinct subjects with at least one success.
 
@@ -93102,6 +93147,10 @@ Each two-tool panel has 12 subjects and 24 pairs with opposite correct decisions
 | joint | Search B | 42 | 21 | 24 | 10 | 8 |
 | window | Search A | 38 | 17 | 13 | 4 | 7 |
 | window | Search B | 42 | 21 | 24 | 10 | 8 |
+| late | Search A | 38 | 17 | 10 | 2 | 5 |
+| late | Search B | 42 | 21 | 24 | 10 | 8 |
+| early | Search A | 38 | 17 | 12 | 3 | 6 |
+| early | Search B | 42 | 21 | 24 | 10 | 8 |
 
 Overlap with the 120B teacher's successes at 24 tokens per action for Direct and 768 for Deliberating. Students have 24. Shared lost and Teacher gains are changes within teacher successes. Lost and Gained compare all successes to Before.
 
@@ -93115,6 +93164,14 @@ Overlap with the 120B teacher's successes at 24 tokens per action for Direct and
 | window | direct | reading | 17 | 33 | 10 | 23 | 2 | 4 | 2 | 8 |
 | window | deliberating | search | 66 | 188 | 66 | 122 | 8 | 17 | 8 | 17 |
 | window | deliberating | reading | 17 | 48 | 17 | 31 | 2 | 8 | 2 | 8 |
+| late | direct | search | 62 | 47 | 9 | 38 | 2 | 2 | 4 | 9 |
+| late | direct | reading | 15 | 33 | 9 | 24 | 1 | 2 | 1 | 5 |
+| late | deliberating | search | 62 | 188 | 62 | 126 | 4 | 9 | 4 | 9 |
+| late | deliberating | reading | 15 | 48 | 15 | 33 | 1 | 5 | 1 | 5 |
+| early | direct | search | 65 | 47 | 10 | 37 | 2 | 3 | 4 | 12 |
+| early | direct | reading | 17 | 33 | 10 | 23 | 1 | 3 | 1 | 7 |
+| early | deliberating | search | 65 | 188 | 65 | 123 | 4 | 12 | 4 | 12 |
+| early | deliberating | reading | 17 | 48 | 17 | 31 | 1 | 7 | 1 | 7 |
 
 **Does the measurement reader follow the right record?** [Protocol](ACTIVATIONS.md#does-the-measurement-reader-follow-the-right-record).
 
@@ -93176,6 +93233,102 @@ First and Last count complete answers by position of the requested record out of
 | zero | 1 | 4 | 3 | -2 | 8 |
 | invert | 34 | 3 | -31 | -53 | -12 |
 | refit | 20 | 79 | 59 | 39 | 83 |
+
+**Can the selected month retrieve its own measurement?** [Protocol](ACTIVATIONS.md#can-the-selected-month-retrieve-its-own-measurement).
+
+<a id="can-the-selected-month-retrieve-its-own-measurement"></a>
+
+The 490,908,724-byte deployment has 1,046,616,320 body and adapter parameters. Link changes a routing flag and four unused coefficients of Refit. Two coefficients act on block 0 and two on block 12. Shift moves the query forward one position. Early and Late keep one block’s contribution each. Reverse negates all four coefficients. No other stored parameters change.
+
+The captured activations reproduce the original measurement choices. The first table scores positions before generating replies. Training uses separate names. Crossed reuses the earlier two-record diagnostic. Single digit uses new dates and questions, with one digit distinguishing the months. Other record counts selections of the competing value.
+
+| Reader | Split | Count | Month located | Value located | First | Last | Other record | Both months | Both orders |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| refit | training | 768 | 768 | 403 | 88 | 315 | 365 | 20 | 36 |
+| refit | crossed | 384 | 384 | 199 | 7 | 192 | 185 | 7 | 7 |
+| refit | single digit | 384 | 384 | 193 | 8 | 185 | 190 | 2 | 3 |
+| link | training | 768 | 768 | 757 | 375 | 382 | 0 | 373 | 373 |
+| link | crossed | 384 | 384 | 384 | 192 | 192 | 0 | 192 | 192 |
+| link | single digit | 384 | 384 | 384 | 192 | 192 | 0 | 192 | 192 |
+| shift | training | 768 | 768 | 755 | 374 | 381 | 0 | 371 | 371 |
+| shift | crossed | 384 | 384 | 384 | 192 | 192 | 0 | 192 | 192 |
+| shift | single digit | 384 | 384 | 384 | 192 | 192 | 0 | 192 | 192 |
+| early | training | 768 | 768 | 755 | 375 | 380 | 1 | 371 | 371 |
+| early | crossed | 384 | 384 | 384 | 192 | 192 | 0 | 192 | 192 |
+| early | single digit | 384 | 384 | 370 | 178 | 192 | 0 | 178 | 178 |
+| late | training | 768 | 768 | 388 | 37 | 351 | 371 | 11 | 23 |
+| late | crossed | 384 | 384 | 192 | 0 | 192 | 192 | 0 | 0 |
+| late | single digit | 384 | 384 | 183 | 0 | 183 | 183 | 0 | 0 |
+| reverse | training | 768 | 768 | 0 | 0 | 0 | 10 | 0 | 0 |
+| reverse | crossed | 384 | 384 | 0 | 0 | 0 | 11 | 0 | 0 |
+| reverse | single digit | 384 | 384 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Each evaluation panel has 384 supplied histories on 12 subjects. Value requires the correct third field. Complete also requires the decision, card and stop. First and Last split the histories equally. The 192 month pairs change only the requested month and any associated lookup. Value pair tests both values. Month, Instruction and Order require two complete replies. Eight requires all combinations for 48 groups.
+
+| Panel | Reader | Verdict | Value | Complete | First | Last | Value pair | Month | Instruction | Order | Eight |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| crossed | refit | 199 | 199 | 199 | 7 | 192 | 7 | 7 | 98 | 7 | 0 |
+| crossed | link | 384 | 384 | 384 | 192 | 192 | 192 | 192 | 192 | 192 | 48 |
+| crossed | shift | 384 | 384 | 384 | 192 | 192 | 192 | 192 | 192 | 192 | 48 |
+| crossed | early | 384 | 384 | 384 | 192 | 192 | 192 | 192 | 192 | 192 | 48 |
+| crossed | late | 192 | 192 | 192 | 0 | 192 | 0 | 0 | 96 | 0 | 0 |
+| crossed | reverse | 183 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| single digit | refit | 193 | 191 | 191 | 8 | 183 | 2 | 2 | 87 | 3 | 0 |
+| single digit | link | 384 | 379 | 379 | 189 | 190 | 188 | 188 | 187 | 189 | 46 |
+| single digit | shift | 384 | 379 | 379 | 189 | 190 | 188 | 188 | 187 | 189 | 46 |
+| single digit | early | 378 | 367 | 367 | 177 | 190 | 176 | 176 | 179 | 177 | 40 |
+| single digit | late | 192 | 182 | 182 | 0 | 182 | 0 | 0 | 90 | 0 | 0 |
+| single digit | reverse | 186 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Single-digit histories have 192 cases per condition. Echo repeats the requested month in a lookup. No echo supplies only the card and measurements after the catalog command. Unit inserts magnitude before the cutoff.
+
+| Reader | No echo | Echo | No unit | Unit |
+|---|---:|---:|---:|---:|
+| refit | 94 | 97 | 97 | 94 |
+| link | 190 | 189 | 192 | 187 |
+| shift | 190 | 189 | 192 | 187 |
+| early | 190 | 177 | 190 | 177 |
+| late | 87 | 95 | 92 | 90 |
+| reverse | 0 | 0 | 0 | 0 |
+
+Lost and Gained count complete answers relative to Refit on each panel. The 95% intervals use 2,000 resamples of the 12 subject families. The panels reuse these families. Each teacher comparison uses the same supplied evidence. The direct budget is 24 tokens. The deliberating teacher has 768 tokens, including its answer.
+
+| Panel | Reader | Lost | Gained | Change | Low | High |
+|---|---|---:|---:|---:|---:|---:|
+| crossed | refit | 0 | 0 | 0 | 0 | 0 |
+| crossed | link | 0 | 185 | 185 | 176 | 192 |
+| crossed | shift | 0 | 185 | 185 | 176 | 192 |
+| crossed | early | 0 | 185 | 185 | 176 | 192 |
+| crossed | late | 7 | 0 | -7 | -16 | 0 |
+| crossed | reverse | 199 | 0 | -199 | -208 | -192 |
+| single digit | refit | 0 | 0 | 0 | 0 | 0 |
+| single digit | link | 0 | 188 | 188 | 182 | 192 |
+| single digit | shift | 0 | 188 | 188 | 182 | 192 |
+| single digit | early | 5 | 181 | 176 | 162 | 188 |
+| single digit | late | 15 | 6 | -9 | -23 | 0 |
+| single digit | reverse | 191 | 0 | -191 | -195 | -186 |
+
+Prediction checks count generated YES or NO openings for which the recorded comparison was active. All counted openings matched the predicted sign. Each run covers both panels and repeat cases. Refit matched its earlier replies and restoration reproduced all baseline replies.
+
+| Reader | Prediction checks | Seconds | RSS MiB |
+|---|---:|---:|---:|
+| refit | 768 | 43.40 | 795.9 |
+| link | 768 | 43.82 | 795.5 |
+| shift | 768 | 44.09 | 795.7 |
+| early | 768 | 43.82 | 795.5 |
+| late | 768 | 44.18 | 795.7 |
+| reverse | 768 | 51.02 | 795.5 |
+
+Diagnostic swaps on the 384 single-digit histories. Each intervention replays every unpatched input and then borrows a query vector from its paired request. Opposite counts complete replies correct for the other month. Identical counts exact token matches to Link. No intervention is used at deployment.
+
+| Swap | Complete | Opposite | Verdict | Value | Identical |
+|---|---:|---:|---:|---:|---:|
+| neighbor | 379 | 0 | 384 | 379 | 384 |
+| early | 0 | 379 | 0 | 0 | 0 |
+| late | 379 | 0 | 384 | 379 | 384 |
+| both | 0 | 379 | 0 | 0 | 0 |
+
+Additional rollback checks pending for tools, replica.
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

@@ -493,6 +493,11 @@ elif [[ "${1:-}" == "--alphabet-fit" ]]; then
     script=dense_three_alphabet_fit.py
     ram=2900m
     shift
+elif [[ "${1:-}" == "--calendar-fit" ]]; then
+    script=dense_three_calendar_fit.py
+    mounts=(-v "$HOME/.cache/reasoning/models:/models:ro")
+    ram=2400m
+    shift
 elif [[ "${1:-}" == "--observation-fit" ]]; then
     script=dense_three_observation_fit.py
     mounts=(-v "$HOME/.cache/reasoning/models:/models:ro")

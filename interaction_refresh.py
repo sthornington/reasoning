@@ -119,6 +119,7 @@ def section_rows(sections):
             three.receipt_decisions,
             three.unit_transfer,
             three.mobile,
+            three.observation,
         )
         and all(hasattr(s, "__name__") for s in sections)
     ):
@@ -277,6 +278,7 @@ def recent(previous, changed):
         three.unit_transfer,
         three.mobile,
         three.observation,
+        three.calendar_link,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):
