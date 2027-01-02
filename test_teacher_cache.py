@@ -8,6 +8,25 @@ import teacher_cache as c
 
 
 class CacheTests(unittest.TestCase):
+    def test_teacher_only_reclaims_more_cached_pages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for i in range(3):
+                with (root / f"large{i}.bin").open("wb") as out:
+                    out.truncate(2**25)
+            with (
+                patch.object(c, "available", return_value=c.FLOOR),
+                patch.object(os, "posix_fadvise") as drop,
+            ):
+                self.assertEqual(c.release(root, lambda: 21 * c.GIB), 0)
+                readings = iter([21, 21, 50, 67])
+                self.assertEqual(
+                    c.prepare_teacher(root, lambda: next(readings) * c.GIB), 2
+                )
+                self.assertEqual(c.prepare_teacher(root, lambda: 60 * c.GIB), 0)
+                self.assertEqual(drop.call_count, 2)
+                self.assertTrue(all(p.stat().st_size == 2**25 for p in root.iterdir()))
+
     def test_release_clean_cache_before_free_pages_fall_to_eight_gib(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

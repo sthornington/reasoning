@@ -493,6 +493,16 @@ elif [[ "${1:-}" == "--alphabet-fit" ]]; then
     script=dense_three_alphabet_fit.py
     ram=2900m
     shift
+elif [[ "${1:-}" == "--mobile-sort" ]]; then
+    script=dense_three_mobile_sort.py
+    mounts=(-v "$HOME/.cache/reasoning/models:/models:ro")
+    ram=2600m
+    shift
+elif [[ "${1:-}" == "--mobile-fit" ]]; then
+    script=dense_three_mobile_fit.py
+    mounts=(-v "$HOME/.cache/reasoning/models:/models:ro")
+    ram=2600m
+    shift
 elif [[ "${1:-}" == "--unit-fit" ]]; then
     script=dense_three_unit_fit.py
     mounts=(-v "$HOME/.cache/reasoning/models:/models:ro")

@@ -80,6 +80,7 @@ import dense_three_logic_report as logic_signals
 import dense_three_margin_report as weak_comparison
 import dense_three_mask_report as mask_width
 import dense_three_mix_report as mixed_language
+import dense_three_mobile_report as mobile
 import dense_three_mode_report as mode_order
 import dense_three_month_report as month
 import dense_three_mux_report as selector
@@ -305,6 +306,7 @@ def milestones():
     yield from receipts.milestones()
     yield from receipt_decisions.milestones()
     yield from unit_transfer.milestones()
+    yield from mobile.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -694,4 +696,5 @@ def report():
         *receipts.report(),
         *receipt_decisions.report(),
         *unit_transfer.report(),
+        *mobile.report(),
     ]

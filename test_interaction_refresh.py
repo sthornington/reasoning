@@ -155,6 +155,7 @@ class RefreshTests(TestCase):
             receipts=SimpleNamespace(milestones=list, report=list),
             receipt_decisions=SimpleNamespace(milestones=list, report=list),
             unit_transfer=SimpleNamespace(milestones=list, report=list),
+            mobile=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

@@ -1041,6 +1041,12 @@ def sequence_jobs():
                             import dense_three_mix_fit as mixed_fit
                             import dense_three_mix_study as mixed_sign
                             import dense_three_mix_trial as mixed_generation
+                            import dense_three_mobile_capture as mobile_capture
+                            import dense_three_mobile_fit as mobile_fit
+                            import dense_three_mobile_panel as mobile_panel
+                            import dense_three_mobile_sort as mobile_sort
+                            import dense_three_mobile_trial as mobile_trial
+                            import dense_three_mobile_write as mobile_write
                             import dense_three_mode_cause as handoff
                             import dense_three_mode_trial as modes
                             import dense_three_month_test as month_panel
@@ -2669,8 +2675,20 @@ def sequence_jobs():
                                             unit_search = list(unit_trial.jobs(unit_trial.TOOLS))
                                             yield from unit_search[:6]
                                             yield unit_reason.job()
+                                            yield from mobile_capture.jobs()
+                                            yield from mobile_write.jobs()
+                                            yield mobile_fit.job()
+                                            yield mobile_trial.held_job()
+                                            yield mobile_sort.job()
                                             yield from unit_search[6:]
+                                            mobile_direct, mobile_long = mobile_panel.jobs()
+                                            yield mobile_direct
+                                            mobile_tools = list(mobile_trial.jobs(mobile_trial.TOOLS))
+                                            yield from mobile_tools[:4]
                                             yield from unit_trial.jobs(unit_trial.LOGIC)
+                                            yield mobile_long
+                                            yield from mobile_tools[4:]
+                                            yield from mobile_trial.jobs(mobile_trial.LOGIC)
                                             yield from later_controls
                                             yield from subject_tests[9:18]
                                             yield polarity_teacher.job()

@@ -92609,7 +92609,7 @@ Right counts correct first tokens out of 80. Fields counts parseable replies wit
 
 <a id="can-the-student-separate-the-comparison-words-from-the-number"></a>
 
-The 491 MB student uses 490,910,352 bytes throughout. tools rollback pending. replica rollback pending.
+The 491 MB student uses 490,910,352 bytes throughout. tools rollback verified. replica rollback pending.
 
 The position edit changes 176 of the 2,816 coefficients scoring candidate thresholds. Words replaces the 529 coefficients that read the comparison relative to a threshold. Joint combines the two. Intent and Answer use the same position edit and learn direction from the 120B teacher. Bare trains the direction on the 192 histories without an intervening unit word. Reverse negates the Joint direction. Receipt is the unmodified reference.
 
@@ -92657,11 +92657,12 @@ Reconstructed direction scores at the predicted threshold. Each pair keeps the e
 | reverse | familiar | 48 | 0 | 0 | 0 | 48 | -2.0953 | -0.5218 |
 | reverse | novel | 48 | 44 | 0 | 0 | 48 | -0.6942 | -1.1140 |
 
-New supplied histories on 12 held subjects. All participants receive the same recorded evidence with no calls remaining. The direct teacher and students have 24 reply tokens. The longer teacher comparison is pending. Verdict requires the correct first word. Complete also requires the correct card, value and stop. Instruction pairs reverse the comparison while fixing the evidence. Observation pairs change only the measured value. Four requires all four combinations. There are 192 histories, 96 pairs of each kind and 48 groups of four.
+New supplied histories on 12 held subjects. All participants receive the same recorded evidence with no calls remaining. The direct teacher and students have 24 reply tokens. The 120B long comparison reserves time to reply within a 768-token budget. Verdict requires the correct first word. Complete also requires the correct card, value and stop. Instruction pairs reverse the comparison while fixing the evidence. Observation pairs change only the measured value. Four requires all four combinations. There are 192 histories, 96 pairs of each kind and 48 groups of four.
 
 | Edit | Verdict | Complete | Instruction pairs | Observation pairs | Four verdicts | Four complete |
 |---|---:|---:|---:|---:|---:|---:|
 | 120B | 144 | 144 | 48 | 48 | 0 | 0 |
+| 120B long | 192 | 192 | 96 | 96 | 48 | 48 |
 | receipt | 100 | 61 | 6 | 18 | 0 | 0 |
 | position | 99 | 57 | 0 | 23 | 0 | 0 |
 | words | 92 | 53 | 3 | 15 | 0 | 0 |
@@ -92679,6 +92680,10 @@ Each row below covers 48 histories and 12 groups. Familiar uses at least and les
 | 120B | familiar | unit | 36 | 36 | 0 | 0 |
 | 120B | novel | plain | 36 | 36 | 0 | 0 |
 | 120B | novel | unit | 36 | 36 | 0 | 0 |
+| 120B long | familiar | plain | 48 | 48 | 12 | 12 |
+| 120B long | familiar | unit | 48 | 48 | 12 | 12 |
+| 120B long | novel | plain | 48 | 48 | 12 | 12 |
+| 120B long | novel | unit | 48 | 48 | 12 | 12 |
 | receipt | familiar | plain | 29 | 14 | 0 | 0 |
 | receipt | familiar | unit | 26 | 18 | 0 | 0 |
 | receipt | novel | plain | 22 | 14 | 0 | 0 |
@@ -92717,6 +92722,7 @@ Complete answers out of 48 in each condition. Upper asks for a value above the t
 | Edit | Upper low | Upper high | Lower low | Lower high |
 |---|---:|---:|---:|---:|
 | 120B | 48 | 48 | 0 | 48 |
+| 120B long | 48 | 48 | 48 | 48 |
 | receipt | 9 | 5 | 25 | 22 |
 | position | 8 | 9 | 22 | 18 |
 | words | 19 | 18 | 9 | 7 |
@@ -92726,10 +92732,42 @@ Complete answers out of 48 in each condition. Upper asks for a value above the t
 | bare | 28 | 26 | 5 | 5 |
 | reverse | 0 | 0 | 31 | 26 |
 
+Retention against the teacher with deliberation.
+
+| Edit | Unit | Right | Teacher right | Kept | Missed | Shared lost | Teacher gains | Lost | Gained |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| receipt | verdict | 100 | 192 | 100 | 92 | 0 | 0 | 0 | 0 |
+| receipt | complete | 61 | 192 | 61 | 131 | 0 | 0 | 0 | 0 |
+| receipt | four | 0 | 48 | 0 | 48 | 0 | 0 | 0 | 0 |
+| position | verdict | 99 | 192 | 99 | 93 | 17 | 16 | 17 | 16 |
+| position | complete | 57 | 192 | 57 | 135 | 13 | 9 | 13 | 9 |
+| position | four | 0 | 48 | 0 | 48 | 0 | 0 | 0 | 0 |
+| words | verdict | 92 | 192 | 92 | 100 | 55 | 47 | 55 | 47 |
+| words | complete | 53 | 192 | 53 | 139 | 33 | 25 | 33 | 25 |
+| words | four | 0 | 48 | 0 | 48 | 0 | 0 | 0 | 0 |
+| joint | verdict | 96 | 192 | 96 | 96 | 69 | 65 | 69 | 65 |
+| joint | complete | 54 | 192 | 54 | 138 | 47 | 40 | 47 | 40 |
+| joint | four | 0 | 48 | 0 | 48 | 0 | 0 | 0 | 0 |
+| intent | verdict | 96 | 192 | 96 | 96 | 69 | 65 | 69 | 65 |
+| intent | complete | 54 | 192 | 54 | 138 | 47 | 40 | 47 | 40 |
+| intent | four | 0 | 48 | 0 | 48 | 0 | 0 | 0 | 0 |
+| answer | verdict | 94 | 192 | 94 | 98 | 68 | 62 | 68 | 62 |
+| answer | complete | 52 | 192 | 52 | 140 | 47 | 38 | 47 | 38 |
+| answer | four | 0 | 48 | 0 | 48 | 0 | 0 | 0 | 0 |
+| bare | verdict | 106 | 192 | 106 | 86 | 56 | 62 | 56 | 62 |
+| bare | complete | 64 | 192 | 64 | 128 | 37 | 40 | 37 | 40 |
+| bare | four | 0 | 48 | 0 | 48 | 0 | 0 | 0 | 0 |
+| reverse | verdict | 97 | 192 | 97 | 95 | 29 | 26 | 29 | 26 |
+| reverse | complete | 57 | 192 | 57 | 135 | 14 | 10 | 14 | 10 |
+| reverse | four | 0 | 48 | 0 | 48 | 0 | 0 | 0 | 0 |
+
 Direct teacher retention on the same histories. Shared lost and Teacher gains compare against Receipt within the teacher successes. Lost and Gained count all changes in success. Timing and peak process memory include repeated cases. The unmodified file reproduced every original reply at rollback.
 
 | Edit | Unit | Right | Teacher right | Kept | Missed | Shared lost | Teacher gains | Lost | Gained |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B long | verdict | 192 | 144 | 144 | 0 | 0 | 76 | 0 | 92 |
+| 120B long | complete | 192 | 144 | 144 | 0 | 0 | 108 | 0 | 131 |
+| 120B long | four | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 48 |
 | receipt | verdict | 100 | 144 | 68 | 76 | 0 | 0 | 0 | 0 |
 | receipt | complete | 61 | 144 | 36 | 108 | 0 | 0 | 0 | 0 |
 | receipt | four | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -92811,6 +92849,10 @@ Autonomous requests and answers on 192 searches plus 48 supplied-record controls
 | position | 139 | 139 | 47 | 47 | 13 | 14 | 25.00 |
 | words | 139 | 139 | 61 | 61 | 13 | 14 | 25.00 |
 | joint | 139 | 139 | 57 | 57 | 11 | 14 | 24.92 |
+| intent | 139 | 139 | 59 | 59 | 10 | 14 | 25.10 |
+| answer | 139 | 139 | 57 | 57 | 11 | 14 | 25.06 |
+| bare | 139 | 139 | 67 | 67 | 18 | 14 | 24.93 |
+| reverse | 139 | 139 | 29 | 29 | 10 | 14 | 25.06 |
 
 | Map | Need | Count | First | Sufficient | Minimal | Lost | Gained |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -92826,6 +92868,18 @@ Autonomous requests and answers on 192 searches plus 48 supplied-record controls
 | joint | catalog | 48 | 39 | 39 | 20 | 4 | 7 |
 | joint | web | 48 | 20 | 20 | 5 | 1 | 2 |
 | joint | both | 96 | 80 | 80 | 32 | 5 | 12 |
+| intent | catalog | 48 | 39 | 39 | 22 | 4 | 9 |
+| intent | web | 48 | 20 | 20 | 5 | 1 | 2 |
+| intent | both | 96 | 80 | 80 | 32 | 6 | 13 |
+| answer | catalog | 48 | 39 | 39 | 20 | 4 | 7 |
+| answer | web | 48 | 20 | 20 | 5 | 1 | 2 |
+| answer | both | 96 | 80 | 80 | 32 | 5 | 12 |
+| bare | catalog | 48 | 39 | 39 | 23 | 3 | 9 |
+| bare | web | 48 | 20 | 20 | 5 | 1 | 2 |
+| bare | both | 96 | 80 | 80 | 39 | 3 | 17 |
+| reverse | catalog | 48 | 39 | 39 | 12 | 12 | 7 |
+| reverse | web | 48 | 20 | 20 | 2 | 3 | 1 |
+| reverse | both | 96 | 80 | 80 | 15 | 20 | 10 |
 
 On the 96 two-tool tasks, Ordered counts both exact calls in order. Formatted requires a parseable answer afterward. Decision, Card and Value count each correct field among formatted replies. All requires all three.
 
@@ -92835,6 +92889,10 @@ On the 96 two-tool tasks, Ordered counts both exact calls in order. Formatted re
 | position | 80 | 69 | 39 | 64 | 50 | 27 |
 | words | 80 | 69 | 41 | 64 | 50 | 34 |
 | joint | 80 | 69 | 38 | 64 | 50 | 32 |
+| intent | 80 | 69 | 39 | 64 | 50 | 32 |
+| answer | 80 | 69 | 38 | 64 | 50 | 32 |
+| bare | 80 | 69 | 44 | 64 | 50 | 39 |
+| reverse | 80 | 69 | 30 | 64 | 50 | 15 |
 
 Each two-tool panel has 12 subjects and 24 pairs with opposite correct decisions. Sufficient and Minimal count individual tasks. Paired retrieval requires all necessary records on both sides. Paired success requires both grounded decisions with minimal calls. Subjects counts distinct subjects with at least one success.
 
@@ -92848,6 +92906,14 @@ Each two-tool panel has 12 subjects and 24 pairs with opposite correct decisions
 | words | Search B | 42 | 21 | 24 | 10 | 8 |
 | joint | Search A | 38 | 17 | 8 | 0 | 5 |
 | joint | Search B | 42 | 21 | 24 | 10 | 8 |
+| intent | Search A | 38 | 17 | 8 | 0 | 5 |
+| intent | Search B | 42 | 21 | 24 | 10 | 8 |
+| answer | Search A | 38 | 17 | 8 | 0 | 5 |
+| answer | Search B | 42 | 21 | 24 | 10 | 8 |
+| bare | Search A | 38 | 17 | 15 | 4 | 7 |
+| bare | Search B | 42 | 21 | 24 | 10 | 8 |
+| reverse | Search A | 38 | 17 | 11 | 2 | 8 |
+| reverse | Search B | 42 | 21 | 4 | 2 | 2 |
 
 Overlap with the 120B teacher's successes at 24 tokens per action for Direct and 768 for Deliberating. Students have 24. Shared lost and Teacher gains are changes within teacher successes. Lost and Gained compare all successes to Before.
 
@@ -92869,6 +92935,159 @@ Overlap with the 120B teacher's successes at 24 tokens per action for Direct and
 | joint | direct | reading | 11 | 33 | 8 | 25 | 3 | 3 | 3 | 4 |
 | joint | deliberating | search | 57 | 188 | 57 | 131 | 9 | 21 | 10 | 21 |
 | joint | deliberating | reading | 11 | 48 | 11 | 37 | 3 | 4 | 3 | 4 |
+| intent | direct | search | 59 | 47 | 10 | 37 | 4 | 4 | 11 | 24 |
+| intent | direct | reading | 10 | 33 | 7 | 26 | 4 | 3 | 4 | 4 |
+| intent | deliberating | search | 59 | 188 | 59 | 129 | 10 | 24 | 11 | 24 |
+| intent | deliberating | reading | 10 | 48 | 10 | 38 | 4 | 4 | 4 | 4 |
+| answer | direct | search | 57 | 47 | 9 | 38 | 3 | 2 | 10 | 21 |
+| answer | direct | reading | 11 | 33 | 8 | 25 | 3 | 3 | 3 | 4 |
+| answer | deliberating | search | 57 | 188 | 57 | 131 | 9 | 21 | 10 | 21 |
+| answer | deliberating | reading | 11 | 48 | 11 | 37 | 3 | 4 | 3 | 4 |
+| bare | direct | search | 67 | 47 | 12 | 35 | 1 | 3 | 7 | 28 |
+| bare | direct | reading | 18 | 33 | 11 | 22 | 0 | 3 | 0 | 8 |
+| bare | deliberating | search | 67 | 188 | 67 | 121 | 6 | 28 | 7 | 28 |
+| bare | deliberating | reading | 18 | 48 | 18 | 30 | 0 | 8 | 0 | 8 |
+| reverse | direct | search | 29 | 47 | 6 | 41 | 7 | 3 | 35 | 18 |
+| reverse | direct | reading | 10 | 33 | 6 | 27 | 5 | 3 | 7 | 7 |
+| reverse | deliberating | search | 29 | 188 | 27 | 161 | 35 | 17 | 35 | 18 |
+| reverse | deliberating | reading | 10 | 48 | 10 | 38 | 7 | 7 | 7 | 7 |
+
+**Can two local projections follow a comparison when its words move?** [Protocol](ACTIVATIONS.md#can-two-local-projections-follow-a-comparison-when-its-words-move).
+
+<a id="can-two-local-projections-follow-a-comparison-when-its-words-move"></a>
+
+Training used 768 earlier measurement histories and 376 command histories in complete groups with correct threshold positions. The 120B teacher's matched changes agreed with 1144 of 1144 training signs. Evaluation always uses the student's own threshold selection.
+
+Joint is the previous deployment. Window refits its pooled comparison on the combined training set. Late and Early score each of five positions independently at blocks 12 and 0. Label replaces the teacher changes with known directions. Clamp disables Early’s negation. Swap moves its unchanged weights to block 12. Sorted selects 48 of 176 early coordinates by conditional training gain. Random uses one equally sized random subset. Both refit the two projections.
+
+First measure the internal direction. Each wording covers 96 questions. Plain comparison uses at least and less than. Known negation uses greater than and not greater than. Recombined uses not below and below. New root uses no smaller than and smaller than. Each unit condition covers 192 questions. Lost and Gained compare against Joint.
+
+| Reader | Direction | Four | Plain comparison | Known negation | Recombined | New root | No unit | With unit | Lost | Gained |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| joint | 190 | 0 | 48 | 48 | 46 | 48 | 94 | 96 | 0 | 0 |
+| window | 160 | 6 | 56 | 48 | 16 | 40 | 84 | 76 | 78 | 48 |
+| late | 142 | 24 | 46 | 96 | 0 | 0 | 72 | 70 | 96 | 48 |
+| early | 286 | 71 | 94 | 96 | 96 | 0 | 144 | 142 | 50 | 146 |
+| label | 286 | 71 | 94 | 96 | 96 | 0 | 144 | 142 | 50 | 146 |
+| clamp | 238 | 23 | 94 | 48 | 48 | 48 | 120 | 118 | 48 | 96 |
+| swap | 184 | 2 | 52 | 36 | 48 | 48 | 96 | 88 | 186 | 180 |
+| sorted | 324 | 72 | 96 | 96 | 96 | 36 | 156 | 168 | 12 | 146 |
+| random | 272 | 58 | 80 | 84 | 96 | 12 | 132 | 140 | 76 | 158 |
+
+We repeated the internal test after the initial results with 128 random sets of 48 coordinates, including the random deployment above. Each refit used the same training data. Low, median and high refer to random scores. The last three columns count how many random sets scored below, equal to or above Sorted. Only one random set generated full replies.
+
+| Comparison | Sorted | Median | Low | High | Below | Equal | Above |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| all | 324 | 288.0 | 166 | 384 | 90 | 1 | 37 |
+| four | 72 | 70.0 | 12 | 96 | 75 | 18 | 35 |
+| plain | 96 | 92.0 | 24 | 96 | 92 | 36 | 0 |
+| known negation | 96 | 96.0 | 48 | 96 | 42 | 86 | 0 |
+| recombined | 96 | 96.0 | 12 | 96 | 41 | 87 | 0 |
+| new root | 36 | 33.0 | 0 | 96 | 64 | 4 | 60 |
+
+All changed replies matched the predicted sign change. Restoring Joint reproduced every reply. Direct teacher pending. Deliberating teacher pending.
+
+There are 384 supplied histories on 12 held subjects. The verdict is the first word. A complete answer also needs the right card, measurement and stop. Instruction and Observation require both complete replies when only the question or the measurement changes. Each has 192 pairs. Four requires all four combinations in one of 96 groups.
+
+| Reader | Verdict | Complete | Instruction | Observation | Four verdicts | Four complete |
+|---|---:|---:|---:|---:|---:|---:|
+| joint | 190 | 100 | 0 | 42 | 0 | 0 |
+| window | 168 | 77 | 5 | 31 | 2 | 2 |
+| late | 162 | 71 | 22 | 28 | 9 | 8 |
+| early | 224 | 137 | 58 | 51 | 25 | 20 |
+| label | 224 | 137 | 58 | 51 | 25 | 20 |
+| clamp | 206 | 115 | 18 | 45 | 8 | 7 |
+| swap | 186 | 88 | 0 | 34 | 0 | 0 |
+| sorted | 250 | 162 | 58 | 63 | 25 | 20 |
+| random | 224 | 134 | 50 | 52 | 22 | 19 |
+
+| Reader | Plain comparison | Known negation | Recombined | New root | No unit | With unit |
+|---|---:|---:|---:|---:|---:|---:|
+| joint | 22 | 22 | 25 | 31 | 49 | 51 |
+| window | 27 | 22 | 7 | 21 | 40 | 37 |
+| late | 22 | 49 | 0 | 0 | 37 | 34 |
+| early | 43 | 49 | 45 | 0 | 67 | 70 |
+| label | 43 | 49 | 45 | 0 | 67 | 70 |
+| clamp | 43 | 22 | 19 | 31 | 58 | 57 |
+| swap | 21 | 21 | 19 | 27 | 49 | 39 |
+| sorted | 43 | 49 | 45 | 25 | 78 | 84 |
+| random | 39 | 44 | 45 | 6 | 64 | 70 |
+
+Each contrast compares complete replies. The 95% intervals for the change in count resample the 12 subjects with replacement 2,000 times, retaining all 32 variants together. These intervals condition on this small set of wordings.
+
+| Before | After | Lost | Gained | Change | Low | High |
+|---|---|---:|---:|---:|---:|---:|
+| joint | sorted | 6 | 68 | 62 | 42 | 81 |
+| window | early | 21 | 81 | 60 | 38 | 81 |
+| late | early | 0 | 66 | 66 | 43 | 89 |
+| clamp | early | 31 | 53 | 22 | 12 | 32 |
+| swap | early | 27 | 76 | 49 | 30 | 68 |
+| label | early | 0 | 0 | 0 | 0 | 0 |
+| early | sorted | 0 | 25 | 25 | 15 | 35 |
+| random | sorted | 6 | 34 | 28 | 18 | 38 |
+
+The original recording shows which card and measurement positions the student selected. Only the direction reader changes between deployments. Each condition has 192 histories. Other includes any position outside the reported measurements.
+
+| Earlier measurement | Card digits | Target | Earlier value | Other |
+|---|---:|---:|---:|---:|
+| absent | 192 | 142 | 0 | 50 |
+| present | 192 | 53 | 139 | 0 |
+
+For Sorted, count complete answers and correct verdicts with incomplete support separately. For wrong verdicts with an active comparison and nonzero margin, assign the first discrepancy in order of threshold, observation and direction. Several errors can coexist. This is an attribution rule and gives no credit for hypothetical fixes.
+
+| Reader | Complete | Verdict only | Threshold | Observation | Direction | Other |
+|---|---:|---:|---:|---:|---:|---:|
+| sorted | 162 | 88 | 0 | 99 | 33 | 2 |
+
+The body and adapter retain 1,046,616,320 parameters. Parameters below count the comparison rows. Module bytes include all decision weights and indices. Total includes the body and adapter. Seconds and peak process RSS cover the supplied histories and repeat checks on the GB10.
+
+| Reader | Parameters | Module bytes | Total bytes | Seconds | RSS MiB |
+|---|---:|---:|---:|---:|---:|
+| joint | 529 | 870288 | 490910352 | 22.25 | 795.7 |
+| window | 529 | 870288 | 490910352 | 22.14 | 795.6 |
+| late | 354 | 869588 | 490909652 | 22.39 | 795.6 |
+| early | 354 | 869588 | 490909652 | 22.29 | 795.8 |
+| label | 354 | 869588 | 490909652 | 22.13 | 795.7 |
+| clamp | 354 | 869588 | 490909652 | 22.05 | 795.8 |
+| swap | 354 | 869588 | 490909652 | 22.13 | 795.6 |
+| sorted | 98 | 868660 | 490908724 | 22.37 | 795.6 |
+| random | 98 | 868660 | 490908724 | 22.21 | 795.6 |
+
+tools rollback pending. replica rollback pending.
+
+Autonomous requests and answers on 192 searches plus 48 supplied-record controls. Sufficient means both required records or the one missing record were retrieved. Grounded needs a correct decision, card and value. Minimal also requires exactly the necessary requests in order. Unneeded counts reading controls with a lookup. Seconds cover generation on all 240 histories including repeats.
+
+| Map | First | Sufficient | Grounded | Minimal | Reading | Unneeded | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| joint | 139 | 139 | 57 | 57 | 11 | 14 | 24.87 |
+
+| Map | Need | Count | First | Sufficient | Minimal | Lost | Gained |
+|---|---|---:|---:|---:|---:|---:|---:|
+| joint | catalog | 48 | 39 | 39 | 20 | 0 | 0 |
+| joint | web | 48 | 20 | 20 | 5 | 0 | 0 |
+| joint | both | 96 | 80 | 80 | 32 | 0 | 0 |
+
+On the 96 two-tool tasks, Ordered counts both exact calls in order. Formatted requires a parseable answer afterward. Decision, Card and Value count each correct field among formatted replies. All requires all three.
+
+| Map | Ordered | Formatted | Decision | Card | Value | All |
+|---|---:|---:|---:|---:|---:|---:|
+| joint | 80 | 69 | 38 | 64 | 50 | 32 |
+
+Each two-tool panel has 12 subjects and 24 pairs with opposite correct decisions. Sufficient and Minimal count individual tasks. Paired retrieval requires all necessary records on both sides. Paired success requires both grounded decisions with minimal calls. Subjects counts distinct subjects with at least one success.
+
+| Map | Panel | Sufficient | Paired retrieval | Minimal | Paired success | Subjects |
+|---|---|---:|---:|---:|---:|---:|
+| joint | Search A | 38 | 17 | 8 | 0 | 5 |
+| joint | Search B | 42 | 21 | 24 | 10 | 8 |
+
+Overlap with the 120B teacher's successes at 24 tokens per action for Direct and 768 for Deliberating. Students have 24. Shared lost and Teacher gains are changes within teacher successes. Lost and Gained compare all successes to Before.
+
+| Map | Teacher | Task | Right | Teacher right | Kept | Missed | Shared lost | Teacher gains | Lost | Gained |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| joint | direct | search | 57 | 47 | 9 | 38 | 0 | 0 | 0 | 0 |
+| joint | direct | reading | 11 | 33 | 8 | 25 | 0 | 0 | 0 | 0 |
+| joint | deliberating | search | 57 | 188 | 57 | 131 | 0 | 0 | 0 | 0 |
+| joint | deliberating | reading | 11 | 48 | 11 | 37 | 0 | 0 | 0 | 0 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

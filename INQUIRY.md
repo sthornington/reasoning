@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 491 MB student completed 61 of 192 searches, up from 46.](#why-did-the-student-find-the-number-and-still-miss-the-comparison)** The 120B teacher completed 188. The same edit hurt performance on new questions with the evidence supplied.
+**[Reading the comparison earlier raised the 491 MB student from 100 to 162 complete answers on 384 new questions.](#can-the-student-still-read-the-rule-when-the-words-move)** It solved all four variants of 20 problems, up from zero. It still struggled with an unfamiliar comparison word.
 
 ## How the student reached 712.7 MB
+
+**[The 491 MB student completed 61 of 192 searches, up from 46.](#why-did-the-student-find-the-number-and-still-miss-the-comparison)** The 120B teacher completed 188. The same edit hurt performance on new questions with the evidence supplied.
 
 **[Changing 64 weights let the 491 MB student complete 25 two-tool tasks, up from zero.](#can-the-student-use-its-first-result-to-make-a-second-request)** It kept all 18 earlier search successes and reached 46 of 192. It still failed every pair requiring two complete answers to opposite questions.
 
@@ -3156,13 +3158,40 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### Can the student still read the rule when the words move?
+
+**The 491 MB student rose from 100 to 162 complete answers on 384 new questions.** It gained 68 answers and lost six. Across 2,000 resamples of the 12 subjects, the middle 95% of changes ran from +42 to +81. The wording was fixed across resamples. We supplied both records and tested four variants of each problem by reversing the comparison and moving the measurement across the threshold. The student went from zero to 20 complete groups of four out of 96.
+
+| How the student reads the comparison | Direction correct | Verdict correct | Complete answer | All four complete |
+|---|---:|---:|---:|---:|
+| Previous deployment | 190 | 190 | 100 | 0 |
+| Average nearby positions, refitted on the expanded training set | 160 | 168 | 77 | 2 |
+| Score each position separately at block 12 | 142 | 162 | 71 | 8 |
+| Score each position separately at block 0 | 286 | 224 | 137 | 20 |
+| Keep 48 selected coordinates at block 0 | 324 | 250 | 162 | 20 |
+| Keep 48 random coordinates at block 0 | 272 | 224 | 134 | 19 |
+
+**Where did the gain come from?** We trained one projection to recognize the direction of the comparison word and another to detect negation. The first learned from changes in the 120B teacher’s confidence as a measurement crossed a threshold. Replacing those changes with known directions gave exactly the same set of 137 complete answers. We have no evidence of an advantage from teacher confidence here.
+
+We kept the two projections fixed and moved their input from block 0 to block 12. Complete replies fell from 137 to 88. Disabling negation at block 0 gave 115. Both interventions lost and gained individual answers. The [recorded activations](reports/cognition.md#can-two-local-projections-follow-a-comparison-when-its-words-move) predicted the direction of every changed reply. Restoring the previous file reproduced every original reply.
+
+**How much did sorting help?** Selecting 48 of 176 coordinates and refitting both projections preserved all 137 early successes and gained 25. The smaller reader went from 354 to 98 comparison parameters and used 48 indices. The entire deployment went from 490,910,352 bytes in the previous baseline to 490,908,724 bytes. The previous and selected versions took 22.25 and 22.37 seconds on the GB10 with repeats. Both used about 796 MiB of peak process memory.
+
+**The selection rule needs another test.** It got the internal direction right on all 288 questions built from known words. On the other 96, using “smaller than” and “no smaller than”, it got only 36 directions right and produced 25 complete answers. Across 128 equally sized random subsets, 37 scored above the selected subset on total direction accuracy and one tied it. The best random score was 384, chosen in hindsight. We generated complete replies for only the original random control.
+
+**The next error to isolate is the measurement choice.** The student selected the right catalog card on all 384 histories. When we supplied an earlier measurement for another month, it chose that measurement on 139 of 192 histories. Without it, the student pointed outside the measurements on 50 of 192. Of the selected version’s 134 wrong verdicts, 99 had a wrong measurement position with a nonzero numerical margin, 33 had a wrong direction with both positions correct, and two fell outside these categories. This ordering counts each failure once. An independent intervention is needed to measure how many would be recoverable.
+
+These are supplied-record results. The [measurement tables](reports/cognition.md#can-two-local-projections-follow-a-comparison-when-its-words-move) track the teacher runs, independent searches and unaided reasoning separately as they finish. [Read the protocol](ACTIVATIONS.md#can-two-local-projections-follow-a-comparison-when-its-words-move).
+
 ### Why did the student find the number and still miss the comparison?
 
 **The 491 MB student went from 46 to 61 complete searches on the 192 development tasks.** We replaced 529 weights that interpret the comparison near the threshold. The student retrieved sufficient evidence in 139 tasks before and after the change. It gained 21 complete answers and lost six. It finished 34 of 96 two-tool tasks, up from 25. Both answers were correct on 10 of 48 pairs with opposite questions. All ten came from the second panel.
 
 The deliberating 120B teacher completed 188 searches. The edit retained 61 of those successes, up from 45. It lost five shared successes and gained 21. We keep testing on this panel to diagnose changes. The gain needs independent replication.
 
-**A separate test exposed the weakness.** We gave both models two records upfront on 192 new questions. For each group we reversed the instruction and moved the measurement across a fixed threshold. A complete answer needed the decision, the right card, its value and a clean stop. The same 529-weight edit fell from 61 to 53 complete answers here. It lost 33 and gained 25. With a 24-token reply the teacher reached 144 but missed every case asking whether a low measurement fell below the threshold. Neither completed all four answers in any group.
+Another version trained only on the 192 histories without an intervening unit word reached 67 complete searches and solved 14 opposite-question pairs. It lost seven of the original 46 successes. This is a later development result from the same panel.
+
+**A separate test exposed the weakness.** We gave both models two records upfront on 192 new questions. For each group we reversed the instruction and moved the measurement across a fixed threshold. A complete answer needed the decision, the right card, its value and a clean stop. The same 529-weight edit fell from 61 to 53 complete answers here. It lost 33 and gained 25. With a 24-token reply the teacher reached 144 but missed every case asking whether a low measurement fell below the threshold. Neither completed all four answers in any group. With up to 768 tokens the same teacher solved all 192 questions and all 48 groups. The best student variant on this set completed 64 answers and zero groups. The student still had 24 tokens.
 
 **Finding a threshold and interpreting it are separate problems.** Changing 176 other weights raised correct threshold locations from 111 to 188 of 192. Combining both edits gave the right comparison direction on 382 of 384 training histories and just 96 of 192 new histories. Learning from the teacher’s confidence or its stated intent yielded 52 and 54 complete answers respectively. Using the known direction yielded 54.
 
