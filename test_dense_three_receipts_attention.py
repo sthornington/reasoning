@@ -191,3 +191,20 @@ class AttentionTest(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             report.order_change({24}, set())
+
+    def test_repeated_selection(self):
+        q = t.q
+        for split in q.TEST:
+            rows = q.panel(split)
+            replies = [(r.key or r.target, 4, True) for r in rows]
+            for kind in (q.ROUTE, q.CALL, q.READ):
+                self.assertEqual(
+                    report.selection_counts(rows, replies, kind), (24, 24, 0, 0, 24)
+                )
+            for i in range(0, len(rows), 8):
+                replies[i + 5] = replies[i + 1]
+            counts = report.selection_counts(rows, replies, q.ROUTE)
+            self.assertEqual(counts[2:], (0, 24, 0))
+            self.assertEqual(sum(counts[:2]), 48)
+            with self.assertRaises(ValueError):
+                report.selection_counts(rows[:-1], replies[:-1], q.CALL)

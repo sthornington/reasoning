@@ -122,12 +122,52 @@ def pair_retention(data, device, a, ref, kind):
     return len(target), len(target & wins), len(target - wins), len(wins - target)
 
 
+def selection_counts(cases, replies, kind):
+    """Identify a fixed choice even when it scores half of a balanced test."""
+    if kind not in (q.ROUTE, q.READ, q.CALL):
+        raise ValueError("Need a two-choice opening")
+    grouped = {}
+    for case, reply in zip(cases, replies, strict=True):
+        if case.kind == kind:
+            grouped.setdefault(case.pair, []).append((case, reply))
+    first = second = outside = same = both = 0
+    for items in grouped.values():
+        if len(items) != 2 or {v.side for v, _ in items} != {0, 1}:
+            raise ValueError("Expected opposing decisions")
+        codes = {v.key or v.target for v, _ in items}
+        if len(codes) != 2:
+            raise ValueError("Need two distinct options")
+        order = None
+        answers = []
+        for case, reply in items:
+            positions = sorted(codes, key=case.prompt[1].index)
+            if order is not None and order != positions:
+                raise ValueError("Within-pair order changed")
+            order = positions
+            if q.hit(reply, order[0]):
+                first += 1
+            elif q.hit(reply, order[1]):
+                second += 1
+            else:
+                outside += 1
+            answers.append(reply[0].strip() if reply[2] else None)
+        same += answers[0] == answers[1] and answers[0] in codes
+        both += all(q.hit(reply, v.key or v.target) for v, reply in items)
+    return first, second, outside, same, both
+
+
 def memory_tables(data):
     f = retrieval.fit
     if not f.DONE.is_file():
         return []
     counts = f.checked()["counts"]
-    changes, pairs = [], []
+    changes, pairs, choices = [], [], []
+    for (d, a, s), x in data.items():
+        if d in ("120B", "3B") or (d == t.GPU and a in (*f.ARMS, *refit.fit.ARMS)):
+            for kind in (q.ROUTE, q.READ, q.CALL):
+                choices.append(
+                    row(d, a, s, kind, *selection_counts(q.panel(s), x[1], kind))
+                )
     for d in t.BACKENDS:
         if (d, f.LATE, q.SHIFT) not in data:
             continue
@@ -192,6 +232,11 @@ def memory_tables(data):
         "The next table requires four correct decisions per pair across two wordings. Both steps must succeed for each interactive decision. CPU covers only three families. Extra counts pairs the student alone solved under this criterion.",
         "",
         *table("Device/Weights/Teacher/Skill/Teacher pairs/Kept/Lost/Extra", pairs, 4),
+        "Opening choices on the full panel. First and second refer to the order of the two relevant numbers in the prompt. Outside includes every other reply and unfinished generation. Same counts pairs where the model picked the same one of these numbers twice. Both requires the correct number on each side. Request rows score only register selection before receiving an observation.",
+        "",
+        *table(
+            "Device/Weights/Wording/Skill/First/Second/Outside/Same/Both", choices, 4
+        ),
         *swap_tables(),
         *channel_tables(),
         *order_tables(),
