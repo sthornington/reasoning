@@ -90761,6 +90761,16 @@ The main comparison covers 144 groups across three unseen wording pairs. Each re
 | File | Write | Compared with | Exact | Teacher | Kept | Missed | Gained | Lost | Won | Dropped | Up | Equal | Down | Both |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 120B | direct | self | 1 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 0 |
+| plain80 | operator | operator | 11 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 24 | 0 | 5 |
+| plain80 | intent | operator | 36 | 1 | 0 | 1 | 0 | 0 | 36 | 11 | 14 | 9 | 1 | 17 |
+| plain80 | intent | labels | 36 | 1 | 0 | 1 | 0 | 0 | 0 | 4 | 0 | 21 | 3 | 17 |
+| plain80 | intent | exchange | 36 | 1 | 0 | 1 | 0 | 0 | 36 | 13 | 14 | 8 | 2 | 17 |
+| plain80 | difference | operator | 36 | 1 | 0 | 1 | 0 | 0 | 36 | 11 | 14 | 9 | 1 | 17 |
+| plain80 | difference | labels | 36 | 1 | 0 | 1 | 0 | 0 | 0 | 4 | 0 | 21 | 3 | 17 |
+| plain80 | difference | exchange | 36 | 1 | 0 | 1 | 0 | 0 | 36 | 13 | 14 | 8 | 2 | 17 |
+| plain80 | labels | operator | 40 | 1 | 0 | 1 | 0 | 0 | 40 | 11 | 16 | 8 | 0 | 18 |
+| plain80 | exchange | operator | 13 | 1 | 0 | 1 | 0 | 0 | 12 | 10 | 6 | 13 | 5 | 6 |
+| plain80 | word | operator | 26 | 1 | 0 | 1 | 0 | 0 | 26 | 11 | 9 | 14 | 1 | 12 |
 
 Each wording covers 192 replies in 48 groups. Signs checks the first word. Exact includes the evidence and stop. Four requires success throughout a group. Gains and losses below compare with Operator on teacher successes.
 
@@ -90770,6 +90780,30 @@ Each wording covers 192 replies in 48 groups. Signs checks the first word. Exact
 | 120B | direct | Excess or short | 119 | 119 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 120B | direct | Smaller with negation | 124 | 124 | 1 | 1 | 1 | 1 | 0 | 0 | 0 |
 | 120B | direct | Larger with negation | 121 | 121 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | operator | Familiar | 185 | 171 | 44 | 38 | 5 | 4 | 1 | 0 | 0 |
+| plain80 | operator | Excess or short | 124 | 116 | 14 | 11 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | operator | Smaller with negation | 96 | 91 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| plain80 | operator | Larger with negation | 44 | 38 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | intent | Familiar | 169 | 158 | 36 | 33 | 5 | 4 | 1 | 0 | 0 |
+| plain80 | intent | Excess or short | 80 | 75 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | intent | Smaller with negation | 64 | 58 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| plain80 | intent | Larger with negation | 170 | 165 | 37 | 36 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | difference | Familiar | 181 | 168 | 42 | 38 | 5 | 4 | 1 | 0 | 0 |
+| plain80 | difference | Excess or short | 80 | 75 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | difference | Smaller with negation | 96 | 90 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| plain80 | difference | Larger with negation | 170 | 165 | 37 | 36 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | labels | Familiar | 185 | 171 | 44 | 38 | 5 | 4 | 1 | 0 | 0 |
+| plain80 | labels | Excess or short | 80 | 75 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | labels | Smaller with negation | 92 | 86 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| plain80 | labels | Larger with negation | 182 | 175 | 43 | 40 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | exchange | Familiar | 185 | 171 | 44 | 38 | 5 | 4 | 1 | 0 | 0 |
+| plain80 | exchange | Excess or short | 128 | 118 | 16 | 13 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | exchange | Smaller with negation | 76 | 72 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| plain80 | exchange | Larger with negation | 44 | 41 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | word | Familiar | 169 | 155 | 36 | 30 | 5 | 3 | 2 | 0 | 1 |
+| plain80 | word | Excess or short | 92 | 87 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | word | Smaller with negation | 96 | 90 | 0 | 0 | 1 | 0 | 1 | 0 | 0 |
+| plain80 | word | Larger with negation | 150 | 145 | 27 | 26 | 0 | 0 | 0 | 0 | 0 |
 
 All four wording pairs per subject and order, then across both orders.
 
@@ -90777,6 +90811,82 @@ All four wording pairs per subject and order, then across both orders.
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | 120B | direct | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 120B | direct | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | operator | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | operator | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | intent | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | intent | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | difference | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | difference | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | labels | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | labels | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | exchange | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | exchange | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | word | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | word | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Individual replies. Up, Equal and Down count subjects by change in teacher successes kept. Each topic has 12 subjects.
+
+| File | Write | Subset | Total | Exact | Teacher | Kept | Missed | Gained | Lost | Up | Equal | Down |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| plain80 | operator | All | 768 | 416 | 496 | 267 | 229 | 0 | 0 | 0 | 24 | 0 |
+| plain80 | operator | New wording | 576 | 245 | 364 | 148 | 216 | 0 | 0 | 0 | 24 | 0 |
+| plain80 | operator | Topic 1 | 384 | 228 | 246 | 142 | 104 | 0 | 0 | 0 | 12 | 0 |
+| plain80 | operator | Topic 2 | 384 | 188 | 250 | 125 | 125 | 0 | 0 | 0 | 12 | 0 |
+| plain80 | operator | Familiar | 192 | 171 | 132 | 119 | 13 | 0 | 0 | 0 | 24 | 0 |
+| plain80 | operator | Excess or short | 192 | 116 | 119 | 87 | 32 | 0 | 0 | 0 | 24 | 0 |
+| plain80 | operator | Smaller with negation | 192 | 91 | 124 | 43 | 81 | 0 | 0 | 0 | 24 | 0 |
+| plain80 | operator | Larger with negation | 192 | 38 | 121 | 18 | 103 | 0 | 0 | 0 | 24 | 0 |
+| plain80 | intent | All | 768 | 456 | 496 | 327 | 169 | 139 | 79 | 18 | 1 | 5 |
+| plain80 | intent | New wording | 576 | 298 | 364 | 215 | 149 | 139 | 72 | 19 | 0 | 5 |
+| plain80 | intent | Topic 1 | 384 | 232 | 246 | 155 | 91 | 61 | 48 | 8 | 0 | 4 |
+| plain80 | intent | Topic 2 | 384 | 224 | 250 | 172 | 78 | 78 | 31 | 10 | 1 | 1 |
+| plain80 | intent | Familiar | 192 | 158 | 132 | 112 | 20 | 0 | 7 | 0 | 20 | 4 |
+| plain80 | intent | Excess or short | 192 | 75 | 119 | 59 | 60 | 0 | 28 | 0 | 17 | 7 |
+| plain80 | intent | Smaller with negation | 192 | 58 | 124 | 49 | 75 | 49 | 43 | 14 | 1 | 9 |
+| plain80 | intent | Larger with negation | 192 | 165 | 121 | 107 | 14 | 90 | 1 | 24 | 0 | 0 |
+| plain80 | difference | All | 768 | 498 | 496 | 361 | 135 | 167 | 73 | 20 | 2 | 2 |
+| plain80 | difference | New wording | 576 | 330 | 364 | 243 | 121 | 167 | 72 | 20 | 2 | 2 |
+| plain80 | difference | Topic 1 | 384 | 264 | 246 | 183 | 63 | 89 | 48 | 9 | 2 | 1 |
+| plain80 | difference | Topic 2 | 384 | 234 | 250 | 178 | 72 | 78 | 25 | 11 | 0 | 1 |
+| plain80 | difference | Familiar | 192 | 168 | 132 | 118 | 14 | 0 | 1 | 0 | 23 | 1 |
+| plain80 | difference | Excess or short | 192 | 75 | 119 | 59 | 60 | 0 | 28 | 0 | 17 | 7 |
+| plain80 | difference | Smaller with negation | 192 | 90 | 124 | 77 | 47 | 77 | 43 | 22 | 1 | 1 |
+| plain80 | difference | Larger with negation | 192 | 165 | 121 | 107 | 14 | 90 | 1 | 24 | 0 | 0 |
+| plain80 | labels | All | 768 | 507 | 496 | 363 | 133 | 168 | 72 | 20 | 2 | 2 |
+| plain80 | labels | New wording | 576 | 336 | 364 | 244 | 120 | 168 | 72 | 20 | 2 | 2 |
+| plain80 | labels | Topic 1 | 384 | 260 | 246 | 179 | 67 | 85 | 48 | 9 | 2 | 1 |
+| plain80 | labels | Topic 2 | 384 | 247 | 250 | 184 | 66 | 83 | 24 | 11 | 0 | 1 |
+| plain80 | labels | Familiar | 192 | 171 | 132 | 119 | 13 | 0 | 0 | 0 | 24 | 0 |
+| plain80 | labels | Excess or short | 192 | 75 | 119 | 59 | 60 | 0 | 28 | 0 | 17 | 7 |
+| plain80 | labels | Smaller with negation | 192 | 86 | 124 | 73 | 51 | 73 | 43 | 21 | 1 | 2 |
+| plain80 | labels | Larger with negation | 192 | 175 | 121 | 112 | 9 | 95 | 1 | 24 | 0 | 0 |
+| plain80 | exchange | All | 768 | 402 | 496 | 248 | 248 | 58 | 77 | 7 | 3 | 14 |
+| plain80 | exchange | New wording | 576 | 231 | 364 | 129 | 235 | 58 | 77 | 7 | 3 | 14 |
+| plain80 | exchange | Topic 1 | 384 | 200 | 246 | 112 | 134 | 16 | 46 | 1 | 2 | 9 |
+| plain80 | exchange | Topic 2 | 384 | 202 | 250 | 136 | 114 | 42 | 31 | 6 | 1 | 5 |
+| plain80 | exchange | Familiar | 192 | 171 | 132 | 119 | 13 | 0 | 0 | 0 | 24 | 0 |
+| plain80 | exchange | Excess or short | 192 | 118 | 119 | 65 | 54 | 27 | 49 | 7 | 3 | 14 |
+| plain80 | exchange | Smaller with negation | 192 | 72 | 124 | 36 | 88 | 4 | 11 | 1 | 18 | 5 |
+| plain80 | exchange | Larger with negation | 192 | 41 | 121 | 28 | 93 | 27 | 17 | 9 | 9 | 6 |
+| plain80 | word | All | 768 | 477 | 496 | 357 | 139 | 159 | 69 | 21 | 0 | 3 |
+| plain80 | word | New wording | 576 | 322 | 364 | 245 | 119 | 159 | 62 | 21 | 0 | 3 |
+| plain80 | word | Topic 1 | 384 | 252 | 246 | 183 | 63 | 86 | 45 | 10 | 0 | 2 |
+| plain80 | word | Topic 2 | 384 | 225 | 250 | 174 | 76 | 73 | 24 | 11 | 0 | 1 |
+| plain80 | word | Familiar | 192 | 155 | 132 | 112 | 20 | 0 | 7 | 0 | 20 | 4 |
+| plain80 | word | Excess or short | 192 | 87 | 119 | 71 | 48 | 0 | 16 | 0 | 17 | 7 |
+| plain80 | word | Smaller with negation | 192 | 90 | 124 | 77 | 47 | 77 | 43 | 22 | 1 | 1 |
+| plain80 | word | Larger with negation | 192 | 145 | 121 | 97 | 24 | 82 | 3 | 23 | 0 | 1 |
+
+Deployment bytes including the edited head, generation time including repeats and peak host process memory.
+
+| File | Write | Bytes | Seconds | RSS MiB |
+|---|---|---:|---:|---:|
+| plain80 | operator | 515088064 | 43.95 | 820.4 |
+| plain80 | intent | 515090064 | 43.87 | 820.7 |
+| plain80 | difference | 515090064 | 43.56 | 820.7 |
+| plain80 | labels | 515090064 | 43.64 | 820.7 |
+| plain80 | exchange | 515090064 | 44.12 | 820.6 |
+| plain80 | word | 515088656 | 43.93 | 820.7 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

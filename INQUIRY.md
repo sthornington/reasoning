@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 120B teacher’s confidence changes identified the rule in all 192 training groups.](#does-the-teacher-supply-a-consistent-rule)** On new wording the same teacher solved just one of 144 groups with a 24-token answer limit. The student tests compare learning from confidence changes with learning from correct labels.
+**[Learning from correct labels matched all 36 unfamiliar groups solved using teacher confidence and added four.](#did-the-strength-of-the-teachers-confidence-improve-transfer)** The improved files lost every group the earlier student solved on different wording. No student kept the one unfamiliar group the direct teacher solved. A longer teacher run tests how much the short deadline hid.
 
 ## How the student reached 712.7 MB
+
+**[The 120B teacher’s confidence changes identified the rule in all 192 training groups.](#does-the-teacher-supply-a-consistent-rule)** On new wording the same teacher solved just one of 144 groups with a 24-token answer limit. The student tests compare learning from confidence changes with learning from correct labels.
 
 **[On 768 fresh evidence questions the edited student completed 427 replies and the teacher 422. They shared only 231 successes.](#did-the-direction-edit-transfer-to-fresh-questions)** Changing one projection gained 96 teacher successes and lost 61. Results reversed across topics, and both local readers failed every four-answer group for one wording family.
 
@@ -3131,6 +3133,23 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Did the strength of the teacher’s confidence improve transfer?
+
+**No advantage showed up over learning from the correct labels.** Each teacher-trained version solved 36 of the 144 unfamiliar groups. The label-trained version solved those same 36 and four more. All 40 came from one wording family. These groups share subjects, and the four extra groups came from just three of the 24 subjects. We cannot tell whether the four-group difference would repeat.
+
+| Direction signal | Replies of 768 | Kept of 496 direct teacher successes | Familiar groups of 48 | Unfamiliar groups of 144 | Unfamiliar in both orders of 72 |
+|---|---:|---:|---:|---:|---:|
+| Earlier operator | 416 | 267 | 38 | 11 | 5 |
+| Hypothetical changes | 456 | 327 | 33 | 36 | 17 |
+| Actual changes in measurement | 498 | 361 | 38 | 36 | 17 |
+| Correct labels | 507 | 363 | 38 | 40 | 18 |
+| Exchanged hypothetical targets | 402 | 248 | 38 | 13 | 6 |
+| Hypothetical targets at one position | 477 | 357 | 30 | 26 | 12 |
+
+**The gain hid a different failure.** The earlier operator solved 11 groups in one wording family. Both teacher-trained versions and the label-trained version lost all 11. They solved groups in a different family. Across all six files, one wording family had no complete student groups. The one unfamiliar group the direct teacher solved was in that family. No student kept it.
+
+The [native runs](reports/cognition.md#can-teacher-contrasts-teach-an-inequality-independently-of-its-wording) preserved the upstream comparison signals. After any identical first token, the rest of the reply agreed across versions. Restoring the earlier operator reproduced all 768 replies. The teacher provided confidence scores during training. The recorded activations came from the student. This measures choices with all evidence supplied. The strong teacher comparison, independent searches and unaided reasoning are separate tests.
 
 ### Does the teacher supply a consistent rule?
 
