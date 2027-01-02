@@ -990,6 +990,8 @@ def sequence_jobs():
                             import dense_three_evidence_runner as evidence_reader
                             import dense_three_evidence_trial as evidence_trial
                             import dense_three_evidence_worker as session_worker
+                            import dense_three_exchange_offset as ffn_offset
+                            import dense_three_exchange_repeat as ffn_repeat
                             import dense_three_exchange_trial as ffn_exchange
                             import dense_three_factorial_trial as factorial_trial
                             import dense_three_fifth_tools as fifth_actions
@@ -2589,12 +2591,17 @@ def sequence_jobs():
                                             yield depth_operator.fit.fit.s.job(new_states.CUTS[0])
                                             yield ffn_exchange.screen.job()
                                             yield from ffn_exchange.jobs(ffn_exchange.TASK)
+                                            yield ffn_repeat.job()
+                                            yield ffn_offset.job()
+                                            intercept_tests = list(ffn_offset.jobs())
+                                            yield from intercept_tests[:4]
                                             yield depth_operator.fit.fit.p.job(new_states.CUTS[0])
                                             yield depth_operator.fit.fit.job(new_states.CUTS[0])
                                             yield depth_operator.fit.build()
                                             yield depth_operator.fit.job(new_states.CUTS[0])
                                             operator_tests = list(depth_operator.jobs(new_states.CUTS[0]))
                                             yield from operator_tests[:7]
+                                            yield from intercept_tests[4:]
                                             yield from paired_sizes[6:]
                                             yield from recut[3:]
                                             yield from ffn_exchange.jobs(ffn_exchange.LOGIC[0])

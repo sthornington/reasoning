@@ -1,10 +1,12 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 491 MB student solved 481 of 768 price questions, up from 428 at 515 MB using identical decision weights.](#did-separating-negation-protect-the-smaller-model)** It lost 47 earlier successes. A separate [weight swap test](#can-two-feed-forward-swaps-restore-the-larger-models-comparisons) showed why matching differences between activation scores can miss decision errors.
+**[The same cut raised the teacher-guided student’s score by 66 on prices and lowered it by 147 on wind and optics.](#did-the-gains-survive-a-change-of-subject)** A smaller file that performs better on one set of questions still loses hundreds of earlier successes on another. [The swap test](#did-the-swap-ranking-replicate) points to a small correction worth testing.
 
 ## How the student reached 712.7 MB
 
-**[The smaller model gained two answers overall but lost 63 complete negation pairs.](#what-survives-when-the-decision-weights-stay-fixed)** The first frozen comparison reduced the deployment from 515 to 491 MB. Most lost answers failed on the decision itself. The two-projection edits are next.
+**[The 491 MB student solved 481 of 768 price questions, up from 428 at 515 MB using identical decision weights.](#did-separating-negation-protect-the-smaller-model)** It lost 47 earlier successes. A separate [weight swap test](#can-two-feed-forward-swaps-restore-the-larger-models-comparisons) showed why matching differences between activation scores can miss decision errors.
+
+**[The smaller model gained two answers overall but lost 63 complete negation pairs.](#what-survives-when-the-decision-weights-stay-fixed)** The first frozen comparison reduced the deployment from 515 to 491 MB. Most lost answers failed on the decision itself.
 
 **[Separating negation raised complete replies from 384 to 576 on 768 new questions.](#did-the-student-handle-negation-on-new-evidence)** The highest scoring edit lost 60 earlier successes. Training with teacher confidence lost only nine and reached 547. These are preliminary results from the 515 MB student.
 
@@ -3144,6 +3146,49 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### Did the gains survive a change of subject?
+
+**All three compression results reversed sign between the two tests.** Both use 768 supplied histories with the same scoring rule and the same frozen decision modules. The original questions cover wind and optical measurements. The newer questions cover ticket prices and retail costs. Names, records, numerical values and comparison wording also change. We cannot isolate the cause by comparing these totals.
+
+| Test and module | 515 MB | 491 MB | Kept | Gained | Lost | Net change and 95% interval |
+|---|---:|---:|---:|---:|---:|---:|
+| Wind and optics, single projection | 384 | 239 | 227 | 12 | 157 | −145 [−180, −114] |
+| Wind and optics, two labels | 576 | 323 | 306 | 17 | 270 | −253 [−299, −207] |
+| Wind and optics, teacher confidence | 547 | 400 | 316 | 84 | 231 | −147 [−206, −94] |
+| Prices, single projection | 317 | 319 | 237 | 82 | 80 | +2 [−29, +39] |
+| Prices, two labels | 428 | 481 | 381 | 100 | 47 | +53 [+12, +102] |
+| Prices, teacher confidence | 408 | 474 | 359 | 115 | 49 | +66 [+29, +115] |
+
+The single projection’s price change is inconclusive. For the other two modules, the intervals exclude zero in opposite directions across tests. On wind and optics the teacher-guided version retained 316 of the 547 answers the larger student solved. Of the 231 losses, 143 had a wrong or missing verdict and 88 kept the verdict but failed on the rest of the reply. Complete negation pairs fell from 246 to 160. Here teacher guidance describes how we trained the module. All retention counts compare students. Direct teacher comparisons and rollback on the smaller file are pending.
+
+### Did the swap ranking replicate?
+
+**The selected swaps again improved the score difference and hurt complete decisions with the single projection.** We fixed all four layouts and repeated the [activation test](reports/cognition.md#which-equal-size-feed-forward-swaps-recover-a-comparison) on the remaining 16 calibration subjects. Each subject contributed eight comparisons. All 128 pairs were correct for the 515 MB source on these training phrases.
+
+| 491 MB layout | Gap error | Midpoint error | Single projection | With offset | Two labels | Teacher confidence |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 0.6748 | 0.4353 | 104 | 112 | 66 | 76 |
+| Selected | 0.6227 | 0.4921 | 99 | 101 | 85 | 90 |
+| Matched random | 0.7426 | 0.4635 | 89 | 96 | 49 | 79 |
+| Lowest ranked | 0.7514 | 0.4103 | 95 | 100 | 107 | 99 |
+
+The lowest-ranked swaps again did best for the two separate-projection modules. Their lead on the single projection did not repeat. The error columns describe the single projection. The gap measures score separation within a pair. The midpoint measures where the pair sits relative to the decision threshold. If both scores move up together, their gap can stay perfect while both become positive.
+
+**One correction helped all four layouts on this replay.** For each layout we measured the average drift of the single projection on the four original fitting subjects and subtracted that amount from each score on the 16 others. The largest gain was eight more correct pairs on the original small body. We [wrote the correction and its opposite](ACTIVATIONS.md#which-equal-size-feed-forward-swaps-recover-a-comparison) into separate copies of its decision module at identical size. Generated answers are a separate test.
+
+### Did the swaps help generated answers?
+
+**The two selected swaps improved the total by just two of 768 and lost 39 earlier successes.** On price questions the student had to find its own threshold, choose a verdict, supply both numbers and stop. This test uses the single projection with no adjustment. Each deployment occupies 490,910,352 bytes. Restoring the original file reproduced all replies and upstream traces.
+
+| Student layout | Correct | Kept | Gained | Lost | Negation pairs | Paraphrase pairs |
+|---|---:|---:|---:|---:|---:|---:|
+| Original smaller file | 319 | 319 | 0 | 0 | 78 | 102 |
+| Selected swaps in blocks 3 and 9 | 321 | 280 | 41 | 39 | 57 | 119 |
+| Random replacements in blocks 3 and 9 | 211 | 201 | 10 | 118 | 38 | 67 |
+| Lowest-ranked swaps in blocks 1 and 4 | 256 | 223 | 33 | 96 | 79 | 88 |
+
+The net change for the selected swaps has a 95% subject resampling interval from −27 to +28. Complete negation pairs fell by 21 while complete paraphrase pairs rose by 17. The two comparison layouts had lower overall scores, but each is a single draw or selection. This first [generation test](reports/cognition.md#which-equal-size-feed-forward-swaps-recover-a-comparison) shows that a swap can change responses substantially at fixed size. It provides no reliable improvement over the starting file.
+
 ### Did separating negation protect the smaller model?
 
 **It reduced the number of lost answers on new price questions, but each version still lost some.** We used [identical decision weights across the 515 and 491 MB bodies](reports/cognition.md#can-a-fixed-decision-module-survive-a-smaller-backbone). The two-projection versions both gained correct answers overall. Each lost fewer earlier successes than the single projection did. The starting sets of correct answers differ, so these counts alone cannot tell us which version would best conserve a given teacher’s decisions.
@@ -3180,7 +3225,7 @@ The [physical swaps](reports/cognition.md#which-equal-size-feed-forward-swaps-re
 
 **Reducing the student from 515 MB to 491 MB left the total almost unchanged while losing 80 of 317 correct answers.** The smaller version added 82 elsewhere. On matched pairs that differed only by “not”, it lost 69 complete pairs and gained six. On paraphrases that should leave the answer unchanged it lost 60 and gained 20.
 
-We held the entire decision module fixed and [changed the backbone and its adapter](ACTIVATIONS.md#can-a-fixed-decision-module-survive-a-smaller-backbone). Both students received the same 768 supplied records and questions on ticket prices and retail costs. These first results use the single projection. The versions with separate comparison and negation projections, their controls, the teacher runs and rollback are pending.
+We held the entire decision module fixed and [changed the backbone and its adapter](ACTIVATIONS.md#can-a-fixed-decision-module-survive-a-smaller-backbone). Both students received the same 768 supplied histories and questions on ticket prices and retail costs. These results use the single projection. [The two-projection results](#did-separating-negation-protect-the-smaller-model) use the same inputs.
 
 | Complete replies | 515 MB | 491 MB | Change | 95% interval for change |
 |---|---:|---:|---:|---:|

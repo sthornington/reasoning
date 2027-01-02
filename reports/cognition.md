@@ -91319,12 +91319,18 @@ The body and adapter have 1,102,855,424 parameters. Only the base comparison row
 
 <a id="can-a-fixed-decision-module-survive-a-smaller-backbone"></a>
 
-The decision module trained on plain80 is frozen. The only change between sizes is the backbone and its adapter. The original panel repeats earlier questions. Price uses new names, two new topics and matched paraphrases. Price results are preliminary, rollback pending.
+The decision module trained on plain80 is frozen. The only change between sizes is the backbone and its adapter. The original panel repeats earlier questions. Price uses new names, two new topics and matched paraphrases. Original results are preliminary, rollback pending. Price results are preliminary, rollback pending.
 
 Exact requires both supporting values, a correct decision and a clean stop. Each of 384 pairs changes only negation. All eight crosses direction, negation and measurement. Both orders requires all sixteen answers for a subject and wording family.
 
 | Panel | Body | Module | Exact of 768 | Pairs | All eight of 96 | Both orders of 48 |
 |---|---|---|---:|---:|---:|---:|
+| Original | plain80 | labels | 384 | 131 | 0 | 0 |
+| Original | plain106 | labels | 239 | 38 | 0 | 0 |
+| Original | plain80 | factor | 576 | 266 | 48 | 21 |
+| Original | plain106 | factor | 323 | 127 | 5 | 1 |
+| Original | plain80 | teacher | 547 | 246 | 38 | 16 |
+| Original | plain106 | teacher | 400 | 160 | 20 | 7 |
 | Price | plain80 | labels | 317 | 141 | 0 | 0 |
 | Price | plain106 | labels | 319 | 78 | 0 | 0 |
 | Price | plain80 | factor | 428 | 202 | 19 | 9 |
@@ -91336,6 +91342,9 @@ Compression changes from plain80 to plain106. Kept counts answers right at both 
 
 | Panel | Module | Kept | Gained | Lost | Net | Low | High |
 |---|---|---:|---:|---:|---:|---:|---:|
+| Original | labels | 227 | 12 | 157 | -145 | -180 | -114 |
+| Original | factor | 306 | 17 | 270 | -253 | -299 | -207 |
+| Original | teacher | 316 | 84 | 231 | -147 | -206 | -94 |
 | Price | labels | 237 | 82 | 80 | 2 | -29 | 39 |
 | Price | factor | 381 | 100 | 47 | 53 | 12 | 102 |
 | Price | teacher | 359 | 115 | 49 | 66 | 29 | 115 |
@@ -91344,6 +91353,18 @@ Exploratory breakdown by what changes between questions. Except for Answers, eac
 
 | Panel | Module | Unit | Total | Right 80 | Right 106 | Lost decision | Other lost | Gained decision | Other gained | Net | Low | High |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Original | labels | Answers | 768 | 384 | 239 | 90 | 67 | 11 | 1 | -145 | -180 | -114 |
+| Original | labels | Measurement | 384 | 170 | 98 | 50 | 27 | 4 | 1 | -72 | -96 | -50 |
+| Original | labels | Negation | 384 | 131 | 38 | 76 | 17 | 0 | 0 | -93 | -112 | -72 |
+| Original | labels | Order | 384 | 177 | 95 | 48 | 40 | 5 | 1 | -82 | -107 | -59 |
+| Original | factor | Answers | 768 | 576 | 323 | 182 | 88 | 12 | 5 | -253 | -299 | -207 |
+| Original | factor | Measurement | 384 | 260 | 128 | 103 | 36 | 4 | 3 | -132 | -161 | -103 |
+| Original | factor | Negation | 384 | 266 | 127 | 102 | 43 | 4 | 2 | -139 | -164 | -112 |
+| Original | factor | Order | 384 | 264 | 121 | 95 | 54 | 4 | 2 | -143 | -176 | -110 |
+| Original | teacher | Answers | 768 | 547 | 400 | 143 | 88 | 79 | 5 | -147 | -206 | -94 |
+| Original | teacher | Measurement | 384 | 246 | 163 | 82 | 37 | 33 | 3 | -83 | -120 | -51 |
+| Original | teacher | Negation | 384 | 246 | 160 | 89 | 42 | 43 | 2 | -86 | -122 | -56 |
+| Original | teacher | Order | 384 | 250 | 155 | 75 | 54 | 32 | 2 | -95 | -136 | -58 |
 | Price | labels | Answers | 768 | 317 | 319 | 70 | 10 | 80 | 2 | 2 | -29 | 39 |
 | Price | labels | Measurement | 384 | 149 | 144 | 32 | 10 | 35 | 2 | -5 | -22 | 16 |
 | Price | labels | Negation | 384 | 141 | 78 | 62 | 7 | 4 | 2 | -63 | -88 | -38 |
@@ -91364,6 +91385,10 @@ Changing the decision weights within a fixed size, relative to the single labels
 
 | Panel | Body | Module | Kept | Gained | Lost | Net | Low | High |
 |---|---|---|---:|---:|---:|---:|---:|---:|
+| Original | plain80 | factor | 324 | 252 | 60 | 192 | 149 | 235 |
+| Original | plain106 | factor | 142 | 181 | 97 | 84 | 51 | 115 |
+| Original | plain80 | teacher | 375 | 172 | 9 | 163 | 136 | 192 |
+| Original | plain106 | teacher | 197 | 203 | 42 | 161 | 122 | 201 |
 | Price | plain80 | factor | 183 | 245 | 134 | 111 | 82 | 141 |
 | Price | plain106 | factor | 213 | 268 | 106 | 162 | 130 | 193 |
 | Price | plain80 | teacher | 189 | 219 | 128 | 91 | 60 | 123 |
@@ -91384,6 +91409,12 @@ Parameter counts cover the body with its adapter. File bytes also include the ex
 
 | Panel | Body | Module | Body parameters | File bytes | Run seconds | Peak RSS MiB |
 |---|---|---|---:|---:|---:|---:|
+| Original | plain80 | labels | 1102855424 | 515090064 | 42.33 | 820.1 |
+| Original | plain106 | labels | 1046616320 | 490910352 | 38.64 | 797.0 |
+| Original | plain80 | factor | 1102855424 | 515092180 | 42.02 | 820.2 |
+| Original | plain106 | factor | 1046616320 | 490912468 | 39.24 | 797.1 |
+| Original | plain80 | teacher | 1102855424 | 515092180 | 41.82 | 820.0 |
+| Original | plain106 | teacher | 1046616320 | 490912468 | 39.04 | 796.9 |
 | Price | plain80 | labels | 1102855424 | 515090064 | 43.94 | 820.3 |
 | Price | plain106 | labels | 1046616320 | 490910352 | 39.82 | 797.1 |
 | Price | plain80 | factor | 1102855424 | 515092180 | 44.86 | 820.1 |
@@ -91424,6 +91455,55 @@ Fit and check each cover four different training subjects. The check subjects we
 | adverse | labels | 0.7879 | 0.5625 | 32 | 25 | 7 | 0 | 0.8667 | 0.5865 | 32 | 25 | 7 | 0 |
 | adverse | factor | 0.9386 | 0.5766 | 32 | 31 | 1 | 0 | 0.9477 | 0.5922 | 32 | 27 | 5 | 0 |
 | adverse | teacher | 0.5115 | 0.3525 | 32 | 27 | 5 | 0 | 0.5191 | 0.3685 | 32 | 26 | 6 | 0 |
+
+Replication uses the 16 remaining training subjects with all four layouts fixed. Each row includes 128 comparisons requiring both directions. Midpoint measures the error of the mean of each pair of scores. The mean squared individual error equals the mean squared midpoint error plus one quarter of the mean squared gap error. Recentered adds the mean single-projection score error on the four original fitting subjects to every new score. This is an offline calculation.
+
+| Body | Module | Offset | Gap | Midpoint | Error | Source | Right | Lost | Gained |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| base | labels | 0.0000 | 0.6748 | 0.4353 | 0.5508 | 128 | 104 | 24 | 0 |
+| base | factor | 0.0000 | 1.2001 | 0.4755 | 0.7656 | 128 | 66 | 62 | 0 |
+| base | teacher | 0.0000 | 0.6145 | 0.2672 | 0.4072 | 128 | 76 | 52 | 0 |
+| base | recentered | 0.2805 | 0.6748 | 0.3211 | 0.4657 | 128 | 112 | 16 | 0 |
+| selected | labels | 0.0000 | 0.6227 | 0.4921 | 0.5823 | 128 | 99 | 29 | 0 |
+| selected | factor | 0.0000 | 1.0822 | 0.4908 | 0.7305 | 128 | 85 | 43 | 0 |
+| selected | teacher | 0.0000 | 0.5488 | 0.2793 | 0.3915 | 128 | 90 | 38 | 0 |
+| selected | recentered | 0.1989 | 0.6227 | 0.4272 | 0.5286 | 128 | 101 | 27 | 0 |
+| matched | labels | 0.0000 | 0.7426 | 0.4635 | 0.5938 | 128 | 89 | 39 | 0 |
+| matched | factor | 0.0000 | 1.3537 | 0.5855 | 0.8950 | 128 | 49 | 79 | 0 |
+| matched | teacher | 0.0000 | 0.6562 | 0.2772 | 0.4296 | 128 | 79 | 49 | 0 |
+| matched | recentered | 0.2182 | 0.7426 | 0.3809 | 0.5319 | 128 | 96 | 32 | 0 |
+| adverse | labels | 0.0000 | 0.7514 | 0.4103 | 0.5563 | 128 | 95 | 33 | 0 |
+| adverse | factor | 0.0000 | 0.8934 | 0.3335 | 0.5575 | 128 | 107 | 21 | 0 |
+| adverse | teacher | 0.0000 | 0.4631 | 0.2176 | 0.3178 | 128 | 99 | 29 | 0 |
+| adverse | recentered | 0.1557 | 0.7514 | 0.3773 | 0.5324 | 128 | 100 | 28 | 0 |
+
+Generated price answers with the same module across all bodies. All changes compare to the original 491 MB body. Negation and paraphrase each require both complete answers in 384 pairs. The net intervals resample the 24 subjects within topic. Rows are preliminary until rollback is checked.
+
+| Module | Body | Exact of 768 | Negation | Paraphrase | Kept | Gained | Lost | Net | Low | High |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| labels | base | 319 | 78 | 102 | 319 | 0 | 0 | 0 | 0 | 0 |
+| labels | selected | 321 | 57 | 119 | 280 | 41 | 39 | 2 | -27 | 28 |
+| labels | matched | 211 | 38 | 67 | 201 | 10 | 118 | -108 | -145 | -77 |
+| labels | adverse | 256 | 79 | 88 | 223 | 33 | 96 | -63 | -108 | -21 |
+
+Labels rollback verified.
+
+Native generation with 32 additional repeat checks. Peak process memory excludes separate device allocations.
+
+| Module | Body | Seconds | RSS MiB |
+|---|---|---:|---:|
+| labels | base | 40.94 | 796.9 |
+| labels | selected | 41.49 | 796.9 |
+| labels | matched | 36.47 | 796.7 |
+| labels | adverse | 37.59 | 796.8 |
+
+Only the stored intercept of the original smaller body’s single projection changed. Recenter adds the training offset. Opposite subtracts it. Each panel has 768 supplied histories and 384 negation pairs. Net intervals resample subjects within topic. Timings and peak host memory include repeat checks. Results are preliminary until rollback.
+
+| Panel | Intercept | Signs | Exact | Pairs | Kept | Gained | Lost | Net | Low | High | Seconds | RSS MiB |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Original | labels | 378 | 239 | 38 | 239 | 0 | 0 | 0 | 0 | 0 | 38.09 | 796.5 |
+
+Original rollback pending.
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

@@ -1,3 +1,4 @@
+import struct
 import unittest
 from unittest.mock import patch
 
@@ -26,6 +27,63 @@ def plans():
 
 
 class ExchangeTests(unittest.TestCase):
+    def test_single_stored_intercept(self):
+        o = r.offset
+        raw = b"frozen prefix" + bytes(2112) + struct.pack("<f", 0.25)
+        variants = o.edit(raw, 0.125)
+        for a, bias in ((o.PLUS, 0.375), (o.MINUS, 0.125)):
+            self.assertEqual(variants[a][:-4], raw[:-4])
+            self.assertEqual(struct.unpack("<f", variants[a][-4:]), (bias,))
+            self.assertEqual(len(variants[a]), len(raw))
+        for invalid in (0, 1e-38, float("nan")):
+            with self.assertRaises(ValueError):
+                o.edit(raw, invalid)
+        self.assertEqual(o.head(o.C, o.BASE), o.head(o.C, o.RESET))
+
+    def test_intercept_deployments(self):
+        o = r.offset
+        tasks = list(o.jobs())
+        self.assertEqual(len({x.marker for x in tasks}), 8)
+        for job in tasks:
+            p, a = job.command[-2:]
+            self.assertIn(o.READY, job.requires)
+            self.assertIn(job.marker, set(r.milestones()))
+            z = o.local.study(p).stage(o.C)
+            self.assertEqual(z.gain.head(a), o.head(o.C, a))
+            self.assertEqual(z.marker(p, a), job.marker)
+            if a == o.RESET:
+                self.assertIn(o.marker(p, o.MINUS), job.requires)
+        self.assertEqual(o.local.study(o.m.NEW).fit.ORDER, o.ORDER)
+        self.assertEqual(t.m.study(o.m.NEW).fit.ORDER, t.m.ORDER)
+
+    def test_replication_uses_other_subjects(self):
+        new = set(r.repeat.s.SUBJECTS)
+        self.assertEqual(len(new), 16)
+        self.assertEqual(new | set(s.SUBJECTS), set(range(24)))
+        self.assertIn(r.repeat.READY, set(r.milestones()))
+        self.assertIn(s.READY, r.repeat.job().requires)
+
+    def test_decomposes_pair_error_and_isolates_offset(self):
+        rep = r.repeat
+        source = [[1 if i % 2 == 0 else -1] * 3 for i in range(rep.N)]
+        same_gap = [[v + 2 for v in row] for row in source]
+        fit = {
+            "parent": source[:128],
+            s.LABEL: [None, None, same_gap[:64] + source[64:128]],
+        }
+        delta = rep.offset(fit, s.LABEL)
+        self.assertEqual(delta, -2)
+        self.assertEqual(rep.measure(source, same_gap, 0), [0, 2, 2, 128, 0, 128, 0])
+        self.assertEqual(
+            rep.measure(source, same_gap, 0, delta), [0, 0, 0, 128, 128, 0, 0]
+        )
+        swapped = source[::-1]
+        self.assertEqual(rep.measure(source, swapped, 1), [4, 0, 2, 128, 0, 128, 0])
+        with self.assertRaises(ValueError):
+            rep.measure(source, source, 1, delta)
+        with self.assertRaises(ValueError):
+            rep.measure(source, source[:-1], 0)
+
     def test_swaps_keep_all_widths(self):
         large, small = plans()
         grams = [

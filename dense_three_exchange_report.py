@@ -2,6 +2,8 @@
 
 from types import SimpleNamespace
 
+import dense_three_exchange_offset as offset
+import dense_three_exchange_repeat as repeat
 import dense_three_exchange_trial as t
 import dense_three_frozen_report as earlier
 from dense_action_parent import isolated
@@ -15,6 +17,10 @@ ANCHOR = "which-equal-size-feed-forward-swaps-recover-a-comparison"
 
 def milestones():
     yield s.READY
+    yield repeat.READY
+    for p in t.m.PANELS:
+        for a in offset.ORDER:
+            yield offset.marker(p, a)
     yield t.m.fresh.reference.LONG
     for arm in t.ORDER:
         for a in t.WRITES:
@@ -54,8 +60,88 @@ def changed(entries):
     }
 
 
+def replicate(training):
+    data = repeat.checked()
+    rows = []
+    for arm in repeat.ORDER:
+        for k, name in enumerate((*s.HEADS, "recentered")):
+            bias = repeat.offset(training, arm) if k == 3 else 0.0
+            gap, mid, total, *counts = repeat.measure(
+                data["parent"], data[arm][2], k % 3, bias
+            )
+            rows.append(
+                row(
+                    arm,
+                    name,
+                    f"{bias:.4f}",
+                    f"{gap:.4f}",
+                    f"{mid:.4f}",
+                    f"{total:.4f}",
+                    *counts,
+                )
+            )
+    return [
+        "Replication uses the 16 remaining training subjects with all four layouts fixed. Each row includes 128 comparisons requiring both directions. Midpoint measures the error of the mean of each pair of scores. The mean squared individual error equals the mean squared midpoint error plus one quarter of the mean squared gap error. Recentered adds the mean single-projection score error on the four original fitting subjects to every new score. This is an offline calculation.",
+        "",
+        *table(
+            "Body/Module/Offset/Gap/Midpoint/Error/Source/Right/Lost/Gained", rows, 2
+        ),
+    ]
+
+
+def offsets():
+    rows = []
+    notices = []
+    for p, name in ((t.m.OLD, "Original"), (t.m.NEW, "Price")):
+        ready = [a for a in offset.ORDER if offset.marker(p, a).exists()]
+        if not ready:
+            continue
+        if ready != list(offset.ORDER[: len(ready)]):
+            raise ValueError("Missing earlier intercept run")
+        done = offset.RESET in ready
+        notices.append(name + (" rollback verified." if done else " rollback pending."))
+        if done:
+            offset.local.study(p).verify(t.C)
+        qs = t.m.PANELS[p].exam()
+        for a in ready:
+            raw, seconds, rss = offset.results(p, a)
+            if a == offset.RESET:
+                continue
+            signs, exact = earlier.prior.earlier.study.score.hits(
+                qs, [(text, ids[-1] == 2) for ids, text in raw]
+            )
+            if a == offset.BASE:
+                before = exact
+            rows.append(
+                row(
+                    name,
+                    a,
+                    len(signs),
+                    len(exact),
+                    earlier.counts(exact)[1],
+                    *earlier.effect(qs, before, exact),
+                    f"{seconds:.2f}",
+                    f"{rss:.1f}",
+                )
+            )
+    if not rows:
+        return []
+    return [
+        "Only the stored intercept of the original smaller body’s single projection changed. Recenter adds the training offset. Opposite subtracts it. Each panel has 768 supplied histories and 384 negation pairs. Net intervals resample subjects within topic. Timings and peak host memory include repeat checks. Results are preliminary until rollback.",
+        "",
+        *table(
+            "Panel/Intercept/Signs/Exact/Pairs/Kept/Gained/Lost/Net/Low/High/Seconds/RSS MiB",
+            rows,
+            2,
+        ),
+        " ".join(notices),
+        "",
+    ]
+
+
 def transfer():
     answers, costs, refs = [], [], []
+    notices = []
     reference = t.m.fresh.reference
     qs = t.m.fresh.exam()
     target = None
@@ -71,6 +157,10 @@ def transfer():
         if current != list(t.ORDER[: len(current)]):
             raise ValueError("Nonsequential exchange controls")
         complete = t.RESET in current
+        notices.append(
+            a.capitalize()
+            + (" rollback verified." if complete else " rollback pending.")
+        )
         for arm in current:
             records, _, sec, rss = t.checked(arm, t.TASK, a)
             if arm == t.RESET:
@@ -84,7 +174,6 @@ def transfer():
                 row(
                     a,
                     arm,
-                    "checked" if complete else "pending",
                     len(exact),
                     earlier.counts(exact)[1],
                     earlier.wording(exact)[2],
@@ -100,10 +189,12 @@ def transfer():
         "Generated price answers with the same module across all bodies. All changes compare to the original 491 MB body. Negation and paraphrase each require both complete answers in 384 pairs. The net intervals resample the 24 subjects within topic. Rows are preliminary until rollback is checked.",
         "",
         *table(
-            "Module/Body/Rollback/Exact of 768/Negation/Paraphrase/Kept/Gained/Lost/Net/Low/High",
+            "Module/Body/Exact of 768/Negation/Paraphrase/Kept/Gained/Lost/Net/Low/High",
             answers,
-            3,
+            2,
         ),
+        " ".join(notices),
+        "",
     ]
     if refs:
         out.extend(
@@ -208,6 +299,8 @@ def report():
             2,
         ),
     ]
+    if repeat.READY.exists():
+        out.extend(replicate(data))
     if t.marker(t.BASE, t.TASK).exists():
         out.extend(transfer())
-    return out + controls()
+    return out + offsets() + controls()
