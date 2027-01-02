@@ -2,6 +2,7 @@
 
 import random
 
+import dense_three_blind_source as source
 import dense_three_blind_trial as z
 from dense_channel_report import table
 from followups import row
@@ -12,6 +13,7 @@ ANCHOR = "does-the-431-mb-repair-generalize-to-new-reasoning-and-interactive-tas
 
 
 def milestones():
+    yield source.DONE
     for m in teacher.MODES:
         yield teacher.marker(m)
     for c in z.MODELS:
@@ -130,7 +132,7 @@ def compare(results):
                 len(answers),
                 sum(n for _, n, _ in initial + answers),
                 f"{sec:.2f}",
-                f"{record[4]:.1f}" if a != "teacher" else "–",
+                f"{record[4]:.1f}" if len(record) > 4 else "–",
             )
         )
     titles = "/".join(q.SKILLS)
@@ -159,7 +161,7 @@ def compare(results):
         *table(
             "Model/Condition/Skill/Against/Lost/Gained/Change/Low/High", controls, 4
         ),
-        "Each model received the same 288 distinct initial requests. The number of follow-ups depends on its first actions. Student generation seconds and peak RSS include repeat checks. Teacher seconds cover generation. Tokens exclude repeats. A fast rejection can shorten the run.",
+        "Each model received the same 288 distinct initial requests. The number of follow-ups depends on its first actions. Compact model generation seconds and peak RSS include repeat checks. Reference seconds cover generation. Tokens exclude repeats. A fast rejection can shorten the run.",
         "",
         *table("Model/Condition/Initial/Follow-ups/Tokens/Seconds/RSS MiB", times, 2),
     ]
@@ -171,6 +173,8 @@ def report():
     for mode in teacher.MODES:
         if teacher.marker(mode).exists():
             results[mode, "teacher"] = teacher.checked(mode)
+    if source.DONE.exists():
+        results["3B", "original"] = source.checked()
     for c in z.MODELS:
         arms = [a for a in z.ORDER if z.marker(c, a).exists()]
         if arms != list(z.ORDER[: len(arms)]):
@@ -188,7 +192,7 @@ def report():
         "",
         f'<a id="{ANCHOR}"></a>',
         "",
-        "An independent, closed simulation. All students and the direct teacher have 24 tokens per turn. The deliberating 120B teacher has up to 768 including reasoning. The benchmark contains no live web requests. Each model acts on its own observations.",
+        "An independent, closed simulation. All students and the direct teacher have 24 tokens per turn. The deliberating 120B teacher has up to 768 including reasoning. The original 3B reference uses the unmodified Ministral checkpoint and its own runtime. The benchmark contains no live web requests. Each model acts on its own observations.",
         "",
         (
             "Awaiting exact restoration for " + ", ".join(pending) + "."

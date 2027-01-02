@@ -154,11 +154,30 @@ class IndependentTests(TestCase):
             (48, 0, -48, -48, -48),
         )
 
+    def test_original_checkpoint_control(self):
+        from types import SimpleNamespace
+
+        s = report.source
+        engine = SimpleNamespace(
+            thinking=False,
+            generate=lambda rows, b: [("", 0, True), ("", 24, False), ("YES", 1, True)],
+        )
+        model = s.FullModel(engine)
+        self.assertEqual(
+            model.generate([1, 2, 3], 24),
+            [("", 1, True), ("", 24, False), ("YES", 2, True)],
+        )
+        self.assertRaises(ValueError, model.generate, [], 25)
+        self.assertEqual(s.stage().marker(teacher.DIRECT), s.DONE)
+        self.assertNotEqual(teacher.marker(teacher.DIRECT), s.DONE)
+        self.assertEqual(s.stage().config(teacher.DIRECT)["source"], s.SOURCE)
+        self.assertEqual(s.job().requires, (teacher.job().marker,))
+
     def test_graph(self):
         jobs = [*z.jobs(), teacher.job()]
         self.assertEqual(len({j.marker for j in jobs}), 27)
         self.assertEqual(len({j.key for j in jobs}), 27)
-        self.assertEqual(len(set(report.milestones())), 27)
+        self.assertEqual(len(set(report.milestones())), 28)
         for c in z.MODELS:
             final = next(j for j in jobs if j.marker == z.marker(c, z.fit.RESET))
             self.assertIn(z.marker(c, z.OFF), final.requires)

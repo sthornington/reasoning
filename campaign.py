@@ -929,6 +929,7 @@ def sequence_jobs():
                             import dense_three_binding_trace as binding_trace
                             import dense_three_binding_trial as binding_trial
                             import dense_three_blend_capture as single_calibration
+                            import dense_three_blind_source as blind_source
                             import dense_three_blind_teacher as blind_reference
                             import dense_three_blind_trial as blind_trial
                             import dense_three_boundary as three_boundary
@@ -2728,6 +2729,7 @@ def sequence_jobs():
                                             challenge = list(blind_trial.jobs())
                                             yield from challenge[:11]
                                             yield blind_reference.job()
+                                            yield blind_source.job()
                                             yield from challenge[11:]
                                             yield request_direct
                                             close_direct, close_long = calendar_panel.jobs()
