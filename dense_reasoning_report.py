@@ -7,6 +7,7 @@ import dense_reasoning_close as close
 import dense_reasoning_component_report as components
 import dense_reasoning_live as live
 import dense_reasoning_native as native
+import dense_reasoning_output_report as full_reply
 import dense_reasoning_precision as files
 import dense_reasoning_reserve as reserve
 import dense_reasoning_restore as restore
@@ -57,6 +58,7 @@ def milestones():
     yield live.DONE
     yield close.DONE
     yield edit.DONE
+    yield from full_reply.milestones()
     yield from components.milestones()
     yield files.r.DONE
     yield restore.DONE
@@ -333,6 +335,7 @@ def report():
         *precision(),
         *interventions(),
         *components.report(),
+        *full_reply.report(assessment),
     ]
 
 

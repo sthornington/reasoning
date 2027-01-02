@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[An interface change recovered ten teacher game pairs, then nine on separate problems.](#can-a-tool-read-the-decision-the-model-already-made)** The original 3B often wrote the right exit after extra text. The strict score stayed at zero. The same parser gave the balanced 2.03 GB model no gain because it never reached the exit decision.
+
 **[The layer 18 gain failed to repeat.](#can-the-layer-18-signal-guide-a-useful-weight-edit)** Editing 576 columns raised the 3B model from nine teacher pairs to 14 on the initial problems. On separate problems it fell from 17 to 15. The edit gained no teacher pair there and lost two.
 
 **[Two 2.03 GB files matched the original score while losing all nine of the original successes.](#which-decisions-survive-compression)** Their nine new successes were all ordering problems asked in one direction. The balanced file earned two follow-up calls where the original 3B earned 172.
@@ -3205,6 +3207,29 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Can a tool read the decision the model already made?
+
+**Some of the apparent game failure came from how the model returned its move.** The task asks the model to pick a scanner, observe a signal, then send exactly one letter to choose an exit. The original 3B often gave the exit at the end of a longer reply. We tested an adapter that accepts the last word if it is the only standalone legal command in a finished reply. It never sees the correct answer or the teacher's action. All scanner and lookup openings stay unchanged.
+
+| Direct 3B game result across three wordings | Initial | Repeat |
+|---|---:|---:|
+| Earned second turns out of 144 | 134 | 136 |
+| Additional commands accepted | 107 | 110 |
+| Additional wrong commands | 0 | 0 |
+| Strict game pairs out of 24 | 0 | 0 |
+| Game pairs with parser out of 24 | 12 | 10 |
+| Teacher game pairs solved by both with parser | 10 of 20 | 9 of 21 |
+| Teacher pairs retained across all skills, strict | 9 of 134 | 17 of 136 |
+| Teacher pairs retained across all skills, with parser | 19 of 134 | 26 of 136 |
+
+The same rule applied to the teacher changed neither score. Parsing did nothing for lookup on either set. It could not help the balanced compressed file on the initial panel because the model earned no second game turns. We chose the rule after inspecting the initial responses and held it fixed for the repeat. This is evidence about a closed game interface. Single symbols in natural prose can be ambiguous. No command left the simulation.
+
+**Live fallback, first wording only.** The 3B model reserved 24 of 768 tokens for a direct retry. It earned 68 second turns, 48 in the game and 20 in lookup. It kept 61 of the teacher's 142 pairs under strict scoring, including one lookup pair and zero game pairs. Parsing raised that to 78, including 17 teacher game pairs. Three of 288 opening replies differed from replay, all in lookup. Generation took 473.3 seconds. This single wording does not establish that the improvements survive rephrasing.
+
+**Next weight test.** The earlier edit used the relative preference between two final answers. The [complete-response experiment](ACTIVATIONS.md#can-the-last-projection-learn-complete-teacher-replies) also trains opening actions and stops, comparing each desired token with its strongest rival in the vocabulary. The shuffled control keeps the same distribution of commands and teaches the same response format. If it works as well as the teacher fit, that weakens the case for reasoning transfer.
+
+[Interface protocol](ACTIVATIONS.md#can-a-tool-read-the-decision-the-model-already-made) · [Strict and parsed scores](reports/cognition.md#can-a-tool-read-the-decision-the-model-already-made)
 
 ### Can the layer 18 signal guide a useful weight edit?
 

@@ -696,6 +696,8 @@ def sequence_jobs():
                             import dense_reasoning_mixed as adaptive_precision
                             import dense_reasoning_native as native_format
                             import dense_reasoning_noise as projection_noise
+                            import dense_reasoning_output_eval as response_change
+                            import dense_reasoning_output_fit as complete_reply_fit
                             import dense_reasoning_precision as reasoning_precision
                             import dense_reasoning_projections as separate_projections
                             import dense_reasoning_rank as reasoning_rank
@@ -2842,7 +2844,9 @@ def sequence_jobs():
                                             yield precision_components.job()
                                             yield repeat_reasoning_edit.job()
                                             yield from adaptive_precision.jobs()
+                                            yield complete_reply_fit.job()
                                             yield separate_projections.job()
+                                            yield response_change.job()
                                             yield from repeat_packed.jobs()
                                             yield from device_trials.jobs()
                                             yield live_reserve_policy.job()

@@ -107770,6 +107770,81 @@ Both, gained and lost compare the same teacher successes with the original 3B un
 | Repeat | original | 17 | 17 | 0 | 0 | 13 | 10 | 11 | 7 | 180 |
 | Repeat | layer 18 | 15 | 15 | 0 | 2 | 13 | 9 | 11 | 6 | 180 |
 
+**Live fallback with earned observations.** [Protocol](ACTIVATIONS.md#can-a-short-reply-rescue-an-unfinished-decision).
+
+Only completed wordings appear here. Totals and strict pair losses are cumulative. The first pass allows 744 tokens and the optional direct retry 24. Calls count logical turns, tokens include both passes and elapsed time includes the extra prompt work. Compare each opening with the replay on text, token count and stop flag.
+
+| Form | Opening turns | Any difference | Different text | Earned follow-ups |
+|---|---:|---:|---:|---:|
+| replication | 288 | 3 | 3 | 68 |
+
+| Model | Forms | Calls | Tokens | Limit | Seconds | Right | Teacher right | Kept | Lost | Pairs | Teacher pairs | Kept | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| live reserve | 1 | 356 | 218194 | 9 | 473.3 | 192 | 284 | 168 | 116 | 61 | 142 | 61 | 81 |
+
+| Model | Forms | Skill | Teacher pairs | Kept | Wrong move | Wrong answer | Limit | Other format |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| live reserve | 1 | arithmetic | 24 | 22 | 0 | 2 | 0 | 0 |
+| live reserve | 1 | order | 24 | 23 | 0 | 1 | 0 | 0 |
+| live reserve | 1 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| live reserve | 1 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| live reserve | 1 | reading | 24 | 15 | 0 | 5 | 4 | 0 |
+| live reserve | 1 | lookup | 23 | 1 | 2 | 9 | 2 | 9 |
+| live reserve | 1 | game | 23 | 0 | 0 | 0 | 3 | 20 |
+| live reserve | 1 | all | 142 | 61 | 2 | 41 | 9 | 29 |
+
+**Can a tool read the decision the model already made?** [Protocol](ACTIVATIONS.md#can-a-tool-read-the-decision-the-model-already-made).
+
+<a id="can-a-tool-read-the-decision-the-model-already-made"></a>
+
+Offline interface diagnostic. Keep the original openings, observations, token counts and stop flags. Only on a completed final tool turn, read the last whitespace-delimited word if it is the only standalone legal action anywhere in the reply. Otherwise keep the original reply unchanged. The rule has no access to the task, teacher or correct answer. Apply it equally to the teacher and the students. Strict results remain the primary comparison.
+
+All skills. Kept and lost compare the same interface on both models. Pairs require both versions in every listed wording. Live reserve rows are cumulative. A pair potentially saved by changing only the last step still requires a successful first move.
+
+| Panel | Model | Forms | Strict pairs | Parsed pairs | Strict teacher | Parsed teacher | Strict kept | Parsed kept | Parsed lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Initial | 120B | 3 | 134 | 134 | 134 | 134 | 134 | 134 | 0 |
+| Initial | original | 3 | 9 | 21 | 134 | 134 | 9 | 19 | 115 |
+| Initial | layer 18 | 3 | 14 | 23 | 134 | 134 | 14 | 22 | 112 |
+| Initial | balanced | 3 | 9 | 9 | 134 | 134 | 9 | 9 | 125 |
+| Initial | random | 3 | 0 | 0 | 134 | 134 | 0 | 0 | 134 |
+| Initial | uniform | 3 | 0 | 0 | 134 | 134 | 0 | 0 | 134 |
+| Initial | live | 3 | 9 | 9 | 134 | 134 | 9 | 9 | 125 |
+| Initial | signal | 3 | 8 | 8 | 134 | 134 | 8 | 8 | 126 |
+| Initial | live reserve | 1 | 61 | 79 | 142 | 142 | 61 | 78 | 64 |
+| Repeat | 120B | 3 | 136 | 136 | 136 | 136 | 136 | 136 | 0 |
+| Repeat | original | 3 | 18 | 28 | 136 | 136 | 17 | 26 | 110 |
+| Repeat | layer 18 | 3 | 15 | 23 | 136 | 136 | 15 | 22 | 114 |
+
+Earned, changed, correct changes and wrong changes count individual follow-up turns across wordings. Right and pairs require success across all listed wordings. This test never generates an observation for a failed opening. Wrong changes count an extra command that the proposed parser would execute incorrectly.
+
+| Panel | Model | Forms | Skill | Earned | Changed | Correct changes | Wrong changes | Strict right | Parsed right | Strict pairs | Parsed pairs | Parsed teacher | Kept |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Initial | 120B | 3 | lookup | 130 | 0 | 0 | 0 | 36 | 36 | 18 | 18 | 18 | 18 |
+| Initial | 120B | 3 | game | 134 | 0 | 0 | 0 | 40 | 40 | 20 | 20 | 20 | 20 |
+| Initial | original | 3 | lookup | 38 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
+| Initial | original | 3 | game | 134 | 107 | 107 | 0 | 0 | 30 | 0 | 12 | 20 | 10 |
+| Initial | layer 18 | 3 | lookup | 36 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
+| Initial | layer 18 | 3 | game | 134 | 90 | 90 | 0 | 0 | 27 | 0 | 9 | 20 | 8 |
+| Initial | balanced | 3 | lookup | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
+| Initial | balanced | 3 | game | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| Initial | random | 3 | lookup | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
+| Initial | random | 3 | game | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| Initial | uniform | 3 | lookup | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
+| Initial | uniform | 3 | game | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| Initial | live | 3 | lookup | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
+| Initial | live | 3 | game | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| Initial | signal | 3 | lookup | 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
+| Initial | signal | 3 | game | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| Initial | live reserve | 1 | lookup | 20 | 0 | 0 | 0 | 10 | 10 | 1 | 1 | 23 | 1 |
+| Initial | live reserve | 1 | game | 48 | 40 | 40 | 0 | 2 | 42 | 0 | 18 | 23 | 17 |
+| Repeat | 120B | 3 | lookup | 136 | 0 | 0 | 0 | 40 | 40 | 20 | 20 | 20 | 20 |
+| Repeat | 120B | 3 | game | 138 | 0 | 0 | 0 | 42 | 42 | 21 | 21 | 21 | 21 |
+| Repeat | original | 3 | lookup | 44 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| Repeat | original | 3 | game | 136 | 110 | 110 | 0 | 0 | 30 | 0 | 10 | 21 | 9 |
+| Repeat | layer 18 | 3 | lookup | 42 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| Repeat | layer 18 | 3 | game | 138 | 98 | 98 | 0 | 0 | 29 | 0 | 8 | 21 | 7 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |
