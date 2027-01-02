@@ -689,6 +689,15 @@ def sequence_jobs():
                             import dense_ready_audit
                             import dense_ready_trial
                             import dense_reason_order
+                            import dense_reasoning_binding as binding_folds
+                            import dense_reasoning_binding_edit as binding_edit
+                            import dense_reasoning_binding_factors as binding_factors
+                            import dense_reasoning_binding_replay as binding_replay
+                            import dense_reasoning_binding_swap as binding_swap
+                            import dense_reasoning_binding_switch as binding_switch
+                            import dense_reasoning_binding_trace as binding_gate
+                            import dense_reasoning_binding_transfer as binding_challenge
+                            import dense_reasoning_binding_wording as binding_wording
                             import dense_reasoning_budget as reasoning_budget
                             import dense_reasoning_choice as decision_updates
                             import dense_reasoning_choice_game as decision_game
@@ -697,6 +706,7 @@ def sequence_jobs():
                             import dense_reasoning_close as close_reasoning
                             import dense_reasoning_components as precision_components
                             import dense_reasoning_drift as matrix_effects
+                            import dense_reasoning_game_budget as game_budget
                             import dense_reasoning_group as grouped_projections
                             import dense_reasoning_lattice as rounded_edit_pack
                             import dense_reasoning_lattice_eval as rounded_edit_eval
@@ -2901,16 +2911,39 @@ def sequence_jobs():
                                                     yield from corrections[4:]
                                                     yield from signal_trials[3:-1]
                                                     yield from protected_examples.jobs()
+                                                    yield binding_folds.job()
+                                                    yield binding_gate.job()
                                             protection_trials = list(protection.jobs())
+                                            gate_trials = list(binding_edit.jobs())
                                             replays = list(protected_replay.jobs())
-                                            yield from protection_trials[:9]
+                                            gate_replay = list(binding_replay.jobs())
+                                            yield from gate_trials[:5]
+                                            yield gate_replay[0]
+                                            yield binding_wording.job()
+                                            yield from gate_trials[5:9]
+                                            yield gate_replay[1]
+                                            conditional_trials = list(binding_switch.jobs())
+                                            yield from conditional_trials[:5]
+                                            yield binding_factors.job()
+                                            yield from protection_trials[:5]
+                                            yield from conditional_trials[5:9]
+                                            yield from protection_trials[5:9]
                                             yield from replays[:2]
                                             yield decision_game.teacher()
+                                            yield from gate_trials[9:]
+                                            yield from conditional_trials[9:]
                                             yield from protection_trials[9:]
                                             yield from replays[2:]
+                                            matched_games = list(binding_challenge.jobs())
+                                            yield from (job for job in matched_games if job.command[-1] != "teacher")
+                                            yield from binding_swap.jobs()
+                                            budget_trials = list(game_budget.jobs())
+                                            yield budget_trials[0]
                                             yield signal_trials[-1]
                                             yield from integer_edits[4:]
                                             yield from reconstructed[4:]
+                                            yield from (job for job in matched_games if job.command[-1] == "teacher")
+                                            yield from budget_trials[1:]
                                             yield from repeat_packed.jobs()
                                             yield from grouping_experiments[len(grouped_projections.ARMS):]
                                             yield from device_trials.jobs()

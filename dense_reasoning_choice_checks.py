@@ -3,6 +3,8 @@
 import struct
 from collections import Counter
 
+import dense_reasoning_binding_edit as binding
+import dense_reasoning_binding_switch as switch
 import dense_reasoning_choice_game as g
 import dense_reasoning_choice_swap as v
 import dense_reasoning_protection as protect
@@ -158,9 +160,13 @@ def games(fresh=False):
     rows, totals, matched, costs = [], [], [], []
     summary = {}
     tendencies = []
-    arms = (*(transfer.ARMS if fresh else (*g.ARMS, *rule.ARMS)), *protect.ARMS)
+    arms = (*(transfer.ARMS if fresh else (*g.ARMS, *rule.ARMS)), *protect.ARMS, *binding.ARMS, *switch.ARMS)
     for arm in (*arms, g.TEACHER):
-        if arm in protect.ARMS:
+        if arm in switch.ARMS:
+            unit = switch.gameplay(fresh)
+        elif arm in binding.ARMS:
+            unit = binding.gameplay(fresh)
+        elif arm in protect.ARMS:
             unit = protect.gameplay(fresh)
         else:
             unit = transfer.game() if fresh else rule.gameplay() if arm in rule.ARMS else g

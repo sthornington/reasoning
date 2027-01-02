@@ -2,11 +2,13 @@
 
 import random
 
+import dense_reasoning_binding_report as binding_report
 import dense_reasoning_budget as b
 import dense_reasoning_choice_report as choice
 import dense_reasoning_close as close
 import dense_reasoning_component_report as components
 import dense_reasoning_cpu_report as on_cpu
+import dense_reasoning_game_budget_report as game_budget
 import dense_reasoning_group_report as grouped
 import dense_reasoning_lattice_report as lattice
 import dense_reasoning_live as live
@@ -75,6 +77,8 @@ def milestones():
     yield from choice.milestones()
     yield from rule_report.milestones()
     yield from protection.milestones()
+    yield from binding_report.milestones()
+    yield from game_budget.milestones()
     yield swap_report.analysis.DONE
     yield files.r.DONE
     yield restore.DONE
@@ -361,6 +365,8 @@ def report():
         *choice.report(assessment),
         *rule_report.report(assessment),
         *protection.report(assessment),
+        *binding_report.report(assessment),
+        *game_budget.report(),
     ]
 
 

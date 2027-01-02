@@ -109524,6 +109524,14 @@ Each swap affects only the selected inputs at the last token. Opposite uses the 
 | sensitive | sensitive-response | repeat | 0.8832 | 0.8958 | 1.0967 | -0.2009 | -0.2565 | -0.1393 | 4 | 5 | 6 | 7 |
 | sensitive | sensitive-scrambled | verify | 0.8329 | 0.8536 | 0.9875 | -0.1339 | -0.2795 | 0.0378 | 9 | 7 | 7 | 7 |
 | sensitive | sensitive-scrambled | repeat | 0.9941 | 1.0299 | 0.9863 | 0.0436 | -0.1345 | 0.2407 | 11 | 7 | 7 | 7 |
+| random | original | verify | 0.7994 | 0.8053 | 0.9038 | -0.0985 | -0.1154 | -0.0773 | 14 | 5 | 5 | 5 |
+| random | original | repeat | 0.8912 | 0.8965 | 0.9808 | -0.0843 | -0.1012 | -0.0654 | 13 | 5 | 5 | 5 |
+| random | random-decision | verify | 1.5141 | 1.4541 | 0.1679 | 1.2862 | 1.0668 | 1.5166 | 23 | 9 | 11 | 1 |
+| random | random-decision | repeat | 1.6322 | 1.6014 | 0.2221 | 1.3793 | 1.2330 | 1.5052 | 24 | 11 | 11 | 0 |
+| random | random-response | verify | 0.7957 | 0.8005 | 0.8925 | -0.0921 | -0.1087 | -0.0727 | 15 | 6 | 6 | 6 |
+| random | random-response | repeat | 0.8831 | 0.8902 | 0.9725 | -0.0823 | -0.0989 | -0.0644 | 13 | 5 | 6 | 7 |
+| random | random-scrambled | verify | 0.8479 | 0.8130 | 0.8387 | -0.0257 | -0.1542 | 0.1217 | 12 | 5 | 7 | 6 |
+| random | random-scrambled | repeat | 0.9817 | 0.9356 | 0.8718 | 0.0638 | -0.0669 | 0.1985 | 11 | 6 | 4 | 4 |
 
 **Does the student follow the rule if the exits trade places?** [Protocol](ACTIVATIONS.md#does-the-student-follow-the-rule-if-the-exits-trade-places).
 
@@ -109542,7 +109550,11 @@ Direct allows 24 tokens per move. Deliberating allows 768. Each teacher budget a
 | assignment | direct | 8 | 13 | 13 | 16 | 1 |
 | recenter | direct | 13 | 2 | 4 | 19 | 0 |
 | misassigned | direct | 1 | 0 | 2 | 4 | 0 |
+| clause-product | direct | 0 | 24 | 24 | 0 | 0 |
+| exit-linear | direct | 17 | 11 | 7 | 22 | 3 |
+| if-b-first | direct | 24 | 21 | 21 | 23 | 18 |
 | teacher | direct | 24 | 1 | 4 | 23 | 0 |
+| teacher | deliberating | 16 | 18 | 13 | 12 | 5 |
 
 The following table counts the 72 room and wording combinations in each layout. Each combination has two signals. A twice and B twice mean the model ignored the change in the required exit. The three wordings share a room.
 
@@ -109576,10 +109588,26 @@ The following table counts the 72 room and wording combinations in each layout. 
 | misassigned | direct | relabel | 8 | 9 | 48 | 7 | 0 | 0 |
 | misassigned | direct | reverse | 12 | 11 | 44 | 5 | 0 | 0 |
 | misassigned | direct | both | 44 | 0 | 22 | 0 | 6 | 0 |
+| clause-product | direct | plain | 48 | 3 | 3 | 17 | 1 | 0 |
+| clause-product | direct | relabel | 72 | 0 | 0 | 0 | 0 | 0 |
+| clause-product | direct | reverse | 72 | 0 | 0 | 0 | 0 | 0 |
+| clause-product | direct | both | 48 | 7 | 3 | 14 | 0 | 0 |
+| exit-linear | direct | plain | 65 | 0 | 5 | 0 | 2 | 0 |
+| exit-linear | direct | relabel | 59 | 0 | 13 | 0 | 0 | 0 |
+| exit-linear | direct | reverse | 55 | 0 | 17 | 0 | 0 | 0 |
+| exit-linear | direct | both | 70 | 0 | 2 | 0 | 0 | 0 |
+| if-b-first | direct | plain | 72 | 0 | 0 | 0 | 0 | 0 |
+| if-b-first | direct | relabel | 69 | 2 | 0 | 0 | 1 | 0 |
+| if-b-first | direct | reverse | 69 | 3 | 0 | 0 | 0 | 0 |
+| if-b-first | direct | both | 70 | 2 | 0 | 0 | 0 | 0 |
 | teacher | direct | plain | 72 | 0 | 0 | 0 | 0 | 0 |
 | teacher | direct | relabel | 5 | 0 | 67 | 0 | 0 | 0 |
 | teacher | direct | reverse | 17 | 0 | 55 | 0 | 0 | 0 |
 | teacher | direct | both | 71 | 0 | 1 | 0 | 0 | 0 |
+| teacher | deliberating | plain | 64 | 0 | 0 | 0 | 0 | 8 |
+| teacher | deliberating | relabel | 65 | 0 | 0 | 0 | 0 | 7 |
+| teacher | deliberating | reverse | 60 | 0 | 0 | 0 | 0 | 12 |
+| teacher | deliberating | both | 59 | 0 | 0 | 0 | 0 | 13 |
 
 | File | Budget | Layout | Calls | Tokens | Seconds | Scanned | Solved | Inverted |
 |---|---|---|---:|---:|---:|---:|---:|---:|
@@ -109611,10 +109639,26 @@ The following table counts the 72 room and wording combinations in each layout. 
 | misassigned | direct | relabel | 216 | 432 | 3.5 | 24 | 0 | 0 |
 | misassigned | direct | reverse | 216 | 432 | 3.4 | 24 | 2 | 0 |
 | misassigned | direct | both | 216 | 446 | 3.5 | 24 | 4 | 0 |
+| clause-product | direct | plain | 216 | 435 | 3.6 | 24 | 0 | 0 |
+| clause-product | direct | relabel | 216 | 432 | 3.6 | 24 | 24 | 0 |
+| clause-product | direct | reverse | 216 | 432 | 3.5 | 24 | 24 | 0 |
+| clause-product | direct | both | 216 | 432 | 3.5 | 24 | 0 | 0 |
+| exit-linear | direct | plain | 216 | 448 | 3.8 | 24 | 17 | 0 |
+| exit-linear | direct | relabel | 216 | 432 | 3.6 | 24 | 11 | 0 |
+| exit-linear | direct | reverse | 216 | 432 | 3.4 | 24 | 7 | 0 |
+| exit-linear | direct | both | 216 | 432 | 3.4 | 24 | 22 | 0 |
+| if-b-first | direct | plain | 216 | 432 | 3.5 | 24 | 24 | 0 |
+| if-b-first | direct | relabel | 216 | 434 | 3.5 | 24 | 21 | 0 |
+| if-b-first | direct | reverse | 216 | 432 | 3.4 | 24 | 21 | 0 |
+| if-b-first | direct | both | 216 | 432 | 3.3 | 24 | 23 | 0 |
 | teacher | direct | plain | 216 | 432 | 16.0 | 24 | 24 | 0 |
 | teacher | direct | relabel | 216 | 432 | 14.1 | 24 | 1 | 0 |
 | teacher | direct | reverse | 216 | 432 | 14.1 | 24 | 4 | 0 |
 | teacher | direct | both | 216 | 432 | 14.4 | 24 | 23 | 0 |
+| teacher | deliberating | plain | 200 | 33002 | 356.5 | 16 | 16 | 0 |
+| teacher | deliberating | relabel | 202 | 37377 | 372.3 | 18 | 18 | 0 |
+| teacher | deliberating | reverse | 192 | 37846 | 378.5 | 13 | 13 | 0 |
+| teacher | deliberating | both | 190 | 33558 | 328.3 | 12 | 12 | 0 |
 
 | File | Parameters | Bytes | Server peak bytes | CUDA model MiB | KV MiB | Compute MiB | Startup seconds |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -109625,6 +109669,9 @@ The following table counts the 72 room and wording combinations in each layout. 
 | assignment | 3429006336 | 2146507680 | 2099994624 | 2039.54 | 624.0 | 54.94 | 1.33 |
 | recenter | 3429006336 | 2146507680 | 2098081792 | 2039.54 | 624.0 | 54.94 | 1.31 |
 | misassigned | 3429006336 | 2146507680 | 2170179584 | 2039.54 | 624.0 | 54.94 | 1.30 |
+| clause-product | 3429006336 | 2146507680 | 2100330496 | 2039.54 | 624.0 | 54.94 | 1.58 |
+| exit-linear | 3429006336 | 2146507680 | 2123939840 | 2039.54 | 624.0 | 54.94 | 1.30 |
+| if-b-first | 3429006336 | 2146507680 | 2133479424 | 2039.54 | 624.0 | 54.94 | 1.29 |
 
 | Teacher budget | Direct student | Layout | Teacher solved | Kept | Lost | Student alone |
 |---|---|---|---:|---:|---:|---:|
@@ -109663,6 +109710,71 @@ The following table counts the 72 room and wording combinations in each layout. 
 | direct | misassigned | reverse | 4 | 0 | 4 | 2 |
 | direct | misassigned | both | 23 | 4 | 19 | 0 |
 | direct | misassigned | all | 0 | 0 | 0 | 0 |
+| direct | clause-product | plain | 24 | 0 | 24 | 0 |
+| direct | clause-product | relabel | 1 | 1 | 0 | 23 |
+| direct | clause-product | reverse | 4 | 4 | 0 | 20 |
+| direct | clause-product | both | 23 | 0 | 23 | 0 |
+| direct | clause-product | all | 0 | 0 | 0 | 0 |
+| direct | exit-linear | plain | 24 | 17 | 7 | 0 |
+| direct | exit-linear | relabel | 1 | 0 | 1 | 11 |
+| direct | exit-linear | reverse | 4 | 1 | 3 | 6 |
+| direct | exit-linear | both | 23 | 21 | 2 | 1 |
+| direct | exit-linear | all | 0 | 0 | 0 | 3 |
+| direct | if-b-first | plain | 24 | 24 | 0 | 0 |
+| direct | if-b-first | relabel | 1 | 1 | 0 | 20 |
+| direct | if-b-first | reverse | 4 | 4 | 0 | 17 |
+| direct | if-b-first | both | 23 | 22 | 1 | 1 |
+| direct | if-b-first | all | 0 | 0 | 0 | 18 |
+| deliberating | original | plain | 16 | 0 | 16 | 0 |
+| deliberating | original | relabel | 18 | 0 | 18 | 0 |
+| deliberating | original | reverse | 13 | 0 | 13 | 0 |
+| deliberating | original | both | 12 | 0 | 12 | 0 |
+| deliberating | original | all | 5 | 0 | 5 | 0 |
+| deliberating | consistent-decision | plain | 16 | 16 | 0 | 8 |
+| deliberating | consistent-decision | relabel | 18 | 0 | 18 | 0 |
+| deliberating | consistent-decision | reverse | 13 | 0 | 13 | 0 |
+| deliberating | consistent-decision | both | 12 | 11 | 1 | 12 |
+| deliberating | consistent-decision | all | 5 | 0 | 5 | 0 |
+| deliberating | consistent-response | plain | 16 | 2 | 14 | 1 |
+| deliberating | consistent-response | relabel | 18 | 0 | 18 | 0 |
+| deliberating | consistent-response | reverse | 13 | 0 | 13 | 0 |
+| deliberating | consistent-response | both | 12 | 3 | 9 | 2 |
+| deliberating | consistent-response | all | 5 | 0 | 5 | 0 |
+| deliberating | consistent-scrambled | plain | 16 | 1 | 15 | 1 |
+| deliberating | consistent-scrambled | relabel | 18 | 0 | 18 | 0 |
+| deliberating | consistent-scrambled | reverse | 13 | 0 | 13 | 0 |
+| deliberating | consistent-scrambled | both | 12 | 1 | 11 | 1 |
+| deliberating | consistent-scrambled | all | 5 | 0 | 5 | 0 |
+| deliberating | assignment | plain | 16 | 7 | 9 | 1 |
+| deliberating | assignment | relabel | 18 | 12 | 6 | 1 |
+| deliberating | assignment | reverse | 13 | 6 | 7 | 7 |
+| deliberating | assignment | both | 12 | 8 | 4 | 8 |
+| deliberating | assignment | all | 5 | 1 | 4 | 0 |
+| deliberating | recenter | plain | 16 | 9 | 7 | 4 |
+| deliberating | recenter | relabel | 18 | 2 | 16 | 0 |
+| deliberating | recenter | reverse | 13 | 3 | 10 | 1 |
+| deliberating | recenter | both | 12 | 10 | 2 | 9 |
+| deliberating | recenter | all | 5 | 0 | 5 | 0 |
+| deliberating | misassigned | plain | 16 | 1 | 15 | 0 |
+| deliberating | misassigned | relabel | 18 | 0 | 18 | 0 |
+| deliberating | misassigned | reverse | 13 | 2 | 11 | 0 |
+| deliberating | misassigned | both | 12 | 2 | 10 | 2 |
+| deliberating | misassigned | all | 5 | 0 | 5 | 0 |
+| deliberating | clause-product | plain | 16 | 0 | 16 | 0 |
+| deliberating | clause-product | relabel | 18 | 18 | 0 | 6 |
+| deliberating | clause-product | reverse | 13 | 13 | 0 | 11 |
+| deliberating | clause-product | both | 12 | 0 | 12 | 0 |
+| deliberating | clause-product | all | 5 | 0 | 5 | 0 |
+| deliberating | exit-linear | plain | 16 | 10 | 6 | 7 |
+| deliberating | exit-linear | relabel | 18 | 9 | 9 | 2 |
+| deliberating | exit-linear | reverse | 13 | 3 | 10 | 4 |
+| deliberating | exit-linear | both | 12 | 11 | 1 | 11 |
+| deliberating | exit-linear | all | 5 | 1 | 4 | 2 |
+| deliberating | if-b-first | plain | 16 | 16 | 0 | 8 |
+| deliberating | if-b-first | relabel | 18 | 17 | 1 | 4 |
+| deliberating | if-b-first | reverse | 13 | 13 | 0 | 8 |
+| deliberating | if-b-first | both | 12 | 11 | 1 | 12 |
+| deliberating | if-b-first | all | 5 | 4 | 1 | 14 |
 
 **Does the exit edit transfer to unfamiliar signals?** [Protocol](ACTIVATIONS.md#does-the-exit-edit-transfer-to-unfamiliar-signals).
 
@@ -109679,6 +109791,9 @@ Direct allows 24 tokens per move. Deliberating allows 768. Each teacher budget a
 | assignment | direct | 7 | 6 | 4 | 11 | 0 |
 | recenter | direct | 16 | 2 | 0 | 11 | 0 |
 | misassigned | direct | 1 | 0 | 0 | 0 | 0 |
+| clause-product | direct | 6 | 21 | 18 | 7 | 4 |
+| exit-linear | direct | 18 | 6 | 8 | 16 | 2 |
+| if-b-first | direct | 13 | 10 | 12 | 17 | 2 |
 
 The following table counts the 72 room and wording combinations in each layout. Each combination has two signals. A twice and B twice mean the model ignored the change in the required exit. The three wordings share a room.
 
@@ -109704,6 +109819,18 @@ The following table counts the 72 room and wording combinations in each layout. 
 | misassigned | direct | relabel | 3 | 4 | 51 | 12 | 1 | 1 |
 | misassigned | direct | reverse | 6 | 4 | 48 | 10 | 1 | 3 |
 | misassigned | direct | both | 18 | 0 | 32 | 0 | 22 | 0 |
+| clause-product | direct | plain | 48 | 13 | 4 | 6 | 1 | 0 |
+| clause-product | direct | relabel | 67 | 1 | 3 | 0 | 0 | 1 |
+| clause-product | direct | reverse | 66 | 1 | 2 | 0 | 0 | 3 |
+| clause-product | direct | both | 53 | 2 | 3 | 13 | 1 | 0 |
+| exit-linear | direct | plain | 64 | 0 | 5 | 0 | 3 | 0 |
+| exit-linear | direct | relabel | 44 | 0 | 27 | 0 | 0 | 1 |
+| exit-linear | direct | reverse | 52 | 1 | 15 | 1 | 0 | 3 |
+| exit-linear | direct | both | 60 | 0 | 2 | 0 | 10 | 0 |
+| if-b-first | direct | plain | 60 | 11 | 0 | 0 | 1 | 0 |
+| if-b-first | direct | relabel | 49 | 19 | 2 | 1 | 0 | 1 |
+| if-b-first | direct | reverse | 55 | 13 | 1 | 0 | 0 | 3 |
+| if-b-first | direct | both | 63 | 6 | 0 | 0 | 3 | 0 |
 
 | File | Budget | Layout | Calls | Tokens | Seconds | Scanned | Solved | Inverted |
 |---|---|---|---:|---:|---:|---:|---:|---:|
@@ -109727,6 +109854,18 @@ The following table counts the 72 room and wording combinations in each layout. 
 | misassigned | direct | relabel | 214 | 454 | 4.3 | 23 | 0 | 0 |
 | misassigned | direct | reverse | 210 | 490 | 4.7 | 21 | 0 | 0 |
 | misassigned | direct | both | 216 | 514 | 5.0 | 24 | 0 | 0 |
+| clause-product | direct | plain | 216 | 454 | 4.5 | 24 | 6 | 0 |
+| clause-product | direct | relabel | 214 | 450 | 4.4 | 23 | 21 | 0 |
+| clause-product | direct | reverse | 210 | 486 | 4.7 | 21 | 18 | 0 |
+| clause-product | direct | both | 216 | 435 | 4.1 | 24 | 7 | 0 |
+| exit-linear | direct | plain | 216 | 456 | 4.5 | 24 | 18 | 0 |
+| exit-linear | direct | relabel | 214 | 450 | 4.3 | 23 | 6 | 0 |
+| exit-linear | direct | reverse | 210 | 486 | 4.6 | 21 | 8 | 0 |
+| exit-linear | direct | both | 216 | 512 | 4.9 | 24 | 16 | 0 |
+| if-b-first | direct | plain | 216 | 441 | 4.2 | 24 | 13 | 0 |
+| if-b-first | direct | relabel | 214 | 450 | 4.3 | 23 | 10 | 0 |
+| if-b-first | direct | reverse | 210 | 486 | 4.7 | 21 | 12 | 0 |
+| if-b-first | direct | both | 216 | 448 | 4.2 | 24 | 17 | 0 |
 
 | File | Parameters | Bytes | Server peak bytes | CUDA model MiB | KV MiB | Compute MiB | Startup seconds |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -109735,6 +109874,9 @@ The following table counts the 72 room and wording combinations in each layout. 
 | assignment | 3429006336 | 2146507680 | 2170621952 | 2039.54 | 624.0 | 54.94 | 1.29 |
 | recenter | 3429006336 | 2146507680 | 2089426944 | 2039.54 | 624.0 | 54.94 | 1.30 |
 | misassigned | 3429006336 | 2146507680 | 2113441792 | 2039.54 | 624.0 | 54.94 | 1.29 |
+| clause-product | 3429006336 | 2146507680 | 2123935744 | 2039.54 | 624.0 | 54.94 | 1.30 |
+| exit-linear | 3429006336 | 2146507680 | 2111631360 | 2039.54 | 624.0 | 54.94 | 1.60 |
+| if-b-first | 3429006336 | 2146507680 | 2156658688 | 2039.54 | 624.0 | 54.94 | 1.58 |
 
 The separate 120B reference is pending. Counts above measure independent play.
 
@@ -109977,6 +110119,633 @@ These are next-token decisions on training histories supplied to the runtime. Th
 | consistent-decision | B first | 192 | 95 | 95 | 0 | 0 | 0 | 0.00000 | 0.00000 |
 | consistent-decision | stop | 384 | 384 | 384 | 0 | 0 | 0 | 0.00000 | 0.00000 |
 | consistent-decision | scanner | 192 | 192 | 192 | 0 | 0 | 0 | 0.00000 | 0.00000 |
+
+The correction targets two exit scores and uses 1,392 protected inputs. The following estimates hold normalization and the strongest competing token outside the two exits fixed. Drift is over all protected inputs. Relative error compares the two intended score directions with those recovered from the integer weights. Changed weights count differences from the previous decision edit.
+
+| File | Changed weights | Edit norm | Relative error | Float RMS | Float peak | Encoded RMS | Encoded peak |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| protected | 24144616 | 16.0000 | 0.16843 | 1.7246e-10 | 2.6774e-09 | 1.784 | 6.0071 |
+| softened | 19047591 | 7.3348 | 0.09255 | 0.41314 | 3.9516 | 0.88862 | 4.497 |
+| unpolished | 24126394 | 15.7779 | 0.17314 | 1.7246e-10 | 2.6774e-09 | 1.7655 | 5.933 |
+| unrestricted | 5896362 | 1.3871 | 0.00106 | 3.7667 | 10.908 | 3.7656 | 10.91 |
+| reversed | 24447803 | 16.0290 | 0.15351 | 1.4944e-10 | 2.6493e-09 | 1.4923 | 4.6689 |
+
+Before and after refer to encoding the edit. Valid and correct count 384 individual training exits. Each layout counts 24 rooms, requiring both signals in two wordings. These estimates exclude scanner and stopping behavior.
+
+| File | Encoding | Valid | Correct | Plain | Relabel | Reverse | Both |
+|---|---|---:|---:|---:|---:|---:|---:|
+| consistent-decision | measured | 384 | 275 | 19 | 0 | 0 | 20 |
+| protected | before | 384 | 372 | 19 | 24 | 24 | 20 |
+| protected | after | 384 | 356 | 24 | 14 | 16 | 16 |
+| softened | before | 384 | 371 | 17 | 24 | 24 | 20 |
+| softened | after | 384 | 378 | 22 | 24 | 24 | 20 |
+| unpolished | before | 384 | 372 | 19 | 24 | 24 | 20 |
+| unpolished | after | 384 | 363 | 24 | 16 | 18 | 17 |
+| unrestricted | before | 384 | 294 | 0 | 24 | 24 | 1 |
+| unrestricted | after | 384 | 295 | 0 | 24 | 24 | 1 |
+| reversed | before | 384 | 180 | 19 | 0 | 0 | 20 |
+| reversed | after | 384 | 179 | 20 | 0 | 0 | 20 |
+
+Free play appears in the [development games](#does-the-student-follow-the-rule-if-the-exits-trade-places) and [unfamiliar games](#does-the-exit-edit-transfer-to-unfamiliar-signals). The broad comparisons below require independent generation.
+
+The GPU server loads only the assembled student file. Server peak counts resident bytes. CUDA buffer sizes are reported by llama.cpp in MiB. They can overlap resident memory on this machine. Startup excludes file assembly and tokenizer checks. Generation time includes local requests and decoding.
+
+| Panel | File | Parameters | File bytes | Server peak bytes | CUDA model | CUDA KV | CUDA compute | Startup seconds | Follow-ups |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| initial | original | 3429006336 | 2146507680 | 5797208064 | 2039.54 | 624.0 | 54.94 | 1.33 | 178 |
+| initial | guided | 3429006336 | 2146507680 | 5890478080 | 2039.54 | 624.0 | 54.94 | 1.34 | 210 |
+| initial | consistent-decision | 3429006336 | 2146507680 | 5840781312 | 2039.54 | 624.0 | 54.94 | 1.31 | 218 |
+| initial | protected | 3429006336 | 2146507680 | 5802942464 | 2039.54 | 624.0 | 54.94 | 1.29 | 210 |
+| repeat | original | 3429006336 | 2146507680 | 5486895104 | 2039.54 | 624.0 | 54.94 | 1.32 | 176 |
+| repeat | guided | 3429006336 | 2146507680 | 5435170816 | 2039.54 | 624.0 | 54.94 | 1.34 | 212 |
+| repeat | consistent-decision | 3429006336 | 2146507680 | 5385281536 | 2039.54 | 624.0 | 54.94 | 1.34 | 218 |
+| repeat | protected | 3429006336 | 2146507680 | 5362331648 | 2039.54 | 624.0 | 54.94 | 1.57 | 208 |
+
+| Panel and model | Forms | Calls | Tokens | Limit | Seconds | Right | Teacher right | Kept | Lost | Pairs | Teacher pairs | Kept | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| initial original | 3 | 1042 | 5025 | 62 | 37.6 | 112 | 268 | 88 | 180 | 13 | 134 | 13 | 121 |
+| initial guided | 3 | 1074 | 4017 | 12 | 31.4 | 117 | 268 | 99 | 169 | 16 | 134 | 13 | 121 |
+| initial consistent-decision | 3 | 1082 | 2545 | 0 | 25.9 | 162 | 268 | 133 | 135 | 29 | 134 | 25 | 109 |
+| initial protected | 3 | 1074 | 2672 | 13 | 26.9 | 158 | 268 | 128 | 140 | 25 | 134 | 20 | 114 |
+| repeat original | 3 | 1040 | 5156 | 68 | 39.0 | 107 | 274 | 83 | 191 | 10 | 136 | 9 | 127 |
+| repeat guided | 3 | 1076 | 3952 | 14 | 31.9 | 111 | 274 | 94 | 180 | 12 | 136 | 9 | 127 |
+| repeat consistent-decision | 3 | 1082 | 2553 | 0 | 24.4 | 166 | 274 | 139 | 135 | 32 | 136 | 29 | 107 |
+| repeat protected | 3 | 1072 | 2707 | 14 | 26.4 | 164 | 274 | 137 | 137 | 30 | 136 | 27 | 109 |
+
+Compare protected to each reference under the same interface. Strict scoring is primary. Parsed scores use the closed game and lookup rule on the final turn only. Intervals are descriptive paired resamples of problem indices.
+
+| Panel | Interface | Reference | Both | Gained | Lost | Net | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| initial | strict | original | 6 | 14 | 7 | 7 | -2 | 15 |
+| initial | strict | guided | 6 | 14 | 7 | 7 | -1 | 15 |
+| initial | strict | consistent-decision | 17 | 3 | 8 | -5 | -11 | 1 |
+| initial | parsed | original | 15 | 5 | 7 | -2 | -9 | 4 |
+| initial | parsed | guided | 13 | 7 | 7 | 0 | -8 | 7 |
+| initial | parsed | consistent-decision | 17 | 3 | 8 | -5 | -11 | 1 |
+| repeat | strict | original | 7 | 20 | 2 | 18 | 12 | 23 |
+| repeat | strict | guided | 8 | 19 | 1 | 18 | 13 | 23 |
+| repeat | strict | consistent-decision | 23 | 4 | 6 | -2 | -8 | 4 |
+| repeat | parsed | original | 14 | 13 | 2 | 11 | 6 | 16 |
+| repeat | parsed | guided | 13 | 14 | 1 | 13 | 8 | 18 |
+| repeat | parsed | consistent-decision | 23 | 4 | 6 | -2 | -8 | 4 |
+
+| Panel | Model | Forms | Strict pairs | Parsed pairs | Strict teacher | Parsed teacher | Strict kept | Parsed kept | Parsed lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| initial | original | 3 | 13 | 22 | 134 | 134 | 13 | 22 | 112 |
+| initial | guided | 3 | 16 | 23 | 134 | 134 | 13 | 20 | 114 |
+| initial | consistent-decision | 3 | 29 | 29 | 134 | 134 | 25 | 25 | 109 |
+| initial | protected | 3 | 25 | 25 | 134 | 134 | 20 | 20 | 114 |
+| repeat | original | 3 | 10 | 19 | 136 | 136 | 9 | 16 | 120 |
+| repeat | guided | 3 | 12 | 17 | 136 | 136 | 9 | 14 | 122 |
+| repeat | consistent-decision | 3 | 32 | 32 | 136 | 136 | 29 | 29 | 107 |
+| repeat | protected | 3 | 30 | 30 | 136 | 136 | 27 | 27 | 109 |
+
+| Panel | Model | Forms | Skill | Earned | Changed | Correct changes | Wrong changes | Strict right | Parsed right | Strict pairs | Parsed pairs | Parsed teacher | Kept |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| initial | original | 3 | lookup | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
+| initial | original | 3 | game | 130 | 86 | 86 | 0 | 0 | 23 | 0 | 9 | 20 | 9 |
+| initial | guided | 3 | lookup | 68 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
+| initial | guided | 3 | game | 142 | 95 | 95 | 0 | 0 | 25 | 0 | 7 | 20 | 7 |
+| initial | consistent-decision | 3 | lookup | 74 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 18 | 0 |
+| initial | consistent-decision | 3 | game | 144 | 0 | 0 | 0 | 42 | 42 | 18 | 18 | 20 | 16 |
+| initial | protected | 3 | lookup | 66 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
+| initial | protected | 3 | game | 144 | 0 | 0 | 0 | 37 | 37 | 13 | 13 | 20 | 10 |
+| repeat | original | 3 | lookup | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| repeat | original | 3 | game | 128 | 83 | 83 | 0 | 0 | 23 | 0 | 9 | 21 | 7 |
+| repeat | guided | 3 | lookup | 68 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| repeat | guided | 3 | game | 144 | 96 | 96 | 0 | 0 | 22 | 0 | 5 | 21 | 5 |
+| repeat | consistent-decision | 3 | lookup | 74 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| repeat | consistent-decision | 3 | game | 144 | 0 | 0 | 0 | 44 | 44 | 20 | 20 | 21 | 18 |
+| repeat | protected | 3 | lookup | 64 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| repeat | protected | 3 | game | 144 | 0 | 0 | 0 | 41 | 41 | 17 | 17 | 21 | 15 |
+
+| Panel and model | Forms | Skill | Teacher pairs | Kept | Wrong move | Wrong answer | Limit | Other format |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| initial original | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial original | 3 | order | 24 | 13 | 0 | 11 | 0 | 0 |
+| initial original | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial original | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| initial original | 3 | reading | 24 | 0 | 0 | 19 | 5 | 0 |
+| initial original | 3 | lookup | 18 | 0 | 8 | 9 | 0 | 1 |
+| initial original | 3 | game | 20 | 0 | 0 | 0 | 11 | 9 |
+| initial original | 3 | all | 134 | 13 | 8 | 87 | 16 | 10 |
+| initial guided | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial guided | 3 | order | 24 | 13 | 0 | 11 | 0 | 0 |
+| initial guided | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial guided | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| initial guided | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial guided | 3 | lookup | 18 | 0 | 8 | 7 | 0 | 3 |
+| initial guided | 3 | game | 20 | 0 | 0 | 0 | 6 | 14 |
+| initial guided | 3 | all | 134 | 13 | 8 | 90 | 6 | 17 |
+| initial consistent-decision | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial consistent-decision | 3 | order | 24 | 9 | 0 | 15 | 0 | 0 |
+| initial consistent-decision | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial consistent-decision | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| initial consistent-decision | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial consistent-decision | 3 | lookup | 18 | 0 | 8 | 8 | 0 | 2 |
+| initial consistent-decision | 3 | game | 20 | 16 | 0 | 4 | 0 | 0 |
+| initial consistent-decision | 3 | all | 134 | 25 | 8 | 99 | 0 | 2 |
+| initial protected | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial protected | 3 | order | 24 | 10 | 0 | 14 | 0 | 0 |
+| initial protected | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial protected | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| initial protected | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial protected | 3 | lookup | 18 | 0 | 6 | 9 | 2 | 1 |
+| initial protected | 3 | game | 20 | 10 | 0 | 10 | 0 | 0 |
+| initial protected | 3 | all | 134 | 20 | 6 | 105 | 2 | 1 |
+| repeat original | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat original | 3 | order | 24 | 9 | 0 | 15 | 0 | 0 |
+| repeat original | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| repeat original | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| repeat original | 3 | reading | 24 | 0 | 0 | 21 | 3 | 0 |
+| repeat original | 3 | lookup | 20 | 0 | 9 | 8 | 0 | 3 |
+| repeat original | 3 | game | 21 | 0 | 0 | 0 | 10 | 11 |
+| repeat original | 3 | all | 136 | 9 | 9 | 91 | 13 | 14 |
+| repeat guided | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat guided | 3 | order | 24 | 9 | 0 | 15 | 0 | 0 |
+| repeat guided | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| repeat guided | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| repeat guided | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat guided | 3 | lookup | 20 | 0 | 9 | 8 | 0 | 3 |
+| repeat guided | 3 | game | 21 | 0 | 0 | 0 | 4 | 17 |
+| repeat guided | 3 | all | 136 | 9 | 9 | 94 | 4 | 20 |
+| repeat consistent-decision | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat consistent-decision | 3 | order | 24 | 10 | 0 | 14 | 0 | 0 |
+| repeat consistent-decision | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| repeat consistent-decision | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| repeat consistent-decision | 3 | reading | 24 | 1 | 0 | 23 | 0 | 0 |
+| repeat consistent-decision | 3 | lookup | 20 | 0 | 8 | 7 | 0 | 5 |
+| repeat consistent-decision | 3 | game | 21 | 18 | 0 | 3 | 0 | 0 |
+| repeat consistent-decision | 3 | all | 136 | 29 | 8 | 94 | 0 | 5 |
+| repeat protected | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat protected | 3 | order | 24 | 11 | 0 | 13 | 0 | 0 |
+| repeat protected | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| repeat protected | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| repeat protected | 3 | reading | 24 | 1 | 0 | 23 | 0 | 0 |
+| repeat protected | 3 | lookup | 20 | 0 | 6 | 10 | 3 | 1 |
+| repeat protected | 3 | game | 21 | 15 | 0 | 6 | 0 | 0 |
+| repeat protected | 3 | all | 136 | 27 | 6 | 99 | 3 | 1 |
+
+**Can the student separate the exit from the clause position?** [Protocol](ACTIVATIONS.md#can-the-student-separate-the-exit-from-the-clause-position).
+
+<a id="can-the-student-separate-the-exit-from-the-clause-position"></a>
+
+The native row gives the previous edit’s choice after a supplied scan. The other rows fit a new linear readout on the inputs to the last down projection. Hold out one room, the same unordered pair of words, or every room containing either test word. The last split trains on 10 to 18 rooms. Exit learns the winning letter. Position learns whether the matching rule appears first. Sham flips the letter for half the 16 distinct word pairs. The column selections came from the earlier study on this training set and stay fixed across folds.
+
+Each target has 384 decisions covering two prompt wordings, four layouts, two observations and 24 rooms. Each layout counts rooms with four correct decisions. All requires all 16 for a room. Position hits and position all treat a positive score as choosing the first clause. These are diagnostic fits on prior training rooms. No scanner or stop is generated.
+
+| Channels | Exclusion | Readout | Exit hits | Plain | Relabel | Reverse | Both | All | Position hits | Position all |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| all | none | native | 275 | 19 | 0 | 0 | 20 | 0 | 277 | 0 |
+| all | room | exit | 384 | 24 | 24 | 24 | 24 | 24 | 192 | 0 |
+| all | room | position | 192 | 24 | 0 | 0 | 24 | 0 | 384 | 24 |
+| all | room | sham | 148 | 2 | 0 | 1 | 0 | 0 | 194 | 0 |
+| all | pair | exit | 384 | 24 | 24 | 24 | 24 | 24 | 192 | 0 |
+| all | pair | position | 192 | 24 | 0 | 0 | 24 | 0 | 384 | 24 |
+| all | pair | sham | 165 | 2 | 0 | 1 | 2 | 0 | 187 | 0 |
+| all | words | exit | 344 | 19 | 14 | 20 | 18 | 10 | 196 | 0 |
+| all | words | position | 194 | 23 | 0 | 0 | 22 | 0 | 374 | 21 |
+| all | words | sham | 184 | 3 | 2 | 3 | 1 | 0 | 190 | 0 |
+| consistent | room | exit | 382 | 24 | 24 | 23 | 24 | 23 | 194 | 0 |
+| consistent | room | position | 192 | 24 | 0 | 0 | 24 | 0 | 384 | 24 |
+| consistent | room | sham | 163 | 2 | 0 | 0 | 0 | 0 | 191 | 0 |
+| consistent | pair | exit | 382 | 24 | 24 | 23 | 24 | 23 | 194 | 0 |
+| consistent | pair | position | 192 | 24 | 0 | 0 | 24 | 0 | 384 | 24 |
+| consistent | pair | sham | 170 | 3 | 1 | 0 | 1 | 0 | 190 | 0 |
+| consistent | words | exit | 299 | 15 | 11 | 12 | 13 | 4 | 201 | 0 |
+| consistent | words | position | 196 | 20 | 0 | 0 | 21 | 0 | 356 | 18 |
+| consistent | words | sham | 203 | 4 | 1 | 3 | 1 | 0 | 185 | 0 |
+| random | room | exit | 382 | 24 | 23 | 23 | 24 | 22 | 194 | 0 |
+| random | room | position | 192 | 24 | 0 | 0 | 24 | 0 | 384 | 24 |
+| random | room | sham | 162 | 2 | 2 | 0 | 2 | 0 | 198 | 0 |
+| random | pair | exit | 380 | 23 | 23 | 22 | 24 | 20 | 194 | 0 |
+| random | pair | position | 192 | 24 | 0 | 0 | 24 | 0 | 384 | 24 |
+| random | pair | sham | 162 | 2 | 2 | 0 | 2 | 0 | 192 | 0 |
+| random | words | exit | 303 | 12 | 12 | 13 | 11 | 3 | 185 | 0 |
+| random | words | position | 201 | 16 | 0 | 0 | 22 | 0 | 339 | 11 |
+| random | words | sham | 190 | 3 | 0 | 1 | 1 | 0 | 204 | 0 |
+
+**The input to the gated layer**
+
+At the earlier normalized input, exclude every training room containing either test word. Position and order count the correct clause position and whether A comes first, respectively. Direct and product count the winning exit. Product combines the two independently fitted scores by multiplication.
+
+| Readout | Hits | Plain | Relabel | Reverse | Both | All |
+|---|---:|---:|---:|---:|---:|---:|
+| position | 374 | 23 | 22 | 20 | 23 | 20 |
+| order | 365 | 24 | 21 | 18 | 24 | 18 |
+| direct | 354 | 21 | 16 | 21 | 18 | 7 |
+| product | 359 | 23 | 19 | 17 | 23 | 16 |
+
+All interventions reuse 16 channels. Their largest observed absolute activation before editing was 0.09632 across 1,584 distinct training steps. Eight channels compute the proposed preference. Eight compensate for the old preference. The mute control removes the sixteen contributions. The following estimates use decoded coefficients, fixed normalization and only the two exit scores on training inputs. Drift measures the unnormalized changes to these two scores on 1,200 other steps. The norm covers only the changed down columns.
+
+| Installed file | Hits | Plain | Relabel | Reverse | Both | All | Edit norm | RMS drift | Peak drift |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| clause-product | 384 | 24 | 24 | 24 | 24 | 24 | 1.3689 | 0.012555 | 0.088135 |
+| exit-linear | 384 | 24 | 24 | 24 | 24 | 24 | 1.3689 | 0.00099301 | 0.0080356 |
+| clause-only | 192 | 24 | 0 | 0 | 24 | 0 | 1.3689 | 0.00073809 | 0.0047651 |
+| flipped-order | 0 | 0 | 0 | 0 | 0 | 0 | 1.3689 | 0.012646 | 0.091419 |
+| mute-sixteen | 275 | 19 | 0 | 0 | 20 | 0 | 1.2622 | 0.00031793 | 0.00095733 |
+
+Native replay on the same 960 supplied training steps requires identical gated outputs outside the changed sixteen. Each score uses the best token in the whole vocabulary. The last two columns measure movement in the A and B logits.
+
+| File | Step | Count | Before | After | Lost | Gained | Changed | RMS drift | Peak drift |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| clause-product | A first | 192 | 180 | 192 | 0 | 12 | 12 | 1.48956 | 2.55585 |
+| clause-product | B first | 192 | 95 | 192 | 0 | 97 | 97 | 2.81184 | 5.63032 |
+| clause-product | stop | 384 | 384 | 384 | 0 | 0 | 0 | 0.01606 | 0.09935 |
+| clause-product | scanner | 192 | 192 | 192 | 0 | 0 | 0 | 0.04137 | 0.15155 |
+| exit-linear | A first | 192 | 180 | 192 | 0 | 12 | 12 | 1.44645 | 3.17669 |
+| exit-linear | B first | 192 | 95 | 192 | 0 | 97 | 97 | 2.72716 | 5.16777 |
+| exit-linear | stop | 384 | 384 | 384 | 0 | 0 | 0 | 0.00452 | 0.01535 |
+| exit-linear | scanner | 192 | 192 | 192 | 0 | 0 | 0 | 0.00617 | 0.02167 |
+
+**Which wording changed the decision?**
+
+Each layout has 48 possible exits in each wording. Earned counts exits reached out of 192. Replication and rephrased are the two scanner instruction forms used for fitting. Third changes only the scanner wording.
+
+| Panel | File | Scanner wording | Earned | Plain | Relabel | Reverse | Both |
+|---|---|---|---:|---:|---:|---:|---:|
+| familiar | consistent-decision | replication | 192 | 48 | 23 | 23 | 48 |
+| familiar | consistent-decision | rephrased | 192 | 48 | 23 | 24 | 47 |
+| familiar | consistent-decision | third | 192 | 48 | 22 | 21 | 47 |
+| familiar | clause-product | replication | 192 | 48 | 48 | 48 | 48 |
+| familiar | clause-product | rephrased | 192 | 48 | 48 | 48 | 48 |
+| familiar | clause-product | third | 192 | 6 | 48 | 48 | 10 |
+| familiar | exit-linear | replication | 192 | 48 | 48 | 48 | 48 |
+| familiar | exit-linear | rephrased | 192 | 48 | 48 | 48 | 48 |
+| familiar | exit-linear | third | 192 | 41 | 35 | 31 | 46 |
+| familiar | if-b-first | replication | 192 | 48 | 45 | 45 | 48 |
+| familiar | if-b-first | rephrased | 192 | 48 | 48 | 48 | 47 |
+| familiar | if-b-first | third | 192 | 48 | 48 | 48 | 47 |
+| unfamiliar | consistent-decision | replication | 192 | 48 | 24 | 24 | 47 |
+| unfamiliar | consistent-decision | rephrased | 184 | 41 | 22 | 20 | 46 |
+| unfamiliar | consistent-decision | third | 192 | 46 | 20 | 18 | 47 |
+| unfamiliar | clause-product | replication | 192 | 43 | 47 | 48 | 46 |
+| unfamiliar | clause-product | rephrased | 184 | 46 | 46 | 42 | 48 |
+| unfamiliar | clause-product | third | 192 | 25 | 45 | 45 | 18 |
+| unfamiliar | exit-linear | replication | 192 | 47 | 42 | 46 | 44 |
+| unfamiliar | exit-linear | rephrased | 184 | 47 | 42 | 41 | 48 |
+| unfamiliar | exit-linear | third | 192 | 42 | 31 | 33 | 40 |
+| unfamiliar | if-b-first | replication | 192 | 48 | 33 | 40 | 47 |
+| unfamiliar | if-b-first | rephrased | 184 | 41 | 42 | 40 | 46 |
+| unfamiliar | if-b-first | third | 192 | 43 | 44 | 44 | 42 |
+
+A retrospective calculation combines the previous file on both A-first layouts with a candidate on the two B-first layouts. The intersection counts the rooms that would pass with that external choice of file. It uses two files and the known order. This is a diagnostic of complementary strengths.
+
+| Panel | Candidate | Previous A first | Candidate B first | Intersection |
+|---|---|---:|---:|---:|
+| familiar | clause-product | 23 | 24 | 23 |
+| familiar | exit-linear | 23 | 6 | 6 |
+| familiar | if-b-first | 23 | 18 | 18 |
+| unfamiliar | clause-product | 16 | 17 | 12 |
+| unfamiliar | exit-linear | 16 | 2 | 2 |
+| unfamiliar | if-b-first | 16 | 4 | 3 |
+
+The GPU server loads only the assembled student file. Server peak counts resident bytes. CUDA buffer sizes are reported by llama.cpp in MiB. They can overlap resident memory on this machine. Startup excludes file assembly and tokenizer checks. Generation time includes local requests and decoding.
+
+| Panel | File | Parameters | File bytes | Server peak bytes | CUDA model | CUDA KV | CUDA compute | Startup seconds | Follow-ups |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| initial | original | 3429006336 | 2146507680 | 5797208064 | 2039.54 | 624.0 | 54.94 | 1.33 | 178 |
+| initial | guided | 3429006336 | 2146507680 | 5890478080 | 2039.54 | 624.0 | 54.94 | 1.34 | 210 |
+| initial | consistent-decision | 3429006336 | 2146507680 | 5840781312 | 2039.54 | 624.0 | 54.94 | 1.31 | 218 |
+| initial | clause-product | 3429006336 | 2146507680 | 5816201216 | 2039.54 | 624.0 | 54.94 | 1.29 | 216 |
+| initial | exit-linear | 3429006336 | 2146507680 | 5849612288 | 2039.54 | 624.0 | 54.94 | 1.30 | 216 |
+| repeat | original | 3429006336 | 2146507680 | 5486895104 | 2039.54 | 624.0 | 54.94 | 1.32 | 176 |
+| repeat | guided | 3429006336 | 2146507680 | 5435170816 | 2039.54 | 624.0 | 54.94 | 1.34 | 212 |
+| repeat | consistent-decision | 3429006336 | 2146507680 | 5385281536 | 2039.54 | 624.0 | 54.94 | 1.34 | 218 |
+| repeat | clause-product | 3429006336 | 2146507680 | 5356105728 | 2039.54 | 624.0 | 54.94 | 1.29 | 216 |
+| repeat | exit-linear | 3429006336 | 2146507680 | 5370425344 | 2039.54 | 624.0 | 54.94 | 1.28 | 218 |
+
+| Panel and model | Forms | Calls | Tokens | Limit | Seconds | Right | Teacher right | Kept | Lost | Pairs | Teacher pairs | Kept | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| initial original | 3 | 1042 | 5025 | 62 | 37.6 | 112 | 268 | 88 | 180 | 13 | 134 | 13 | 121 |
+| initial guided | 3 | 1074 | 4017 | 12 | 31.4 | 117 | 268 | 99 | 169 | 16 | 134 | 13 | 121 |
+| initial consistent-decision | 3 | 1082 | 2545 | 0 | 25.9 | 162 | 268 | 133 | 135 | 29 | 134 | 25 | 109 |
+| initial clause-product | 3 | 1080 | 2521 | 0 | 26.0 | 121 | 268 | 98 | 170 | 11 | 134 | 9 | 125 |
+| initial exit-linear | 3 | 1080 | 2570 | 0 | 26.4 | 156 | 268 | 127 | 141 | 24 | 134 | 20 | 114 |
+| repeat original | 3 | 1040 | 5156 | 68 | 39.0 | 107 | 274 | 83 | 191 | 10 | 136 | 9 | 127 |
+| repeat guided | 3 | 1076 | 3952 | 14 | 31.9 | 111 | 274 | 94 | 180 | 12 | 136 | 9 | 127 |
+| repeat consistent-decision | 3 | 1082 | 2553 | 0 | 24.4 | 166 | 274 | 139 | 135 | 32 | 136 | 29 | 107 |
+| repeat clause-product | 3 | 1080 | 2530 | 0 | 25.5 | 127 | 274 | 105 | 169 | 13 | 136 | 12 | 124 |
+| repeat exit-linear | 3 | 1082 | 2555 | 0 | 25.8 | 166 | 274 | 138 | 136 | 32 | 136 | 28 | 108 |
+
+Compare clause-product to each reference under the same interface. Strict scoring is primary. Parsed scores use the closed game and lookup rule on the final turn only. Intervals are descriptive paired resamples of problem indices.
+
+| Panel | Interface | Reference | Both | Gained | Lost | Net | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| initial | strict | original | 7 | 2 | 6 | -4 | -9 | 2 |
+| initial | strict | guided | 7 | 2 | 6 | -4 | -9 | 1 |
+| initial | strict | consistent-decision | 9 | 0 | 16 | -16 | -20 | -11 |
+| initial | strict | exit-linear | 9 | 0 | 11 | -11 | -16 | -6 |
+| initial | parsed | original | 7 | 2 | 15 | -13 | -20 | -7 |
+| initial | parsed | guided | 7 | 2 | 13 | -11 | -18 | -4 |
+| initial | parsed | consistent-decision | 9 | 0 | 16 | -16 | -20 | -11 |
+| initial | parsed | exit-linear | 9 | 0 | 13 | -13 | -18 | -8 |
+| repeat | strict | original | 7 | 5 | 2 | 3 | -2 | 8 |
+| repeat | strict | guided | 7 | 5 | 2 | 3 | -2 | 8 |
+| repeat | strict | consistent-decision | 11 | 1 | 18 | -17 | -22 | -11 |
+| repeat | strict | exit-linear | 11 | 1 | 17 | -16 | -21 | -10 |
+| repeat | parsed | original | 7 | 5 | 9 | -4 | -10 | 2 |
+| repeat | parsed | guided | 7 | 5 | 7 | -2 | -8 | 4 |
+| repeat | parsed | consistent-decision | 11 | 1 | 18 | -17 | -22 | -11 |
+| repeat | parsed | exit-linear | 11 | 1 | 17 | -16 | -21 | -10 |
+
+| Panel | Model | Forms | Strict pairs | Parsed pairs | Strict teacher | Parsed teacher | Strict kept | Parsed kept | Parsed lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| initial | original | 3 | 13 | 22 | 134 | 134 | 13 | 22 | 112 |
+| initial | guided | 3 | 16 | 23 | 134 | 134 | 13 | 20 | 114 |
+| initial | consistent-decision | 3 | 29 | 29 | 134 | 134 | 25 | 25 | 109 |
+| initial | clause-product | 3 | 11 | 11 | 134 | 134 | 9 | 9 | 125 |
+| initial | exit-linear | 3 | 24 | 28 | 134 | 134 | 20 | 22 | 112 |
+| repeat | original | 3 | 10 | 19 | 136 | 136 | 9 | 16 | 120 |
+| repeat | guided | 3 | 12 | 17 | 136 | 136 | 9 | 14 | 122 |
+| repeat | consistent-decision | 3 | 32 | 32 | 136 | 136 | 29 | 29 | 107 |
+| repeat | clause-product | 3 | 13 | 13 | 136 | 136 | 12 | 12 | 124 |
+| repeat | exit-linear | 3 | 32 | 32 | 136 | 136 | 28 | 28 | 108 |
+
+| Panel | Model | Forms | Skill | Earned | Changed | Correct changes | Wrong changes | Strict right | Parsed right | Strict pairs | Parsed pairs | Parsed teacher | Kept |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| initial | original | 3 | lookup | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
+| initial | original | 3 | game | 130 | 86 | 86 | 0 | 0 | 23 | 0 | 9 | 20 | 9 |
+| initial | guided | 3 | lookup | 68 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
+| initial | guided | 3 | game | 142 | 95 | 95 | 0 | 0 | 25 | 0 | 7 | 20 | 7 |
+| initial | consistent-decision | 3 | lookup | 74 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 18 | 0 |
+| initial | consistent-decision | 3 | game | 144 | 0 | 0 | 0 | 42 | 42 | 18 | 18 | 20 | 16 |
+| initial | clause-product | 3 | lookup | 72 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
+| initial | clause-product | 3 | game | 144 | 0 | 0 | 0 | 2 | 2 | 0 | 0 | 20 | 0 |
+| initial | exit-linear | 3 | lookup | 72 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
+| initial | exit-linear | 3 | game | 144 | 4 | 4 | 0 | 37 | 41 | 13 | 17 | 20 | 13 |
+| repeat | original | 3 | lookup | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| repeat | original | 3 | game | 128 | 83 | 83 | 0 | 0 | 23 | 0 | 9 | 21 | 7 |
+| repeat | guided | 3 | lookup | 68 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| repeat | guided | 3 | game | 144 | 96 | 96 | 0 | 0 | 22 | 0 | 5 | 21 | 5 |
+| repeat | consistent-decision | 3 | lookup | 74 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| repeat | consistent-decision | 3 | game | 144 | 0 | 0 | 0 | 44 | 44 | 20 | 20 | 21 | 18 |
+| repeat | clause-product | 3 | lookup | 72 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| repeat | clause-product | 3 | game | 144 | 0 | 0 | 0 | 4 | 4 | 0 | 0 | 21 | 0 |
+| repeat | exit-linear | 3 | lookup | 74 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| repeat | exit-linear | 3 | game | 144 | 1 | 0 | 1 | 44 | 44 | 20 | 20 | 21 | 17 |
+
+| Panel and model | Forms | Skill | Teacher pairs | Kept | Wrong move | Wrong answer | Limit | Other format |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| initial original | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial original | 3 | order | 24 | 13 | 0 | 11 | 0 | 0 |
+| initial original | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial original | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| initial original | 3 | reading | 24 | 0 | 0 | 19 | 5 | 0 |
+| initial original | 3 | lookup | 18 | 0 | 8 | 9 | 0 | 1 |
+| initial original | 3 | game | 20 | 0 | 0 | 0 | 11 | 9 |
+| initial original | 3 | all | 134 | 13 | 8 | 87 | 16 | 10 |
+| initial guided | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial guided | 3 | order | 24 | 13 | 0 | 11 | 0 | 0 |
+| initial guided | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial guided | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| initial guided | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial guided | 3 | lookup | 18 | 0 | 8 | 7 | 0 | 3 |
+| initial guided | 3 | game | 20 | 0 | 0 | 0 | 6 | 14 |
+| initial guided | 3 | all | 134 | 13 | 8 | 90 | 6 | 17 |
+| initial consistent-decision | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial consistent-decision | 3 | order | 24 | 9 | 0 | 15 | 0 | 0 |
+| initial consistent-decision | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial consistent-decision | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| initial consistent-decision | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial consistent-decision | 3 | lookup | 18 | 0 | 8 | 8 | 0 | 2 |
+| initial consistent-decision | 3 | game | 20 | 16 | 0 | 4 | 0 | 0 |
+| initial consistent-decision | 3 | all | 134 | 25 | 8 | 99 | 0 | 2 |
+| initial clause-product | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial clause-product | 3 | order | 24 | 9 | 0 | 15 | 0 | 0 |
+| initial clause-product | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial clause-product | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| initial clause-product | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial clause-product | 3 | lookup | 18 | 0 | 8 | 8 | 0 | 2 |
+| initial clause-product | 3 | game | 20 | 0 | 0 | 20 | 0 | 0 |
+| initial clause-product | 3 | all | 134 | 9 | 8 | 115 | 0 | 2 |
+| initial exit-linear | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial exit-linear | 3 | order | 24 | 9 | 0 | 15 | 0 | 0 |
+| initial exit-linear | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial exit-linear | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| initial exit-linear | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial exit-linear | 3 | lookup | 18 | 0 | 8 | 8 | 0 | 2 |
+| initial exit-linear | 3 | game | 20 | 11 | 0 | 7 | 0 | 2 |
+| initial exit-linear | 3 | all | 134 | 20 | 8 | 102 | 0 | 4 |
+| repeat original | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat original | 3 | order | 24 | 9 | 0 | 15 | 0 | 0 |
+| repeat original | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| repeat original | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| repeat original | 3 | reading | 24 | 0 | 0 | 21 | 3 | 0 |
+| repeat original | 3 | lookup | 20 | 0 | 9 | 8 | 0 | 3 |
+| repeat original | 3 | game | 21 | 0 | 0 | 0 | 10 | 11 |
+| repeat original | 3 | all | 136 | 9 | 9 | 91 | 13 | 14 |
+| repeat guided | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat guided | 3 | order | 24 | 9 | 0 | 15 | 0 | 0 |
+| repeat guided | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| repeat guided | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| repeat guided | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat guided | 3 | lookup | 20 | 0 | 9 | 8 | 0 | 3 |
+| repeat guided | 3 | game | 21 | 0 | 0 | 0 | 4 | 17 |
+| repeat guided | 3 | all | 136 | 9 | 9 | 94 | 4 | 20 |
+| repeat consistent-decision | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat consistent-decision | 3 | order | 24 | 10 | 0 | 14 | 0 | 0 |
+| repeat consistent-decision | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| repeat consistent-decision | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| repeat consistent-decision | 3 | reading | 24 | 1 | 0 | 23 | 0 | 0 |
+| repeat consistent-decision | 3 | lookup | 20 | 0 | 8 | 7 | 0 | 5 |
+| repeat consistent-decision | 3 | game | 21 | 18 | 0 | 3 | 0 | 0 |
+| repeat consistent-decision | 3 | all | 136 | 29 | 8 | 94 | 0 | 5 |
+| repeat clause-product | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat clause-product | 3 | order | 24 | 11 | 0 | 13 | 0 | 0 |
+| repeat clause-product | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| repeat clause-product | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| repeat clause-product | 3 | reading | 24 | 1 | 0 | 23 | 0 | 0 |
+| repeat clause-product | 3 | lookup | 20 | 0 | 8 | 7 | 0 | 5 |
+| repeat clause-product | 3 | game | 21 | 0 | 0 | 21 | 0 | 0 |
+| repeat clause-product | 3 | all | 136 | 12 | 8 | 111 | 0 | 5 |
+| repeat exit-linear | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat exit-linear | 3 | order | 24 | 10 | 0 | 14 | 0 | 0 |
+| repeat exit-linear | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| repeat exit-linear | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| repeat exit-linear | 3 | reading | 24 | 1 | 0 | 23 | 0 | 0 |
+| repeat exit-linear | 3 | lookup | 20 | 0 | 8 | 7 | 0 | 5 |
+| repeat exit-linear | 3 | game | 21 | 17 | 0 | 3 | 0 | 1 |
+| repeat exit-linear | 3 | all | 136 | 28 | 8 | 94 | 0 | 6 |
+
+**Where did the order estimate fail?**
+
+These diagnostic inputs come from the two broad panels after the product edit was tested. Every rule in this subset mentions A first. A first measures sensitivity on these cases, with no B-first examples. Each row has 48 observations. Margin is the mean signed score before encoding the fitted directions as weights. Position and the correct exit agree here. The inputs are runtime measurements on the previous model.
+
+| Panel | Wording | Factor | Correct | Mean margin |
+|---|---|---|---:|---:|
+| initial | replication | position | 48 | 0.9787 |
+| initial | replication | A first | 48 | 0.9382 |
+| initial | replication | exit | 48 | 0.9434 |
+| initial | rephrased | position | 48 | 0.9317 |
+| initial | rephrased | A first | 48 | 0.9418 |
+| initial | rephrased | exit | 48 | 0.9049 |
+| initial | third | position | 48 | 0.9087 |
+| initial | third | A first | 2 | -0.2230 |
+| initial | third | exit | 41 | 0.9376 |
+| repeat | replication | position | 48 | 0.9957 |
+| repeat | replication | A first | 48 | 0.9211 |
+| repeat | replication | exit | 48 | 0.9310 |
+| repeat | rephrased | position | 48 | 0.9387 |
+| repeat | rephrased | A first | 48 | 0.9440 |
+| repeat | rephrased | exit | 48 | 0.9414 |
+| repeat | third | position | 48 | 0.9038 |
+| repeat | third | A first | 6 | -0.2052 |
+| repeat | third | exit | 46 | 0.9789 |
+
+The conditional edit applies a correction when the predicted B-first score is strong. It uses the same sixteen channels. Controls replace the clause score with a direct letter score, deliberately take the wrong direction or act on A-first evidence instead. The following comparisons use the same games, broad tasks and previous model.
+
+The GPU server loads only the assembled student file. Server peak counts resident bytes. CUDA buffer sizes are reported by llama.cpp in MiB. They can overlap resident memory on this machine. Startup excludes file assembly and tokenizer checks. Generation time includes local requests and decoding.
+
+| Panel | File | Parameters | File bytes | Server peak bytes | CUDA model | CUDA KV | CUDA compute | Startup seconds | Follow-ups |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| initial | original | 3429006336 | 2146507680 | 5797208064 | 2039.54 | 624.0 | 54.94 | 1.33 | 178 |
+| initial | guided | 3429006336 | 2146507680 | 5890478080 | 2039.54 | 624.0 | 54.94 | 1.34 | 210 |
+| initial | consistent-decision | 3429006336 | 2146507680 | 5840781312 | 2039.54 | 624.0 | 54.94 | 1.31 | 218 |
+| initial | if-b-first | 3429006336 | 2146507680 | 5850820608 | 2039.54 | 624.0 | 54.94 | 1.28 | 218 |
+| repeat | original | 3429006336 | 2146507680 | 5486895104 | 2039.54 | 624.0 | 54.94 | 1.32 | 176 |
+| repeat | guided | 3429006336 | 2146507680 | 5435170816 | 2039.54 | 624.0 | 54.94 | 1.34 | 212 |
+| repeat | consistent-decision | 3429006336 | 2146507680 | 5385281536 | 2039.54 | 624.0 | 54.94 | 1.34 | 218 |
+| repeat | if-b-first | 3429006336 | 2146507680 | 5315383296 | 2039.54 | 624.0 | 54.94 | 1.28 | 222 |
+
+| Panel and model | Forms | Calls | Tokens | Limit | Seconds | Right | Teacher right | Kept | Lost | Pairs | Teacher pairs | Kept | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| initial original | 3 | 1042 | 5025 | 62 | 37.6 | 112 | 268 | 88 | 180 | 13 | 134 | 13 | 121 |
+| initial guided | 3 | 1074 | 4017 | 12 | 31.4 | 117 | 268 | 99 | 169 | 16 | 134 | 13 | 121 |
+| initial consistent-decision | 3 | 1082 | 2545 | 0 | 25.9 | 162 | 268 | 133 | 135 | 29 | 134 | 25 | 109 |
+| initial if-b-first | 3 | 1082 | 2551 | 0 | 25.9 | 162 | 268 | 133 | 135 | 29 | 134 | 25 | 109 |
+| repeat original | 3 | 1040 | 5156 | 68 | 39.0 | 107 | 274 | 83 | 191 | 10 | 136 | 9 | 127 |
+| repeat guided | 3 | 1076 | 3952 | 14 | 31.9 | 111 | 274 | 94 | 180 | 12 | 136 | 9 | 127 |
+| repeat consistent-decision | 3 | 1082 | 2553 | 0 | 24.4 | 166 | 274 | 139 | 135 | 32 | 136 | 29 | 107 |
+| repeat if-b-first | 3 | 1086 | 2570 | 0 | 26.2 | 166 | 274 | 139 | 135 | 32 | 136 | 29 | 107 |
+
+Compare if-b-first to each reference under the same interface. Strict scoring is primary. Parsed scores use the closed game and lookup rule on the final turn only. Intervals are descriptive paired resamples of problem indices.
+
+| Panel | Interface | Reference | Both | Gained | Lost | Net | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| initial | strict | original | 7 | 18 | 6 | 12 | 5 | 19 |
+| initial | strict | guided | 7 | 18 | 6 | 12 | 6 | 18 |
+| initial | strict | consistent-decision | 25 | 0 | 0 | 0 | 0 | 0 |
+| initial | parsed | original | 15 | 10 | 7 | 3 | -3 | 9 |
+| initial | parsed | guided | 14 | 11 | 6 | 5 | 0 | 11 |
+| initial | parsed | consistent-decision | 25 | 0 | 0 | 0 | 0 | 0 |
+| repeat | strict | original | 7 | 22 | 2 | 20 | 15 | 24 |
+| repeat | strict | guided | 7 | 22 | 2 | 20 | 15 | 25 |
+| repeat | strict | consistent-decision | 29 | 0 | 0 | 0 | 0 | 0 |
+| repeat | parsed | original | 13 | 16 | 3 | 13 | 8 | 18 |
+| repeat | parsed | guided | 12 | 17 | 2 | 15 | 10 | 20 |
+| repeat | parsed | consistent-decision | 29 | 0 | 0 | 0 | 0 | 0 |
+
+| Panel | Model | Forms | Strict pairs | Parsed pairs | Strict teacher | Parsed teacher | Strict kept | Parsed kept | Parsed lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| initial | original | 3 | 13 | 22 | 134 | 134 | 13 | 22 | 112 |
+| initial | guided | 3 | 16 | 23 | 134 | 134 | 13 | 20 | 114 |
+| initial | consistent-decision | 3 | 29 | 29 | 134 | 134 | 25 | 25 | 109 |
+| initial | if-b-first | 3 | 29 | 29 | 134 | 134 | 25 | 25 | 109 |
+| repeat | original | 3 | 10 | 19 | 136 | 136 | 9 | 16 | 120 |
+| repeat | guided | 3 | 12 | 17 | 136 | 136 | 9 | 14 | 122 |
+| repeat | consistent-decision | 3 | 32 | 32 | 136 | 136 | 29 | 29 | 107 |
+| repeat | if-b-first | 3 | 32 | 32 | 136 | 136 | 29 | 29 | 107 |
+
+| Panel | Model | Forms | Skill | Earned | Changed | Correct changes | Wrong changes | Strict right | Parsed right | Strict pairs | Parsed pairs | Parsed teacher | Kept |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| initial | original | 3 | lookup | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
+| initial | original | 3 | game | 130 | 86 | 86 | 0 | 0 | 23 | 0 | 9 | 20 | 9 |
+| initial | guided | 3 | lookup | 68 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
+| initial | guided | 3 | game | 142 | 95 | 95 | 0 | 0 | 25 | 0 | 7 | 20 | 7 |
+| initial | consistent-decision | 3 | lookup | 74 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 18 | 0 |
+| initial | consistent-decision | 3 | game | 144 | 0 | 0 | 0 | 42 | 42 | 18 | 18 | 20 | 16 |
+| initial | if-b-first | 3 | lookup | 74 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
+| initial | if-b-first | 3 | game | 144 | 0 | 0 | 0 | 42 | 42 | 18 | 18 | 20 | 16 |
+| repeat | original | 3 | lookup | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| repeat | original | 3 | game | 128 | 83 | 83 | 0 | 0 | 23 | 0 | 9 | 21 | 7 |
+| repeat | guided | 3 | lookup | 68 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| repeat | guided | 3 | game | 144 | 96 | 96 | 0 | 0 | 22 | 0 | 5 | 21 | 5 |
+| repeat | consistent-decision | 3 | lookup | 74 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| repeat | consistent-decision | 3 | game | 144 | 0 | 0 | 0 | 44 | 44 | 20 | 20 | 21 | 18 |
+| repeat | if-b-first | 3 | lookup | 78 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| repeat | if-b-first | 3 | game | 144 | 0 | 0 | 0 | 44 | 44 | 20 | 20 | 21 | 18 |
+
+| Panel and model | Forms | Skill | Teacher pairs | Kept | Wrong move | Wrong answer | Limit | Other format |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| initial original | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial original | 3 | order | 24 | 13 | 0 | 11 | 0 | 0 |
+| initial original | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial original | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| initial original | 3 | reading | 24 | 0 | 0 | 19 | 5 | 0 |
+| initial original | 3 | lookup | 18 | 0 | 8 | 9 | 0 | 1 |
+| initial original | 3 | game | 20 | 0 | 0 | 0 | 11 | 9 |
+| initial original | 3 | all | 134 | 13 | 8 | 87 | 16 | 10 |
+| initial guided | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial guided | 3 | order | 24 | 13 | 0 | 11 | 0 | 0 |
+| initial guided | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial guided | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| initial guided | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial guided | 3 | lookup | 18 | 0 | 8 | 7 | 0 | 3 |
+| initial guided | 3 | game | 20 | 0 | 0 | 0 | 6 | 14 |
+| initial guided | 3 | all | 134 | 13 | 8 | 90 | 6 | 17 |
+| initial consistent-decision | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial consistent-decision | 3 | order | 24 | 9 | 0 | 15 | 0 | 0 |
+| initial consistent-decision | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial consistent-decision | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| initial consistent-decision | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial consistent-decision | 3 | lookup | 18 | 0 | 8 | 8 | 0 | 2 |
+| initial consistent-decision | 3 | game | 20 | 16 | 0 | 4 | 0 | 0 |
+| initial consistent-decision | 3 | all | 134 | 25 | 8 | 99 | 0 | 2 |
+| initial if-b-first | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial if-b-first | 3 | order | 24 | 9 | 0 | 15 | 0 | 0 |
+| initial if-b-first | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial if-b-first | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| initial if-b-first | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial if-b-first | 3 | lookup | 18 | 0 | 8 | 8 | 0 | 2 |
+| initial if-b-first | 3 | game | 20 | 16 | 0 | 4 | 0 | 0 |
+| initial if-b-first | 3 | all | 134 | 25 | 8 | 99 | 0 | 2 |
+| repeat original | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat original | 3 | order | 24 | 9 | 0 | 15 | 0 | 0 |
+| repeat original | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| repeat original | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| repeat original | 3 | reading | 24 | 0 | 0 | 21 | 3 | 0 |
+| repeat original | 3 | lookup | 20 | 0 | 9 | 8 | 0 | 3 |
+| repeat original | 3 | game | 21 | 0 | 0 | 0 | 10 | 11 |
+| repeat original | 3 | all | 136 | 9 | 9 | 91 | 13 | 14 |
+| repeat guided | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat guided | 3 | order | 24 | 9 | 0 | 15 | 0 | 0 |
+| repeat guided | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| repeat guided | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| repeat guided | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat guided | 3 | lookup | 20 | 0 | 9 | 8 | 0 | 3 |
+| repeat guided | 3 | game | 21 | 0 | 0 | 0 | 4 | 17 |
+| repeat guided | 3 | all | 136 | 9 | 9 | 94 | 4 | 20 |
+| repeat consistent-decision | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat consistent-decision | 3 | order | 24 | 10 | 0 | 14 | 0 | 0 |
+| repeat consistent-decision | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| repeat consistent-decision | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| repeat consistent-decision | 3 | reading | 24 | 1 | 0 | 23 | 0 | 0 |
+| repeat consistent-decision | 3 | lookup | 20 | 0 | 8 | 7 | 0 | 5 |
+| repeat consistent-decision | 3 | game | 21 | 18 | 0 | 3 | 0 | 0 |
+| repeat consistent-decision | 3 | all | 136 | 29 | 8 | 94 | 0 | 5 |
+| repeat if-b-first | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat if-b-first | 3 | order | 24 | 10 | 0 | 14 | 0 | 0 |
+| repeat if-b-first | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| repeat if-b-first | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| repeat if-b-first | 3 | reading | 24 | 1 | 0 | 23 | 0 | 0 |
+| repeat if-b-first | 3 | lookup | 20 | 0 | 7 | 8 | 0 | 5 |
+| repeat if-b-first | 3 | game | 21 | 18 | 0 | 3 | 0 | 0 |
+| repeat if-b-first | 3 | all | 136 | 29 | 7 | 95 | 0 | 5 |
+
+**Where does the teacher need more time?** [Protocol](ACTIVATIONS.md#where-does-the-teacher-need-more-time).
+
+<a id="where-does-the-teacher-need-more-time"></a>
+
+Direct uses 24 tokens per move. Deliberating allows 768. Mixed uses the direct opening and the longer exit policy on every earned turn. Reuse longer replies only on byte-identical prompts, including wrong and unfinished replies. Generate every newly earned follow-up. Each row requires all twelve combinations of layout and wording. Token counts include reused turns at their original lengths.
+
+A failed scan costs two exit opportunities. Bad scan counts completed moves rejected by the game. Unfinished scans and exits are separate. Right exits are conditional on reaching that turn. Each layout requires a correct scan and both exits in three wordings. All requires that result in all four layouts.
+
+| Panel | Teacher | Scans | Bad scan | Unfinished scan | Exits | Right exits | Unfinished exit | Tokens | Plain | Relabel | Reverse | Both | All |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| familiar | direct | 288 | 0 | 0 | 576 | 453 | 0 | 1728 | 24 | 1 | 4 | 23 | 0 |
+| familiar | deliberating | 288 | 15 | 25 | 496 | 496 | 0 | 141783 | 16 | 18 | 13 | 12 | 5 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

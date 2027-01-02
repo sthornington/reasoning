@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[A conditional weight edit raised complete rooms from zero to 18 of 24.](#can-the-edit-act-only-on-strong-evidence-for-b-first)** The same 2.15 GB file kept every previous teacher success on both broad panels. It passed only two rooms with unfamiliar signals. [The longer-thinking 120B](#where-does-the-teacher-need-more-time) chose every exit it reached correctly but lost 40 scans.
+
 **[The 120B also stumbled when B came first.](#does-the-teacher-also-fail-when-b-comes-first)** At 24 tokens per move, both models solved 24 of 24 rooms in the familiar layout. Neither solved a room under all four layouts. Their errors went in opposite directions. [Random channel selection](#can-the-student-learn-when-to-change-its-decision) retained 24 teacher successes on the broader repeat, close to the ranked edit’s 29.
 
 **[Exchanging the rules in training repaired some games and broke others.](#can-training-on-swapped-rules-fix-the-exit-order-failure)** The student rose from zero to 13 of 24 rooms on each B-first layout. Only one room passed every layout. [On new rooms with unfamiliar signals](#does-the-exit-edit-transfer-to-unfamiliar-signals), none did.
@@ -3225,6 +3227,79 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Can the edit act only on strong evidence for B first?
+
+**One file recovered 18 complete rooms while keeping every previous teacher success on both broader panels.** The result is specific to the game. It weakened sharply when the room assignments and signal vocabulary changed.
+
+We traced a failure to one of the two readouts. When we changed the wording of the scanner instructions, the readout still identified the matching clause on 96 of 96 cases across two panels. Its estimate of which exit came first was correct on only eight. In the earlier wordings both readouts got all 96 cases right. All rules in this particular diagnostic describe A first.
+
+On the development rooms, using the earlier file for A-first rules and the product file for B-first rules would have passed 23 rooms. That calculation used the known order. We then changed sixteen channels so the model estimates the order itself. A smooth gate applies the correction when the evidence for B first is strong. Inference uses one file and no external parser.
+
+| File | A first | Letters exchanged | Clauses reversed | Both changed | All layouts | All with unfamiliar signals |
+|---|---:|---:|---:|---:|---:|---:|
+| Previous decision edit | 24 | 0 | 0 | 23 | 0 | 0 |
+| Unconditional product | 0 | 24 | 24 | 0 | 0 | 4 |
+| Direct exit readout | 17 | 11 | 7 | 22 | 3 | 2 |
+| Conditional product | 24 | 21 | 21 | 23 | 18 | 2 |
+
+Each entry counts rooms out of 24. The first five columns use the same development rooms. Passing all layouts requires 24 successful combinations per room. The 120B with deliberation passed five rooms in all layouts. The conditional student kept four of those, lost one and passed fourteen others. Many teacher failures occurred at the scan, so this comparison cannot establish stronger general reasoning.
+
+**The broader gap remains large.** The conditional student kept exactly the same 25 of 134 and 29 of 136 teacher successes as the previous decision edit. On the repeat those 29 comprise 18 games, ten ordering problems and one reading problem. It lost 107 teacher successes. The two files occupy the same 2,146,507,680 bytes. The conditional file took 25.9 and 26.2 seconds for generation on the two panels. Its measured server peak was 5.85 and 5.32 GB, respectively. These are single GB10 measurements.
+
+The intervention was designed after inspecting the development failures. Both prior draws have now informed our work. A separate paired test changes only the signal vocabulary on new rooms. It is the next check on transfer.
+
+[How the switch works](ACTIVATIONS.md#can-the-edit-act-only-on-strong-evidence-for-b-first) · [Readout, deployment and transfer tables](reports/cognition.md#can-the-student-separate-the-exit-from-the-clause-position) · [Room overlap with the teacher](reports/cognition.md#does-the-student-follow-the-rule-if-the-exits-trade-places)
+
+### What changed after writing the decision into sixteen channels?
+
+We fitted two scores to the normalized input of the last feed-forward layer. One predicts whether the first or second clause matches the observation. The second predicts whether exit A comes first. Multiplying them gives the exit. We programmed the multiplication into eight existing gated channels and used eight more to compensate for the earlier score. A control used the same sixteen channels to predict the exit directly.
+
+With both signal words excluded from fitting, the product readout passed all variations in 16 of 24 training rooms, compared with seven for the direct readout. Both deployed files chose all 384 training exits correctly on replay. The product file also preserved all 192 scanner and 384 stopping choices. These checks use supplied histories.
+
+| Independent generation | Initial teacher pairs out of 134 | Repeat out of 136 | Development rooms passing all layouts | Unfamiliar rooms passing all layouts |
+|---|---:|---:|---:|---:|
+| Previous decision edit | 25 | 29 | 0 | 0 |
+| Product of the two scores | 9 | 12 | 0 | 4 |
+| Direct score | 20 | 28 | 3 | 2 |
+
+**Only the scanner wording had to change to break the product.** In the first two wordings the product file chose all 384 exits correctly on the development rooms. With the third wording, it still earned every observation and solved all 96 B-first exits. It solved only 16 of 96 A-first exits. Every file occupied 2,146,507,680 bytes and retained the same 3,429,006,336 parameters.
+
+[Readout and free-play tables](reports/cognition.md#can-the-student-separate-the-exit-from-the-clause-position) · [How the channels were selected and tested](ACTIVATIONS.md#can-the-student-separate-the-exit-from-the-clause-position)
+
+### Can the student separate the exit from the clause position?
+
+**A simple readout could recover decisions the file failed to make.** We asked which information was already present in the student’s final feed-forward layer. The previous decision edit picked 275 correct exits in 384 training histories with the scan result supplied. It failed at least one variation in every room.
+
+We fit a separate linear readout on other rooms. Fifteen rooms shared a pair of signal words with another room. Excluding every occurrence of the test pair still let the readout recover all 384 answers. Excluding both words from the fitting data had a much larger effect.
+
+| Inputs to the final down projection | Exclusion | Right exits out of 384 | Complete rooms out of 24 |
+|---|---|---:|---:|
+| Previous decision edit | None | 275 | 0 |
+| All 9,216 channels | Same room | 384 | 24 |
+| All 9,216 channels | Same word pair | 384 | 24 |
+| All 9,216 channels | Either word | 344 | 10 |
+| 576 ranked channels | Either word | 299 | 4 |
+| 576 random channels | Either word | 303 | 3 |
+
+With either word excluded, a separate readout located the clause matching the observation on 374 of 384 decisions and passed all variations in 21 rooms. That gives us a candidate for a weight edit. Determine which clause matches and which exit comes first, then combine those two pieces of information inside the existing gated layer.
+
+These are exploratory training diagnostics. We tried several penalties on the same data. Each room has two wordings, both signals and four layouts. The earlier channel selection saw these training examples. The actual transfer test requires the standalone model to choose its own scanner, produce the correct exit and stop in three wordings on independent rooms.
+
+[Intervention design](ACTIVATIONS.md#can-the-student-separate-the-exit-from-the-clause-position) · [Exclusions, controls and standalone results](reports/cognition.md#can-the-student-separate-the-exit-from-the-clause-position)
+
+### Where does the teacher need more time?
+
+**The 120B made every exit choice correctly when it deliberated, but lost 40 scanner turns.** In the shorter mode it earned every observation and got 123 exit decisions wrong. The longer mode used about 82 times as many generated tokens across the same opening requests. Both the token limit and thinking mode change together.
+
+| 120B policy | Successful scans out of 288 | Correct exits out of those earned | Generated tokens | Rooms passing all layouts out of 24 |
+|---|---:|---:|---:|---:|
+| Direct, 24 tokens per move | 288 | 453 of 576 | 1,728 | 0 |
+| Deliberation, 768 tokens per move | 248 | 496 of 496 | 141,783 | 5 |
+
+With deliberation, 25 scanner replies were unfinished and 15 completed replies failed the scan. Each lost scan prevents two exit attempts. The 496 successes say nothing about the other 80 exits. A separate test fixes the policy before each game. Answer the scanner directly, then deliberate on every earned exit. Reuse every available response to an identical prompt and measure the missing exits.
+
+[Turn-by-turn comparison](reports/cognition.md#where-does-the-teacher-need-more-time) · [How the two policies are combined](ACTIVATIONS.md#where-does-the-teacher-need-more-time)
 
 ### Does the teacher also fail when B comes first?
 
