@@ -74,6 +74,25 @@ class ReasonTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             list(r.paired(self.qs, mask - {4}, ref, ref, ref))
 
+    def test_split(self):
+        mask = set(range(768))
+        rows = list(
+            r.recovery(
+                self.qs, mask, {1, 2, 3, 8}, {1, 2, 3, 4, 5}, {1, 2, 4}, {2, 3, 5, 8}
+            )
+        )
+        self.assertEqual(
+            [v[:7] for v in rows],
+            [
+                ("Shared", 3, 2, 1, 1, 1, 0),
+                ("Recovered", 2, 1, 1, 1, 1, 0),
+                ("Lost", 1, 1, 0, 1, 0, 1),
+            ],
+        )
+        self.assertEqual(sum(v[1] for v in rows), 6)
+        with self.assertRaises(ValueError):
+            list(r.recovery(self.qs, mask, {768}, set(), set(), set()))
+
     def test_reporting(self):
         run = [[q.uid, "", 200, True, "closed"] for q in self.jobs]
         direct = [[q.uid, "", 12, True] for q in self.jobs]

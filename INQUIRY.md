@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[119 of 128 random coordinate selections beat sorting by weight magnitude.](#did-sorting-preserve-the-comparison-rule)** Separating negation helped on some wording pairs, but the full two-row model passed zero of 72 swaps testing the underlying comparison. These are held-wording activation tests. The new deployments are queued for independent generation.
+**[The 120B teacher gained 272 correct replies with deliberation. Our student edits showed no clear gain on those questions.](#did-the-student-keep-the-answers-the-teacher-gained-by-thinking)** The longer teacher run solved 767 of 768. The strongest student by total score kept 506, missing 261. Most of the student’s progress was on cases both teacher modes already solved.
 
 ## How the student reached 712.7 MB
+
+**[119 of 128 random coordinate selections beat sorting by weight magnitude.](#did-sorting-preserve-the-comparison-rule)** Separating negation helped on some wording pairs, but the full two-row model passed zero of 72 swaps testing the underlying comparison. These are held-wording activation tests. The new deployments are queued for independent generation.
 
 **[Learning from correct labels matched all 36 unfamiliar groups solved using teacher confidence and added four.](#did-the-strength-of-the-teachers-confidence-improve-transfer)** The improved files lost every group the earlier student solved on different wording. No student kept the one unfamiliar group the direct teacher solved. A longer teacher run tests how much the short deadline hid.
 
@@ -3135,6 +3137,43 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Did the student keep the answers the teacher gained by thinking?
+
+**The 120B teacher rose from 496 to 767 correct replies out of 768. The best student by total score kept 506 of those 767 successes.** On unfamiliar language the teacher went from one complete group of four to 143 of 144. The label-trained student retained 39 of those 143 groups. Requiring both record orders left the student with 17 of the teacher’s 71 successes.
+
+The teacher got 495 questions right under both budgets. It gained 272 correct replies and lost one when allowed to deliberate. We separated those 272 questions to see which gains the student actually retained. The split was made after generation. The students received the same questions and evidence, with no access to the teacher at test time.
+
+| Student training or control | Right of 768 | Kept of 767 | Right on 495 shared | Right on 272 recovered | Change on recovered |
+|---|---:|---:|---:|---:|---:|
+| Earlier operator | 416 | 416 | 267 | 149 | 0 |
+| Hypothetical changes | 456 | 455 | 326 | 129 | −20 |
+| Actual changes in measurement | 498 | 497 | 360 | 137 | −12 |
+| Correct labels | 507 | 506 | 362 | 144 | −5 |
+| Exchanged hypothetical targets | 402 | 401 | 247 | 154 | +5 |
+| Hypothetical targets at one position | 477 | 476 | 356 | 120 | −29 |
+
+**The source of the gain matters.** The student trained on actual changes in the teacher’s confidence gained 93 net successes where both teacher modes agreed. On the 272 recovered questions it gained 52 and lost 64. The corresponding 95% subject bootstrap intervals for net change were +67 to +120 on shared questions and −33 to +12 on recovered questions. For the label-trained student the recovered interval was −25 to +17. This study provides no clear evidence of improvement on the successes unique to deliberation. Training used the direct teacher’s confidence on separate examples. No model here trained on the teacher’s longer replies.
+
+The [longer teacher measurement](reports/cognition.md#how-many-of-the-deliberating-teachers-decisions-survive) used an allowance of 768 tokens and averaged 204, including the final answer. All 768 generations closed the thinking segment and stopped without forcing a deadline. Generation took 1,492.8 seconds. Students and the original direct teacher had 24 tokens each. This compares achievable accuracy under different budgets. The direct and deliberating settings also use different response formatting. All evidence was supplied. This does not measure autonomous search.
+
+### Was the first block recognizing the words?
+
+**The first block appeared to carry a strong comparison signal until we excluded related phrases together.** When one pair of wordings was withheld, the first-block reader got both base directions right on 24 of 36 opposite comparisons. Excluding wordings that shared the same opposite terms dropped it to zero. With that stricter split, the same pooling at block 12 got 20 of 36. This second comparison is exploratory.
+
+We [replayed 384 question prefixes](reports/cognition.md#where-is-the-underlying-comparison-readable) on CPU, ending immediately before the first digit of the cutoff. We selected a layer, position and width on twelve subjects and applied those choices to another twelve subjects. The initial screen compared 84 ways to read the same model. It chose the mean of the four positions before the space at the cutoff, with all 2,816 first-block coordinates. Each readout predicts the base comparison before negation.
+
+| Readout on the second twelve subjects | Base pairs of 96, one wording withheld | Base pairs of 96, related wordings withheld | Opposite terms of 36, related wordings withheld | Successful opposite swaps of 36 |
+|---|---:|---:|---:|---:|
+| First block, full width | 55 | 31 | 0 | 0 |
+| First block, equal weight per example | 60 | 36 | 0 | 0 |
+| First block, 176 coordinates | 36 | 12 | 0 | 0 |
+| Block 12, full width | 36 | 42 | 20 | 12 |
+| Earlier block 12 context | 34 | 31 | 6 | 0 |
+
+The first block’s 24 successes came entirely from two pairs that reuse the same opposite terms. It never solved the third pair. All but the equal-weight and earlier context rows balance the two base directions in training. On the stricter split, 19 of 128 permutations of the training labels matched or beat the equal-weight score of 36 base pairs. Repeating subjects and terms limits the evidence for transfer.
+
+All 16 cached repeats matched exactly. On eight uncached checks, mean cosine similarity across positions and layers was 0.99982. The CPU and earlier GPU block 12 measurements were less consistent, with a mean of 0.96537 and a minimum of 0.80286. The device and batching changed together. These are internal measurements. The new native files keep the previous modifier and change the comparison row. Their separate test requires generated answers and supporting evidence.
 
 ### Did sorting preserve the comparison rule?
 

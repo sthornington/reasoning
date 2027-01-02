@@ -90888,6 +90888,140 @@ Deployment bytes including the edited head, generation time including repeats an
 | plain80 | exchange | 515090064 | 44.12 | 820.6 |
 | plain80 | word | 515088656 | 43.93 | 820.7 |
 
+**How many of the deliberating teacher’s decisions survive?** [Protocol](ACTIVATIONS.md#how-many-of-the-deliberating-teachers-decisions-survive).
+
+<a id="how-many-of-the-deliberating-teachers-decisions-survive"></a>
+
+On the same 768 questions the teacher can now use 768 tokens, including the final reply. Students and the original teacher use direct answers limited to 24 tokens. All receive the same evidence. Timing covers generation and any forced continuations. Early and Limit count requests that required closing the thinking segment. Unfinished counts final replies that did not stop.
+
+| Closed | Limit | Early | Unfinished | Mean tokens | Seconds |
+|---:|---:|---:|---:|---:|---:|
+| 768 | 0 | 0 | 0 | 204.0 | 1492.8 |
+
+**Unfamiliar wording.** Deliberation gained 212 replies and lost 1 relative to the direct teacher. Teacher, Kept and Missed use the deliberating reference. Groups require all four replies. Both orders requires eight. Gained, Lost and Net compare retained successes with the direct teacher for the teacher rows and Operator for the student rows. Low and High are 95% bootstrap limits for Net across 1,000 resamples of the 24 subjects within topics. They describe only these wordings.
+
+| File | Write | Unit | Total | Exact | Teacher | Kept | Missed | Gained | Lost | Net | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | direct | Replies | 576 | 364 | 575 | 363 | 212 | 0 | 0 | 0 | 0 | 0 |
+| 120B | direct | Groups | 144 | 1 | 143 | 1 | 142 | 0 | 0 | 0 | 0 | 0 |
+| 120B | direct | Both orders | 72 | 0 | 71 | 0 | 71 | 0 | 0 | 0 | 0 | 0 |
+| 120B | deliberating | Replies | 576 | 575 | 575 | 575 | 0 | 212 | 0 | 212 | 176 | 248 |
+| 120B | deliberating | Groups | 144 | 143 | 143 | 143 | 0 | 142 | 0 | 142 | 139 | 144 |
+| 120B | deliberating | Both orders | 72 | 71 | 71 | 71 | 0 | 71 | 0 | 71 | 69 | 72 |
+| plain80 | operator | Replies | 576 | 245 | 575 | 245 | 330 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | operator | Groups | 144 | 11 | 143 | 11 | 132 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | operator | Both orders | 72 | 5 | 71 | 5 | 66 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | intent | Replies | 576 | 298 | 575 | 297 | 278 | 186 | 134 | 52 | 9 | 95 |
+| plain80 | intent | Groups | 144 | 36 | 143 | 35 | 108 | 35 | 11 | 24 | 15 | 34 |
+| plain80 | intent | Both orders | 72 | 17 | 71 | 16 | 55 | 16 | 5 | 11 | 6 | 16 |
+| plain80 | difference | Replies | 576 | 330 | 575 | 329 | 246 | 218 | 134 | 84 | 48 | 121 |
+| plain80 | difference | Groups | 144 | 36 | 143 | 35 | 108 | 35 | 11 | 24 | 15 | 34 |
+| plain80 | difference | Both orders | 72 | 17 | 71 | 16 | 55 | 16 | 5 | 11 | 6 | 16 |
+| plain80 | labels | Replies | 576 | 336 | 575 | 335 | 240 | 224 | 134 | 90 | 55 | 126 |
+| plain80 | labels | Groups | 144 | 40 | 143 | 39 | 104 | 39 | 11 | 28 | 20 | 37 |
+| plain80 | labels | Both orders | 72 | 18 | 71 | 17 | 54 | 17 | 5 | 12 | 7 | 17 |
+| plain80 | exchange | Replies | 576 | 231 | 575 | 230 | 345 | 105 | 120 | -15 | -53 | 22 |
+| plain80 | exchange | Groups | 144 | 13 | 143 | 13 | 130 | 12 | 10 | 2 | -8 | 12 |
+| plain80 | exchange | Both orders | 72 | 6 | 71 | 6 | 65 | 6 | 5 | 1 | -4 | 6 |
+| plain80 | word | Replies | 576 | 322 | 575 | 321 | 254 | 200 | 124 | 76 | 50 | 102 |
+| plain80 | word | Groups | 144 | 26 | 143 | 26 | 117 | 26 | 11 | 15 | 6 | 24 |
+| plain80 | word | Both orders | 72 | 12 | 71 | 12 | 59 | 12 | 5 | 7 | 3 | 11 |
+
+**Familiar wording.** Deliberation gained 60 replies and lost 0 relative to the direct teacher. Teacher, Kept and Missed use the deliberating reference. Groups require all four replies. Both orders requires eight. Gained, Lost and Net compare retained successes with the direct teacher for the teacher rows and Operator for the student rows. Low and High are 95% bootstrap limits for Net across 1,000 resamples of the 24 subjects within topics. They describe only these wordings.
+
+| File | Write | Unit | Total | Exact | Teacher | Kept | Missed | Gained | Lost | Net | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 120B | direct | Replies | 192 | 132 | 192 | 132 | 60 | 0 | 0 | 0 | 0 | 0 |
+| 120B | direct | Groups | 48 | 5 | 48 | 5 | 43 | 0 | 0 | 0 | 0 | 0 |
+| 120B | direct | Both orders | 24 | 0 | 24 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
+| 120B | deliberating | Replies | 192 | 192 | 192 | 192 | 0 | 60 | 0 | 60 | 49 | 71 |
+| 120B | deliberating | Groups | 48 | 48 | 48 | 48 | 0 | 43 | 0 | 43 | 40 | 46 |
+| 120B | deliberating | Both orders | 24 | 24 | 24 | 24 | 0 | 24 | 0 | 24 | 24 | 24 |
+| plain80 | operator | Replies | 192 | 171 | 192 | 171 | 21 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | operator | Groups | 48 | 38 | 48 | 38 | 10 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | operator | Both orders | 24 | 18 | 24 | 18 | 6 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | intent | Replies | 192 | 158 | 192 | 158 | 34 | 0 | 13 | -13 | -24 | -2 |
+| plain80 | intent | Groups | 48 | 33 | 48 | 33 | 15 | 0 | 5 | -5 | -11 | 0 |
+| plain80 | intent | Both orders | 24 | 16 | 24 | 16 | 8 | 0 | 2 | -2 | -5 | 0 |
+| plain80 | difference | Replies | 192 | 168 | 192 | 168 | 24 | 0 | 3 | -3 | -9 | 0 |
+| plain80 | difference | Groups | 48 | 38 | 48 | 38 | 10 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | difference | Both orders | 24 | 18 | 24 | 18 | 6 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | labels | Replies | 192 | 171 | 192 | 171 | 21 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | labels | Groups | 48 | 38 | 48 | 38 | 10 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | labels | Both orders | 24 | 18 | 24 | 18 | 6 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | exchange | Replies | 192 | 171 | 192 | 171 | 21 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | exchange | Groups | 48 | 38 | 48 | 38 | 10 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | exchange | Both orders | 24 | 18 | 24 | 18 | 6 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | word | Replies | 192 | 155 | 192 | 155 | 37 | 0 | 16 | -16 | -28 | -4 |
+| plain80 | word | Groups | 48 | 30 | 48 | 30 | 18 | 0 | 8 | -8 | -14 | -2 |
+| plain80 | word | Both orders | 24 | 14 | 24 | 14 | 10 | 0 | 4 | -4 | -7 | -1 |
+
+Follow-up split of individual replies. Shared covers questions solved by both teacher modes. Recovered covers successes unique to the longer run. Lost covers successes unique to the short run. Gained and Dropped compare with Operator within each subset. Limits resample whole subjects with the same procedure as above. These subsets describe the observed teacher runs, not intrinsic task difficulty.
+
+| File | Language | Write | Subset | Questions | Right | Missed | Gained | Dropped | Net | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| plain80 | All | operator | Shared | 495 | 267 | 228 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | All | operator | Recovered | 272 | 149 | 123 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | All | operator | Lost | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | All | intent | Shared | 495 | 326 | 169 | 138 | 79 | 59 | 26 | 91 |
+| plain80 | All | intent | Recovered | 272 | 129 | 143 | 48 | 68 | -20 | -44 | 5 |
+| plain80 | All | intent | Lost | 1 | 1 | 0 | 1 | 0 | 1 | 0 | 3 |
+| plain80 | All | difference | Shared | 495 | 360 | 135 | 166 | 73 | 93 | 67 | 120 |
+| plain80 | All | difference | Recovered | 272 | 137 | 135 | 52 | 64 | -12 | -33 | 12 |
+| plain80 | All | difference | Lost | 1 | 1 | 0 | 1 | 0 | 1 | 0 | 3 |
+| plain80 | All | labels | Shared | 495 | 362 | 133 | 167 | 72 | 95 | 71 | 120 |
+| plain80 | All | labels | Recovered | 272 | 144 | 128 | 57 | 62 | -5 | -25 | 17 |
+| plain80 | All | labels | Lost | 1 | 1 | 0 | 1 | 0 | 1 | 0 | 3 |
+| plain80 | All | exchange | Shared | 495 | 247 | 248 | 57 | 77 | -20 | -48 | 9 |
+| plain80 | All | exchange | Recovered | 272 | 154 | 118 | 48 | 43 | 5 | -8 | 18 |
+| plain80 | All | exchange | Lost | 1 | 1 | 0 | 1 | 0 | 1 | 0 | 3 |
+| plain80 | All | word | Shared | 495 | 356 | 139 | 158 | 69 | 89 | 65 | 112 |
+| plain80 | All | word | Recovered | 272 | 120 | 152 | 42 | 71 | -29 | -46 | -10 |
+| plain80 | All | word | Lost | 1 | 1 | 0 | 1 | 0 | 1 | 0 | 3 |
+| plain80 | Unfamiliar | operator | Shared | 363 | 148 | 215 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | Unfamiliar | operator | Recovered | 212 | 97 | 115 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | Unfamiliar | operator | Lost | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | Unfamiliar | intent | Shared | 363 | 214 | 149 | 138 | 72 | 66 | 34 | 98 |
+| plain80 | Unfamiliar | intent | Recovered | 212 | 83 | 129 | 48 | 62 | -14 | -34 | 8 |
+| plain80 | Unfamiliar | intent | Lost | 1 | 1 | 0 | 1 | 0 | 1 | 0 | 3 |
+| plain80 | Unfamiliar | difference | Shared | 363 | 242 | 121 | 166 | 72 | 94 | 67 | 120 |
+| plain80 | Unfamiliar | difference | Recovered | 212 | 87 | 125 | 52 | 62 | -10 | -32 | 13 |
+| plain80 | Unfamiliar | difference | Lost | 1 | 1 | 0 | 1 | 0 | 1 | 0 | 3 |
+| plain80 | Unfamiliar | labels | Shared | 363 | 243 | 120 | 167 | 72 | 95 | 71 | 120 |
+| plain80 | Unfamiliar | labels | Recovered | 212 | 92 | 120 | 57 | 62 | -5 | -25 | 17 |
+| plain80 | Unfamiliar | labels | Lost | 1 | 1 | 0 | 1 | 0 | 1 | 0 | 3 |
+| plain80 | Unfamiliar | exchange | Shared | 363 | 128 | 235 | 57 | 77 | -20 | -48 | 9 |
+| plain80 | Unfamiliar | exchange | Recovered | 212 | 102 | 110 | 48 | 43 | 5 | -8 | 18 |
+| plain80 | Unfamiliar | exchange | Lost | 1 | 1 | 0 | 1 | 0 | 1 | 0 | 3 |
+| plain80 | Unfamiliar | word | Shared | 363 | 244 | 119 | 158 | 62 | 96 | 72 | 119 |
+| plain80 | Unfamiliar | word | Recovered | 212 | 77 | 135 | 42 | 62 | -20 | -38 | -1 |
+| plain80 | Unfamiliar | word | Lost | 1 | 1 | 0 | 1 | 0 | 1 | 0 | 3 |
+| plain80 | Familiar | operator | Shared | 132 | 119 | 13 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | Familiar | operator | Recovered | 60 | 52 | 8 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | Familiar | intent | Shared | 132 | 112 | 20 | 0 | 7 | -7 | -13 | -2 |
+| plain80 | Familiar | intent | Recovered | 60 | 46 | 14 | 0 | 6 | -6 | -12 | 0 |
+| plain80 | Familiar | difference | Shared | 132 | 118 | 14 | 0 | 1 | -1 | -3 | 0 |
+| plain80 | Familiar | difference | Recovered | 60 | 50 | 10 | 0 | 2 | -2 | -6 | 0 |
+| plain80 | Familiar | labels | Shared | 132 | 119 | 13 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | Familiar | labels | Recovered | 60 | 52 | 8 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | Familiar | exchange | Shared | 132 | 119 | 13 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | Familiar | exchange | Recovered | 60 | 52 | 8 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | Familiar | word | Shared | 132 | 112 | 20 | 0 | 7 | -7 | -14 | -1 |
+| plain80 | Familiar | word | Recovered | 60 | 43 | 17 | 0 | 9 | -9 | -17 | -2 |
+
+Paired changes in complete groups against the answer key. Won and Dropped compare the named deployments on all groups, including those missed by the teacher. Low and High use the same subject resampling.
+
+| File | Language | Write | Compared with | Won | Dropped | Net | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| plain80 | Unfamiliar | intent | labels | 0 | 4 | -4 | -8 | 0 |
+| plain80 | Familiar | intent | labels | 0 | 5 | -5 | -11 | 0 |
+| plain80 | Unfamiliar | intent | exchange | 36 | 13 | 23 | 15 | 30 |
+| plain80 | Familiar | intent | exchange | 0 | 5 | -5 | -11 | 0 |
+| plain80 | Unfamiliar | difference | labels | 0 | 4 | -4 | -8 | 0 |
+| plain80 | Familiar | difference | labels | 0 | 0 | 0 | 0 | 0 |
+| plain80 | Unfamiliar | difference | exchange | 36 | 13 | 23 | 15 | 30 |
+| plain80 | Familiar | difference | exchange | 0 | 0 | 0 | 0 | 0 |
+
 **Can two projections separate a comparison from its negation?** [Protocol](ACTIVATIONS.md#can-two-projections-separate-a-comparison-from-its-negation).
 
 <a id="can-two-projections-separate-a-comparison-from-its-negation"></a>
@@ -90926,6 +91060,99 @@ Distribution across 128 random choices of 48 coordinates, each reused across fol
 | Complete | 14 | 21 | 45.5 | 80 | 115 | 115 | 64 |
 | Negation | 3 | 12 | 34.0 | 62 | 75 | 82 | 39 |
 | Opposite | 0 | 0 | 4.0 | 23 | 32 | 99 | 78 |
+
+**Where is the underlying comparison readable?** [Protocol](ACTIVATIONS.md#where-is-the-underlying-comparison-readable).
+
+<a id="where-is-the-underlying-comparison-readable"></a>
+
+**plain80**. CPU replay of 384 distinct training prefixes, stopping before the first cutoff digit. All 16 cached repeats reproduced. For eight additional replays without prefix caching, minimum and mean cosine similarity across positions and layers were 0.99927 and 0.99982. For the original block 12 sketch versus the earlier GPU capture they were 0.80286 and 0.96537. Device and batching differences can change a decision near zero.
+
+Selection on twelve subjects chose block 0, width 2816, pooled. Fit with one wording pair excluded at a time. Count both base comparisons correct per subject and wording, out of 96 pairs. Opp counts three wording pairs with opposite terms and no negation, out of 36. Selection prioritizes Opp. Pool averages the four positions before the space. Operator uses just the last of those four positions.
+
+| Block | Width | Pool | Opp | Operator | Opp | Space | Opp |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 0 | 176 | 36 | 24 | 34 | 0 | 27 | 3 |
+| 0 | 2816 | 58 | 24 | 59 | 0 | 49 | 12 |
+| 1 | 176 | 13 | 13 | 36 | 0 | 18 | 6 |
+| 1 | 2816 | 48 | 24 | 9 | 0 | 48 | 12 |
+| 2 | 176 | 21 | 16 | 31 | 6 | 62 | 14 |
+| 2 | 2816 | 37 | 12 | 33 | 11 | 48 | 0 |
+| 3 | 176 | 29 | 18 | 45 | 14 | 38 | 16 |
+| 3 | 2816 | 34 | 15 | 37 | 12 | 43 | 1 |
+| 4 | 176 | 37 | 19 | 18 | 12 | 44 | 11 |
+| 4 | 2816 | 47 | 22 | 23 | 4 | 54 | 9 |
+| 5 | 176 | 41 | 16 | 29 | 6 | 6 | 6 |
+| 5 | 2816 | 43 | 24 | 40 | 15 | 55 | 17 |
+| 6 | 176 | 41 | 21 | 23 | 5 | 18 | 4 |
+| 6 | 2816 | 38 | 24 | 32 | 22 | 49 | 11 |
+| 7 | 176 | 24 | 7 | 32 | 10 | 18 | 7 |
+| 7 | 2816 | 44 | 24 | 43 | 11 | 49 | 10 |
+| 8 | 176 | 20 | 5 | 31 | 4 | 25 | 7 |
+| 8 | 2816 | 43 | 23 | 46 | 19 | 48 | 7 |
+| 9 | 176 | 36 | 12 | 29 | 15 | 17 | 0 |
+| 9 | 2816 | 45 | 21 | 29 | 8 | 42 | 2 |
+| 10 | 176 | 39 | 15 | 20 | 2 | 38 | 6 |
+| 10 | 2816 | 45 | 21 | 35 | 12 | 38 | 0 |
+| 11 | 176 | 36 | 12 | 19 | 3 | 40 | 5 |
+| 11 | 2816 | 45 | 21 | 20 | 1 | 31 | 0 |
+| 12 | 176 | 36 | 12 | 12 | 4 | 35 | 9 |
+| 12 | 2816 | 40 | 16 | 15 | 0 | 31 | 0 |
+| 13 | 176 | 36 | 12 | 21 | 3 | 22 | 5 |
+| 13 | 2816 | 37 | 13 | 17 | 2 | 32 | 2 |
+
+The second twelve subjects never contribute to a fit or to site selection. Base and Modifier score 192 individual signs. Paired and Opp count base comparisons. Product scores the combined direction. Both requires two correct products. The swap columns additionally require both correct interventions and no changes under the matched control, out of 48 for Negation and 36 for Opposite.
+
+| Subjects | Read | Base | Paired | Opp | Modifier | Product | Both | Negation | Opposite |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| First | selected | 142 | 58 | 24 | 186 | 136 | 52 | 34 | 18 |
+| First | unbalanced | 144 | 60 | 24 | 186 | 138 | 54 | 36 | 18 |
+| First | shuffled | 119 | 35 | 12 | 186 | 123 | 40 | 23 | 12 |
+| First | context | 94 | 31 | 8 | 186 | 92 | 29 | 23 | 4 |
+| First | balanced context | 92 | 31 | 8 | 186 | 90 | 29 | 23 | 4 |
+| Second | selected | 139 | 55 | 24 | 178 | 125 | 46 | 31 | 15 |
+| Second | unbalanced | 144 | 60 | 24 | 178 | 130 | 51 | 36 | 15 |
+| Second | shuffled | 117 | 33 | 12 | 178 | 121 | 37 | 21 | 12 |
+| Second | context | 100 | 34 | 10 | 178 | 96 | 31 | 24 | 6 |
+| Second | balanced context | 100 | 34 | 10 | 178 | 96 | 31 | 24 | 6 |
+
+[Lexical overlap check](ACTIVATIONS.md#did-a-shared-comparison-word-explain-the-early-advantage). Single excludes one wording pair per fit. Family excludes related wordings together. Columns 1 through 8 count paired base successes on the second twelve subjects. Early pools block 0 at full width. Plain omits balancing. Sample takes 176 coordinates at block 0. Late pools all coordinates at block 12. Context uses the earlier three-part sketch. Modifier training excludes the same withheld wordings.
+
+| Split | Read | Paired | Opp | Both | Negation | Opposite | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| single | early | 55 | 24 | 46 | 31 | 15 | 0 | 12 | 12 | 7 | 0 | 0 | 12 | 12 |
+| single | plain | 60 | 24 | 51 | 36 | 15 | 0 | 12 | 12 | 12 | 0 | 0 | 12 | 12 |
+| single | sample | 36 | 24 | 27 | 12 | 15 | 0 | 0 | 12 | 0 | 0 | 0 | 12 | 12 |
+| single | late | 36 | 14 | 29 | 22 | 7 | 0 | 12 | 10 | 0 | 0 | 0 | 5 | 9 |
+| single | context | 34 | 10 | 31 | 24 | 6 | 0 | 11 | 12 | 1 | 0 | 0 | 3 | 7 |
+| family | early | 31 | 0 | 31 | 31 | 0 | 0 | 12 | 12 | 7 | 0 | 0 | 0 | 0 |
+| family | plain | 36 | 0 | 36 | 36 | 0 | 0 | 12 | 12 | 12 | 0 | 0 | 0 | 0 |
+| family | sample | 12 | 0 | 12 | 12 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 0 | 0 |
+| family | late | 42 | 20 | 34 | 22 | 12 | 12 | 12 | 10 | 0 | 0 | 0 | 8 | 0 |
+| family | context | 31 | 6 | 25 | 24 | 0 | 0 | 11 | 12 | 1 | 0 | 1 | 0 | 6 |
+
+Null controls permute the training phrase targets for Plain, repeating the same permutation across subjects. Low and High are the fourth observations from each end of the 128 draws. At least counts draws matching or exceeding Plain. These are diagnostics following site selection.
+
+| Split | Metric | Plain | Low | Median | High | At least |
+|---|---|---:|---:|---:|---:|---:|
+| single | Paired | 60 | 0 | 23.0 | 52 | 3 |
+| single | Opp | 24 | 0 | 12.0 | 24 | 21 |
+| single | Both | 51 | 0 | 20.0 | 49 | 3 |
+| single | Opposite | 15 | 0 | 7.0 | 25 | 26 |
+| family | Paired | 36 | 0 | 12.0 | 48 | 19 |
+| family | Opp | 0 | 0 | 0.0 | 21 | 128 |
+| family | Both | 36 | 0 | 12.0 | 48 | 13 |
+| family | Opposite | 0 | 0 | 0.0 | 16 | 128 |
+
+The body and adapter have 1,102,855,424 parameters. Only the base comparison row changes. Factor is the two-projection control. All files retain its modifier. The export sizes include the model, adapter and complete head.
+
+| Write | Base coefficients | Head bytes | File bytes |
+|---|---:|---:|---:|
+| factor | 529 | 872404 | 515092180 |
+| early | 2817 | 881556 | 515101332 |
+| plain | 2817 | 881556 | 515101332 |
+| sample | 177 | 870996 | 515090772 |
+| late | 2817 | 881556 | 515101332 |
+| shuffle | 2817 | 881556 | 515101332 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

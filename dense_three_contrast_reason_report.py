@@ -71,6 +71,29 @@ def paired(qs, mask, base, hits, teacher):
         )
 
 
+def recovery(qs, mask, direct, target, base, hits):
+    if not mask or not (direct | target | base | hits) <= set(range(len(qs))):
+        raise ValueError("Unmatched replies")
+    for label, part in (
+        ("Shared", direct & target),
+        ("Recovered", target - direct),
+        ("Lost", direct - target),
+    ):
+        ref = part & mask
+        if ref:
+            before = base & ref
+            after = hits & ref
+            yield (
+                label,
+                len(ref),
+                len(after),
+                len(ref - after),
+                len(after - before),
+                len(before - after),
+                *interval(qs, mask, before, after),
+            )
+
+
 def report():
     if not task.DEST.exists():
         return []
@@ -149,8 +172,26 @@ def report():
             ]
         )
     if comparisons:
+        changes = []
+        for region, subset in (
+            ("All", set(range(len(qs)))),
+            ("Unfamiliar", {i + k for i in novel for k in range(4)}),
+            ("Familiar", {i + k for i in familiar for k in range(4)}),
+        ):
+            for c, a, base, hits in scores[2:]:
+                changes.extend(
+                    row(c, region, a, *v)
+                    for v in recovery(qs, subset, direct, target, base, hits)
+                )
         out.extend(
             [
+                "Follow-up split of individual replies. Shared covers questions solved by both teacher modes. Recovered covers successes unique to the longer run. Lost covers successes unique to the short run. Gained and Dropped compare with Operator within each subset. Limits resample whole subjects with the same procedure as above. These subsets describe the observed teacher runs, not intrinsic task difficulty.",
+                "",
+                *table(
+                    "File/Language/Write/Subset/Questions/Right/Missed/Gained/Dropped/Net/Low/High",
+                    changes,
+                    4,
+                ),
                 "Paired changes in complete groups against the answer key. Won and Dropped compare the named deployments on all groups, including those missed by the teacher. Low and High use the same subject resampling.",
                 "",
                 *table(
