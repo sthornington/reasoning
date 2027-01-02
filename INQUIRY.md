@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 120B teacher gained 272 correct replies with deliberation. Our student edits showed no clear gain on those questions.](#did-the-student-keep-the-answers-the-teacher-gained-by-thinking)** The longer teacher run solved 767 of 768. The strongest student by total score kept 506, missing 261. Most of the student’s progress was on cases both teacher modes already solved.
+**[Separating negation raised complete replies from 384 to 576 on 768 new questions.](#did-the-student-handle-negation-on-new-evidence)** The highest scoring edit lost 60 earlier successes. Training with teacher confidence lost only nine and reached 547. These are preliminary results from the 515 MB student.
 
 ## How the student reached 712.7 MB
+
+**[The 120B teacher gained 272 correct replies with deliberation. Our student edits showed no clear gain on those questions.](#did-the-student-keep-the-answers-the-teacher-gained-by-thinking)** The longer teacher run solved 767 of 768. The strongest student by total score kept 506, missing 261. Most of the student’s progress was on cases both teacher modes already solved.
 
 **[119 of 128 random coordinate selections beat sorting by weight magnitude.](#did-sorting-preserve-the-comparison-rule)** Separating negation helped on some wording pairs, but the full two-row model passed zero of 72 swaps testing the underlying comparison. These are held-wording activation tests. The new deployments are queued for independent generation.
 
@@ -3137,6 +3139,25 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Did the student handle negation on new evidence?
+
+**Preliminary results from the 515 MB export show two different gains.** Teaching separate decisions for the comparison and its negation raised complete answers from 384 to 576 on 768 new questions. Using the 120B teacher’s confidence during training gave 547. That second version kept 375 of the original 384 successes, compared with 324 for the highest scoring version.
+
+We [trained two projections on the student's activations](ACTIVATIONS.md#can-two-projections-separate-a-comparison-from-its-negation). One predicts the comparison direction and the other predicts whether to reverse it. Only the training phrases received annotations. The student used the supplied records and its own activations at evaluation. The second projection adds 2,116 bytes to the [single projection export](reports/cognition.md#can-two-projections-separate-a-comparison-from-its-negation).
+
+| Training | Correct of 768 | New successes | Lost successes | Both versions of 384 pairs | All eight of 96 groups | Both orders of 48 groups |
+|---|---:|---:|---:|---:|---:|---:|
+| One projection | 384 | – | – | 131 | 0 | 0 |
+| Separate comparison and negation | 576 | 252 | 60 | 266 | 48 | 21 |
+| Teacher confidence and negation | 547 | 172 | 9 | 246 | 38 | 16 |
+| Arbitrary split with the same capacity | 323 | 52 | 113 | 48 | 0 | 0 |
+
+A pair changes only “not”. A group of eight requires both comparison directions, with and without negation, on both sides of the cutoff. Every reply must give the right verdict, supporting record and measurement and stop correctly. The extra check repeats the whole group after reversing the record order.
+
+Across 1,000 resamples of the 24 subjects within topic, the 95% interval for net gains over one projection was +149 to +235 with separate labels and +136 to +192 with teacher confidence. **The 29-answer difference between these two versions remains uncertain** (−8 to +60). They also differ by wording. On “higher/lower” the two versions solved 30 and 8 groups respectively. On “above/below” they solved 18 and 30.
+
+These are the first four verified runs. Forced changes to the negation signal, rollback, the smaller export and teacher comparisons on this panel are still pending. This is a narrow test with evidence supplied. The [earlier deliberation comparison](#did-the-student-keep-the-answers-the-teacher-gained-by-thinking) used different questions.
 
 ### Did the student keep the answers the teacher gained by thinking?
 
