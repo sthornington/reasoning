@@ -3181,7 +3181,9 @@ This is a pilot on familiar instructions, including repeated observations under 
 
 ### Did locating the supporting numbers improve complete answers?
 
-**The 515 MB student rose from 33 to 81 complete verdicts on 192 cases.** It retained 50 of 114 teacher verdicts, gaining 33 and losing one. It completed 40 verdicts in the original record order and 41 after reordering. All other action totals held steady. Overall, complete replies rose from 395 to 439 of 768. The 120B teacher solved 510 of those histories and the student retained 286. These are supplied development histories. Related observations occur in both orders.
+**The 515 MB student rose from 33 to 81 complete verdicts on 192 cases.** It retained 50 of 114 teacher verdicts, gaining 33 and losing none. It completed 40 verdicts in the original record order and 41 after reordering. Complete replies rose from 395 to 439 of 768. The 120B teacher solved 510 of those histories and the student retained 286. These are supplied development histories. Related observations occur in both orders.
+
+**Correction after checking individual replies.** The earlier summary attributed one lost teacher success to verdicts and reported unchanged totals on the other actions. The loss was a date request. Replacing the measurement row lost four previously correct date requests, one of which the teacher also solved. Date successes fell from 138 to 134 of 192. Catalog successes stayed at 224 of 384. Replacing only the card row retained all 138 date requests. That separates the cost of changing the measurement row from the gain in complete verdicts.
 
 | Change | Correct sign | Complete verdict | Teacher verdicts kept | All replies kept from teacher |
 |---|---:|---:|---:|---:|
@@ -3195,7 +3197,17 @@ The measurement change reduced the number of correct first decisions. It also ma
 
 **How the weights changed.** The [two new projections](reports/cognition.md#can-two-small-projections-recover-the-supporting-evidence) combine the activation just before and just after each candidate number with four scores for nearby subject matches. On the 384 histories with the requested card, both relevant numbers were located in 376 cases, up from 87. Requiring success on both field layouts left 310. Using only the preceding boundary with subject information got 83. Using only the following boundary with subject information got nine. Removing the subject scores got 121. Training on the wrong fields got zero. Native code and the offline fit agreed on all 3,840 pairs of positions.
 
-The two projections shrank from 5,632 to 120 coefficients. Deployment size fell from 515,143,788 to 515,121,740 bytes. The joint run took 33.27 seconds including repeat checks, with peak host process memory of 818.5 MiB. One run cannot establish a latency improvement. This early comparison covers five files. The negative controls, rollback, field swaps, independent sessions and unaided reasoning trials remain separate checks.
+The two projections shrank from 5,632 to 120 coefficients. Deployment size fell from 515,143,788 to 515,121,740 bytes. The joint run took 33.27 seconds including repeat checks, with peak host process memory of 818.5 MiB. One run cannot establish a latency improvement.
+
+**Which inputs mattered to the exported model?** Restoring the original weights reproduced all 768 replies and comparison signals. The controls below use the same model with different inputs to the two projections. The final column requires a complete answer on both sides of a change in the cutoff. Field swaps, independent tool sessions and unaided reasoning remain separate checks.
+
+| Inputs or training targets | Verdicts of 192 | Teacher verdicts kept of 114 | Complete pairs of 96 |
+|---|---:|---:|---:|
+| Both boundaries and subject matches | 81 | 50 | 33 |
+| Both boundaries without subject matches | 66 | 41 | 29 |
+| Earlier boundary and subject matches | 35 | 25 | 13 |
+| Later boundary and subject matches | 57 | 35 | 25 |
+| Train on the wrong card and cutoff | 0 | 0 | 0 |
 
 On an [earlier independent search comparison](reports/cognition.md#can-two-residual-projections-replace-three-opening-rows-in-the-file), replacing three command rows with two projections retained only two of 188 teacher searches, down from 20. Correct reading responses went from zero to six of 48. These are different deployments, and the reading improvement does not compensate for the search loss.
 

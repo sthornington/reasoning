@@ -90560,6 +90560,80 @@ The first numeric column counts coefficients for the two locators. Bytes include
 | before | 120 | 901964 | 515121740 | 22048 |
 | after | 120 | 901964 | 515121740 | 22048 |
 
+The original and rollback reproduced every earlier Both-off reply and comparison signal. Changing only card locations or fixing the original addresses left initial tokens unchanged. The full edit reproduced the first token of Value. Each order covers 384 histories. Gains and losses compare with Both-off on teacher successes.
+
+| Order | Write | First | Catalog | Date | Verdict | Exact | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Initial | both-off | 352 | 112 | 69 | 16 | 197 | 247 | 128 | 119 | 0 | 0 |
+| Reordered | both-off | 360 | 112 | 69 | 17 | 198 | 263 | 126 | 137 | 0 | 0 |
+| Initial | fixed | 352 | 112 | 69 | 19 | 200 | 247 | 131 | 116 | 3 | 0 |
+| Reordered | fixed | 360 | 112 | 69 | 19 | 200 | 263 | 127 | 136 | 1 | 0 |
+| Initial | full | 352 | 112 | 65 | 40 | 217 | 247 | 144 | 103 | 17 | 1 |
+| Reordered | full | 360 | 112 | 69 | 41 | 222 | 263 | 142 | 121 | 16 | 0 |
+| Initial | card | 352 | 112 | 69 | 35 | 216 | 247 | 141 | 106 | 13 | 0 |
+| Reordered | card | 360 | 112 | 69 | 27 | 208 | 263 | 134 | 129 | 8 | 0 |
+| Initial | value | 352 | 112 | 65 | 20 | 197 | 247 | 131 | 116 | 4 | 1 |
+| Reordered | value | 360 | 112 | 69 | 19 | 200 | 263 | 127 | 136 | 1 | 0 |
+| Initial | wrong | 352 | 112 | 65 | 0 | 177 | 247 | 112 | 135 | 0 | 16 |
+| Reordered | wrong | 360 | 112 | 69 | 0 | 181 | 263 | 124 | 139 | 0 | 2 |
+| Initial | local | 352 | 112 | 65 | 34 | 211 | 247 | 140 | 107 | 13 | 1 |
+| Reordered | local | 360 | 112 | 69 | 32 | 213 | 263 | 137 | 126 | 11 | 0 |
+| Initial | before | 352 | 112 | 66 | 22 | 200 | 247 | 132 | 115 | 9 | 5 |
+| Reordered | before | 360 | 112 | 69 | 13 | 194 | 263 | 129 | 134 | 5 | 2 |
+| Initial | after | 352 | 112 | 65 | 26 | 203 | 247 | 135 | 112 | 10 | 3 |
+| Reordered | after | 360 | 112 | 69 | 31 | 212 | 263 | 136 | 127 | 10 | 0 |
+
+Exact paired replies out of 288 changed and 288 stable pairs per order. Groups require all eight replies in a group of related histories, out of 48 groups.
+
+| Order | Write | Exact | Change | Stable | Groups |
+|---|---|---:|---:|---:|---:|
+| Initial | both-off | 197 | 70 | 153 | 4 |
+| Reordered | both-off | 198 | 72 | 153 | 4 |
+| Initial | fixed | 200 | 75 | 154 | 5 |
+| Reordered | fixed | 200 | 74 | 154 | 4 |
+| Initial | full | 217 | 104 | 163 | 12 |
+| Reordered | full | 222 | 107 | 164 | 11 |
+| Initial | card | 216 | 105 | 162 | 12 |
+| Reordered | card | 208 | 90 | 158 | 8 |
+| Initial | value | 197 | 72 | 153 | 5 |
+| Reordered | value | 200 | 74 | 154 | 4 |
+| Initial | wrong | 177 | 42 | 143 | 0 |
+| Reordered | wrong | 181 | 47 | 145 | 0 |
+| Initial | local | 211 | 98 | 160 | 11 |
+| Reordered | local | 213 | 100 | 160 | 10 |
+| Initial | before | 200 | 78 | 154 | 7 |
+| Reordered | before | 194 | 68 | 151 | 4 |
+| Initial | after | 203 | 80 | 156 | 7 |
+| Reordered | after | 212 | 98 | 160 | 10 |
+
+Seconds cover generation across both orders and the repeated controls. RSS is peak host process memory in MiB.
+
+| Write | Seconds | RSS |
+|---|---:|---:|
+| both-off | 34.89 | 818.3 |
+| fixed | 33.99 | 818.6 |
+| full | 33.27 | 818.5 |
+| card | 35.70 | 818.4 |
+| value | 33.03 | 818.4 |
+| wrong | 34.29 | 819.8 |
+| local | 34.02 | 819.6 |
+| before | 35.09 | 819.8 |
+| after | 34.01 | 819.7 |
+
+Threshold reversals on the original layout. Each of 96 pairs changes only the cutoff across the same observation. Signs requires both opening verdicts. Exact requires both complete replies. Teacher also requires both. Gains and losses compare with Both-off.
+
+| Write | Signs | Exact | Teacher | Kept | Missed | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| both-off | 47 | 13 | 34 | 5 | 29 | 0 | 0 |
+| fixed | 47 | 16 | 34 | 6 | 28 | 1 | 0 |
+| full | 52 | 33 | 34 | 12 | 22 | 7 | 0 |
+| card | 47 | 28 | 34 | 11 | 23 | 6 | 0 |
+| value | 52 | 17 | 34 | 7 | 27 | 2 | 0 |
+| wrong | 0 | 0 | 34 | 0 | 34 | 0 | 5 |
+| local | 52 | 29 | 34 | 12 | 22 | 7 | 0 |
+| before | 27 | 13 | 34 | 8 | 26 | 3 | 0 |
+| after | 40 | 25 | 34 | 10 | 24 | 7 | 2 |
+
 **Does local activation carry the direction of the comparison?** [Protocol](ACTIVATIONS.md#does-local-activation-carry-the-direction-of-the-comparison).
 
 <a id="does-local-activation-carry-the-direction-of-the-comparison"></a>
