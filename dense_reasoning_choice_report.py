@@ -109,4 +109,5 @@ def report(assessment):
         *base.comparisons(assessment, True, decisions=m),
         *checks.swaps(),
         *checks.games(),
+        *checks.games(fresh=True),
     ]

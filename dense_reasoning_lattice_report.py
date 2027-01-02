@@ -31,7 +31,7 @@ def available(panel):
             yield "axis " + key, unit
 
 
-def comparisons(assessment, native, adapted=False, *, decisions=None):
+def comparisons(assessment, native, adapted=False, *, decisions=None, parent=None):
     totals, detail, costs, parsed, games, effects = [], [], [], [], [], []
     for panel in test.PANELS:
         if decisions is not None:
@@ -44,6 +44,8 @@ def comparisons(assessment, native, adapted=False, *, decisions=None):
             if not completed:
                 continue
             keys = [(e.BASE, e), (pack.GUIDED, e), *completed]
+            if parent is not None:
+                keys.insert(2, parent)
             focus = decisions.ARMS[0]
             refs = tuple(k for k, _ in keys if k != focus)
         elif adapted:

@@ -5,15 +5,18 @@ from collections import Counter
 
 import dense_reasoning_choice_game as g
 import dense_reasoning_choice_swap as v
+import dense_reasoning_rule as rule
+import dense_reasoning_rule_fresh as transfer
 from dense_channel_report import table
 from followups import row
 
 SWAP = "which-channels-transmit-the-changed-decision"
 GAME = "does-the-student-follow-the-rule-if-the-exits-trade-places"
+FRESH = "does-the-exit-edit-transfer-to-unfamiliar-signals"
 
 
 def milestones():
-    for task in (*v.jobs(), *g.students(), g.teacher()):
+    for task in (*v.jobs(), *g.students(), g.teacher(), *transfer.jobs()):
         yield task.marker
 
 
@@ -74,7 +77,7 @@ def swaps():
     ]
 
 
-def outcomes(arm, mode):
+def outcomes(arm, mode, game=g):
     """Require the correct scanner and both signals for every wording."""
     by_layout = {}
     measures = []
@@ -83,8 +86,8 @@ def outcomes(arm, mode):
         calls = tokens = 0
         seconds = 0.0
         for form in g.b.FORMS:
-            res, actions, answers, elapsed = g.trial(arm, layout, form).checked(mode)
-            cases = g.cases(layout, form)
+            res, actions, answers, elapsed = game.trial(arm, layout, form).checked(mode)
+            cases = game.cases(layout, form)
             mapping = dict(zip(g.q.advance(cases, actions), answers, strict=True))
             calls += len(actions) + len(answers)
             tokens += sum(n for _, n, _ in actions + answers)
@@ -119,12 +122,12 @@ def outcomes(arm, mode):
     return by_layout, measures
 
 
-def bias(arm, mode, layout):
+def bias(arm, mode, layout, game=g):
     """Count paired responses on a room and wording, including failed scans."""
     counts = Counter()
     for form in g.b.FORMS:
-        _, opening, final, _ = g.trial(arm, layout, form).checked(mode)
-        cases = g.cases(layout, form)
+        _, opening, final, _ = game.trial(arm, layout, form).checked(mode)
+        cases = game.cases(layout, form)
         actions = dict(zip(g.q.advance(cases, opening), final, strict=True))
         for a, z in zip(cases[::2], cases[1::2], strict=True):
             u, v = sorted((a, z), key=lambda w: w.target)
@@ -147,14 +150,16 @@ def bias(arm, mode, layout):
     )
 
 
-def games():
+def games(fresh=False):
     rows, totals, matched, costs = [], [], [], []
     summary = {}
     tendencies = []
-    for arm in (*g.ARMS, g.TEACHER):
-        if not g.marker(arm).exists():
+    arms = transfer.ARMS if fresh else (*g.ARMS, *rule.ARMS)
+    for arm in (*arms, g.TEACHER):
+        unit = transfer.game() if fresh else rule.gameplay() if arm in rule.ARMS else g
+        if not unit.marker(arm).exists():
             continue
-        info = g.checked(arm)
+        info = unit.checked(arm)
         if arm != g.TEACHER:
             costs.append(
                 row(
@@ -166,9 +171,9 @@ def games():
                     f"{info['start']:.2f}",
                 )
             )
-        for mode in g.modes(arm):
-            wins, measure = outcomes(arm, mode)
-            tendencies.extend(bias(arm, mode, k) for k in g.LAYOUTS)
+        for mode in unit.modes(arm):
+            wins, measure = outcomes(arm, mode, unit)
+            tendencies.extend(bias(arm, mode, k, unit) for k in g.LAYOUTS)
             rows.extend(measure)
             totals.append(row(arm, mode, *(len(x) for x in wins.values())))
             summary[arm, mode] = wins
@@ -177,7 +182,9 @@ def games():
     for mode in g.modes(g.TEACHER):
         if (g.TEACHER, mode) not in summary:
             continue
-        for arm in g.ARMS:
+        for arm in arms:
+            if (arm, g.DIRECT) not in summary:
+                continue
             for layout, goal in summary[g.TEACHER, mode].items():
                 current = summary[arm, g.DIRECT][layout]
                 matched.append(
@@ -191,10 +198,16 @@ def games():
                         len(current - goal),
                     )
                 )
+    anchor = FRESH if fresh else GAME
+    title = (
+        "Does the exit edit transfer to unfamiliar signals?"
+        if fresh
+        else "Does the student follow the rule if the exits trade places?"
+    )
     return [
-        f"**Does the student follow the rule if the exits trade places?** [Protocol](ACTIVATIONS.md#{GAME}).",
+        f"**{title}** [Protocol](ACTIVATIONS.md#{anchor}).",
         "",
-        f'<a id="{GAME}"></a>',
+        f'<a id="{anchor}"></a>',
         "",
         "The same 24 new rooms appear under all four layouts. Relabel exchanges the exit letters in the rules. Reverse changes the order of the two clauses. Both applies both operations. A room requires the correct scanner and both correct exits in all three wordings. All requires that result in every layout. Inverted requires both exits wrong in the opposite direction in every wording after a successful scan. No parser is used.",
         "",

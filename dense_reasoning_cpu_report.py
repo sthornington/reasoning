@@ -17,6 +17,75 @@ def milestones():
                 yield c.marker(kind, p, form)
 
 
+def hardware():
+    """Use the same GGUF on both devices and match follow-ups by request."""
+    import dense_reasoning_lattice_eval as gpu
+
+    data = []
+    kind = gpu.pack.MAIN
+    for panel in t.PANELS:
+        if not gpu.marker(gpu.BASE, panel).exists() or not all(
+            c.marker(kind, panel, form).exists() for form in b.FORMS
+        ):
+            continue
+        if gpu.checked(gpu.BASE, panel)["model"] != s.meta(kind)["sha256"]:
+            raise ValueError("Different file on GPU")
+        cohort = t.cohort(panel)
+        replies, outcomes = [], []
+        for cpu in (False, True):
+            answers, trials = {}, {}
+            for form in b.FORMS:
+                if cpu:
+                    c.checked(kind, panel, form)
+                unit = (
+                    c.trial(kind, panel, form)
+                    if cpu
+                    else gpu.trial(gpu.BASE, panel, form)
+                )
+                trials[form] = unit.checked(c.MODE)
+                _, initial, follow, _ = trials[form]
+                cases = cohort.panel(form)
+                prompts = b.q.first(cases) + b.q.advance(cases, initial)
+                for prompt, (text, _, stop) in zip(
+                    prompts, initial + follow, strict=True
+                ):
+                    answers[form, prompt] = text, stop
+            replies.append(answers)
+            outcomes.append(prior.outcomes(trials, b.FORMS, b.q.N))
+        target = prior.outcomes(
+            {f: cohort.reference(f).checked(b.LONG) for f in b.FORMS}, b.FORMS, b.q.N
+        )
+        a, z = replies
+        common = a.keys() & z.keys()
+        values = []
+        for i in (0, 1):
+            gpu_set, cpu_set = (v[i] & target[i] for v in outcomes)
+            values.extend(
+                (len(gpu_set & cpu_set), len(gpu_set - cpu_set), len(cpu_set - gpu_set))
+            )
+        data.append(
+            row(
+                panel,
+                len(common),
+                sum(a[k] != z[k] for k in common),
+                len(a) - len(common),
+                len(z) - len(common),
+                *values,
+            )
+        )
+    if not data:
+        return []
+    return [
+        "For the same unedited Q4_K_M file on both devices, compare text and stop status only on common requests. Extra calls reflect different earned turns. Compare teacher successes by identity, requiring all three wordings first for individual cases and then for complete pairs.",
+        "",
+        *table(
+            "Panel/Common calls/Replies changed/GPU extra/CPU extra/Cases both/Cases GPU only/Cases CPU only/Pairs both/Pairs GPU only/Pairs CPU only",
+            data,
+            1,
+        ),
+    ]
+
+
 def report(assessment):
     if not s.DONE.exists():
         return []
@@ -122,6 +191,7 @@ def report(assessment):
             1,
         ),
         *table("Panel/Forms/File/Reference/Both/Gained/Lost/Net/Low/High", deltas, 4),
+        *hardware(),
         *table(
             "Panel and file/Forms/Skill/Teacher pairs/Kept/Wrong move/Wrong answer/Limit/Other format",
             detail,

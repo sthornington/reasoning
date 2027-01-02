@@ -714,6 +714,9 @@ def sequence_jobs():
                             import dense_reasoning_rank as reasoning_rank
                             import dense_reasoning_repack as repeat_packed
                             import dense_reasoning_restore as reasoning_restore
+                            import dense_reasoning_rule as rule_corrections
+                            import dense_reasoning_rule_fresh as new_signals
+                            import dense_reasoning_rule_trace as reversible_game
                             import dense_reasoning_swap as deployed_activation_swap
                             import dense_reasoning_swap_analysis as deployed_swap_result
                             import dense_reasoning_trade as bit_trade
@@ -2887,7 +2890,15 @@ def sequence_jobs():
                                                 yield intervention
                                                 if intervention.key == "reasoning-choice-swap-consistent":
                                                     yield from decision_game.students()
+                                                    yield from reversible_game.jobs()
+                                                    corrections = list(rule_corrections.jobs())
+                                                    signal_trials = list(new_signals.jobs())
+                                                    yield from corrections[:4]
+                                                    yield from signal_trials[:3]
+                                                    yield from corrections[4:]
+                                                    yield from signal_trials[3:-1]
                                             yield decision_game.teacher()
+                                            yield signal_trials[-1]
                                             yield from integer_edits[4:]
                                             yield from reconstructed[4:]
                                             yield from repeat_packed.jobs()
