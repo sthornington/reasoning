@@ -711,6 +711,9 @@ def sequence_jobs():
                             import dense_reasoning_output_fit as complete_reply_fit
                             import dense_reasoning_precision as reasoning_precision
                             import dense_reasoning_projections as separate_projections
+                            import dense_reasoning_protect_replay as protected_replay
+                            import dense_reasoning_protect_trace as protected_examples
+                            import dense_reasoning_protection as protection
                             import dense_reasoning_rank as reasoning_rank
                             import dense_reasoning_repack as repeat_packed
                             import dense_reasoning_restore as reasoning_restore
@@ -2897,7 +2900,14 @@ def sequence_jobs():
                                                     yield from signal_trials[:3]
                                                     yield from corrections[4:]
                                                     yield from signal_trials[3:-1]
+                                                    yield from protected_examples.jobs()
+                                            protection_trials = list(protection.jobs())
+                                            replays = list(protected_replay.jobs())
+                                            yield from protection_trials[:9]
+                                            yield from replays[:2]
                                             yield decision_game.teacher()
+                                            yield from protection_trials[9:]
+                                            yield from replays[2:]
                                             yield signal_trials[-1]
                                             yield from integer_edits[4:]
                                             yield from reconstructed[4:]
@@ -7712,6 +7722,7 @@ def choose(tasks, failures, now):
 
 def step():
     from identical_trials import distinct
+    from reasoning_launch import prepare_command
 
     now = time.time()
     failures = json.loads(FAILURES.read_text()) if FAILURES.exists() else {}
@@ -7757,7 +7768,7 @@ def step():
     with log.open("a") as out:
         print(state["time"], job.key, file=out, flush=True)
         result = subprocess.run(
-            job.command, stdout=out, stderr=subprocess.STDOUT, check=False
+            prepare_command(job.command), stdout=out, stderr=subprocess.STDOUT, check=False
         )
     # Preserve operator updates to unrelated retries while a long job is running.
     failures = json.loads(FAILURES.read_text()) if FAILURES.exists() else {}

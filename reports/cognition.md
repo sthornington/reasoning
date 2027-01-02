@@ -109143,10 +109143,14 @@ The next table compares each decision edit to its own controls on the strict sta
 | initial | consistent | scrambled | 5 | 20 | 5 | 15 | 6 | 24 | 0 | 1 | 0 | 0 | 0 | 0 | 14 |
 | initial | sensitive | response | 6 | 18 | 7 | 11 | 4 | 19 | 0 | -4 | 0 | 0 | 0 | 0 | 15 |
 | initial | sensitive | scrambled | 5 | 19 | 6 | 13 | 5 | 21 | 0 | -1 | 0 | 0 | 0 | 0 | 14 |
+| initial | random | response | 5 | 17 | 8 | 9 | 2 | 16 | 0 | -4 | 0 | 0 | 1 | 0 | 12 |
+| initial | random | scrambled | 5 | 17 | 7 | 10 | 3 | 17 | 0 | -3 | 0 | 0 | 1 | 0 | 12 |
 | repeat | consistent | response | 7 | 22 | 2 | 20 | 15 | 24 | 0 | 1 | 0 | 0 | 1 | 0 | 18 |
 | repeat | consistent | scrambled | 7 | 22 | 3 | 19 | 13 | 25 | 0 | 1 | 0 | 0 | 1 | 0 | 17 |
 | repeat | sensitive | response | 8 | 21 | 1 | 20 | 16 | 24 | 0 | 3 | 0 | 0 | 0 | 0 | 17 |
 | repeat | sensitive | scrambled | 9 | 20 | 0 | 20 | 15 | 25 | 0 | 5 | 0 | 0 | 0 | 0 | 15 |
+| repeat | random | response | 8 | 16 | 1 | 15 | 7 | 22 | 0 | 3 | 0 | 0 | 1 | 0 | 11 |
+| repeat | random | scrambled | 8 | 16 | 1 | 15 | 8 | 22 | 0 | 3 | 0 | 0 | 1 | 0 | 11 |
 
 The GPU server loads only the assembled student file. Server peak counts resident bytes. CUDA buffer sizes are reported by llama.cpp in MiB. They can overlap resident memory on this machine. Startup excludes file assembly and tokenizer checks. Generation time includes local requests and decoding.
 
@@ -109161,6 +109165,8 @@ The GPU server loads only the assembled student file. Server peak counts residen
 | initial | sensitive-response | 3429006336 | 2146507680 | 5819334656 | 2039.54 | 624.0 | 54.94 | 1.35 | 216 |
 | initial | sensitive-scrambled | 3429006336 | 2146507680 | 5832568832 | 2039.54 | 624.0 | 54.94 | 1.35 | 210 |
 | initial | random-decision | 3429006336 | 2146507680 | 5826691072 | 2039.54 | 624.0 | 54.94 | 1.35 | 218 |
+| initial | random-response | 3429006336 | 2146507680 | 5828251648 | 2039.54 | 624.0 | 54.94 | 1.29 | 214 |
+| initial | random-scrambled | 3429006336 | 2146507680 | 5816082432 | 2039.54 | 624.0 | 54.94 | 1.30 | 212 |
 | repeat | original | 3429006336 | 2146507680 | 5486895104 | 2039.54 | 624.0 | 54.94 | 1.32 | 176 |
 | repeat | guided | 3429006336 | 2146507680 | 5435170816 | 2039.54 | 624.0 | 54.94 | 1.34 | 212 |
 | repeat | consistent-decision | 3429006336 | 2146507680 | 5385281536 | 2039.54 | 624.0 | 54.94 | 1.34 | 218 |
@@ -109169,6 +109175,9 @@ The GPU server loads only the assembled student file. Server peak counts residen
 | repeat | sensitive-decision | 3429006336 | 2146507680 | 5327953920 | 2039.54 | 624.0 | 54.94 | 1.34 | 220 |
 | repeat | sensitive-response | 3429006336 | 2146507680 | 5380116480 | 2039.54 | 624.0 | 54.94 | 1.34 | 212 |
 | repeat | sensitive-scrambled | 3429006336 | 2146507680 | 5369856000 | 2039.54 | 624.0 | 54.94 | 1.34 | 212 |
+| repeat | random-decision | 3429006336 | 2146507680 | 5341360128 | 2039.54 | 624.0 | 54.94 | 1.33 | 220 |
+| repeat | random-response | 3429006336 | 2146507680 | 5366747136 | 2039.54 | 624.0 | 54.94 | 1.32 | 212 |
+| repeat | random-scrambled | 3429006336 | 2146507680 | 5359161344 | 2039.54 | 624.0 | 54.94 | 1.28 | 212 |
 
 | Panel and model | Forms | Calls | Tokens | Limit | Seconds | Right | Teacher right | Kept | Lost | Pairs | Teacher pairs | Kept | Lost |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -109181,6 +109190,8 @@ The GPU server loads only the assembled student file. Server peak counts residen
 | initial sensitive-response | 3 | 1080 | 2523 | 0 | 25.7 | 143 | 268 | 115 | 153 | 13 | 134 | 13 | 121 |
 | initial sensitive-scrambled | 3 | 1074 | 2515 | 0 | 25.7 | 146 | 268 | 118 | 150 | 11 | 134 | 11 | 123 |
 | initial random-decision | 3 | 1082 | 2528 | 0 | 25.3 | 160 | 268 | 132 | 136 | 22 | 134 | 22 | 112 |
+| initial random-response | 3 | 1078 | 2519 | 0 | 25.7 | 142 | 268 | 114 | 154 | 13 | 134 | 13 | 121 |
+| initial random-scrambled | 3 | 1076 | 2522 | 0 | 25.4 | 143 | 268 | 115 | 153 | 12 | 134 | 12 | 122 |
 | repeat original | 3 | 1040 | 5156 | 68 | 39.0 | 107 | 274 | 83 | 191 | 10 | 136 | 9 | 127 |
 | repeat guided | 3 | 1076 | 3952 | 14 | 31.9 | 111 | 274 | 94 | 180 | 12 | 136 | 9 | 127 |
 | repeat consistent-decision | 3 | 1082 | 2553 | 0 | 24.4 | 166 | 274 | 139 | 135 | 32 | 136 | 29 | 107 |
@@ -109189,6 +109200,9 @@ The GPU server loads only the assembled student file. Server peak counts residen
 | repeat sensitive-decision | 3 | 1084 | 2544 | 0 | 25.3 | 166 | 274 | 139 | 135 | 33 | 136 | 29 | 107 |
 | repeat sensitive-response | 3 | 1076 | 2517 | 0 | 25.0 | 140 | 274 | 113 | 161 | 10 | 136 | 9 | 127 |
 | repeat sensitive-scrambled | 3 | 1076 | 2525 | 0 | 24.8 | 144 | 274 | 117 | 157 | 9 | 136 | 9 | 127 |
+| repeat random-decision | 3 | 1084 | 2530 | 0 | 24.2 | 163 | 274 | 136 | 138 | 26 | 136 | 24 | 112 |
+| repeat random-response | 3 | 1076 | 2507 | 0 | 25.1 | 139 | 274 | 112 | 162 | 10 | 136 | 9 | 127 |
+| repeat random-scrambled | 3 | 1076 | 2511 | 0 | 25.5 | 138 | 274 | 111 | 163 | 9 | 136 | 9 | 127 |
 
 Compare consistent-decision to each reference under the same interface. Strict scoring is primary. Parsed scores use the closed game and lookup rule on the final turn only. Intervals are descriptive paired resamples of problem indices.
 
@@ -109202,6 +109216,8 @@ Compare consistent-decision to each reference under the same interface. Strict s
 | initial | strict | sensitive-response | 7 | 18 | 6 | 12 | 5 | 19 |
 | initial | strict | sensitive-scrambled | 5 | 20 | 6 | 14 | 6 | 22 |
 | initial | strict | random-decision | 17 | 8 | 5 | 3 | -4 | 11 |
+| initial | strict | random-response | 7 | 18 | 6 | 12 | 5 | 19 |
+| initial | strict | random-scrambled | 6 | 19 | 6 | 13 | 5 | 21 |
 | initial | parsed | original | 15 | 10 | 7 | 3 | -3 | 9 |
 | initial | parsed | guided | 14 | 11 | 6 | 5 | 0 | 11 |
 | initial | parsed | consistent-response | 7 | 18 | 6 | 12 | 5 | 19 |
@@ -109210,6 +109226,8 @@ Compare consistent-decision to each reference under the same interface. Strict s
 | initial | parsed | sensitive-response | 7 | 18 | 6 | 12 | 5 | 19 |
 | initial | parsed | sensitive-scrambled | 5 | 20 | 6 | 14 | 6 | 22 |
 | initial | parsed | random-decision | 17 | 8 | 5 | 3 | -4 | 11 |
+| initial | parsed | random-response | 7 | 18 | 6 | 12 | 5 | 19 |
+| initial | parsed | random-scrambled | 6 | 19 | 6 | 13 | 5 | 21 |
 | repeat | strict | original | 7 | 22 | 2 | 20 | 15 | 24 |
 | repeat | strict | guided | 7 | 22 | 2 | 20 | 15 | 25 |
 | repeat | strict | consistent-response | 7 | 22 | 2 | 20 | 15 | 24 |
@@ -109217,6 +109235,9 @@ Compare consistent-decision to each reference under the same interface. Strict s
 | repeat | strict | sensitive-decision | 26 | 3 | 3 | 0 | -5 | 4 |
 | repeat | strict | sensitive-response | 7 | 22 | 2 | 20 | 15 | 24 |
 | repeat | strict | sensitive-scrambled | 8 | 21 | 1 | 20 | 15 | 25 |
+| repeat | strict | random-decision | 20 | 9 | 4 | 5 | -1 | 11 |
+| repeat | strict | random-response | 7 | 22 | 2 | 20 | 15 | 24 |
+| repeat | strict | random-scrambled | 7 | 22 | 2 | 20 | 15 | 25 |
 | repeat | parsed | original | 13 | 16 | 3 | 13 | 8 | 18 |
 | repeat | parsed | guided | 12 | 17 | 2 | 15 | 10 | 20 |
 | repeat | parsed | consistent-response | 7 | 22 | 2 | 20 | 15 | 24 |
@@ -109224,6 +109245,9 @@ Compare consistent-decision to each reference under the same interface. Strict s
 | repeat | parsed | sensitive-decision | 26 | 3 | 3 | 0 | -5 | 4 |
 | repeat | parsed | sensitive-response | 7 | 22 | 2 | 20 | 15 | 24 |
 | repeat | parsed | sensitive-scrambled | 8 | 21 | 1 | 20 | 15 | 25 |
+| repeat | parsed | random-decision | 20 | 9 | 4 | 5 | -1 | 11 |
+| repeat | parsed | random-response | 7 | 22 | 2 | 20 | 15 | 24 |
+| repeat | parsed | random-scrambled | 7 | 22 | 2 | 20 | 15 | 25 |
 
 | Panel | Model | Forms | Strict pairs | Parsed pairs | Strict teacher | Parsed teacher | Strict kept | Parsed kept | Parsed lost |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -109236,6 +109260,8 @@ Compare consistent-decision to each reference under the same interface. Strict s
 | initial | sensitive-response | 3 | 13 | 13 | 134 | 134 | 13 | 13 | 121 |
 | initial | sensitive-scrambled | 3 | 11 | 11 | 134 | 134 | 11 | 11 | 123 |
 | initial | random-decision | 3 | 22 | 22 | 134 | 134 | 22 | 22 | 112 |
+| initial | random-response | 3 | 13 | 13 | 134 | 134 | 13 | 13 | 121 |
+| initial | random-scrambled | 3 | 12 | 12 | 134 | 134 | 12 | 12 | 122 |
 | repeat | original | 3 | 10 | 19 | 136 | 136 | 9 | 16 | 120 |
 | repeat | guided | 3 | 12 | 17 | 136 | 136 | 9 | 14 | 122 |
 | repeat | consistent-decision | 3 | 32 | 32 | 136 | 136 | 29 | 29 | 107 |
@@ -109244,6 +109270,9 @@ Compare consistent-decision to each reference under the same interface. Strict s
 | repeat | sensitive-decision | 3 | 33 | 33 | 136 | 136 | 29 | 29 | 107 |
 | repeat | sensitive-response | 3 | 10 | 10 | 136 | 136 | 9 | 9 | 127 |
 | repeat | sensitive-scrambled | 3 | 9 | 9 | 136 | 136 | 9 | 9 | 127 |
+| repeat | random-decision | 3 | 26 | 26 | 136 | 136 | 24 | 24 | 112 |
+| repeat | random-response | 3 | 10 | 10 | 136 | 136 | 9 | 9 | 127 |
+| repeat | random-scrambled | 3 | 9 | 9 | 136 | 136 | 9 | 9 | 127 |
 
 | Panel | Model | Forms | Skill | Earned | Changed | Correct changes | Wrong changes | Strict right | Parsed right | Strict pairs | Parsed pairs | Parsed teacher | Kept |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -109265,6 +109294,10 @@ Compare consistent-decision to each reference under the same interface. Strict s
 | initial | sensitive-scrambled | 3 | game | 144 | 0 | 0 | 0 | 25 | 25 | 1 | 1 | 20 | 1 |
 | initial | random-decision | 3 | lookup | 74 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
 | initial | random-decision | 3 | game | 144 | 0 | 0 | 0 | 36 | 36 | 12 | 12 | 20 | 12 |
+| initial | random-response | 3 | lookup | 70 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
+| initial | random-response | 3 | game | 144 | 0 | 0 | 0 | 24 | 24 | 0 | 0 | 20 | 0 |
+| initial | random-scrambled | 3 | lookup | 68 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
+| initial | random-scrambled | 3 | game | 144 | 0 | 0 | 0 | 24 | 24 | 0 | 0 | 20 | 0 |
 | repeat | original | 3 | lookup | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
 | repeat | original | 3 | game | 128 | 83 | 83 | 0 | 0 | 23 | 0 | 9 | 21 | 7 |
 | repeat | guided | 3 | lookup | 68 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
@@ -109281,6 +109314,12 @@ Compare consistent-decision to each reference under the same interface. Strict s
 | repeat | sensitive-response | 3 | game | 144 | 0 | 0 | 0 | 24 | 24 | 0 | 0 | 21 | 0 |
 | repeat | sensitive-scrambled | 3 | lookup | 68 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
 | repeat | sensitive-scrambled | 3 | game | 144 | 0 | 0 | 0 | 26 | 26 | 2 | 2 | 21 | 2 |
+| repeat | random-decision | 3 | lookup | 76 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| repeat | random-decision | 3 | game | 144 | 0 | 0 | 0 | 36 | 36 | 12 | 12 | 21 | 11 |
+| repeat | random-response | 3 | lookup | 68 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| repeat | random-response | 3 | game | 144 | 0 | 0 | 0 | 24 | 24 | 0 | 0 | 21 | 0 |
+| repeat | random-scrambled | 3 | lookup | 68 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| repeat | random-scrambled | 3 | game | 144 | 0 | 0 | 0 | 24 | 24 | 0 | 0 | 21 | 0 |
 
 | Panel and model | Forms | Skill | Teacher pairs | Kept | Wrong move | Wrong answer | Limit | Other format |
 |---|---|---|---:|---:|---:|---:|---:|---:|
@@ -109356,6 +109395,22 @@ Compare consistent-decision to each reference under the same interface. Strict s
 | initial random-decision | 3 | lookup | 18 | 0 | 8 | 8 | 0 | 2 |
 | initial random-decision | 3 | game | 20 | 12 | 0 | 8 | 0 | 0 |
 | initial random-decision | 3 | all | 134 | 22 | 8 | 102 | 0 | 2 |
+| initial random-response | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial random-response | 3 | order | 24 | 13 | 0 | 11 | 0 | 0 |
+| initial random-response | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial random-response | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| initial random-response | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial random-response | 3 | lookup | 18 | 0 | 8 | 9 | 0 | 1 |
+| initial random-response | 3 | game | 20 | 0 | 0 | 20 | 0 | 0 |
+| initial random-response | 3 | all | 134 | 13 | 8 | 112 | 0 | 1 |
+| initial random-scrambled | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial random-scrambled | 3 | order | 24 | 12 | 0 | 12 | 0 | 0 |
+| initial random-scrambled | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial random-scrambled | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| initial random-scrambled | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial random-scrambled | 3 | lookup | 18 | 0 | 8 | 9 | 0 | 1 |
+| initial random-scrambled | 3 | game | 20 | 0 | 0 | 20 | 0 | 0 |
+| initial random-scrambled | 3 | all | 134 | 12 | 8 | 113 | 0 | 1 |
 | repeat original | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
 | repeat original | 3 | order | 24 | 9 | 0 | 15 | 0 | 0 |
 | repeat original | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
@@ -109420,6 +109475,30 @@ Compare consistent-decision to each reference under the same interface. Strict s
 | repeat sensitive-scrambled | 3 | lookup | 20 | 0 | 9 | 9 | 0 | 2 |
 | repeat sensitive-scrambled | 3 | game | 21 | 2 | 0 | 19 | 0 | 0 |
 | repeat sensitive-scrambled | 3 | all | 136 | 9 | 9 | 116 | 0 | 2 |
+| repeat random-decision | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat random-decision | 3 | order | 24 | 12 | 0 | 12 | 0 | 0 |
+| repeat random-decision | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| repeat random-decision | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| repeat random-decision | 3 | reading | 24 | 1 | 0 | 23 | 0 | 0 |
+| repeat random-decision | 3 | lookup | 20 | 0 | 8 | 9 | 0 | 3 |
+| repeat random-decision | 3 | game | 21 | 11 | 0 | 10 | 0 | 0 |
+| repeat random-decision | 3 | all | 136 | 24 | 8 | 101 | 0 | 3 |
+| repeat random-response | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat random-response | 3 | order | 24 | 9 | 0 | 15 | 0 | 0 |
+| repeat random-response | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| repeat random-response | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| repeat random-response | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat random-response | 3 | lookup | 20 | 0 | 9 | 8 | 0 | 3 |
+| repeat random-response | 3 | game | 21 | 0 | 0 | 21 | 0 | 0 |
+| repeat random-response | 3 | all | 136 | 9 | 9 | 115 | 0 | 3 |
+| repeat random-scrambled | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat random-scrambled | 3 | order | 24 | 9 | 0 | 15 | 0 | 0 |
+| repeat random-scrambled | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| repeat random-scrambled | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| repeat random-scrambled | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat random-scrambled | 3 | lookup | 20 | 0 | 9 | 8 | 0 | 3 |
+| repeat random-scrambled | 3 | game | 21 | 0 | 0 | 21 | 0 | 0 |
+| repeat random-scrambled | 3 | all | 136 | 9 | 9 | 115 | 0 | 3 |
 
 **Which channels transmit the changed decision?** [Protocol](ACTIVATIONS.md#which-channels-transmit-the-changed-decision).
 
@@ -109452,6 +109531,8 @@ Each swap affects only the selected inputs at the last token. Opposite uses the 
 
 The same 24 new rooms appear under all four layouts. Relabel exchanges the exit letters in the rules. Reverse changes the order of the two clauses. Both applies both operations. A room requires the correct scanner and both correct exits in all three wordings. All requires that result in every layout. Inverted requires both exits wrong in the opposite direction in every wording after a successful scan. No parser is used.
 
+Direct allows 24 tokens per move. Deliberating allows 768. Each teacher budget appears only after all twelve layout and wording combinations pass validation.
+
 | File | Budget | Plain | Relabel | Reverse | Both | All |
 |---|---|---:|---:|---:|---:|---:|
 | original | direct | 0 | 0 | 0 | 0 | 0 |
@@ -109460,6 +109541,8 @@ The same 24 new rooms appear under all four layouts. Relabel exchanges the exit 
 | consistent-scrambled | direct | 2 | 0 | 0 | 2 | 0 |
 | assignment | direct | 8 | 13 | 13 | 16 | 1 |
 | recenter | direct | 13 | 2 | 4 | 19 | 0 |
+| misassigned | direct | 1 | 0 | 2 | 4 | 0 |
+| teacher | direct | 24 | 1 | 4 | 23 | 0 |
 
 The following table counts the 72 room and wording combinations in each layout. Each combination has two signals. A twice and B twice mean the model ignored the change in the required exit. The three wordings share a room.
 
@@ -109489,6 +109572,14 @@ The following table counts the 72 room and wording combinations in each layout. 
 | recenter | direct | relabel | 19 | 3 | 43 | 7 | 0 | 0 |
 | recenter | direct | reverse | 25 | 2 | 40 | 5 | 0 | 0 |
 | recenter | direct | both | 66 | 0 | 6 | 0 | 0 | 0 |
+| misassigned | direct | plain | 38 | 0 | 25 | 0 | 9 | 0 |
+| misassigned | direct | relabel | 8 | 9 | 48 | 7 | 0 | 0 |
+| misassigned | direct | reverse | 12 | 11 | 44 | 5 | 0 | 0 |
+| misassigned | direct | both | 44 | 0 | 22 | 0 | 6 | 0 |
+| teacher | direct | plain | 72 | 0 | 0 | 0 | 0 | 0 |
+| teacher | direct | relabel | 5 | 0 | 67 | 0 | 0 | 0 |
+| teacher | direct | reverse | 17 | 0 | 55 | 0 | 0 | 0 |
+| teacher | direct | both | 71 | 0 | 1 | 0 | 0 | 0 |
 
 | File | Budget | Layout | Calls | Tokens | Seconds | Scanned | Solved | Inverted |
 |---|---|---|---:|---:|---:|---:|---:|---:|
@@ -109516,6 +109607,14 @@ The following table counts the 72 room and wording combinations in each layout. 
 | recenter | direct | relabel | 216 | 432 | 3.5 | 24 | 2 | 0 |
 | recenter | direct | reverse | 216 | 432 | 3.4 | 24 | 4 | 0 |
 | recenter | direct | both | 216 | 432 | 3.4 | 24 | 19 | 0 |
+| misassigned | direct | plain | 216 | 464 | 4.0 | 24 | 1 | 0 |
+| misassigned | direct | relabel | 216 | 432 | 3.5 | 24 | 0 | 0 |
+| misassigned | direct | reverse | 216 | 432 | 3.4 | 24 | 2 | 0 |
+| misassigned | direct | both | 216 | 446 | 3.5 | 24 | 4 | 0 |
+| teacher | direct | plain | 216 | 432 | 16.0 | 24 | 24 | 0 |
+| teacher | direct | relabel | 216 | 432 | 14.1 | 24 | 1 | 0 |
+| teacher | direct | reverse | 216 | 432 | 14.1 | 24 | 4 | 0 |
+| teacher | direct | both | 216 | 432 | 14.4 | 24 | 23 | 0 |
 
 | File | Parameters | Bytes | Server peak bytes | CUDA model MiB | KV MiB | Compute MiB | Startup seconds |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -109525,8 +109624,45 @@ The following table counts the 72 room and wording combinations in each layout. 
 | consistent-scrambled | 3429006336 | 2146507680 | 2127708160 | 2039.54 | 624.0 | 54.94 | 1.34 |
 | assignment | 3429006336 | 2146507680 | 2099994624 | 2039.54 | 624.0 | 54.94 | 1.33 |
 | recenter | 3429006336 | 2146507680 | 2098081792 | 2039.54 | 624.0 | 54.94 | 1.31 |
+| misassigned | 3429006336 | 2146507680 | 2170179584 | 2039.54 | 624.0 | 54.94 | 1.30 |
 
-The separate 120B reference is pending. Counts above measure independent play.
+| Teacher budget | Direct student | Layout | Teacher solved | Kept | Lost | Student alone |
+|---|---|---|---:|---:|---:|---:|
+| direct | original | plain | 24 | 0 | 24 | 0 |
+| direct | original | relabel | 1 | 0 | 1 | 0 |
+| direct | original | reverse | 4 | 0 | 4 | 0 |
+| direct | original | both | 23 | 0 | 23 | 0 |
+| direct | original | all | 0 | 0 | 0 | 0 |
+| direct | consistent-decision | plain | 24 | 24 | 0 | 0 |
+| direct | consistent-decision | relabel | 1 | 0 | 1 | 0 |
+| direct | consistent-decision | reverse | 4 | 0 | 4 | 0 |
+| direct | consistent-decision | both | 23 | 22 | 1 | 1 |
+| direct | consistent-decision | all | 0 | 0 | 0 | 0 |
+| direct | consistent-response | plain | 24 | 3 | 21 | 0 |
+| direct | consistent-response | relabel | 1 | 0 | 1 | 0 |
+| direct | consistent-response | reverse | 4 | 0 | 4 | 0 |
+| direct | consistent-response | both | 23 | 5 | 18 | 0 |
+| direct | consistent-response | all | 0 | 0 | 0 | 0 |
+| direct | consistent-scrambled | plain | 24 | 2 | 22 | 0 |
+| direct | consistent-scrambled | relabel | 1 | 0 | 1 | 0 |
+| direct | consistent-scrambled | reverse | 4 | 0 | 4 | 0 |
+| direct | consistent-scrambled | both | 23 | 2 | 21 | 0 |
+| direct | consistent-scrambled | all | 0 | 0 | 0 | 0 |
+| direct | assignment | plain | 24 | 8 | 16 | 0 |
+| direct | assignment | relabel | 1 | 1 | 0 | 12 |
+| direct | assignment | reverse | 4 | 1 | 3 | 12 |
+| direct | assignment | both | 23 | 15 | 8 | 1 |
+| direct | assignment | all | 0 | 0 | 0 | 1 |
+| direct | recenter | plain | 24 | 13 | 11 | 0 |
+| direct | recenter | relabel | 1 | 0 | 1 | 2 |
+| direct | recenter | reverse | 4 | 0 | 4 | 4 |
+| direct | recenter | both | 23 | 18 | 5 | 1 |
+| direct | recenter | all | 0 | 0 | 0 | 0 |
+| direct | misassigned | plain | 24 | 1 | 23 | 0 |
+| direct | misassigned | relabel | 1 | 0 | 1 | 0 |
+| direct | misassigned | reverse | 4 | 0 | 4 | 2 |
+| direct | misassigned | both | 23 | 4 | 19 | 0 |
+| direct | misassigned | all | 0 | 0 | 0 | 0 |
 
 **Does the exit edit transfer to unfamiliar signals?** [Protocol](ACTIVATIONS.md#does-the-exit-edit-transfer-to-unfamiliar-signals).
 
@@ -109534,11 +109670,15 @@ The separate 120B reference is pending. Counts above measure independent play.
 
 The same 24 new rooms appear under all four layouts. Relabel exchanges the exit letters in the rules. Reverse changes the order of the two clauses. Both applies both operations. A room requires the correct scanner and both correct exits in all three wordings. All requires that result in every layout. Inverted requires both exits wrong in the opposite direction in every wording after a successful scan. No parser is used.
 
+Direct allows 24 tokens per move. Deliberating allows 768. Each teacher budget appears only after all twelve layout and wording combinations pass validation.
+
 | File | Budget | Plain | Relabel | Reverse | Both | All |
 |---|---|---:|---:|---:|---:|---:|
 | original | direct | 0 | 0 | 0 | 0 | 0 |
 | consistent-decision | direct | 17 | 0 | 0 | 22 | 0 |
 | assignment | direct | 7 | 6 | 4 | 11 | 0 |
+| recenter | direct | 16 | 2 | 0 | 11 | 0 |
+| misassigned | direct | 1 | 0 | 0 | 0 | 0 |
 
 The following table counts the 72 room and wording combinations in each layout. Each combination has two signals. A twice and B twice mean the model ignored the change in the required exit. The three wordings share a room.
 
@@ -109556,6 +109696,14 @@ The following table counts the 72 room and wording combinations in each layout. 
 | assignment | direct | relabel | 43 | 10 | 15 | 2 | 1 | 1 |
 | assignment | direct | reverse | 29 | 19 | 12 | 6 | 3 | 3 |
 | assignment | direct | both | 37 | 0 | 13 | 0 | 22 | 0 |
+| recenter | direct | plain | 63 | 0 | 7 | 0 | 2 | 0 |
+| recenter | direct | relabel | 9 | 2 | 40 | 20 | 0 | 1 |
+| recenter | direct | reverse | 9 | 3 | 36 | 21 | 0 | 3 |
+| recenter | direct | both | 59 | 0 | 9 | 0 | 4 | 0 |
+| misassigned | direct | plain | 29 | 0 | 28 | 0 | 15 | 0 |
+| misassigned | direct | relabel | 3 | 4 | 51 | 12 | 1 | 1 |
+| misassigned | direct | reverse | 6 | 4 | 48 | 10 | 1 | 3 |
+| misassigned | direct | both | 18 | 0 | 32 | 0 | 22 | 0 |
 
 | File | Budget | Layout | Calls | Tokens | Seconds | Scanned | Solved | Inverted |
 |---|---|---|---:|---:|---:|---:|---:|---:|
@@ -109571,12 +109719,22 @@ The following table counts the 72 room and wording combinations in each layout. 
 | assignment | direct | relabel | 214 | 454 | 4.3 | 23 | 6 | 0 |
 | assignment | direct | reverse | 210 | 502 | 4.9 | 21 | 4 | 0 |
 | assignment | direct | both | 216 | 516 | 5.0 | 24 | 11 | 0 |
+| recenter | direct | plain | 216 | 436 | 4.2 | 24 | 16 | 0 |
+| recenter | direct | relabel | 214 | 450 | 4.3 | 23 | 2 | 2 |
+| recenter | direct | reverse | 210 | 486 | 4.6 | 21 | 0 | 0 |
+| recenter | direct | both | 216 | 440 | 4.1 | 24 | 11 | 0 |
+| misassigned | direct | plain | 216 | 508 | 5.1 | 24 | 1 | 0 |
+| misassigned | direct | relabel | 214 | 454 | 4.3 | 23 | 0 | 0 |
+| misassigned | direct | reverse | 210 | 490 | 4.7 | 21 | 0 | 0 |
+| misassigned | direct | both | 216 | 514 | 5.0 | 24 | 0 | 0 |
 
 | File | Parameters | Bytes | Server peak bytes | CUDA model MiB | KV MiB | Compute MiB | Startup seconds |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | original | 3429006336 | 2146507680 | 1775120384 | 2039.54 | 624.0 | 54.94 | 1.32 |
 | consistent-decision | 3429006336 | 2146507680 | 2169335808 | 2039.54 | 624.0 | 54.94 | 1.29 |
 | assignment | 3429006336 | 2146507680 | 2170621952 | 2039.54 | 624.0 | 54.94 | 1.29 |
+| recenter | 3429006336 | 2146507680 | 2089426944 | 2039.54 | 624.0 | 54.94 | 1.30 |
+| misassigned | 3429006336 | 2146507680 | 2113441792 | 2039.54 | 624.0 | 54.94 | 1.29 |
 
 The separate 120B reference is pending. Counts above measure independent play.
 
@@ -109618,11 +109776,13 @@ The GPU server loads only the assembled student file. Server peak counts residen
 | initial | consistent-decision | 3429006336 | 2146507680 | 5840781312 | 2039.54 | 624.0 | 54.94 | 1.31 | 218 |
 | initial | assignment | 3429006336 | 2146507680 | 5814726656 | 2039.54 | 624.0 | 54.94 | 1.33 | 216 |
 | initial | recenter | 3429006336 | 2146507680 | 5879988224 | 2039.54 | 624.0 | 54.94 | 1.34 | 218 |
+| initial | misassigned | 3429006336 | 2146507680 | 5788459008 | 2039.54 | 624.0 | 54.94 | 1.34 | 218 |
 | repeat | original | 3429006336 | 2146507680 | 5486895104 | 2039.54 | 624.0 | 54.94 | 1.32 | 176 |
 | repeat | guided | 3429006336 | 2146507680 | 5435170816 | 2039.54 | 624.0 | 54.94 | 1.34 | 212 |
 | repeat | consistent-decision | 3429006336 | 2146507680 | 5385281536 | 2039.54 | 624.0 | 54.94 | 1.34 | 218 |
 | repeat | assignment | 3429006336 | 2146507680 | 5364555776 | 2039.54 | 624.0 | 54.94 | 1.35 | 212 |
 | repeat | recenter | 3429006336 | 2146507680 | 5337382912 | 2039.54 | 624.0 | 54.94 | 1.32 | 220 |
+| repeat | misassigned | 3429006336 | 2146507680 | 5389021184 | 2039.54 | 624.0 | 54.94 | 1.31 | 214 |
 
 | Panel and model | Forms | Calls | Tokens | Limit | Seconds | Right | Teacher right | Kept | Lost | Pairs | Teacher pairs | Kept | Lost |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -109631,11 +109791,13 @@ The GPU server loads only the assembled student file. Server peak counts residen
 | initial consistent-decision | 3 | 1082 | 2545 | 0 | 25.9 | 162 | 268 | 133 | 135 | 29 | 134 | 25 | 109 |
 | initial assignment | 3 | 1080 | 2641 | 1 | 26.8 | 147 | 268 | 119 | 149 | 14 | 134 | 11 | 123 |
 | initial recenter | 3 | 1082 | 2570 | 1 | 26.3 | 158 | 268 | 127 | 141 | 26 | 134 | 20 | 114 |
+| initial misassigned | 3 | 1082 | 2583 | 0 | 26.4 | 146 | 268 | 119 | 149 | 12 | 134 | 10 | 124 |
 | repeat original | 3 | 1040 | 5156 | 68 | 39.0 | 107 | 274 | 83 | 191 | 10 | 136 | 9 | 127 |
 | repeat guided | 3 | 1076 | 3952 | 14 | 31.9 | 111 | 274 | 94 | 180 | 12 | 136 | 9 | 127 |
 | repeat consistent-decision | 3 | 1082 | 2553 | 0 | 24.4 | 166 | 274 | 139 | 135 | 32 | 136 | 29 | 107 |
 | repeat assignment | 3 | 1076 | 2589 | 0 | 25.6 | 158 | 274 | 132 | 142 | 24 | 136 | 22 | 114 |
 | repeat recenter | 3 | 1084 | 2559 | 0 | 25.3 | 163 | 274 | 136 | 138 | 29 | 136 | 26 | 110 |
+| repeat misassigned | 3 | 1078 | 2590 | 1 | 25.6 | 148 | 274 | 123 | 151 | 14 | 136 | 13 | 123 |
 
 Compare assignment to each reference under the same interface. Strict scoring is primary. Parsed scores use the closed game and lookup rule on the final turn only. Intervals are descriptive paired resamples of problem indices.
 
@@ -109645,18 +109807,22 @@ Compare assignment to each reference under the same interface. Strict scoring is
 | initial | strict | guided | 7 | 4 | 6 | -2 | -7 | 3 |
 | initial | strict | consistent-decision | 11 | 0 | 14 | -14 | -20 | -9 |
 | initial | strict | recenter | 10 | 1 | 10 | -9 | -14 | -3 |
+| initial | strict | misassigned | 8 | 3 | 2 | 1 | -4 | 6 |
 | initial | parsed | original | 12 | 3 | 10 | -7 | -12 | -2 |
 | initial | parsed | guided | 11 | 4 | 9 | -5 | -11 | 1 |
 | initial | parsed | consistent-decision | 15 | 0 | 10 | -10 | -16 | -5 |
 | initial | parsed | recenter | 14 | 1 | 6 | -5 | -9 | 0 |
+| initial | parsed | misassigned | 11 | 4 | 4 | 0 | -6 | 6 |
 | repeat | strict | original | 7 | 15 | 2 | 13 | 8 | 18 |
 | repeat | strict | guided | 7 | 15 | 2 | 13 | 7 | 18 |
 | repeat | strict | consistent-decision | 20 | 2 | 9 | -7 | -13 | -2 |
 | repeat | strict | recenter | 20 | 2 | 6 | -4 | -10 | 1 |
+| repeat | strict | misassigned | 12 | 10 | 1 | 9 | 3 | 14 |
 | repeat | parsed | original | 13 | 13 | 3 | 10 | 5 | 15 |
 | repeat | parsed | guided | 11 | 15 | 3 | 12 | 6 | 18 |
 | repeat | parsed | consistent-decision | 23 | 3 | 6 | -3 | -9 | 2 |
 | repeat | parsed | recenter | 24 | 2 | 2 | 0 | -4 | 4 |
+| repeat | parsed | misassigned | 19 | 7 | 2 | 5 | -1 | 10 |
 
 | Panel | Model | Forms | Strict pairs | Parsed pairs | Strict teacher | Parsed teacher | Strict kept | Parsed kept | Parsed lost |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -109665,11 +109831,13 @@ Compare assignment to each reference under the same interface. Strict scoring is
 | initial | consistent-decision | 3 | 29 | 29 | 134 | 134 | 25 | 25 | 109 |
 | initial | assignment | 3 | 14 | 19 | 134 | 134 | 11 | 15 | 119 |
 | initial | recenter | 3 | 26 | 26 | 134 | 134 | 20 | 20 | 114 |
+| initial | misassigned | 3 | 12 | 18 | 134 | 134 | 10 | 15 | 119 |
 | repeat | original | 3 | 10 | 19 | 136 | 136 | 9 | 16 | 120 |
 | repeat | guided | 3 | 12 | 17 | 136 | 136 | 9 | 14 | 122 |
 | repeat | consistent-decision | 3 | 32 | 32 | 136 | 136 | 29 | 29 | 107 |
 | repeat | assignment | 3 | 24 | 28 | 136 | 136 | 22 | 26 | 110 |
 | repeat | recenter | 3 | 29 | 29 | 136 | 136 | 26 | 26 | 110 |
+| repeat | misassigned | 3 | 14 | 23 | 136 | 136 | 13 | 21 | 115 |
 
 | Panel | Model | Forms | Skill | Earned | Changed | Correct changes | Wrong changes | Strict right | Parsed right | Strict pairs | Parsed pairs | Parsed teacher | Kept |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -109683,6 +109851,8 @@ Compare assignment to each reference under the same interface. Strict scoring is
 | initial | assignment | 3 | game | 144 | 15 | 15 | 0 | 28 | 33 | 4 | 9 | 20 | 7 |
 | initial | recenter | 3 | lookup | 74 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
 | initial | recenter | 3 | game | 144 | 0 | 0 | 0 | 39 | 39 | 15 | 15 | 20 | 11 |
+| initial | misassigned | 3 | lookup | 74 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 18 | 0 |
+| initial | misassigned | 3 | game | 144 | 9 | 9 | 0 | 24 | 30 | 0 | 6 | 20 | 5 |
 | repeat | original | 3 | lookup | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
 | repeat | original | 3 | game | 128 | 83 | 83 | 0 | 0 | 23 | 0 | 9 | 21 | 7 |
 | repeat | guided | 3 | lookup | 68 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
@@ -109693,6 +109863,8 @@ Compare assignment to each reference under the same interface. Strict scoring is
 | repeat | assignment | 3 | game | 144 | 9 | 9 | 0 | 36 | 40 | 12 | 16 | 21 | 15 |
 | repeat | recenter | 3 | lookup | 76 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
 | repeat | recenter | 3 | game | 144 | 0 | 0 | 0 | 40 | 40 | 16 | 16 | 21 | 14 |
+| repeat | misassigned | 3 | lookup | 70 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
+| repeat | misassigned | 3 | game | 144 | 10 | 10 | 0 | 25 | 34 | 1 | 10 | 21 | 9 |
 
 | Panel and model | Forms | Skill | Teacher pairs | Kept | Wrong move | Wrong answer | Limit | Other format |
 |---|---|---|---:|---:|---:|---:|---:|---:|
@@ -109736,6 +109908,14 @@ Compare assignment to each reference under the same interface. Strict scoring is
 | initial recenter | 3 | lookup | 18 | 0 | 7 | 9 | 0 | 2 |
 | initial recenter | 3 | game | 20 | 11 | 0 | 9 | 0 | 0 |
 | initial recenter | 3 | all | 134 | 20 | 7 | 105 | 0 | 2 |
+| initial misassigned | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial misassigned | 3 | order | 24 | 10 | 0 | 14 | 0 | 0 |
+| initial misassigned | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial misassigned | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| initial misassigned | 3 | reading | 24 | 0 | 0 | 24 | 0 | 0 |
+| initial misassigned | 3 | lookup | 18 | 0 | 8 | 8 | 0 | 2 |
+| initial misassigned | 3 | game | 20 | 0 | 0 | 13 | 0 | 7 |
+| initial misassigned | 3 | all | 134 | 10 | 8 | 107 | 0 | 9 |
 | repeat original | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
 | repeat original | 3 | order | 24 | 9 | 0 | 15 | 0 | 0 |
 | repeat original | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
@@ -109776,6 +109956,27 @@ Compare assignment to each reference under the same interface. Strict scoring is
 | repeat recenter | 3 | lookup | 20 | 0 | 7 | 9 | 0 | 4 |
 | repeat recenter | 3 | game | 21 | 14 | 0 | 7 | 0 | 0 |
 | repeat recenter | 3 | all | 136 | 26 | 7 | 99 | 0 | 4 |
+| repeat misassigned | 3 | arithmetic | 24 | 0 | 0 | 24 | 0 | 0 |
+| repeat misassigned | 3 | order | 24 | 11 | 0 | 13 | 0 | 0 |
+| repeat misassigned | 3 | riddle | 23 | 0 | 0 | 23 | 0 | 0 |
+| repeat misassigned | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| repeat misassigned | 3 | reading | 24 | 1 | 0 | 23 | 0 | 0 |
+| repeat misassigned | 3 | lookup | 20 | 0 | 8 | 8 | 0 | 4 |
+| repeat misassigned | 3 | game | 21 | 1 | 0 | 12 | 0 | 8 |
+| repeat misassigned | 3 | all | 136 | 13 | 8 | 103 | 0 | 12 |
+
+**Can we repair a choice while protecting earlier decisions?** [Protocol](ACTIVATIONS.md#can-we-repair-a-choice-while-protecting-earlier-decisions).
+
+<a id="can-we-repair-a-choice-while-protecting-earlier-decisions"></a>
+
+These are next-token decisions on training histories supplied to the runtime. The first row group uses the file before repair. Each subsequent file must reproduce the input to the edited projection byte for byte. Lost and gained count correct top choices relative to that first file. Changed also counts transitions between wrong answers. Drift measures the shift in the two exit logits. The B-first exits are repair targets. The other 768 steps are controls.
+
+| File | Step | Count | Before | After | Lost | Gained | Changed | RMS drift | Peak drift |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| consistent-decision | A first | 192 | 180 | 180 | 0 | 0 | 0 | 0.00000 | 0.00000 |
+| consistent-decision | B first | 192 | 95 | 95 | 0 | 0 | 0 | 0.00000 | 0.00000 |
+| consistent-decision | stop | 384 | 384 | 384 | 0 | 0 | 0 | 0.00000 | 0.00000 |
+| consistent-decision | scanner | 192 | 192 | 192 | 0 | 0 | 0 | 0.00000 | 0.00000 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

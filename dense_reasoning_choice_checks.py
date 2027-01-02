@@ -5,6 +5,7 @@ from collections import Counter
 
 import dense_reasoning_choice_game as g
 import dense_reasoning_choice_swap as v
+import dense_reasoning_protection as protect
 import dense_reasoning_rule as rule
 import dense_reasoning_rule_fresh as transfer
 from dense_channel_report import table
@@ -18,6 +19,9 @@ FRESH = "does-the-exit-edit-transfer-to-unfamiliar-signals"
 def milestones():
     for task in (*v.jobs(), *g.students(), g.teacher(), *transfer.jobs()):
         yield task.marker
+    for unit in (g, transfer.game()):
+        for pair in unit.parts():
+            yield unit.trial(g.TEACHER, *pair).marker(g.DIRECT)
 
 
 def effects(rank, arm):
@@ -154,12 +158,23 @@ def games(fresh=False):
     rows, totals, matched, costs = [], [], [], []
     summary = {}
     tendencies = []
-    arms = transfer.ARMS if fresh else (*g.ARMS, *rule.ARMS)
+    arms = (*(transfer.ARMS if fresh else (*g.ARMS, *rule.ARMS)), *protect.ARMS)
     for arm in (*arms, g.TEACHER):
-        unit = transfer.game() if fresh else rule.gameplay() if arm in rule.ARMS else g
-        if not unit.marker(arm).exists():
+        if arm in protect.ARMS:
+            unit = protect.gameplay(fresh)
+        else:
+            unit = transfer.game() if fresh else rule.gameplay() if arm in rule.ARMS else g
+        if unit.marker(arm).exists():
+            info = unit.checked(arm)
+            modes = unit.modes(arm)
+        elif arm == g.TEACHER and all(
+            unit.trial(arm, *pair).marker(g.DIRECT).exists() for pair in unit.parts()
+        ):
+            # The direct arm finishes first. outcomes() authenticates all twelve
+            # records before any counts are returned. Never score a partial arm.
+            modes = [g.DIRECT]
+        else:
             continue
-        info = unit.checked(arm)
         if arm != g.TEACHER:
             costs.append(
                 row(
@@ -171,7 +186,7 @@ def games(fresh=False):
                     f"{info['start']:.2f}",
                 )
             )
-        for mode in unit.modes(arm):
+        for mode in modes:
             wins, measure = outcomes(arm, mode, unit)
             tendencies.extend(bias(arm, mode, k, unit) for k in g.LAYOUTS)
             rows.extend(measure)
@@ -210,6 +225,8 @@ def games(fresh=False):
         f'<a id="{anchor}"></a>',
         "",
         "The same 24 new rooms appear under all four layouts. Relabel exchanges the exit letters in the rules. Reverse changes the order of the two clauses. Both applies both operations. A room requires the correct scanner and both correct exits in all three wordings. All requires that result in every layout. Inverted requires both exits wrong in the opposite direction in every wording after a successful scan. No parser is used.",
+        "",
+        "Direct allows 24 tokens per move. Deliberating allows 768. Each teacher budget appears only after all twelve layout and wording combinations pass validation.",
         "",
         *table("File/Budget/Plain/Relabel/Reverse/Both/All", totals, 2),
         "The following table counts the 72 room and wording combinations in each layout. Each combination has two signals. A twice and B twice mean the model ignored the change in the required exit. The three wordings share a room.",

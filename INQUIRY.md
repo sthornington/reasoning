@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[The 120B also stumbled when B came first.](#does-the-teacher-also-fail-when-b-comes-first)** At 24 tokens per move, both models solved 24 of 24 rooms in the familiar layout. Neither solved a room under all four layouts. Their errors went in opposite directions. [Random channel selection](#can-the-student-learn-when-to-change-its-decision) retained 24 teacher successes on the broader repeat, close to the ranked edit’s 29.
+
 **[Exchanging the rules in training repaired some games and broke others.](#can-training-on-swapped-rules-fix-the-exit-order-failure)** The student rose from zero to 13 of 24 rooms on each B-first layout. Only one room passed every layout. [On new rooms with unfamiliar signals](#does-the-exit-edit-transfer-to-unfamiliar-signals), none did.
 
 **[A decision edit more than doubled strict retention on the repeat.](#can-the-student-learn-when-to-change-its-decision)** The 2.15 GB student kept 25 and 29 teacher successes, up from 13 and nine. Most gains came from a game. [Describing exit B first](#does-the-student-follow-the-rule-if-the-exits-trade-places) took the student from 24 correct rooms to zero. [Swapping the selected channels](#which-channels-transmit-the-changed-decision) affected the choice in all 48 diagnostic pairs.
@@ -3224,6 +3226,26 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### Does the teacher also fail when B comes first?
+
+**Yes, at 24 tokens per move.** With the same scanner and exit rules, both models earned every observation. After seeing the signal they often repeated the same exit even when the correct answer changed. On the two B-first layouts the 120B teacher picked B twice in 122 of 144 room and wording combinations. The edited student picked A twice in 130.
+
+| Independent play, 24 tokens per move | A first | Letters exchanged | Clauses reversed | Both changed | All layouts |
+|---|---:|---:|---:|---:|---:|
+| 120B teacher | 24 | 1 | 4 | 23 | 0 |
+| 3B decision edit | 24 | 0 | 0 | 23 | 0 |
+| Rooms both solved | 24 | 0 | 0 | 22 | 0 |
+
+Every room requires both signals and all three wordings. The last column requires all four layouts. The equal totals of 23 in the fourth layout conceal one teacher success lost and one different room gained. When neither model solves a room across all layouts, teacher retention on that measure is undefined. The [full table](reports/cognition.md#does-the-student-follow-the-rule-if-the-exits-trade-places) separates the 768-token teacher test and shows each budget only after all 12 batches pass verification.
+
+### Can we repair a choice while protecting earlier decisions?
+
+We recorded the inputs to the last down projection on 960 training steps. The previous decision edit picked the right exit on 180 of 192 A-first steps and 95 of 192 B-first steps. It got all 192 scanner actions and all 384 stops right with the preceding history supplied.
+
+The new experiment fits the B-first choices while protecting the other steps and earlier training examples. It tests whether preserving scores on those inputs survives rounding and helps on independently played games. The 960 steps are a diagnostic. They do not count toward teacher retention.
+
+[How we constrain the correction](ACTIVATIONS.md#can-we-repair-a-choice-while-protecting-earlier-decisions) · [Recorded decisions and deployment results](reports/cognition.md#can-we-repair-a-choice-while-protecting-earlier-decisions)
+
 ### Can training on swapped rules fix the exit order failure?
 
 **Partially. The corrected student can respond to B-first rules but loses earlier successes.** We went back to 24 original training games. We exchanged the exit assignments and reordered the clauses independently. We changed the teacher’s reply from A to B or vice versa only when the rule required it. These extra examples use our knowledge of how the game works.
@@ -3235,20 +3257,23 @@ The previous edit favored A when B came first. In the training games with the tw
 | Previous decision edit | 24 | 0 | 0 | 23 | 0 |
 | Correct bias only | 13 | 2 | 4 | 19 | 0 |
 | Correct bias and direction | 8 | 13 | 13 | 16 | 1 |
+| Misassign half the directions | 1 | 0 | 2 | 4 | 0 |
 
-On the two broader panels the corrected file kept 11 of 134 and 22 of 136 teacher successes. Against the previous decision edit it lost 14 and gained none on the first, then lost nine and gained two on the repeat. Correcting only the overall bias kept 20 and 26 respectively. Reducing training error across layouts was a poor guide to preserving the rest of the model.
+On the two broader panels the corrected file kept 11 of 134 and 22 of 136 teacher successes. Against the previous decision edit it lost 14 and gained none on the first, then lost nine and gained two on the repeat. Correcting only the overall bias kept 20 and 26 respectively. Misassigning half the directions kept 10 and 13. Reducing training error across layouts was a poor guide to preserving the rest of the model.
 
 [How the corrections were fitted](ACTIVATIONS.md#can-training-on-swapped-rules-fix-the-exit-order-failure) · [Training estimates and independent losses](reports/cognition.md#can-training-on-swapped-rules-fix-the-exit-order-failure)
 
 ### Does the exit edit transfer to unfamiliar signals?
 
-**Neither edit solved a new room across all four rule layouts.** We froze the files and drew 24 more rooms with eight different signal words. Each count requires a valid scan and both correct exits in all three phrasings. A room must pass 24 combinations of layout, signal and phrasing to reach the final column.
+**None of the initial corrections solved a new room across all four rule layouts.** We froze the files and drew 24 more rooms with eight different signal words. Each count requires a valid scan and both correct exits in all three phrasings. A room must pass 24 combinations of layout, signal and phrasing to reach the final column.
 
 | Fresh rooms | A first | Letters exchanged | Clauses reversed | Both changed | All layouts |
 |---|---:|---:|---:|---:|---:|
 | Original GGUF | 0 | 0 | 0 | 0 | 0 |
 | Previous decision edit | 17 | 0 | 0 | 22 | 0 |
+| Correct bias only | 16 | 2 | 0 | 11 | 0 |
 | Correct bias and direction | 7 | 6 | 4 | 11 | 0 |
+| Misassign half the directions | 1 | 0 | 0 | 0 | 0 |
 
 These are independent game scores. The broader teacher retention counts above refer to different problems. The new draw changes both the signals and the rooms, so it cannot isolate the contribution of unfamiliar words.
 
@@ -3263,11 +3288,12 @@ These are independent game scores. The broader teacher retention counts above re
 | Original | 13 | 9 | 0 | 0 |
 | Response only | 13 | 9 | 0 | 0 |
 | Reverse half of the training changes | 10 | 10 | 2 | 1 |
-| Learn the teacher’s changes | 25 | 29 | 16 | 18 |
+| Learn the changes on 576 random channels | 22 | 24 | 12 | 11 |
+| Learn the changes on 576 ranked channels | 25 | 29 | 16 | 18 |
 
 A success requires the two sides of a problem in three wordings. The student gets up to 24 tokens per move and the 120B teacher gets up to 768. Both earn their own follow-ups. Scores are strict, with no parser. These panels have been used repeatedly during development.
 
-The decision edit gained 18 teacher successes and lost six against the original on the first panel. On the second it gained 22 and lost two. The net gains of 12 and 20 have descriptive paired 95% intervals of 5 to 19 and 15 to 24. Outside games it retained nine ordering pairs initially and ten ordering pairs plus one reading pair on the repeat. The same decision fit with the earlier sensitivity ranking kept 24 and 29 total pairs. The two rankings give similar results here. There were no complete arithmetic, riddle or lookup successes in common with the teacher. The teacher supplied no complete grid pairs to compare.
+The decision edit gained 18 teacher successes and lost six against the original on the first panel. On the second it gained 22 and lost two. The net gains of 12 and 20 have descriptive paired 95% intervals of 5 to 19 and 15 to 24. Outside games it retained nine ordering pairs initially and ten ordering pairs plus one reading pair on the repeat. The same decision fit with the earlier sensitivity ranking kept 24 and 29 total pairs. The two rankings give similar results here. Using a random set of channels with the same decision fit retained 22 and 24. The ranked advantage of three and five has descriptive paired 95% intervals from −4 to 11 and −1 to 11. Both intervals include zero. One random draw leaves the value of ranking unresolved. There were no complete arithmetic, riddle or lookup successes in common with the teacher. The teacher supplied no complete grid pairs to compare.
 
 The edited file remained 2,146,507,680 bytes. On the GB10 its generation calls took 25.9 and 24.4 seconds across the panels, compared with 37.6 and 39.0 for the original. The edit roughly halved generated tokens and had zero replies at the limit. These are single runs with different output lengths.
 
@@ -3299,7 +3325,7 @@ The same comparison in the original file favored the control on only five of 24 
 
 Each row uses the same 24 rooms. A correct room requires both possible signals and all three scanner wordings. When B came first, the decision edit chose A for both signals in 130 of 144 room and wording combinations. It reversed the two answers ten times, chose B twice in two combinations, and got both right only twice. This pattern suggests a bias toward A when the familiar order changes. No student file in this comparison solved a room across all four layouts.
 
-[Rule test](ACTIVATIONS.md#does-the-student-follow-the-rule-if-the-exits-trade-places) · [Student scores and teacher comparison when available](reports/cognition.md#does-the-student-follow-the-rule-if-the-exits-trade-places)
+[Rule test](ACTIVATIONS.md#does-the-student-follow-the-rule-if-the-exits-trade-places) · [Student scores and teacher comparison](reports/cognition.md#does-the-student-follow-the-rule-if-the-exits-trade-places)
 
 ### Can the edit compensate for different inputs?
 

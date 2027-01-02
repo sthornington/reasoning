@@ -14,6 +14,7 @@ import dense_reasoning_matrix_report as matrix_report
 import dense_reasoning_native as native
 import dense_reasoning_output_report as full_reply
 import dense_reasoning_precision as files
+import dense_reasoning_protect_report as protection
 import dense_reasoning_reserve as reserve
 import dense_reasoning_restore as restore
 import dense_reasoning_rule_report as rule_report
@@ -73,6 +74,7 @@ def milestones():
     yield from lattice.milestones()
     yield from choice.milestones()
     yield from rule_report.milestones()
+    yield from protection.milestones()
     yield swap_report.analysis.DONE
     yield files.r.DONE
     yield restore.DONE
@@ -358,6 +360,7 @@ def report():
         *lattice.training_report(assessment),
         *choice.report(assessment),
         *rule_report.report(assessment),
+        *protection.report(assessment),
     ]
 
 
