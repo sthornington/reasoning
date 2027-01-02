@@ -299,6 +299,7 @@ def recent(previous, changed):
         three.response_sort,
         three.response_support,
         three.four_operands,
+        three.device_motion,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):

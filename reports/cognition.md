@@ -101544,6 +101544,202 @@ Independent seven-block deployment on 4 families per skill across three phrasing
 | cpu | 7 | repair | deliberating | lookup | 4 | 0 | 4 |
 | cpu | 7 | repair | deliberating | game | 3 | 0 | 3 |
 
+Independent seven-block deployment on 24 families per skill across three phrasings. One action layer is included in each size. Peak RSS measures host memory. Timing includes repeat checks. Replay agreement counts all possible inputs, including unearned turns. The original file reproduced its scores when reopened.
+
+| Run | Depth | Fit | Parameters | Bytes | Seconds | ms per request | Peak RSS MiB | Requests | Same action | Max score error |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| gpu | 7 | pooled | 595613705 | 279074600 | 4.860 | 4.2 | 691.5 | 1152 | 841 | 0.827 |
+| gpu | 7 | deep | 595613705 | 279074600 | 4.839 | 4.2 | 691.6 | 1152 | 818 | 0.712 |
+| gpu | 7 | self | 595613705 | 279074600 | 4.732 | 4.1 | 691.6 | 1152 | 815 | 0.752 |
+| gpu | 7 | shuffled | 595613705 | 279074600 | 4.842 | 4.2 | 691.8 | 1152 | 857 | 0.62 |
+| gpu | 7 | oriented | 595613705 | 279074600 | 4.813 | 4.2 | 691.5 | 1152 | 838 | 0.827 |
+| gpu | 7 | drop | 595613705 | 279074600 | 4.796 | 4.2 | 691.8 | 1152 | 918 | 1.92 |
+| gpu | 7 | random | 595613705 | 279074600 | 4.894 | 4.2 | 691.2 | 1152 | 844 | 0.835 |
+| gpu | 7 | norm | 595613705 | 279074600 | 4.857 | 4.2 | 691.7 | 1152 | 803 | 0.993 |
+| gpu | 7 | repair | 595613705 | 279074600 | 4.754 | 4.1 | 692.0 | 1152 | 840 | 0.827 |
+
+| Run | Depth | Fit | replication | rephrased | third | Right | Pairs | Arithmetic | Order | Riddle | Grid | Reading | Lookup | Game |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| gpu | 7 | pooled | 27 | 20 | 14 | 75 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| gpu | 7 | deep | 24 | 20 | 14 | 78 | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
+| gpu | 7 | self | 23 | 20 | 15 | 90 | 5 | 0 | 0 | 3 | 0 | 1 | 0 | 1 |
+| gpu | 7 | shuffled | 28 | 20 | 11 | 75 | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
+| gpu | 7 | oriented | 26 | 22 | 16 | 70 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| gpu | 7 | drop | 0 | 1 | 1 | 53 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gpu | 7 | random | 25 | 13 | 15 | 69 | 3 | 0 | 2 | 1 | 0 | 0 | 0 | 0 |
+| gpu | 7 | norm | 8 | 12 | 9 | 93 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+| gpu | 7 | repair | 26 | 22 | 14 | 76 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+
+| Run | Depth | Fit | Kept from pooled | Gained | Lost | Net | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| gpu | 7 | deep | 2 | 1 | 0 | 1 | 0 | 3 |
+| gpu | 7 | self | 2 | 3 | 0 | 3 | 0 | 6 |
+| gpu | 7 | shuffled | 2 | 1 | 0 | 1 | 0 | 3 |
+| gpu | 7 | oriented | 2 | 0 | 0 | 0 | 0 | 0 |
+| gpu | 7 | drop | 0 | 0 | 2 | -2 | -5 | 0 |
+| gpu | 7 | random | 1 | 2 | 1 | 1 | -2 | 5 |
+| gpu | 7 | norm | 0 | 1 | 2 | -1 | -3 | 0 |
+| gpu | 7 | repair | 2 | 0 | 0 | 0 | 0 | 0 |
+
+| Run | Depth | Fit | Teacher | Right | Kept | Lost | Pairs | Kept | Lost | Extra pairs |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| gpu | 7 | pooled | direct | 210 | 37 | 173 | 49 | 0 | 49 | 2 |
+| gpu | 7 | deep | direct | 210 | 38 | 172 | 49 | 0 | 49 | 3 |
+| gpu | 7 | self | direct | 210 | 52 | 158 | 49 | 2 | 47 | 3 |
+| gpu | 7 | shuffled | direct | 210 | 35 | 175 | 49 | 0 | 49 | 3 |
+| gpu | 7 | oriented | direct | 210 | 34 | 176 | 49 | 0 | 49 | 2 |
+| gpu | 7 | drop | direct | 210 | 20 | 190 | 49 | 0 | 49 | 0 |
+| gpu | 7 | random | direct | 210 | 33 | 177 | 49 | 2 | 47 | 1 |
+| gpu | 7 | norm | direct | 210 | 29 | 181 | 49 | 1 | 48 | 0 |
+| gpu | 7 | repair | direct | 210 | 37 | 173 | 49 | 0 | 49 | 2 |
+| gpu | 7 | pooled | deliberating | 274 | 51 | 223 | 136 | 2 | 134 | 0 |
+| gpu | 7 | deep | deliberating | 274 | 54 | 220 | 136 | 3 | 133 | 0 |
+| gpu | 7 | self | deliberating | 274 | 66 | 208 | 136 | 5 | 131 | 0 |
+| gpu | 7 | shuffled | deliberating | 274 | 50 | 224 | 136 | 3 | 133 | 0 |
+| gpu | 7 | oriented | deliberating | 274 | 46 | 228 | 136 | 2 | 134 | 0 |
+| gpu | 7 | drop | deliberating | 274 | 30 | 244 | 136 | 0 | 136 | 0 |
+| gpu | 7 | random | deliberating | 274 | 45 | 229 | 136 | 3 | 133 | 0 |
+| gpu | 7 | norm | deliberating | 274 | 69 | 205 | 136 | 1 | 135 | 0 |
+| gpu | 7 | repair | deliberating | 274 | 52 | 222 | 136 | 2 | 134 | 0 |
+
+| Run | Depth | Teacher | Deep compared with | Kept | Gained | Lost | Net | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| gpu | 7 | direct | pooled | 0 | 0 | 0 | 0 | 0 | 0 |
+| gpu | 7 | direct | self | 0 | 0 | 2 | -2 | -5 | 0 |
+| gpu | 7 | direct | shuffled | 0 | 0 | 0 | 0 | 0 | 0 |
+| gpu | 7 | deliberating | pooled | 2 | 1 | 0 | 1 | 0 | 3 |
+| gpu | 7 | deliberating | self | 2 | 1 | 3 | -2 | -6 | 1 |
+| gpu | 7 | deliberating | shuffled | 3 | 0 | 0 | 0 | 0 | 0 |
+
+| Run | Depth | Fit | Teacher | Skill | Teacher pairs | Kept | Lost |
+|---|---|---|---|---|---:|---:|---:|
+| gpu | 7 | pooled | direct | arithmetic | 0 | 0 | 0 |
+| gpu | 7 | pooled | direct | order | 10 | 0 | 10 |
+| gpu | 7 | pooled | direct | riddle | 0 | 0 | 0 |
+| gpu | 7 | pooled | direct | grid | 1 | 0 | 1 |
+| gpu | 7 | pooled | direct | reading | 7 | 0 | 7 |
+| gpu | 7 | pooled | direct | lookup | 7 | 0 | 7 |
+| gpu | 7 | pooled | direct | game | 24 | 0 | 24 |
+| gpu | 7 | deep | direct | arithmetic | 0 | 0 | 0 |
+| gpu | 7 | deep | direct | order | 10 | 0 | 10 |
+| gpu | 7 | deep | direct | riddle | 0 | 0 | 0 |
+| gpu | 7 | deep | direct | grid | 1 | 0 | 1 |
+| gpu | 7 | deep | direct | reading | 7 | 0 | 7 |
+| gpu | 7 | deep | direct | lookup | 7 | 0 | 7 |
+| gpu | 7 | deep | direct | game | 24 | 0 | 24 |
+| gpu | 7 | self | direct | arithmetic | 0 | 0 | 0 |
+| gpu | 7 | self | direct | order | 10 | 0 | 10 |
+| gpu | 7 | self | direct | riddle | 0 | 0 | 0 |
+| gpu | 7 | self | direct | grid | 1 | 0 | 1 |
+| gpu | 7 | self | direct | reading | 7 | 1 | 6 |
+| gpu | 7 | self | direct | lookup | 7 | 0 | 7 |
+| gpu | 7 | self | direct | game | 24 | 1 | 23 |
+| gpu | 7 | shuffled | direct | arithmetic | 0 | 0 | 0 |
+| gpu | 7 | shuffled | direct | order | 10 | 0 | 10 |
+| gpu | 7 | shuffled | direct | riddle | 0 | 0 | 0 |
+| gpu | 7 | shuffled | direct | grid | 1 | 0 | 1 |
+| gpu | 7 | shuffled | direct | reading | 7 | 0 | 7 |
+| gpu | 7 | shuffled | direct | lookup | 7 | 0 | 7 |
+| gpu | 7 | shuffled | direct | game | 24 | 0 | 24 |
+| gpu | 7 | oriented | direct | arithmetic | 0 | 0 | 0 |
+| gpu | 7 | oriented | direct | order | 10 | 0 | 10 |
+| gpu | 7 | oriented | direct | riddle | 0 | 0 | 0 |
+| gpu | 7 | oriented | direct | grid | 1 | 0 | 1 |
+| gpu | 7 | oriented | direct | reading | 7 | 0 | 7 |
+| gpu | 7 | oriented | direct | lookup | 7 | 0 | 7 |
+| gpu | 7 | oriented | direct | game | 24 | 0 | 24 |
+| gpu | 7 | drop | direct | arithmetic | 0 | 0 | 0 |
+| gpu | 7 | drop | direct | order | 10 | 0 | 10 |
+| gpu | 7 | drop | direct | riddle | 0 | 0 | 0 |
+| gpu | 7 | drop | direct | grid | 1 | 0 | 1 |
+| gpu | 7 | drop | direct | reading | 7 | 0 | 7 |
+| gpu | 7 | drop | direct | lookup | 7 | 0 | 7 |
+| gpu | 7 | drop | direct | game | 24 | 0 | 24 |
+| gpu | 7 | random | direct | arithmetic | 0 | 0 | 0 |
+| gpu | 7 | random | direct | order | 10 | 2 | 8 |
+| gpu | 7 | random | direct | riddle | 0 | 0 | 0 |
+| gpu | 7 | random | direct | grid | 1 | 0 | 1 |
+| gpu | 7 | random | direct | reading | 7 | 0 | 7 |
+| gpu | 7 | random | direct | lookup | 7 | 0 | 7 |
+| gpu | 7 | random | direct | game | 24 | 0 | 24 |
+| gpu | 7 | norm | direct | arithmetic | 0 | 0 | 0 |
+| gpu | 7 | norm | direct | order | 10 | 1 | 9 |
+| gpu | 7 | norm | direct | riddle | 0 | 0 | 0 |
+| gpu | 7 | norm | direct | grid | 1 | 0 | 1 |
+| gpu | 7 | norm | direct | reading | 7 | 0 | 7 |
+| gpu | 7 | norm | direct | lookup | 7 | 0 | 7 |
+| gpu | 7 | norm | direct | game | 24 | 0 | 24 |
+| gpu | 7 | repair | direct | arithmetic | 0 | 0 | 0 |
+| gpu | 7 | repair | direct | order | 10 | 0 | 10 |
+| gpu | 7 | repair | direct | riddle | 0 | 0 | 0 |
+| gpu | 7 | repair | direct | grid | 1 | 0 | 1 |
+| gpu | 7 | repair | direct | reading | 7 | 0 | 7 |
+| gpu | 7 | repair | direct | lookup | 7 | 0 | 7 |
+| gpu | 7 | repair | direct | game | 24 | 0 | 24 |
+| gpu | 7 | pooled | deliberating | arithmetic | 24 | 0 | 24 |
+| gpu | 7 | pooled | deliberating | order | 24 | 0 | 24 |
+| gpu | 7 | pooled | deliberating | riddle | 23 | 2 | 21 |
+| gpu | 7 | pooled | deliberating | grid | 0 | 0 | 0 |
+| gpu | 7 | pooled | deliberating | reading | 24 | 0 | 24 |
+| gpu | 7 | pooled | deliberating | lookup | 20 | 0 | 20 |
+| gpu | 7 | pooled | deliberating | game | 21 | 0 | 21 |
+| gpu | 7 | deep | deliberating | arithmetic | 24 | 0 | 24 |
+| gpu | 7 | deep | deliberating | order | 24 | 0 | 24 |
+| gpu | 7 | deep | deliberating | riddle | 23 | 3 | 20 |
+| gpu | 7 | deep | deliberating | grid | 0 | 0 | 0 |
+| gpu | 7 | deep | deliberating | reading | 24 | 0 | 24 |
+| gpu | 7 | deep | deliberating | lookup | 20 | 0 | 20 |
+| gpu | 7 | deep | deliberating | game | 21 | 0 | 21 |
+| gpu | 7 | self | deliberating | arithmetic | 24 | 0 | 24 |
+| gpu | 7 | self | deliberating | order | 24 | 0 | 24 |
+| gpu | 7 | self | deliberating | riddle | 23 | 3 | 20 |
+| gpu | 7 | self | deliberating | grid | 0 | 0 | 0 |
+| gpu | 7 | self | deliberating | reading | 24 | 1 | 23 |
+| gpu | 7 | self | deliberating | lookup | 20 | 0 | 20 |
+| gpu | 7 | self | deliberating | game | 21 | 1 | 20 |
+| gpu | 7 | shuffled | deliberating | arithmetic | 24 | 0 | 24 |
+| gpu | 7 | shuffled | deliberating | order | 24 | 0 | 24 |
+| gpu | 7 | shuffled | deliberating | riddle | 23 | 3 | 20 |
+| gpu | 7 | shuffled | deliberating | grid | 0 | 0 | 0 |
+| gpu | 7 | shuffled | deliberating | reading | 24 | 0 | 24 |
+| gpu | 7 | shuffled | deliberating | lookup | 20 | 0 | 20 |
+| gpu | 7 | shuffled | deliberating | game | 21 | 0 | 21 |
+| gpu | 7 | oriented | deliberating | arithmetic | 24 | 0 | 24 |
+| gpu | 7 | oriented | deliberating | order | 24 | 0 | 24 |
+| gpu | 7 | oriented | deliberating | riddle | 23 | 2 | 21 |
+| gpu | 7 | oriented | deliberating | grid | 0 | 0 | 0 |
+| gpu | 7 | oriented | deliberating | reading | 24 | 0 | 24 |
+| gpu | 7 | oriented | deliberating | lookup | 20 | 0 | 20 |
+| gpu | 7 | oriented | deliberating | game | 21 | 0 | 21 |
+| gpu | 7 | drop | deliberating | arithmetic | 24 | 0 | 24 |
+| gpu | 7 | drop | deliberating | order | 24 | 0 | 24 |
+| gpu | 7 | drop | deliberating | riddle | 23 | 0 | 23 |
+| gpu | 7 | drop | deliberating | grid | 0 | 0 | 0 |
+| gpu | 7 | drop | deliberating | reading | 24 | 0 | 24 |
+| gpu | 7 | drop | deliberating | lookup | 20 | 0 | 20 |
+| gpu | 7 | drop | deliberating | game | 21 | 0 | 21 |
+| gpu | 7 | random | deliberating | arithmetic | 24 | 0 | 24 |
+| gpu | 7 | random | deliberating | order | 24 | 2 | 22 |
+| gpu | 7 | random | deliberating | riddle | 23 | 1 | 22 |
+| gpu | 7 | random | deliberating | grid | 0 | 0 | 0 |
+| gpu | 7 | random | deliberating | reading | 24 | 0 | 24 |
+| gpu | 7 | random | deliberating | lookup | 20 | 0 | 20 |
+| gpu | 7 | random | deliberating | game | 21 | 0 | 21 |
+| gpu | 7 | norm | deliberating | arithmetic | 24 | 0 | 24 |
+| gpu | 7 | norm | deliberating | order | 24 | 1 | 23 |
+| gpu | 7 | norm | deliberating | riddle | 23 | 0 | 23 |
+| gpu | 7 | norm | deliberating | grid | 0 | 0 | 0 |
+| gpu | 7 | norm | deliberating | reading | 24 | 0 | 24 |
+| gpu | 7 | norm | deliberating | lookup | 20 | 0 | 20 |
+| gpu | 7 | norm | deliberating | game | 21 | 0 | 21 |
+| gpu | 7 | repair | deliberating | arithmetic | 24 | 0 | 24 |
+| gpu | 7 | repair | deliberating | order | 24 | 0 | 24 |
+| gpu | 7 | repair | deliberating | riddle | 23 | 2 | 21 |
+| gpu | 7 | repair | deliberating | grid | 0 | 0 | 0 |
+| gpu | 7 | repair | deliberating | reading | 24 | 0 | 24 |
+| gpu | 7 | repair | deliberating | lookup | 20 | 0 | 20 |
+| gpu | 7 | repair | deliberating | game | 21 | 0 | 21 |
+
 **Can sorting by a repeatable response preserve a decision across wording changes?** [Protocol](ACTIVATIONS.md#can-sorting-by-a-repeatable-response-preserve-a-decision-across-wording-changes).
 
 <a id="can-sorting-by-a-repeatable-response-preserve-a-decision-across-wording-changes"></a>
@@ -103174,6 +103370,465 @@ Among pairs that crossed but failed against all nine choices, count the competin
 | 11 | gated-repair | lookup | 15 | 7 | 2 |
 | 11 | gated-repair | game | 17 | 6 | 1 |
 
+Same-case comparison with the direct 120B teacher. Extras are successes outside the teacher set. Gain and loss comparisons below count only teacher successes.
+
+| Depth | Fit | Teacher right | Kept | Lost | Teacher pairs | Kept | Lost | Extras |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 4 | pooled | 219 | 47 | 172 | 55 | 0 | 55 | 1 |
+| 4 | gain | 219 | 45 | 174 | 55 | 0 | 55 | 4 |
+| 4 | drop | 219 | 35 | 184 | 55 | 1 | 54 | 1 |
+| 4 | reverse | 219 | 25 | 194 | 55 | 0 | 55 | 0 |
+| 4 | weak | 219 | 44 | 175 | 55 | 1 | 54 | 2 |
+| 4 | wording | 219 | 27 | 192 | 55 | 0 | 55 | 0 |
+| 4 | shuffled | 219 | 38 | 181 | 55 | 1 | 54 | 4 |
+| 4 | repair | 219 | 45 | 174 | 55 | 0 | 55 | 2 |
+| 4 | gated | 219 | 46 | 173 | 55 | 0 | 55 | 4 |
+| 4 | gated-shuffled | 219 | 38 | 181 | 55 | 1 | 54 | 4 |
+| 4 | wrong-groups | 219 | 47 | 172 | 55 | 0 | 55 | 1 |
+| 4 | gated-repair | 219 | 45 | 174 | 55 | 0 | 55 | 2 |
+| 7 | pooled | 219 | 69 | 150 | 55 | 2 | 53 | 3 |
+| 7 | gain | 219 | 52 | 167 | 55 | 0 | 55 | 2 |
+| 7 | drop | 219 | 41 | 178 | 55 | 0 | 55 | 0 |
+| 7 | reverse | 219 | 33 | 186 | 55 | 1 | 54 | 1 |
+| 7 | weak | 219 | 44 | 175 | 55 | 0 | 55 | 1 |
+| 7 | wording | 219 | 24 | 195 | 55 | 0 | 55 | 2 |
+| 7 | shuffled | 219 | 34 | 185 | 55 | 0 | 55 | 4 |
+| 7 | repair | 219 | 65 | 154 | 55 | 1 | 54 | 3 |
+| 7 | gated | 219 | 55 | 164 | 55 | 0 | 55 | 2 |
+| 7 | gated-shuffled | 219 | 37 | 182 | 55 | 0 | 55 | 4 |
+| 7 | wrong-groups | 219 | 58 | 161 | 55 | 1 | 54 | 3 |
+| 7 | gated-repair | 219 | 65 | 154 | 55 | 1 | 54 | 3 |
+| 9 | pooled | 219 | 64 | 155 | 55 | 1 | 54 | 10 |
+| 9 | gain | 219 | 40 | 179 | 55 | 0 | 55 | 6 |
+| 9 | drop | 219 | 35 | 184 | 55 | 1 | 54 | 1 |
+| 9 | reverse | 219 | 21 | 198 | 55 | 2 | 53 | 0 |
+| 9 | weak | 219 | 48 | 171 | 55 | 1 | 54 | 2 |
+| 9 | wording | 219 | 14 | 205 | 55 | 0 | 55 | 0 |
+| 9 | shuffled | 219 | 39 | 180 | 55 | 0 | 55 | 2 |
+| 9 | repair | 219 | 63 | 156 | 55 | 2 | 53 | 7 |
+| 9 | gated | 219 | 43 | 176 | 55 | 0 | 55 | 6 |
+| 9 | gated-shuffled | 219 | 41 | 178 | 55 | 0 | 55 | 2 |
+| 9 | wrong-groups | 219 | 44 | 175 | 55 | 1 | 54 | 2 |
+| 9 | gated-repair | 219 | 63 | 156 | 55 | 2 | 53 | 7 |
+| 11 | pooled | 219 | 69 | 150 | 55 | 2 | 53 | 7 |
+| 11 | gain | 219 | 48 | 171 | 55 | 1 | 54 | 5 |
+| 11 | drop | 219 | 43 | 176 | 55 | 1 | 54 | 0 |
+| 11 | reverse | 219 | 18 | 201 | 55 | 1 | 54 | 0 |
+| 11 | weak | 219 | 46 | 173 | 55 | 0 | 55 | 1 |
+| 11 | wording | 219 | 27 | 192 | 55 | 0 | 55 | 0 |
+| 11 | shuffled | 219 | 44 | 175 | 55 | 0 | 55 | 5 |
+| 11 | repair | 219 | 68 | 151 | 55 | 1 | 54 | 6 |
+| 11 | gated | 219 | 52 | 167 | 55 | 1 | 54 | 5 |
+| 11 | gated-shuffled | 219 | 47 | 172 | 55 | 0 | 55 | 5 |
+| 11 | wrong-groups | 219 | 57 | 162 | 55 | 2 | 53 | 7 |
+| 11 | gated-repair | 219 | 68 | 151 | 55 | 1 | 54 | 6 |
+
+| Depth | Fit | Base depth | Base | Kept | Gained | Lost | Net | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| 4 | pooled | 11 | pooled | 0 | 0 | 2 | -2 | -5 | 0 |
+| 4 | gain | 4 | pooled | 0 | 0 | 0 | 0 | 0 | 0 |
+| 4 | gain | 11 | pooled | 0 | 0 | 2 | -2 | -5 | 0 |
+| 4 | drop | 4 | pooled | 0 | 1 | 0 | 1 | 0 | 3 |
+| 4 | reverse | 4 | pooled | 0 | 0 | 0 | 0 | 0 | 0 |
+| 4 | weak | 4 | pooled | 0 | 1 | 0 | 1 | 0 | 3 |
+| 4 | wording | 4 | pooled | 0 | 0 | 0 | 0 | 0 | 0 |
+| 4 | shuffled | 4 | pooled | 0 | 1 | 0 | 1 | 0 | 3 |
+| 4 | repair | 4 | pooled | 0 | 0 | 0 | 0 | 0 | 0 |
+| 4 | repair | 11 | pooled | 0 | 0 | 2 | -2 | -5 | 0 |
+| 4 | gated | 4 | pooled | 0 | 0 | 0 | 0 | 0 | 0 |
+| 4 | gated | 4 | gain | 0 | 0 | 0 | 0 | 0 | 0 |
+| 4 | gated | 4 | gated-shuffled | 0 | 0 | 1 | -1 | -3 | 0 |
+| 4 | gated | 11 | pooled | 0 | 0 | 2 | -2 | -5 | 0 |
+| 4 | gated-shuffled | 4 | pooled | 0 | 1 | 0 | 1 | 0 | 3 |
+| 4 | wrong-groups | 4 | pooled | 0 | 0 | 0 | 0 | 0 | 0 |
+| 4 | gated-repair | 4 | pooled | 0 | 0 | 0 | 0 | 0 | 0 |
+| 7 | pooled | 11 | pooled | 1 | 1 | 1 | 0 | -3 | 3 |
+| 7 | gain | 7 | pooled | 0 | 0 | 2 | -2 | -5 | 0 |
+| 7 | gain | 11 | pooled | 0 | 0 | 2 | -2 | -5 | 0 |
+| 7 | drop | 7 | pooled | 0 | 0 | 2 | -2 | -5 | 0 |
+| 7 | reverse | 7 | pooled | 0 | 1 | 2 | -1 | -4 | 2 |
+| 7 | weak | 7 | pooled | 0 | 0 | 2 | -2 | -5 | 0 |
+| 7 | wording | 7 | pooled | 0 | 0 | 2 | -2 | -5 | 0 |
+| 7 | shuffled | 7 | pooled | 0 | 0 | 2 | -2 | -5 | 0 |
+| 7 | repair | 7 | pooled | 1 | 0 | 1 | -1 | -3 | 0 |
+| 7 | repair | 11 | pooled | 1 | 0 | 1 | -1 | -3 | 0 |
+| 7 | gated | 7 | pooled | 0 | 0 | 2 | -2 | -5 | 0 |
+| 7 | gated | 7 | gain | 0 | 0 | 0 | 0 | 0 | 0 |
+| 7 | gated | 7 | gated-shuffled | 0 | 0 | 0 | 0 | 0 | 0 |
+| 7 | gated | 11 | pooled | 0 | 0 | 2 | -2 | -5 | 0 |
+| 7 | gated-shuffled | 7 | pooled | 0 | 0 | 2 | -2 | -5 | 0 |
+| 7 | wrong-groups | 7 | pooled | 1 | 0 | 1 | -1 | -3 | 0 |
+| 7 | gated-repair | 7 | pooled | 1 | 0 | 1 | -1 | -3 | 0 |
+| 9 | pooled | 11 | pooled | 1 | 0 | 1 | -1 | -3 | 0 |
+| 9 | gain | 9 | pooled | 0 | 0 | 1 | -1 | -3 | 0 |
+| 9 | gain | 11 | pooled | 0 | 0 | 2 | -2 | -5 | 0 |
+| 9 | drop | 9 | pooled | 0 | 1 | 1 | 0 | -3 | 3 |
+| 9 | reverse | 9 | pooled | 0 | 2 | 1 | 1 | -2 | 5 |
+| 9 | weak | 9 | pooled | 1 | 0 | 0 | 0 | 0 | 0 |
+| 9 | wording | 9 | pooled | 0 | 0 | 1 | -1 | -3 | 0 |
+| 9 | shuffled | 9 | pooled | 0 | 0 | 1 | -1 | -3 | 0 |
+| 9 | repair | 9 | pooled | 1 | 1 | 0 | 1 | 0 | 3 |
+| 9 | repair | 11 | pooled | 2 | 0 | 0 | 0 | 0 | 0 |
+| 9 | gated | 9 | pooled | 0 | 0 | 1 | -1 | -3 | 0 |
+| 9 | gated | 9 | gain | 0 | 0 | 0 | 0 | 0 | 0 |
+| 9 | gated | 9 | gated-shuffled | 0 | 0 | 0 | 0 | 0 | 0 |
+| 9 | gated | 11 | pooled | 0 | 0 | 2 | -2 | -5 | 0 |
+| 9 | gated-shuffled | 9 | pooled | 0 | 0 | 1 | -1 | -3 | 0 |
+| 9 | wrong-groups | 9 | pooled | 1 | 0 | 0 | 0 | 0 | 0 |
+| 9 | gated-repair | 9 | pooled | 1 | 1 | 0 | 1 | 0 | 3 |
+| 11 | gain | 11 | pooled | 0 | 1 | 2 | -1 | -3 | 0 |
+| 11 | drop | 11 | pooled | 0 | 1 | 2 | -1 | -5 | 2 |
+| 11 | reverse | 11 | pooled | 0 | 1 | 2 | -1 | -5 | 2 |
+| 11 | weak | 11 | pooled | 0 | 0 | 2 | -2 | -5 | 0 |
+| 11 | wording | 11 | pooled | 0 | 0 | 2 | -2 | -5 | 0 |
+| 11 | shuffled | 11 | pooled | 0 | 0 | 2 | -2 | -5 | 0 |
+| 11 | repair | 11 | pooled | 1 | 0 | 1 | -1 | -3 | 0 |
+| 11 | gated | 11 | pooled | 0 | 1 | 2 | -1 | -3 | 0 |
+| 11 | gated | 11 | gain | 1 | 0 | 0 | 0 | 0 | 0 |
+| 11 | gated | 11 | gated-shuffled | 0 | 1 | 0 | 1 | 0 | 3 |
+| 11 | gated-shuffled | 11 | pooled | 0 | 0 | 2 | -2 | -5 | 0 |
+| 11 | wrong-groups | 11 | pooled | 2 | 0 | 0 | 0 | 0 | 0 |
+| 11 | gated-repair | 11 | pooled | 1 | 0 | 1 | -1 | -3 | 0 |
+
+| Depth | Fit | Skill | Teacher pairs | Kept | Lost |
+|---|---|---|---:|---:|---:|
+| 4 | pooled | arithmetic | 0 | 0 | 0 |
+| 4 | pooled | order | 13 | 0 | 13 |
+| 4 | pooled | riddle | 0 | 0 | 0 |
+| 4 | pooled | grid | 0 | 0 | 0 |
+| 4 | pooled | reading | 12 | 0 | 12 |
+| 4 | pooled | lookup | 6 | 0 | 6 |
+| 4 | pooled | game | 24 | 0 | 24 |
+| 4 | gain | arithmetic | 0 | 0 | 0 |
+| 4 | gain | order | 13 | 0 | 13 |
+| 4 | gain | riddle | 0 | 0 | 0 |
+| 4 | gain | grid | 0 | 0 | 0 |
+| 4 | gain | reading | 12 | 0 | 12 |
+| 4 | gain | lookup | 6 | 0 | 6 |
+| 4 | gain | game | 24 | 0 | 24 |
+| 4 | drop | arithmetic | 0 | 0 | 0 |
+| 4 | drop | order | 13 | 0 | 13 |
+| 4 | drop | riddle | 0 | 0 | 0 |
+| 4 | drop | grid | 0 | 0 | 0 |
+| 4 | drop | reading | 12 | 0 | 12 |
+| 4 | drop | lookup | 6 | 0 | 6 |
+| 4 | drop | game | 24 | 1 | 23 |
+| 4 | reverse | arithmetic | 0 | 0 | 0 |
+| 4 | reverse | order | 13 | 0 | 13 |
+| 4 | reverse | riddle | 0 | 0 | 0 |
+| 4 | reverse | grid | 0 | 0 | 0 |
+| 4 | reverse | reading | 12 | 0 | 12 |
+| 4 | reverse | lookup | 6 | 0 | 6 |
+| 4 | reverse | game | 24 | 0 | 24 |
+| 4 | weak | arithmetic | 0 | 0 | 0 |
+| 4 | weak | order | 13 | 1 | 12 |
+| 4 | weak | riddle | 0 | 0 | 0 |
+| 4 | weak | grid | 0 | 0 | 0 |
+| 4 | weak | reading | 12 | 0 | 12 |
+| 4 | weak | lookup | 6 | 0 | 6 |
+| 4 | weak | game | 24 | 0 | 24 |
+| 4 | wording | arithmetic | 0 | 0 | 0 |
+| 4 | wording | order | 13 | 0 | 13 |
+| 4 | wording | riddle | 0 | 0 | 0 |
+| 4 | wording | grid | 0 | 0 | 0 |
+| 4 | wording | reading | 12 | 0 | 12 |
+| 4 | wording | lookup | 6 | 0 | 6 |
+| 4 | wording | game | 24 | 0 | 24 |
+| 4 | shuffled | arithmetic | 0 | 0 | 0 |
+| 4 | shuffled | order | 13 | 1 | 12 |
+| 4 | shuffled | riddle | 0 | 0 | 0 |
+| 4 | shuffled | grid | 0 | 0 | 0 |
+| 4 | shuffled | reading | 12 | 0 | 12 |
+| 4 | shuffled | lookup | 6 | 0 | 6 |
+| 4 | shuffled | game | 24 | 0 | 24 |
+| 4 | repair | arithmetic | 0 | 0 | 0 |
+| 4 | repair | order | 13 | 0 | 13 |
+| 4 | repair | riddle | 0 | 0 | 0 |
+| 4 | repair | grid | 0 | 0 | 0 |
+| 4 | repair | reading | 12 | 0 | 12 |
+| 4 | repair | lookup | 6 | 0 | 6 |
+| 4 | repair | game | 24 | 0 | 24 |
+| 4 | gated | arithmetic | 0 | 0 | 0 |
+| 4 | gated | order | 13 | 0 | 13 |
+| 4 | gated | riddle | 0 | 0 | 0 |
+| 4 | gated | grid | 0 | 0 | 0 |
+| 4 | gated | reading | 12 | 0 | 12 |
+| 4 | gated | lookup | 6 | 0 | 6 |
+| 4 | gated | game | 24 | 0 | 24 |
+| 4 | gated-shuffled | arithmetic | 0 | 0 | 0 |
+| 4 | gated-shuffled | order | 13 | 1 | 12 |
+| 4 | gated-shuffled | riddle | 0 | 0 | 0 |
+| 4 | gated-shuffled | grid | 0 | 0 | 0 |
+| 4 | gated-shuffled | reading | 12 | 0 | 12 |
+| 4 | gated-shuffled | lookup | 6 | 0 | 6 |
+| 4 | gated-shuffled | game | 24 | 0 | 24 |
+| 4 | wrong-groups | arithmetic | 0 | 0 | 0 |
+| 4 | wrong-groups | order | 13 | 0 | 13 |
+| 4 | wrong-groups | riddle | 0 | 0 | 0 |
+| 4 | wrong-groups | grid | 0 | 0 | 0 |
+| 4 | wrong-groups | reading | 12 | 0 | 12 |
+| 4 | wrong-groups | lookup | 6 | 0 | 6 |
+| 4 | wrong-groups | game | 24 | 0 | 24 |
+| 4 | gated-repair | arithmetic | 0 | 0 | 0 |
+| 4 | gated-repair | order | 13 | 0 | 13 |
+| 4 | gated-repair | riddle | 0 | 0 | 0 |
+| 4 | gated-repair | grid | 0 | 0 | 0 |
+| 4 | gated-repair | reading | 12 | 0 | 12 |
+| 4 | gated-repair | lookup | 6 | 0 | 6 |
+| 4 | gated-repair | game | 24 | 0 | 24 |
+| 7 | pooled | arithmetic | 0 | 0 | 0 |
+| 7 | pooled | order | 13 | 0 | 13 |
+| 7 | pooled | riddle | 0 | 0 | 0 |
+| 7 | pooled | grid | 0 | 0 | 0 |
+| 7 | pooled | reading | 12 | 1 | 11 |
+| 7 | pooled | lookup | 6 | 0 | 6 |
+| 7 | pooled | game | 24 | 1 | 23 |
+| 7 | gain | arithmetic | 0 | 0 | 0 |
+| 7 | gain | order | 13 | 0 | 13 |
+| 7 | gain | riddle | 0 | 0 | 0 |
+| 7 | gain | grid | 0 | 0 | 0 |
+| 7 | gain | reading | 12 | 0 | 12 |
+| 7 | gain | lookup | 6 | 0 | 6 |
+| 7 | gain | game | 24 | 0 | 24 |
+| 7 | drop | arithmetic | 0 | 0 | 0 |
+| 7 | drop | order | 13 | 0 | 13 |
+| 7 | drop | riddle | 0 | 0 | 0 |
+| 7 | drop | grid | 0 | 0 | 0 |
+| 7 | drop | reading | 12 | 0 | 12 |
+| 7 | drop | lookup | 6 | 0 | 6 |
+| 7 | drop | game | 24 | 0 | 24 |
+| 7 | reverse | arithmetic | 0 | 0 | 0 |
+| 7 | reverse | order | 13 | 0 | 13 |
+| 7 | reverse | riddle | 0 | 0 | 0 |
+| 7 | reverse | grid | 0 | 0 | 0 |
+| 7 | reverse | reading | 12 | 0 | 12 |
+| 7 | reverse | lookup | 6 | 0 | 6 |
+| 7 | reverse | game | 24 | 1 | 23 |
+| 7 | weak | arithmetic | 0 | 0 | 0 |
+| 7 | weak | order | 13 | 0 | 13 |
+| 7 | weak | riddle | 0 | 0 | 0 |
+| 7 | weak | grid | 0 | 0 | 0 |
+| 7 | weak | reading | 12 | 0 | 12 |
+| 7 | weak | lookup | 6 | 0 | 6 |
+| 7 | weak | game | 24 | 0 | 24 |
+| 7 | wording | arithmetic | 0 | 0 | 0 |
+| 7 | wording | order | 13 | 0 | 13 |
+| 7 | wording | riddle | 0 | 0 | 0 |
+| 7 | wording | grid | 0 | 0 | 0 |
+| 7 | wording | reading | 12 | 0 | 12 |
+| 7 | wording | lookup | 6 | 0 | 6 |
+| 7 | wording | game | 24 | 0 | 24 |
+| 7 | shuffled | arithmetic | 0 | 0 | 0 |
+| 7 | shuffled | order | 13 | 0 | 13 |
+| 7 | shuffled | riddle | 0 | 0 | 0 |
+| 7 | shuffled | grid | 0 | 0 | 0 |
+| 7 | shuffled | reading | 12 | 0 | 12 |
+| 7 | shuffled | lookup | 6 | 0 | 6 |
+| 7 | shuffled | game | 24 | 0 | 24 |
+| 7 | repair | arithmetic | 0 | 0 | 0 |
+| 7 | repair | order | 13 | 0 | 13 |
+| 7 | repair | riddle | 0 | 0 | 0 |
+| 7 | repair | grid | 0 | 0 | 0 |
+| 7 | repair | reading | 12 | 0 | 12 |
+| 7 | repair | lookup | 6 | 0 | 6 |
+| 7 | repair | game | 24 | 1 | 23 |
+| 7 | gated | arithmetic | 0 | 0 | 0 |
+| 7 | gated | order | 13 | 0 | 13 |
+| 7 | gated | riddle | 0 | 0 | 0 |
+| 7 | gated | grid | 0 | 0 | 0 |
+| 7 | gated | reading | 12 | 0 | 12 |
+| 7 | gated | lookup | 6 | 0 | 6 |
+| 7 | gated | game | 24 | 0 | 24 |
+| 7 | gated-shuffled | arithmetic | 0 | 0 | 0 |
+| 7 | gated-shuffled | order | 13 | 0 | 13 |
+| 7 | gated-shuffled | riddle | 0 | 0 | 0 |
+| 7 | gated-shuffled | grid | 0 | 0 | 0 |
+| 7 | gated-shuffled | reading | 12 | 0 | 12 |
+| 7 | gated-shuffled | lookup | 6 | 0 | 6 |
+| 7 | gated-shuffled | game | 24 | 0 | 24 |
+| 7 | wrong-groups | arithmetic | 0 | 0 | 0 |
+| 7 | wrong-groups | order | 13 | 0 | 13 |
+| 7 | wrong-groups | riddle | 0 | 0 | 0 |
+| 7 | wrong-groups | grid | 0 | 0 | 0 |
+| 7 | wrong-groups | reading | 12 | 0 | 12 |
+| 7 | wrong-groups | lookup | 6 | 0 | 6 |
+| 7 | wrong-groups | game | 24 | 1 | 23 |
+| 7 | gated-repair | arithmetic | 0 | 0 | 0 |
+| 7 | gated-repair | order | 13 | 0 | 13 |
+| 7 | gated-repair | riddle | 0 | 0 | 0 |
+| 7 | gated-repair | grid | 0 | 0 | 0 |
+| 7 | gated-repair | reading | 12 | 0 | 12 |
+| 7 | gated-repair | lookup | 6 | 0 | 6 |
+| 7 | gated-repair | game | 24 | 1 | 23 |
+| 9 | pooled | arithmetic | 0 | 0 | 0 |
+| 9 | pooled | order | 13 | 0 | 13 |
+| 9 | pooled | riddle | 0 | 0 | 0 |
+| 9 | pooled | grid | 0 | 0 | 0 |
+| 9 | pooled | reading | 12 | 0 | 12 |
+| 9 | pooled | lookup | 6 | 0 | 6 |
+| 9 | pooled | game | 24 | 1 | 23 |
+| 9 | gain | arithmetic | 0 | 0 | 0 |
+| 9 | gain | order | 13 | 0 | 13 |
+| 9 | gain | riddle | 0 | 0 | 0 |
+| 9 | gain | grid | 0 | 0 | 0 |
+| 9 | gain | reading | 12 | 0 | 12 |
+| 9 | gain | lookup | 6 | 0 | 6 |
+| 9 | gain | game | 24 | 0 | 24 |
+| 9 | drop | arithmetic | 0 | 0 | 0 |
+| 9 | drop | order | 13 | 0 | 13 |
+| 9 | drop | riddle | 0 | 0 | 0 |
+| 9 | drop | grid | 0 | 0 | 0 |
+| 9 | drop | reading | 12 | 0 | 12 |
+| 9 | drop | lookup | 6 | 0 | 6 |
+| 9 | drop | game | 24 | 1 | 23 |
+| 9 | reverse | arithmetic | 0 | 0 | 0 |
+| 9 | reverse | order | 13 | 0 | 13 |
+| 9 | reverse | riddle | 0 | 0 | 0 |
+| 9 | reverse | grid | 0 | 0 | 0 |
+| 9 | reverse | reading | 12 | 0 | 12 |
+| 9 | reverse | lookup | 6 | 0 | 6 |
+| 9 | reverse | game | 24 | 2 | 22 |
+| 9 | weak | arithmetic | 0 | 0 | 0 |
+| 9 | weak | order | 13 | 0 | 13 |
+| 9 | weak | riddle | 0 | 0 | 0 |
+| 9 | weak | grid | 0 | 0 | 0 |
+| 9 | weak | reading | 12 | 0 | 12 |
+| 9 | weak | lookup | 6 | 0 | 6 |
+| 9 | weak | game | 24 | 1 | 23 |
+| 9 | wording | arithmetic | 0 | 0 | 0 |
+| 9 | wording | order | 13 | 0 | 13 |
+| 9 | wording | riddle | 0 | 0 | 0 |
+| 9 | wording | grid | 0 | 0 | 0 |
+| 9 | wording | reading | 12 | 0 | 12 |
+| 9 | wording | lookup | 6 | 0 | 6 |
+| 9 | wording | game | 24 | 0 | 24 |
+| 9 | shuffled | arithmetic | 0 | 0 | 0 |
+| 9 | shuffled | order | 13 | 0 | 13 |
+| 9 | shuffled | riddle | 0 | 0 | 0 |
+| 9 | shuffled | grid | 0 | 0 | 0 |
+| 9 | shuffled | reading | 12 | 0 | 12 |
+| 9 | shuffled | lookup | 6 | 0 | 6 |
+| 9 | shuffled | game | 24 | 0 | 24 |
+| 9 | repair | arithmetic | 0 | 0 | 0 |
+| 9 | repair | order | 13 | 1 | 12 |
+| 9 | repair | riddle | 0 | 0 | 0 |
+| 9 | repair | grid | 0 | 0 | 0 |
+| 9 | repair | reading | 12 | 0 | 12 |
+| 9 | repair | lookup | 6 | 0 | 6 |
+| 9 | repair | game | 24 | 1 | 23 |
+| 9 | gated | arithmetic | 0 | 0 | 0 |
+| 9 | gated | order | 13 | 0 | 13 |
+| 9 | gated | riddle | 0 | 0 | 0 |
+| 9 | gated | grid | 0 | 0 | 0 |
+| 9 | gated | reading | 12 | 0 | 12 |
+| 9 | gated | lookup | 6 | 0 | 6 |
+| 9 | gated | game | 24 | 0 | 24 |
+| 9 | gated-shuffled | arithmetic | 0 | 0 | 0 |
+| 9 | gated-shuffled | order | 13 | 0 | 13 |
+| 9 | gated-shuffled | riddle | 0 | 0 | 0 |
+| 9 | gated-shuffled | grid | 0 | 0 | 0 |
+| 9 | gated-shuffled | reading | 12 | 0 | 12 |
+| 9 | gated-shuffled | lookup | 6 | 0 | 6 |
+| 9 | gated-shuffled | game | 24 | 0 | 24 |
+| 9 | wrong-groups | arithmetic | 0 | 0 | 0 |
+| 9 | wrong-groups | order | 13 | 0 | 13 |
+| 9 | wrong-groups | riddle | 0 | 0 | 0 |
+| 9 | wrong-groups | grid | 0 | 0 | 0 |
+| 9 | wrong-groups | reading | 12 | 0 | 12 |
+| 9 | wrong-groups | lookup | 6 | 0 | 6 |
+| 9 | wrong-groups | game | 24 | 1 | 23 |
+| 9 | gated-repair | arithmetic | 0 | 0 | 0 |
+| 9 | gated-repair | order | 13 | 1 | 12 |
+| 9 | gated-repair | riddle | 0 | 0 | 0 |
+| 9 | gated-repair | grid | 0 | 0 | 0 |
+| 9 | gated-repair | reading | 12 | 0 | 12 |
+| 9 | gated-repair | lookup | 6 | 0 | 6 |
+| 9 | gated-repair | game | 24 | 1 | 23 |
+| 11 | pooled | arithmetic | 0 | 0 | 0 |
+| 11 | pooled | order | 13 | 1 | 12 |
+| 11 | pooled | riddle | 0 | 0 | 0 |
+| 11 | pooled | grid | 0 | 0 | 0 |
+| 11 | pooled | reading | 12 | 0 | 12 |
+| 11 | pooled | lookup | 6 | 0 | 6 |
+| 11 | pooled | game | 24 | 1 | 23 |
+| 11 | gain | arithmetic | 0 | 0 | 0 |
+| 11 | gain | order | 13 | 0 | 13 |
+| 11 | gain | riddle | 0 | 0 | 0 |
+| 11 | gain | grid | 0 | 0 | 0 |
+| 11 | gain | reading | 12 | 1 | 11 |
+| 11 | gain | lookup | 6 | 0 | 6 |
+| 11 | gain | game | 24 | 0 | 24 |
+| 11 | drop | arithmetic | 0 | 0 | 0 |
+| 11 | drop | order | 13 | 0 | 13 |
+| 11 | drop | riddle | 0 | 0 | 0 |
+| 11 | drop | grid | 0 | 0 | 0 |
+| 11 | drop | reading | 12 | 0 | 12 |
+| 11 | drop | lookup | 6 | 0 | 6 |
+| 11 | drop | game | 24 | 1 | 23 |
+| 11 | reverse | arithmetic | 0 | 0 | 0 |
+| 11 | reverse | order | 13 | 0 | 13 |
+| 11 | reverse | riddle | 0 | 0 | 0 |
+| 11 | reverse | grid | 0 | 0 | 0 |
+| 11 | reverse | reading | 12 | 0 | 12 |
+| 11 | reverse | lookup | 6 | 0 | 6 |
+| 11 | reverse | game | 24 | 1 | 23 |
+| 11 | weak | arithmetic | 0 | 0 | 0 |
+| 11 | weak | order | 13 | 0 | 13 |
+| 11 | weak | riddle | 0 | 0 | 0 |
+| 11 | weak | grid | 0 | 0 | 0 |
+| 11 | weak | reading | 12 | 0 | 12 |
+| 11 | weak | lookup | 6 | 0 | 6 |
+| 11 | weak | game | 24 | 0 | 24 |
+| 11 | wording | arithmetic | 0 | 0 | 0 |
+| 11 | wording | order | 13 | 0 | 13 |
+| 11 | wording | riddle | 0 | 0 | 0 |
+| 11 | wording | grid | 0 | 0 | 0 |
+| 11 | wording | reading | 12 | 0 | 12 |
+| 11 | wording | lookup | 6 | 0 | 6 |
+| 11 | wording | game | 24 | 0 | 24 |
+| 11 | shuffled | arithmetic | 0 | 0 | 0 |
+| 11 | shuffled | order | 13 | 0 | 13 |
+| 11 | shuffled | riddle | 0 | 0 | 0 |
+| 11 | shuffled | grid | 0 | 0 | 0 |
+| 11 | shuffled | reading | 12 | 0 | 12 |
+| 11 | shuffled | lookup | 6 | 0 | 6 |
+| 11 | shuffled | game | 24 | 0 | 24 |
+| 11 | repair | arithmetic | 0 | 0 | 0 |
+| 11 | repair | order | 13 | 0 | 13 |
+| 11 | repair | riddle | 0 | 0 | 0 |
+| 11 | repair | grid | 0 | 0 | 0 |
+| 11 | repair | reading | 12 | 0 | 12 |
+| 11 | repair | lookup | 6 | 0 | 6 |
+| 11 | repair | game | 24 | 1 | 23 |
+| 11 | gated | arithmetic | 0 | 0 | 0 |
+| 11 | gated | order | 13 | 0 | 13 |
+| 11 | gated | riddle | 0 | 0 | 0 |
+| 11 | gated | grid | 0 | 0 | 0 |
+| 11 | gated | reading | 12 | 1 | 11 |
+| 11 | gated | lookup | 6 | 0 | 6 |
+| 11 | gated | game | 24 | 0 | 24 |
+| 11 | gated-shuffled | arithmetic | 0 | 0 | 0 |
+| 11 | gated-shuffled | order | 13 | 0 | 13 |
+| 11 | gated-shuffled | riddle | 0 | 0 | 0 |
+| 11 | gated-shuffled | grid | 0 | 0 | 0 |
+| 11 | gated-shuffled | reading | 12 | 0 | 12 |
+| 11 | gated-shuffled | lookup | 6 | 0 | 6 |
+| 11 | gated-shuffled | game | 24 | 0 | 24 |
+| 11 | wrong-groups | arithmetic | 0 | 0 | 0 |
+| 11 | wrong-groups | order | 13 | 1 | 12 |
+| 11 | wrong-groups | riddle | 0 | 0 | 0 |
+| 11 | wrong-groups | grid | 0 | 0 | 0 |
+| 11 | wrong-groups | reading | 12 | 0 | 12 |
+| 11 | wrong-groups | lookup | 6 | 0 | 6 |
+| 11 | wrong-groups | game | 24 | 1 | 23 |
+| 11 | gated-repair | arithmetic | 0 | 0 | 0 |
+| 11 | gated-repair | order | 13 | 0 | 13 |
+| 11 | gated-repair | riddle | 0 | 0 | 0 |
+| 11 | gated-repair | grid | 0 | 0 | 0 |
+| 11 | gated-repair | reading | 12 | 0 | 12 |
+| 11 | gated-repair | lookup | 6 | 0 | 6 |
+| 11 | gated-repair | game | 24 | 1 | 23 |
+
 **Nine-block deployment on CPU**. 4 independent families per skill across all three phrasings. Timings include repeat checks. Peak process memory covers the host. Each physical run reopened one action layer. The pooled rollback had identical scores. Replaying two physical executions together checks routing decisions. A single shared body with both layers and the nine-byte table would require 307,035,609 bytes and 650,473,234 model parameters. Single-pass routed latency and peak memory remain unmeasured.
 
 | Fit | Parameters | Bytes | Seconds | ms per request | RSS MiB | Inputs | Same as replay | Max error |
@@ -103235,6 +103890,236 @@ Among pairs that crossed but failed against all nine choices, count the competin
 | 9 | wrong-groups | game | 3 | 1 | 0 |
 | 9 | gated-repair | lookup | 3 | 1 | 0 |
 | 9 | gated-repair | game | 3 | 1 | 0 |
+
+Same-case comparison with the direct 120B teacher. Extras are successes outside the teacher set. Gain and loss comparisons below count only teacher successes.
+
+| Depth | Fit | Teacher right | Kept | Lost | Teacher pairs | Kept | Lost | Extras |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 9 | pooled | 34 | 11 | 23 | 7 | 0 | 7 | 2 |
+| 9 | gain | 34 | 6 | 28 | 7 | 0 | 7 | 1 |
+| 9 | shuffled | 34 | 6 | 28 | 7 | 0 | 7 | 1 |
+| 9 | repair | 34 | 12 | 22 | 7 | 1 | 6 | 2 |
+| 9 | gated | 34 | 5 | 29 | 7 | 0 | 7 | 1 |
+| 9 | gated-shuffled | 34 | 5 | 29 | 7 | 0 | 7 | 1 |
+| 9 | wrong-groups | 34 | 7 | 27 | 7 | 0 | 7 | 1 |
+| 9 | gated-repair | 34 | 12 | 22 | 7 | 1 | 6 | 2 |
+
+| Depth | Fit | Base depth | Base | Kept | Gained | Lost | Net | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| 9 | gain | 9 | pooled | 0 | 0 | 0 | 0 | 0 | 0 |
+| 9 | shuffled | 9 | pooled | 0 | 0 | 0 | 0 | 0 | 0 |
+| 9 | repair | 9 | pooled | 0 | 1 | 0 | 1 | 0 | 3 |
+| 9 | gated | 9 | pooled | 0 | 0 | 0 | 0 | 0 | 0 |
+| 9 | gated | 9 | gain | 0 | 0 | 0 | 0 | 0 | 0 |
+| 9 | gated | 9 | gated-shuffled | 0 | 0 | 0 | 0 | 0 | 0 |
+| 9 | gated-shuffled | 9 | pooled | 0 | 0 | 0 | 0 | 0 | 0 |
+| 9 | wrong-groups | 9 | pooled | 0 | 0 | 0 | 0 | 0 | 0 |
+| 9 | gated-repair | 9 | pooled | 0 | 1 | 0 | 1 | 0 | 3 |
+
+| Depth | Fit | Skill | Teacher pairs | Kept | Lost |
+|---|---|---|---:|---:|---:|
+| 9 | pooled | arithmetic | 0 | 0 | 0 |
+| 9 | pooled | order | 1 | 0 | 1 |
+| 9 | pooled | riddle | 0 | 0 | 0 |
+| 9 | pooled | grid | 0 | 0 | 0 |
+| 9 | pooled | reading | 2 | 0 | 2 |
+| 9 | pooled | lookup | 0 | 0 | 0 |
+| 9 | pooled | game | 4 | 0 | 4 |
+| 9 | gain | arithmetic | 0 | 0 | 0 |
+| 9 | gain | order | 1 | 0 | 1 |
+| 9 | gain | riddle | 0 | 0 | 0 |
+| 9 | gain | grid | 0 | 0 | 0 |
+| 9 | gain | reading | 2 | 0 | 2 |
+| 9 | gain | lookup | 0 | 0 | 0 |
+| 9 | gain | game | 4 | 0 | 4 |
+| 9 | shuffled | arithmetic | 0 | 0 | 0 |
+| 9 | shuffled | order | 1 | 0 | 1 |
+| 9 | shuffled | riddle | 0 | 0 | 0 |
+| 9 | shuffled | grid | 0 | 0 | 0 |
+| 9 | shuffled | reading | 2 | 0 | 2 |
+| 9 | shuffled | lookup | 0 | 0 | 0 |
+| 9 | shuffled | game | 4 | 0 | 4 |
+| 9 | repair | arithmetic | 0 | 0 | 0 |
+| 9 | repair | order | 1 | 1 | 0 |
+| 9 | repair | riddle | 0 | 0 | 0 |
+| 9 | repair | grid | 0 | 0 | 0 |
+| 9 | repair | reading | 2 | 0 | 2 |
+| 9 | repair | lookup | 0 | 0 | 0 |
+| 9 | repair | game | 4 | 0 | 4 |
+| 9 | gated | arithmetic | 0 | 0 | 0 |
+| 9 | gated | order | 1 | 0 | 1 |
+| 9 | gated | riddle | 0 | 0 | 0 |
+| 9 | gated | grid | 0 | 0 | 0 |
+| 9 | gated | reading | 2 | 0 | 2 |
+| 9 | gated | lookup | 0 | 0 | 0 |
+| 9 | gated | game | 4 | 0 | 4 |
+| 9 | gated-shuffled | arithmetic | 0 | 0 | 0 |
+| 9 | gated-shuffled | order | 1 | 0 | 1 |
+| 9 | gated-shuffled | riddle | 0 | 0 | 0 |
+| 9 | gated-shuffled | grid | 0 | 0 | 0 |
+| 9 | gated-shuffled | reading | 2 | 0 | 2 |
+| 9 | gated-shuffled | lookup | 0 | 0 | 0 |
+| 9 | gated-shuffled | game | 4 | 0 | 4 |
+| 9 | wrong-groups | arithmetic | 0 | 0 | 0 |
+| 9 | wrong-groups | order | 1 | 0 | 1 |
+| 9 | wrong-groups | riddle | 0 | 0 | 0 |
+| 9 | wrong-groups | grid | 0 | 0 | 0 |
+| 9 | wrong-groups | reading | 2 | 0 | 2 |
+| 9 | wrong-groups | lookup | 0 | 0 | 0 |
+| 9 | wrong-groups | game | 4 | 0 | 4 |
+| 9 | gated-repair | arithmetic | 0 | 0 | 0 |
+| 9 | gated-repair | order | 1 | 1 | 0 |
+| 9 | gated-repair | riddle | 0 | 0 | 0 |
+| 9 | gated-repair | grid | 0 | 0 | 0 |
+| 9 | gated-repair | reading | 2 | 0 | 2 |
+| 9 | gated-repair | lookup | 0 | 0 | 0 |
+| 9 | gated-repair | game | 4 | 0 | 4 |
+
+**Nine-block deployment on GPU**. 24 independent families per skill across all three phrasings. Timings include repeat checks. Peak process memory covers the host. Each physical run reopened one action layer. The pooled rollback had identical scores. Replaying two physical executions together checks routing decisions. A single shared body with both layers and the nine-byte table would require 307,035,609 bytes and 650,473,234 model parameters. Single-pass routed latency and peak memory remain unmeasured.
+
+| Fit | Parameters | Bytes | Seconds | ms per request | RSS MiB | Inputs | Same as replay | Max error |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| pooled | 650447881 | 306934184 | 5.608 | 4.9 | 745.6 | 1152 | 812 | 0.641 |
+| gain | 650447881 | 306934184 | 5.703 | 5.0 | 745.5 | 1152 | 666 | 1.64 |
+| shuffled | 650447881 | 306934184 | 5.599 | 4.9 | 745.5 | 1152 | 694 | 1.86 |
+| repair | 650447881 | 306934184 | 5.619 | 4.9 | 745.5 | 1152 | 810 | 0.641 |
+
+| Depth | Fit | replication | rephrased | third | Right | Pairs | Arithmetic | Order | Riddle | Grid | Reading | Lookup | Game |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 9 | pooled | 27 | 13 | 28 | 90 | 4 | 0 | 1 | 3 | 0 | 0 | 0 | 0 |
+| 9 | gain | 23 | 12 | 16 | 59 | 5 | 0 | 1 | 4 | 0 | 0 | 0 | 0 |
+| 9 | shuffled | 25 | 27 | 16 | 53 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 9 | repair | 27 | 13 | 25 | 82 | 5 | 0 | 1 | 4 | 0 | 0 | 0 | 0 |
+| 9 | gated | 24 | 14 | 16 | 60 | 5 | 0 | 1 | 4 | 0 | 0 | 0 | 0 |
+| 9 | gated-shuffled | 26 | 30 | 16 | 54 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 9 | wrong-groups | 23 | 10 | 18 | 84 | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
+| 9 | gated-repair | 27 | 13 | 25 | 82 | 5 | 0 | 1 | 4 | 0 | 0 | 0 | 0 |
+
+| Depth | Fit | Base depth | Base | Kept | Gained | Lost | Net | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| 9 | gain | 9 | pooled | 3 | 2 | 1 | 1 | -2 | 4 |
+| 9 | shuffled | 9 | pooled | 0 | 0 | 4 | -4 | -9 | 0 |
+| 9 | repair | 9 | pooled | 4 | 1 | 0 | 1 | 0 | 3 |
+| 9 | gated | 9 | pooled | 3 | 2 | 1 | 1 | -2 | 4 |
+| 9 | gated | 9 | gain | 5 | 0 | 0 | 0 | 0 | 0 |
+| 9 | gated | 9 | gated-shuffled | 0 | 5 | 0 | 5 | 1 | 9 |
+| 9 | gated-shuffled | 9 | pooled | 0 | 0 | 4 | -4 | -9 | 0 |
+| 9 | wrong-groups | 9 | pooled | 3 | 0 | 1 | -1 | -3 | 0 |
+| 9 | gated-repair | 9 | pooled | 4 | 1 | 0 | 1 | 0 | 3 |
+
+| Depth | Fit | Changed actions | Changed groups |
+|---|---|---:|---:|
+| 9 | pooled | 0 | 0 |
+| 9 | gain | 358 | 197 |
+| 9 | shuffled | 457 | 233 |
+| 9 | repair | 29 | 0 |
+| 9 | gated | 241 | 0 |
+| 9 | gated-shuffled | 283 | 0 |
+| 9 | wrong-groups | 64 | 4 |
+| 9 | gated-repair | 29 | 0 |
+
+| Depth | Fit | Skill | Failed opening | Failed after opening | Completed |
+|---|---|---|---:|---:|---:|
+| 9 | pooled | lookup | 22 | 2 | 0 |
+| 9 | pooled | game | 23 | 1 | 0 |
+| 9 | gain | lookup | 24 | 0 | 0 |
+| 9 | gain | game | 22 | 2 | 0 |
+| 9 | shuffled | lookup | 22 | 2 | 0 |
+| 9 | shuffled | game | 24 | 0 | 0 |
+| 9 | repair | lookup | 22 | 2 | 0 |
+| 9 | repair | game | 23 | 1 | 0 |
+| 9 | gated | lookup | 22 | 2 | 0 |
+| 9 | gated | game | 23 | 1 | 0 |
+| 9 | gated-shuffled | lookup | 22 | 2 | 0 |
+| 9 | gated-shuffled | game | 23 | 1 | 0 |
+| 9 | wrong-groups | lookup | 22 | 2 | 0 |
+| 9 | wrong-groups | game | 23 | 1 | 0 |
+| 9 | gated-repair | lookup | 22 | 2 | 0 |
+| 9 | gated-repair | game | 23 | 1 | 0 |
+
+Same-case comparison with the direct 120B teacher. Extras are successes outside the teacher set. Gain and loss comparisons below count only teacher successes.
+
+| Depth | Fit | Teacher right | Kept | Lost | Teacher pairs | Kept | Lost | Extras |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 9 | pooled | 219 | 42 | 177 | 55 | 1 | 54 | 3 |
+| 9 | gain | 219 | 37 | 182 | 55 | 1 | 54 | 4 |
+| 9 | shuffled | 219 | 43 | 176 | 55 | 0 | 55 | 0 |
+| 9 | repair | 219 | 41 | 178 | 55 | 1 | 54 | 4 |
+| 9 | gated | 219 | 37 | 182 | 55 | 1 | 54 | 4 |
+| 9 | gated-shuffled | 219 | 44 | 175 | 55 | 0 | 55 | 0 |
+| 9 | wrong-groups | 219 | 36 | 183 | 55 | 0 | 55 | 3 |
+| 9 | gated-repair | 219 | 41 | 178 | 55 | 1 | 54 | 4 |
+
+| Depth | Fit | Base depth | Base | Kept | Gained | Lost | Net | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| 9 | gain | 9 | pooled | 0 | 1 | 1 | 0 | -3 | 3 |
+| 9 | shuffled | 9 | pooled | 0 | 0 | 1 | -1 | -3 | 0 |
+| 9 | repair | 9 | pooled | 1 | 0 | 0 | 0 | 0 | 0 |
+| 9 | gated | 9 | pooled | 0 | 1 | 1 | 0 | -3 | 3 |
+| 9 | gated | 9 | gain | 1 | 0 | 0 | 0 | 0 | 0 |
+| 9 | gated | 9 | gated-shuffled | 0 | 1 | 0 | 1 | 0 | 3 |
+| 9 | gated-shuffled | 9 | pooled | 0 | 0 | 1 | -1 | -3 | 0 |
+| 9 | wrong-groups | 9 | pooled | 0 | 0 | 1 | -1 | -3 | 0 |
+| 9 | gated-repair | 9 | pooled | 1 | 0 | 0 | 0 | 0 | 0 |
+
+| Depth | Fit | Skill | Teacher pairs | Kept | Lost |
+|---|---|---|---:|---:|---:|
+| 9 | pooled | arithmetic | 0 | 0 | 0 |
+| 9 | pooled | order | 13 | 1 | 12 |
+| 9 | pooled | riddle | 0 | 0 | 0 |
+| 9 | pooled | grid | 0 | 0 | 0 |
+| 9 | pooled | reading | 12 | 0 | 12 |
+| 9 | pooled | lookup | 6 | 0 | 6 |
+| 9 | pooled | game | 24 | 0 | 24 |
+| 9 | gain | arithmetic | 0 | 0 | 0 |
+| 9 | gain | order | 13 | 1 | 12 |
+| 9 | gain | riddle | 0 | 0 | 0 |
+| 9 | gain | grid | 0 | 0 | 0 |
+| 9 | gain | reading | 12 | 0 | 12 |
+| 9 | gain | lookup | 6 | 0 | 6 |
+| 9 | gain | game | 24 | 0 | 24 |
+| 9 | shuffled | arithmetic | 0 | 0 | 0 |
+| 9 | shuffled | order | 13 | 0 | 13 |
+| 9 | shuffled | riddle | 0 | 0 | 0 |
+| 9 | shuffled | grid | 0 | 0 | 0 |
+| 9 | shuffled | reading | 12 | 0 | 12 |
+| 9 | shuffled | lookup | 6 | 0 | 6 |
+| 9 | shuffled | game | 24 | 0 | 24 |
+| 9 | repair | arithmetic | 0 | 0 | 0 |
+| 9 | repair | order | 13 | 1 | 12 |
+| 9 | repair | riddle | 0 | 0 | 0 |
+| 9 | repair | grid | 0 | 0 | 0 |
+| 9 | repair | reading | 12 | 0 | 12 |
+| 9 | repair | lookup | 6 | 0 | 6 |
+| 9 | repair | game | 24 | 0 | 24 |
+| 9 | gated | arithmetic | 0 | 0 | 0 |
+| 9 | gated | order | 13 | 1 | 12 |
+| 9 | gated | riddle | 0 | 0 | 0 |
+| 9 | gated | grid | 0 | 0 | 0 |
+| 9 | gated | reading | 12 | 0 | 12 |
+| 9 | gated | lookup | 6 | 0 | 6 |
+| 9 | gated | game | 24 | 0 | 24 |
+| 9 | gated-shuffled | arithmetic | 0 | 0 | 0 |
+| 9 | gated-shuffled | order | 13 | 0 | 13 |
+| 9 | gated-shuffled | riddle | 0 | 0 | 0 |
+| 9 | gated-shuffled | grid | 0 | 0 | 0 |
+| 9 | gated-shuffled | reading | 12 | 0 | 12 |
+| 9 | gated-shuffled | lookup | 6 | 0 | 6 |
+| 9 | gated-shuffled | game | 24 | 0 | 24 |
+| 9 | wrong-groups | arithmetic | 0 | 0 | 0 |
+| 9 | wrong-groups | order | 13 | 0 | 13 |
+| 9 | wrong-groups | riddle | 0 | 0 | 0 |
+| 9 | wrong-groups | grid | 0 | 0 | 0 |
+| 9 | wrong-groups | reading | 12 | 0 | 12 |
+| 9 | wrong-groups | lookup | 6 | 0 | 6 |
+| 9 | wrong-groups | game | 24 | 0 | 24 |
+| 9 | gated-repair | arithmetic | 0 | 0 | 0 |
+| 9 | gated-repair | order | 13 | 1 | 12 |
+| 9 | gated-repair | riddle | 0 | 0 | 0 |
+| 9 | gated-repair | grid | 0 | 0 | 0 |
+| 9 | gated-repair | reading | 12 | 0 | 12 |
+| 9 | gated-repair | lookup | 6 | 0 | 6 |
+| 9 | gated-repair | game | 24 | 0 | 24 |
 
 **Can the weights learn which actions are available?** [Protocol](ACTIVATIONS.md#can-the-weights-learn-which-actions-are-available).
 
@@ -103656,6 +104541,131 @@ Teacher retention under the deliberating budget. Net changes below use only the 
 | repair | interface | lookup | 15 | 9 | 0 |
 | repair | interface | game | 17 | 6 | 1 |
 
+Teacher retention under the direct budget. Net changes below use only the pairs solved by the 120B teacher in every wording.
+
+| Start | Change | Right | Kept | Lost | Pairs | Kept | Lost | Extra pairs |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| pooled | original | 219 | 64 | 155 | 55 | 1 | 54 | 10 |
+| pooled | learned | 219 | 64 | 155 | 55 | 1 | 54 | 10 |
+| pooled | shuffled | 219 | 44 | 175 | 55 | 0 | 55 | 10 |
+| pooled | interface | 219 | 64 | 155 | 55 | 1 | 54 | 10 |
+| gain | original | 219 | 40 | 179 | 55 | 0 | 55 | 6 |
+| gain | learned | 219 | 54 | 165 | 55 | 0 | 55 | 14 |
+| gain | shuffled | 219 | 32 | 187 | 55 | 0 | 55 | 6 |
+| gain | interface | 219 | 59 | 160 | 55 | 0 | 55 | 17 |
+| repair | original | 219 | 63 | 156 | 55 | 2 | 53 | 7 |
+| repair | learned | 219 | 65 | 154 | 55 | 2 | 53 | 11 |
+| repair | shuffled | 219 | 45 | 174 | 55 | 1 | 54 | 11 |
+| repair | interface | 219 | 65 | 154 | 55 | 2 | 53 | 11 |
+
+| Start | Change | Reference | Change | Kept | Gained | Lost | Net | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| pooled | learned | pooled | original | 1 | 0 | 0 | 0 | 0 | 0 |
+| pooled | shuffled | pooled | original | 0 | 0 | 1 | -1 | -3 | 0 |
+| pooled | interface | pooled | original | 1 | 0 | 0 | 0 | 0 | 0 |
+| gain | original | pooled | original | 0 | 0 | 1 | -1 | -3 | 0 |
+| gain | learned | gain | original | 0 | 0 | 0 | 0 | 0 | 0 |
+| gain | learned | pooled | original | 0 | 0 | 1 | -1 | -3 | 0 |
+| gain | learned | gain | shuffled | 0 | 0 | 0 | 0 | 0 | 0 |
+| gain | shuffled | gain | original | 0 | 0 | 0 | 0 | 0 | 0 |
+| gain | shuffled | pooled | original | 0 | 0 | 1 | -1 | -3 | 0 |
+| gain | interface | gain | original | 0 | 0 | 0 | 0 | 0 | 0 |
+| gain | interface | pooled | original | 0 | 0 | 1 | -1 | -3 | 0 |
+| repair | original | pooled | original | 1 | 1 | 0 | 1 | 0 | 3 |
+| repair | learned | repair | original | 2 | 0 | 0 | 0 | 0 | 0 |
+| repair | learned | pooled | original | 1 | 1 | 0 | 1 | 0 | 3 |
+| repair | shuffled | repair | original | 1 | 0 | 1 | -1 | -3 | 0 |
+| repair | shuffled | pooled | original | 0 | 1 | 1 | 0 | -3 | 3 |
+| repair | interface | repair | original | 2 | 0 | 0 | 0 | 0 | 0 |
+| repair | interface | pooled | original | 1 | 1 | 0 | 1 | 0 | 3 |
+
+| Start | Change | Skill | Teacher pairs | Kept | Lost |
+|---|---|---|---:|---:|---:|
+| pooled | original | arithmetic | 0 | 0 | 0 |
+| pooled | original | order | 13 | 0 | 13 |
+| pooled | original | riddle | 0 | 0 | 0 |
+| pooled | original | grid | 0 | 0 | 0 |
+| pooled | original | reading | 12 | 0 | 12 |
+| pooled | original | lookup | 6 | 0 | 6 |
+| pooled | original | game | 24 | 1 | 23 |
+| pooled | learned | arithmetic | 0 | 0 | 0 |
+| pooled | learned | order | 13 | 0 | 13 |
+| pooled | learned | riddle | 0 | 0 | 0 |
+| pooled | learned | grid | 0 | 0 | 0 |
+| pooled | learned | reading | 12 | 0 | 12 |
+| pooled | learned | lookup | 6 | 0 | 6 |
+| pooled | learned | game | 24 | 1 | 23 |
+| pooled | shuffled | arithmetic | 0 | 0 | 0 |
+| pooled | shuffled | order | 13 | 0 | 13 |
+| pooled | shuffled | riddle | 0 | 0 | 0 |
+| pooled | shuffled | grid | 0 | 0 | 0 |
+| pooled | shuffled | reading | 12 | 0 | 12 |
+| pooled | shuffled | lookup | 6 | 0 | 6 |
+| pooled | shuffled | game | 24 | 0 | 24 |
+| pooled | interface | arithmetic | 0 | 0 | 0 |
+| pooled | interface | order | 13 | 0 | 13 |
+| pooled | interface | riddle | 0 | 0 | 0 |
+| pooled | interface | grid | 0 | 0 | 0 |
+| pooled | interface | reading | 12 | 0 | 12 |
+| pooled | interface | lookup | 6 | 0 | 6 |
+| pooled | interface | game | 24 | 1 | 23 |
+| gain | original | arithmetic | 0 | 0 | 0 |
+| gain | original | order | 13 | 0 | 13 |
+| gain | original | riddle | 0 | 0 | 0 |
+| gain | original | grid | 0 | 0 | 0 |
+| gain | original | reading | 12 | 0 | 12 |
+| gain | original | lookup | 6 | 0 | 6 |
+| gain | original | game | 24 | 0 | 24 |
+| gain | learned | arithmetic | 0 | 0 | 0 |
+| gain | learned | order | 13 | 0 | 13 |
+| gain | learned | riddle | 0 | 0 | 0 |
+| gain | learned | grid | 0 | 0 | 0 |
+| gain | learned | reading | 12 | 0 | 12 |
+| gain | learned | lookup | 6 | 0 | 6 |
+| gain | learned | game | 24 | 0 | 24 |
+| gain | shuffled | arithmetic | 0 | 0 | 0 |
+| gain | shuffled | order | 13 | 0 | 13 |
+| gain | shuffled | riddle | 0 | 0 | 0 |
+| gain | shuffled | grid | 0 | 0 | 0 |
+| gain | shuffled | reading | 12 | 0 | 12 |
+| gain | shuffled | lookup | 6 | 0 | 6 |
+| gain | shuffled | game | 24 | 0 | 24 |
+| gain | interface | arithmetic | 0 | 0 | 0 |
+| gain | interface | order | 13 | 0 | 13 |
+| gain | interface | riddle | 0 | 0 | 0 |
+| gain | interface | grid | 0 | 0 | 0 |
+| gain | interface | reading | 12 | 0 | 12 |
+| gain | interface | lookup | 6 | 0 | 6 |
+| gain | interface | game | 24 | 0 | 24 |
+| repair | original | arithmetic | 0 | 0 | 0 |
+| repair | original | order | 13 | 1 | 12 |
+| repair | original | riddle | 0 | 0 | 0 |
+| repair | original | grid | 0 | 0 | 0 |
+| repair | original | reading | 12 | 0 | 12 |
+| repair | original | lookup | 6 | 0 | 6 |
+| repair | original | game | 24 | 1 | 23 |
+| repair | learned | arithmetic | 0 | 0 | 0 |
+| repair | learned | order | 13 | 1 | 12 |
+| repair | learned | riddle | 0 | 0 | 0 |
+| repair | learned | grid | 0 | 0 | 0 |
+| repair | learned | reading | 12 | 0 | 12 |
+| repair | learned | lookup | 6 | 0 | 6 |
+| repair | learned | game | 24 | 1 | 23 |
+| repair | shuffled | arithmetic | 0 | 0 | 0 |
+| repair | shuffled | order | 13 | 1 | 12 |
+| repair | shuffled | riddle | 0 | 0 | 0 |
+| repair | shuffled | grid | 0 | 0 | 0 |
+| repair | shuffled | reading | 12 | 0 | 12 |
+| repair | shuffled | lookup | 6 | 0 | 6 |
+| repair | shuffled | game | 24 | 0 | 24 |
+| repair | interface | arithmetic | 0 | 0 | 0 |
+| repair | interface | order | 13 | 1 | 12 |
+| repair | interface | riddle | 0 | 0 | 0 |
+| repair | interface | grid | 0 | 0 | 0 |
+| repair | interface | reading | 12 | 0 | 12 |
+| repair | interface | lookup | 6 | 0 | 6 |
+| repair | interface | game | 24 | 1 | 23 |
+
 **Reserved test** with 3 of 3 phrasings verified. Invalid counts choices outside the observed training set for that instruction and turn. Changed preference and maximum margin error compare YES against NO with the same unedited starting rows on each input. These counts include unearned second turns. Rollback recovered every original score.
 
 | Start | Change | Requests | Invalid | Changed preference | Max margin error |
@@ -103735,6 +104745,47 @@ Teacher retention under the deliberating budget. Net changes below use only the 
 | repair | shuffled | game | 24 | 0 | 0 |
 | repair | interface | lookup | 19 | 5 | 0 |
 | repair | interface | game | 23 | 1 | 0 |
+
+**Physical CPU trial** on 4 reserved families per skill. The standalone files include one nine-row action layer. Timing includes repeat checks and peak memory measures host RSS. Original scores reproduced on rollback.
+
+| Start | Change | Parameters | Bytes | Seconds | ms per request | RSS MiB | Inputs | Same as replay | Max error |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| pooled | original | 650447881 | 306934184 | 85.201 | 443.8 | 536.9 | 192 | 192 | 2.45e-08 |
+| gain | original | 650447881 | 306934184 | 85.325 | 444.4 | 536.8 | 192 | 192 | 5.72e-08 |
+| gain | learned | 650447881 | 306934184 | 85.319 | 444.4 | 537.2 | 192 | 192 | 5.84e-08 |
+| gain | shuffled | 650447881 | 306934184 | 84.619 | 440.7 | 537.1 | 192 | 192 | 6.34e-08 |
+| repair | learned | 650447881 | 306934184 | 82.100 | 427.6 | 536.9 | 192 | 192 | 3.1e-08 |
+
+| Start | Change | replication | rephrased | third | Right | Pairs | Arithmetic | Order | Riddle | Grid | Reading | Lookup | Game |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| pooled | original | 6 | 6 | 3 | 18 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gain | original | 7 | 7 | 1 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gain | learned | 7 | 7 | 2 | 18 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gain | shuffled | 6 | 7 | 1 | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| repair | learned | 5 | 5 | 3 | 19 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+| Start | Change | Reference | Change | Kept | Gained | Lost | Net | Low | High |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| gain | original | pooled | original | 0 | 0 | 2 | -2 | -4 | 0 |
+| gain | learned | gain | original | 0 | 1 | 0 | 1 | 0 | 3 |
+| gain | learned | pooled | original | 1 | 0 | 1 | -1 | -3 | 0 |
+| gain | learned | gain | shuffled | 0 | 1 | 0 | 1 | 0 | 3 |
+| gain | shuffled | gain | original | 0 | 0 | 0 | 0 | 0 | 0 |
+| gain | shuffled | pooled | original | 0 | 0 | 2 | -2 | -4 | 0 |
+| repair | learned | pooled | original | 2 | 0 | 0 | 0 | 0 | 0 |
+
+| Start | Change | Skill | Failed opening | Failed after opening | Complete |
+|---|---|---|---:|---:|---:|
+| pooled | original | lookup | 3 | 1 | 0 |
+| pooled | original | game | 3 | 1 | 0 |
+| gain | original | lookup | 4 | 0 | 0 |
+| gain | original | game | 3 | 1 | 0 |
+| gain | learned | lookup | 3 | 1 | 0 |
+| gain | learned | game | 3 | 1 | 0 |
+| gain | shuffled | lookup | 4 | 0 | 0 |
+| gain | shuffled | game | 4 | 0 | 0 |
+| repair | learned | lookup | 3 | 1 | 0 |
+| repair | learned | game | 3 | 1 | 0 |
 
 **Does the arithmetic response follow all four quantities?** [Protocol](ACTIVATIONS.md#does-the-arithmetic-response-follow-all-four-quantities).
 
@@ -104288,6 +105339,451 @@ Seven-skill checks on the earlier panels. Each requires both versions and any ne
 | Exploration A | deliberating | reassigned | lookup | 20 | 1 | 19 |
 | Exploration A | deliberating | reassigned | game | 21 | 0 | 21 |
 | Exploration A | deliberating | reassigned | all | 136 | 7 | 129 |
+| Exploration B | direct | available | arithmetic | 0 | 0 | 0 |
+| Exploration B | direct | available | order | 13 | 0 | 13 |
+| Exploration B | direct | available | riddle | 0 | 0 | 0 |
+| Exploration B | direct | available | grid | 0 | 0 | 0 |
+| Exploration B | direct | available | reading | 12 | 0 | 12 |
+| Exploration B | direct | available | lookup | 6 | 0 | 6 |
+| Exploration B | direct | available | game | 24 | 0 | 24 |
+| Exploration B | direct | available | all | 55 | 0 | 55 |
+| Exploration B | direct | pooled | arithmetic | 0 | 0 | 0 |
+| Exploration B | direct | pooled | order | 13 | 0 | 13 |
+| Exploration B | direct | pooled | riddle | 0 | 0 | 0 |
+| Exploration B | direct | pooled | grid | 0 | 0 | 0 |
+| Exploration B | direct | pooled | reading | 12 | 0 | 12 |
+| Exploration B | direct | pooled | lookup | 6 | 0 | 6 |
+| Exploration B | direct | pooled | game | 24 | 1 | 23 |
+| Exploration B | direct | pooled | all | 55 | 1 | 54 |
+| Exploration B | direct | gain | arithmetic | 0 | 0 | 0 |
+| Exploration B | direct | gain | order | 13 | 0 | 13 |
+| Exploration B | direct | gain | riddle | 0 | 0 | 0 |
+| Exploration B | direct | gain | grid | 0 | 0 | 0 |
+| Exploration B | direct | gain | reading | 12 | 0 | 12 |
+| Exploration B | direct | gain | lookup | 6 | 0 | 6 |
+| Exploration B | direct | gain | game | 24 | 0 | 24 |
+| Exploration B | direct | gain | all | 55 | 0 | 55 |
+| Exploration B | direct | repair | arithmetic | 0 | 0 | 0 |
+| Exploration B | direct | repair | order | 13 | 1 | 12 |
+| Exploration B | direct | repair | riddle | 0 | 0 | 0 |
+| Exploration B | direct | repair | grid | 0 | 0 | 0 |
+| Exploration B | direct | repair | reading | 12 | 0 | 12 |
+| Exploration B | direct | repair | lookup | 6 | 0 | 6 |
+| Exploration B | direct | repair | game | 24 | 1 | 23 |
+| Exploration B | direct | repair | all | 55 | 2 | 53 |
+| Exploration B | direct | weighted | arithmetic | 0 | 0 | 0 |
+| Exploration B | direct | weighted | order | 13 | 0 | 13 |
+| Exploration B | direct | weighted | riddle | 0 | 0 | 0 |
+| Exploration B | direct | weighted | grid | 0 | 0 | 0 |
+| Exploration B | direct | weighted | reading | 12 | 0 | 12 |
+| Exploration B | direct | weighted | lookup | 6 | 0 | 6 |
+| Exploration B | direct | weighted | game | 24 | 0 | 24 |
+| Exploration B | direct | weighted | all | 55 | 0 | 55 |
+| Exploration B | direct | equal | arithmetic | 0 | 0 | 0 |
+| Exploration B | direct | equal | order | 13 | 0 | 13 |
+| Exploration B | direct | equal | riddle | 0 | 0 | 0 |
+| Exploration B | direct | equal | grid | 0 | 0 | 0 |
+| Exploration B | direct | equal | reading | 12 | 0 | 12 |
+| Exploration B | direct | equal | lookup | 6 | 0 | 6 |
+| Exploration B | direct | equal | game | 24 | 0 | 24 |
+| Exploration B | direct | equal | all | 55 | 0 | 55 |
+| Exploration B | direct | binary | arithmetic | 0 | 0 | 0 |
+| Exploration B | direct | binary | order | 13 | 0 | 13 |
+| Exploration B | direct | binary | riddle | 0 | 0 | 0 |
+| Exploration B | direct | binary | grid | 0 | 0 | 0 |
+| Exploration B | direct | binary | reading | 12 | 0 | 12 |
+| Exploration B | direct | binary | lookup | 6 | 0 | 6 |
+| Exploration B | direct | binary | game | 24 | 0 | 24 |
+| Exploration B | direct | binary | all | 55 | 0 | 55 |
+| Exploration B | direct | removal | arithmetic | 0 | 0 | 0 |
+| Exploration B | direct | removal | order | 13 | 0 | 13 |
+| Exploration B | direct | removal | riddle | 0 | 0 | 0 |
+| Exploration B | direct | removal | grid | 0 | 0 | 0 |
+| Exploration B | direct | removal | reading | 12 | 0 | 12 |
+| Exploration B | direct | removal | lookup | 6 | 0 | 6 |
+| Exploration B | direct | removal | game | 24 | 0 | 24 |
+| Exploration B | direct | removal | all | 55 | 0 | 55 |
+| Exploration B | direct | reassigned | arithmetic | 0 | 0 | 0 |
+| Exploration B | direct | reassigned | order | 13 | 1 | 12 |
+| Exploration B | direct | reassigned | riddle | 0 | 0 | 0 |
+| Exploration B | direct | reassigned | grid | 0 | 0 | 0 |
+| Exploration B | direct | reassigned | reading | 12 | 0 | 12 |
+| Exploration B | direct | reassigned | lookup | 6 | 0 | 6 |
+| Exploration B | direct | reassigned | game | 24 | 0 | 24 |
+| Exploration B | direct | reassigned | all | 55 | 1 | 54 |
+
+Physical CPU trial on 4 arithmetic families in each wording. Each run includes repeated requests. Peak RSS measures host memory. A reopened copy of the starting model reproduced each original score.
+
+| Model | Parameters | Bytes | Seconds | ms per request | RSS MiB | Inputs | Same action | Max error |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| available | 650447881 | 306934184 | 56.741 | 295.5 | 532.1 | 192 | 192 | 7.29e-08 |
+| weighted | 650447881 | 306934184 | 56.087 | 292.1 | 532.1 | 192 | 192 | 9.12e-08 |
+| binary | 650447881 | 306934184 | 56.884 | 296.3 | 532.1 | 192 | 192 | 7.56e-08 |
+| removal | 650447881 | 306934184 | 56.132 | 292.4 | 532.1 | 192 | 192 | 8.58e-08 |
+| reassigned | 650447881 | 306934184 | 54.172 | 282.1 | 532.2 | 192 | 192 | 7.13e-08 |
+
+Across 3 wordings, correct requires agreement on all forms of the same input. There are 64 inputs, 128 pairs and 4 families. Other counts the 36 changes that require a switch when a starting quantity or the minimum changes. Removed counts the other 12 switches. The remaining 80 pairs need identical correct actions. Invalid counts all replies outside YES and NO including unfinished replies.
+
+| Model | Invalid | Correct | Pairs | Other | Removed | Stable | Whole families |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| available | 24 | 5 | 1 | 0 | 0 | 1 | 0 |
+| weighted | 18 | 17 | 11 | 2 | 1 | 8 | 0 |
+| binary | 23 | 6 | 5 | 1 | 0 | 4 | 0 |
+| removal | 24 | 6 | 3 | 0 | 1 | 2 | 0 |
+| reassigned | 9 | 11 | 2 | 0 | 0 | 2 | 0 |
+
+| Model | Quantity | Switches | Stable |
+|---|---|---:|---:|
+| available | red | 0 | 0 |
+| available | blue | 0 | 1 |
+| available | removed | 0 | 0 |
+| available | minimum | 0 | 0 |
+| weighted | red | 1 | 3 |
+| weighted | blue | 1 | 2 |
+| weighted | removed | 1 | 1 |
+| weighted | minimum | 0 | 2 |
+| binary | red | 1 | 0 |
+| binary | blue | 0 | 1 |
+| binary | removed | 0 | 1 |
+| binary | minimum | 0 | 2 |
+| removal | red | 0 | 1 |
+| removal | blue | 0 | 0 |
+| removal | removed | 1 | 0 |
+| removal | minimum | 0 | 1 |
+| reassigned | red | 0 | 0 |
+| reassigned | blue | 0 | 1 |
+| reassigned | removed | 0 | 0 |
+| reassigned | minimum | 0 | 1 |
+
+| Model | Reference | Change | Kept | Gained | Lost | Net | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| weighted | available | other | 0 | 2 | 0 | 2 | 0 | 6 |
+| weighted | available | removed | 0 | 1 | 0 | 1 | 0 | 3 |
+| weighted | available | stable | 1 | 7 | 0 | 7 | 2 | 13 |
+| weighted | removal | other | 0 | 2 | 0 | 2 | 0 | 6 |
+| weighted | removal | removed | 1 | 0 | 0 | 0 | 0 | 0 |
+| weighted | removal | stable | 0 | 8 | 2 | 6 | 2 | 10 |
+| weighted | reassigned | other | 0 | 2 | 0 | 2 | 0 | 6 |
+| weighted | reassigned | removed | 0 | 1 | 0 | 1 | 0 | 3 |
+| weighted | reassigned | stable | 0 | 8 | 2 | 6 | -4 | 16 |
+| weighted | binary | other | 1 | 1 | 0 | 1 | 0 | 3 |
+| weighted | binary | removed | 0 | 1 | 0 | 1 | 0 | 3 |
+| weighted | binary | stable | 2 | 6 | 2 | 4 | 1 | 7 |
+| binary | available | other | 0 | 1 | 0 | 1 | 0 | 3 |
+| binary | available | removed | 0 | 0 | 0 | 0 | 0 | 0 |
+| binary | available | stable | 0 | 4 | 1 | 3 | 0 | 9 |
+| removal | available | other | 0 | 0 | 0 | 0 | 0 | 0 |
+| removal | available | removed | 0 | 1 | 0 | 1 | 0 | 3 |
+| removal | available | stable | 0 | 2 | 1 | 1 | 0 | 3 |
+| reassigned | available | other | 0 | 0 | 0 | 0 | 0 | 0 |
+| reassigned | available | removed | 0 | 0 | 0 | 0 | 0 | 0 |
+| reassigned | available | stable | 0 | 2 | 1 | 1 | -3 | 6 |
+
+**Where does the CPU decision diverge from the GPU decision?** [Protocol](ACTIVATIONS.md#where-does-the-cpu-decision-diverge-from-the-gpu-decision).
+
+<a id="where-does-the-cpu-decision-diverge-from-the-gpu-decision"></a>
+
+In the pooled model we compare identical requests across the original CPU capture, the deployed GPU file and controlled substitutions. The CPU capture uses the same prefix of the 11-block model. The GPU run uses each physical cut. The matched CPU checks test whether reading the prefix reproduces the physical CPU decisions.
+
+The original CPU state and GPU donor have the same prompt tokens. We replace just the last token at one site and rerun all following blocks. Reversed moves the same distance the other way. The signed score compares their squared errors against the GPU scores, with a positive value favoring the matched direction. Cosine measures the similarity of the two unmodified states. At block nine the donor feeds the action layer directly. These are training requests and earn no task credit. The run checked the unchanged prefix and exact restoration for every request.
+
+| Split | Block | Direction | Inputs | Cosine | Agreed before | After | Fixed | Broken | Signed score |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| discovery | 1 | matched | 48 | 0.99996 | 36 | 38 | 3 | 1 | -0.0092 |
+| discovery | 1 | reversed | 48 | 0.99996 | 36 | 37 | 3 | 2 | -0.0092 |
+| discovery | 2 | matched | 48 | 0.99980 | 36 | 36 | 2 | 2 | -0.0271 |
+| discovery | 2 | reversed | 48 | 0.99980 | 36 | 37 | 3 | 2 | -0.0271 |
+| discovery | 3 | matched | 48 | 0.99223 | 36 | 37 | 3 | 2 | 0.0585 |
+| discovery | 3 | reversed | 48 | 0.99223 | 36 | 35 | 2 | 3 | 0.0585 |
+| discovery | 4 | matched | 48 | 0.99055 | 36 | 35 | 2 | 3 | 0.0669 |
+| discovery | 4 | reversed | 48 | 0.99055 | 36 | 34 | 2 | 4 | 0.0669 |
+| discovery | 5 | matched | 48 | 0.98914 | 36 | 31 | 2 | 7 | 0.5471 |
+| discovery | 5 | reversed | 48 | 0.98914 | 36 | 32 | 2 | 6 | 0.5471 |
+| discovery | 6 | matched | 48 | 0.98747 | 36 | 33 | 4 | 7 | 0.8990 |
+| discovery | 6 | reversed | 48 | 0.98747 | 36 | 31 | 2 | 7 | 0.8990 |
+| discovery | 7 | matched | 48 | 0.98725 | 36 | 33 | 4 | 7 | 1.0462 |
+| discovery | 7 | reversed | 48 | 0.98725 | 36 | 31 | 1 | 6 | 1.0462 |
+| discovery | 8 | matched | 48 | 0.98759 | 36 | 41 | 9 | 4 | 1.6906 |
+| discovery | 8 | reversed | 48 | 0.98759 | 36 | 32 | 0 | 4 | 1.6906 |
+| discovery | 9 | matched | 48 | 0.98823 | 36 | 48 | 12 | 0 | direct |
+| discovery | 9 | reversed | 48 | 0.98823 | 36 | 29 | 0 | 7 | direct |
+
+**Can a change in the action weights correct device differences on new inputs?** [Protocol](ACTIVATIONS.md#can-a-change-in-the-action-weights-correct-device-differences-on-new-inputs).
+
+<a id="can-a-change-in-the-action-weights-correct-device-differences-on-new-inputs"></a>
+
+Predict the difference between CPU and GPU scores from the GPU scores on 384 training prompts. Compare the matched prediction with a mean adjustment, permuted targets and the opposite direction. Each edit changes the same nine rows with no added parameters. The error bound accounts for float32 storage of those rows on a unit-length activation.
+
+| Blocks | Edit | Training agreement | Max bound |
+|---|---|---:|---:|
+| 4 | original | 280 | 1e-08 |
+| 4 | mean | 285 | 3.15e-08 |
+| 4 | matched | 289 | 8.14e-07 |
+| 4 | permuted | 285 | 8.05e-07 |
+| 4 | opposite | 254 | 7.58e-07 |
+| 7 | original | 294 | 1e-08 |
+| 7 | mean | 292 | 3.98e-08 |
+| 7 | matched | 294 | 7.68e-07 |
+| 7 | permuted | 288 | 8.83e-07 |
+| 7 | opposite | 287 | 1.06e-06 |
+| 9 | original | 285 | 1e-08 |
+| 9 | mean | 287 | 3.74e-08 |
+| 9 | matched | 290 | 7.66e-07 |
+| 9 | permuted | 289 | 9.22e-07 |
+| 9 | opposite | 269 | 1.14e-06 |
+| 11 | original | 280 | 1e-08 |
+| 11 | mean | 285 | 9.43e-08 |
+| 11 | matched | 311 | 8.13e-07 |
+| 11 | permuted | 294 | 1e-06 |
+| 11 | opposite | 230 | 1.26e-06 |
+
+The original row uses exported GPU scores. The other rows predict GPU scores with the correction folded into the weights. Agreement is with the original CPU replay across all 1,152 requests, including potential tool responses. Changed counts differences from the original GPU choice. Uncertain counts winners that storing the weights in float32 might change. Task results require all three wordings and any necessary opening actions. There are 336 decisions and 168 pairs per set.
+
+| Set | Blocks | Edit | Agree | Changed | Uncertain | Right | Pairs | Math | Order | Riddle | Grid | Reading | Lookup | Game |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Exploration A | 4 | original | 829 | 0 | 0 | 93 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| Exploration A | 4 | mean | 899 | 155 | 0 | 86 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| Exploration A | 4 | matched | 874 | 127 | 0 | 85 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| Exploration A | 4 | permuted | 895 | 151 | 0 | 91 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| Exploration A | 4 | opposite | 793 | 91 | 0 | 102 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
+| Exploration A | 7 | original | 841 | 0 | 0 | 75 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| Exploration A | 7 | mean | 855 | 104 | 0 | 82 | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
+| Exploration A | 7 | matched | 859 | 138 | 0 | 76 | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
+| Exploration A | 7 | permuted | 841 | 121 | 0 | 82 | 5 | 0 | 0 | 4 | 0 | 1 | 0 | 0 |
+| Exploration A | 7 | opposite | 833 | 56 | 0 | 72 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| Exploration A | 9 | original | 815 | 0 | 0 | 78 | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
+| Exploration A | 9 | mean | 847 | 163 | 0 | 105 | 8 | 0 | 0 | 8 | 0 | 0 | 0 | 0 |
+| Exploration A | 9 | matched | 857 | 242 | 0 | 98 | 5 | 1 | 0 | 3 | 0 | 1 | 0 | 0 |
+| Exploration A | 9 | permuted | 845 | 172 | 0 | 104 | 7 | 0 | 0 | 7 | 0 | 0 | 0 | 0 |
+| Exploration A | 9 | opposite | 747 | 106 | 0 | 52 | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
+| Exploration A | 11 | original | 792 | 0 | 0 | 88 | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
+| Exploration A | 11 | mean | 831 | 265 | 0 | 86 | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
+| Exploration A | 11 | matched | 912 | 250 | 0 | 95 | 4 | 1 | 0 | 2 | 0 | 1 | 0 | 0 |
+| Exploration A | 11 | permuted | 847 | 249 | 0 | 83 | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
+| Exploration A | 11 | opposite | 639 | 267 | 0 | 76 | 4 | 0 | 1 | 3 | 0 | 0 | 0 | 0 |
+| Exploration B | 9 | original | 812 | 0 | 0 | 90 | 4 | 0 | 1 | 3 | 0 | 0 | 0 | 0 |
+| Exploration B | 9 | mean | 845 | 177 | 0 | 107 | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
+| Exploration B | 9 | matched | 863 | 239 | 0 | 102 | 5 | 0 | 1 | 4 | 0 | 0 | 0 | 0 |
+| Exploration B | 9 | permuted | 842 | 174 | 0 | 105 | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
+| Exploration B | 9 | opposite | 736 | 121 | 0 | 60 | 4 | 0 | 1 | 3 | 0 | 0 | 0 | 0 |
+
+Agreement of the matched correction compared with each reference. Each 95% interval uses 1,000 whole-family resamples with each index kept together across skills, turns and phrasings.
+
+| Set | Blocks | Reference | Kept | Gained | Lost | Net | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Exploration A | 4 | original | 793 | 81 | 36 | 45 | 20 | 68 |
+| Exploration A | 4 | mean | 832 | 42 | 67 | -25 | -49 | -2 |
+| Exploration A | 4 | permuted | 831 | 43 | 64 | -21 | -41 | -1 |
+| Exploration A | 4 | opposite | 733 | 141 | 60 | 81 | 53 | 107 |
+| Exploration A | 7 | original | 788 | 71 | 53 | 18 | -8 | 49 |
+| Exploration A | 7 | mean | 799 | 60 | 56 | 4 | -15 | 22 |
+| Exploration A | 7 | permuted | 790 | 69 | 51 | 18 | -3 | 39 |
+| Exploration A | 7 | opposite | 764 | 95 | 69 | 26 | -4 | 60 |
+| Exploration A | 9 | original | 728 | 129 | 87 | 42 | 6 | 82 |
+| Exploration A | 9 | mean | 772 | 85 | 75 | 10 | -17 | 36 |
+| Exploration A | 9 | permuted | 774 | 83 | 71 | 12 | -15 | 41 |
+| Exploration A | 9 | opposite | 663 | 194 | 84 | 110 | 74 | 151 |
+| Exploration A | 11 | original | 744 | 168 | 48 | 120 | 86 | 155 |
+| Exploration A | 11 | mean | 774 | 138 | 57 | 81 | 51 | 111 |
+| Exploration A | 11 | permuted | 794 | 118 | 53 | 65 | 38 | 92 |
+| Exploration A | 11 | opposite | 603 | 309 | 36 | 273 | 241 | 307 |
+| Exploration B | 9 | original | 735 | 128 | 77 | 51 | 14 | 87 |
+| Exploration B | 9 | mean | 782 | 81 | 63 | 18 | -10 | 50 |
+| Exploration B | 9 | permuted | 787 | 76 | 55 | 21 | -5 | 52 |
+| Exploration B | 9 | opposite | 661 | 202 | 75 | 127 | 91 | 166 |
+
+Complete pairs gained and lost by each correction against the original GPU run. The same family grouping applies.
+
+| Set | Blocks | Edit | Kept | Gained | Lost | Net | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| Exploration A | 4 | mean | 2 | 0 | 0 | 0 | 0 | 0 |
+| Exploration A | 4 | matched | 2 | 0 | 0 | 0 | 0 | 0 |
+| Exploration A | 4 | permuted | 2 | 0 | 0 | 0 | 0 | 0 |
+| Exploration A | 4 | opposite | 1 | 0 | 1 | -1 | -3 | 0 |
+| Exploration A | 7 | mean | 2 | 2 | 0 | 2 | 0 | 5 |
+| Exploration A | 7 | matched | 2 | 1 | 0 | 1 | 0 | 3 |
+| Exploration A | 7 | permuted | 2 | 3 | 0 | 3 | 0 | 7 |
+| Exploration A | 7 | opposite | 2 | 0 | 0 | 0 | 0 | 0 |
+| Exploration A | 9 | mean | 3 | 5 | 0 | 5 | 2 | 9 |
+| Exploration A | 9 | matched | 3 | 2 | 0 | 2 | 0 | 5 |
+| Exploration A | 9 | permuted | 3 | 4 | 0 | 4 | 1 | 8 |
+| Exploration A | 9 | opposite | 3 | 1 | 0 | 1 | 0 | 3 |
+| Exploration A | 11 | mean | 0 | 4 | 3 | 1 | -4 | 7 |
+| Exploration A | 11 | matched | 1 | 3 | 2 | 1 | -4 | 7 |
+| Exploration A | 11 | permuted | 1 | 3 | 2 | 1 | -3 | 6 |
+| Exploration A | 11 | opposite | 3 | 1 | 0 | 1 | 0 | 3 |
+| Exploration B | 9 | mean | 1 | 2 | 3 | -1 | -7 | 4 |
+| Exploration B | 9 | matched | 4 | 1 | 0 | 1 | 0 | 3 |
+| Exploration B | 9 | permuted | 1 | 3 | 3 | 0 | -5 | 5 |
+| Exploration B | 9 | opposite | 4 | 0 | 0 | 0 | 0 | 0 |
+
+Overlap with the deliberating 120B teacher. Extra pairs are outside the teacher successes.
+
+| Set | Blocks | Edit | Teacher right | Kept | Lost | Teacher pairs | Kept | Lost | Extra pairs |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Exploration A | 4 | original | 274 | 69 | 205 | 136 | 2 | 134 | 0 |
+| Exploration A | 4 | mean | 274 | 62 | 212 | 136 | 2 | 134 | 0 |
+| Exploration A | 4 | matched | 274 | 61 | 213 | 136 | 2 | 134 | 0 |
+| Exploration A | 4 | permuted | 274 | 67 | 207 | 136 | 2 | 134 | 0 |
+| Exploration A | 4 | opposite | 274 | 78 | 196 | 136 | 1 | 135 | 0 |
+| Exploration A | 7 | original | 274 | 51 | 223 | 136 | 2 | 134 | 0 |
+| Exploration A | 7 | mean | 274 | 58 | 216 | 136 | 4 | 132 | 0 |
+| Exploration A | 7 | matched | 274 | 52 | 222 | 136 | 3 | 133 | 0 |
+| Exploration A | 7 | permuted | 274 | 58 | 216 | 136 | 5 | 131 | 0 |
+| Exploration A | 7 | opposite | 274 | 48 | 226 | 136 | 2 | 134 | 0 |
+| Exploration A | 9 | original | 274 | 60 | 214 | 136 | 3 | 133 | 0 |
+| Exploration A | 9 | mean | 274 | 83 | 191 | 136 | 8 | 128 | 0 |
+| Exploration A | 9 | matched | 274 | 74 | 200 | 136 | 5 | 131 | 0 |
+| Exploration A | 9 | permuted | 274 | 82 | 192 | 136 | 7 | 129 | 0 |
+| Exploration A | 9 | opposite | 274 | 50 | 224 | 136 | 4 | 132 | 0 |
+| Exploration A | 11 | original | 274 | 70 | 204 | 136 | 2 | 134 | 1 |
+| Exploration A | 11 | mean | 274 | 62 | 212 | 136 | 4 | 132 | 0 |
+| Exploration A | 11 | matched | 274 | 71 | 203 | 136 | 4 | 132 | 0 |
+| Exploration A | 11 | permuted | 274 | 59 | 215 | 136 | 4 | 132 | 0 |
+| Exploration A | 11 | opposite | 274 | 72 | 202 | 136 | 3 | 133 | 1 |
+
+| Set | Blocks | Edit | Skill | Teacher pairs | Kept | Lost |
+|---|---|---|---|---:|---:|---:|
+| Exploration A | 4 | original | arithmetic | 24 | 0 | 24 |
+| Exploration A | 4 | original | order | 24 | 0 | 24 |
+| Exploration A | 4 | original | riddle | 23 | 2 | 21 |
+| Exploration A | 4 | original | grid | 0 | 0 | 0 |
+| Exploration A | 4 | original | reading | 24 | 0 | 24 |
+| Exploration A | 4 | original | lookup | 20 | 0 | 20 |
+| Exploration A | 4 | original | game | 21 | 0 | 21 |
+| Exploration A | 4 | mean | arithmetic | 24 | 0 | 24 |
+| Exploration A | 4 | mean | order | 24 | 0 | 24 |
+| Exploration A | 4 | mean | riddle | 23 | 2 | 21 |
+| Exploration A | 4 | mean | grid | 0 | 0 | 0 |
+| Exploration A | 4 | mean | reading | 24 | 0 | 24 |
+| Exploration A | 4 | mean | lookup | 20 | 0 | 20 |
+| Exploration A | 4 | mean | game | 21 | 0 | 21 |
+| Exploration A | 4 | matched | arithmetic | 24 | 0 | 24 |
+| Exploration A | 4 | matched | order | 24 | 0 | 24 |
+| Exploration A | 4 | matched | riddle | 23 | 2 | 21 |
+| Exploration A | 4 | matched | grid | 0 | 0 | 0 |
+| Exploration A | 4 | matched | reading | 24 | 0 | 24 |
+| Exploration A | 4 | matched | lookup | 20 | 0 | 20 |
+| Exploration A | 4 | matched | game | 21 | 0 | 21 |
+| Exploration A | 4 | permuted | arithmetic | 24 | 0 | 24 |
+| Exploration A | 4 | permuted | order | 24 | 0 | 24 |
+| Exploration A | 4 | permuted | riddle | 23 | 2 | 21 |
+| Exploration A | 4 | permuted | grid | 0 | 0 | 0 |
+| Exploration A | 4 | permuted | reading | 24 | 0 | 24 |
+| Exploration A | 4 | permuted | lookup | 20 | 0 | 20 |
+| Exploration A | 4 | permuted | game | 21 | 0 | 21 |
+| Exploration A | 4 | opposite | arithmetic | 24 | 0 | 24 |
+| Exploration A | 4 | opposite | order | 24 | 0 | 24 |
+| Exploration A | 4 | opposite | riddle | 23 | 1 | 22 |
+| Exploration A | 4 | opposite | grid | 0 | 0 | 0 |
+| Exploration A | 4 | opposite | reading | 24 | 0 | 24 |
+| Exploration A | 4 | opposite | lookup | 20 | 0 | 20 |
+| Exploration A | 4 | opposite | game | 21 | 0 | 21 |
+| Exploration A | 7 | original | arithmetic | 24 | 0 | 24 |
+| Exploration A | 7 | original | order | 24 | 0 | 24 |
+| Exploration A | 7 | original | riddle | 23 | 2 | 21 |
+| Exploration A | 7 | original | grid | 0 | 0 | 0 |
+| Exploration A | 7 | original | reading | 24 | 0 | 24 |
+| Exploration A | 7 | original | lookup | 20 | 0 | 20 |
+| Exploration A | 7 | original | game | 21 | 0 | 21 |
+| Exploration A | 7 | mean | arithmetic | 24 | 0 | 24 |
+| Exploration A | 7 | mean | order | 24 | 0 | 24 |
+| Exploration A | 7 | mean | riddle | 23 | 4 | 19 |
+| Exploration A | 7 | mean | grid | 0 | 0 | 0 |
+| Exploration A | 7 | mean | reading | 24 | 0 | 24 |
+| Exploration A | 7 | mean | lookup | 20 | 0 | 20 |
+| Exploration A | 7 | mean | game | 21 | 0 | 21 |
+| Exploration A | 7 | matched | arithmetic | 24 | 0 | 24 |
+| Exploration A | 7 | matched | order | 24 | 0 | 24 |
+| Exploration A | 7 | matched | riddle | 23 | 3 | 20 |
+| Exploration A | 7 | matched | grid | 0 | 0 | 0 |
+| Exploration A | 7 | matched | reading | 24 | 0 | 24 |
+| Exploration A | 7 | matched | lookup | 20 | 0 | 20 |
+| Exploration A | 7 | matched | game | 21 | 0 | 21 |
+| Exploration A | 7 | permuted | arithmetic | 24 | 0 | 24 |
+| Exploration A | 7 | permuted | order | 24 | 0 | 24 |
+| Exploration A | 7 | permuted | riddle | 23 | 4 | 19 |
+| Exploration A | 7 | permuted | grid | 0 | 0 | 0 |
+| Exploration A | 7 | permuted | reading | 24 | 1 | 23 |
+| Exploration A | 7 | permuted | lookup | 20 | 0 | 20 |
+| Exploration A | 7 | permuted | game | 21 | 0 | 21 |
+| Exploration A | 7 | opposite | arithmetic | 24 | 0 | 24 |
+| Exploration A | 7 | opposite | order | 24 | 0 | 24 |
+| Exploration A | 7 | opposite | riddle | 23 | 2 | 21 |
+| Exploration A | 7 | opposite | grid | 0 | 0 | 0 |
+| Exploration A | 7 | opposite | reading | 24 | 0 | 24 |
+| Exploration A | 7 | opposite | lookup | 20 | 0 | 20 |
+| Exploration A | 7 | opposite | game | 21 | 0 | 21 |
+| Exploration A | 9 | original | arithmetic | 24 | 0 | 24 |
+| Exploration A | 9 | original | order | 24 | 0 | 24 |
+| Exploration A | 9 | original | riddle | 23 | 3 | 20 |
+| Exploration A | 9 | original | grid | 0 | 0 | 0 |
+| Exploration A | 9 | original | reading | 24 | 0 | 24 |
+| Exploration A | 9 | original | lookup | 20 | 0 | 20 |
+| Exploration A | 9 | original | game | 21 | 0 | 21 |
+| Exploration A | 9 | mean | arithmetic | 24 | 0 | 24 |
+| Exploration A | 9 | mean | order | 24 | 0 | 24 |
+| Exploration A | 9 | mean | riddle | 23 | 8 | 15 |
+| Exploration A | 9 | mean | grid | 0 | 0 | 0 |
+| Exploration A | 9 | mean | reading | 24 | 0 | 24 |
+| Exploration A | 9 | mean | lookup | 20 | 0 | 20 |
+| Exploration A | 9 | mean | game | 21 | 0 | 21 |
+| Exploration A | 9 | matched | arithmetic | 24 | 1 | 23 |
+| Exploration A | 9 | matched | order | 24 | 0 | 24 |
+| Exploration A | 9 | matched | riddle | 23 | 3 | 20 |
+| Exploration A | 9 | matched | grid | 0 | 0 | 0 |
+| Exploration A | 9 | matched | reading | 24 | 1 | 23 |
+| Exploration A | 9 | matched | lookup | 20 | 0 | 20 |
+| Exploration A | 9 | matched | game | 21 | 0 | 21 |
+| Exploration A | 9 | permuted | arithmetic | 24 | 0 | 24 |
+| Exploration A | 9 | permuted | order | 24 | 0 | 24 |
+| Exploration A | 9 | permuted | riddle | 23 | 7 | 16 |
+| Exploration A | 9 | permuted | grid | 0 | 0 | 0 |
+| Exploration A | 9 | permuted | reading | 24 | 0 | 24 |
+| Exploration A | 9 | permuted | lookup | 20 | 0 | 20 |
+| Exploration A | 9 | permuted | game | 21 | 0 | 21 |
+| Exploration A | 9 | opposite | arithmetic | 24 | 0 | 24 |
+| Exploration A | 9 | opposite | order | 24 | 0 | 24 |
+| Exploration A | 9 | opposite | riddle | 23 | 4 | 19 |
+| Exploration A | 9 | opposite | grid | 0 | 0 | 0 |
+| Exploration A | 9 | opposite | reading | 24 | 0 | 24 |
+| Exploration A | 9 | opposite | lookup | 20 | 0 | 20 |
+| Exploration A | 9 | opposite | game | 21 | 0 | 21 |
+| Exploration A | 11 | original | arithmetic | 24 | 0 | 24 |
+| Exploration A | 11 | original | order | 24 | 0 | 24 |
+| Exploration A | 11 | original | riddle | 23 | 2 | 21 |
+| Exploration A | 11 | original | grid | 0 | 0 | 0 |
+| Exploration A | 11 | original | reading | 24 | 0 | 24 |
+| Exploration A | 11 | original | lookup | 20 | 0 | 20 |
+| Exploration A | 11 | original | game | 21 | 0 | 21 |
+| Exploration A | 11 | mean | arithmetic | 24 | 0 | 24 |
+| Exploration A | 11 | mean | order | 24 | 0 | 24 |
+| Exploration A | 11 | mean | riddle | 23 | 4 | 19 |
+| Exploration A | 11 | mean | grid | 0 | 0 | 0 |
+| Exploration A | 11 | mean | reading | 24 | 0 | 24 |
+| Exploration A | 11 | mean | lookup | 20 | 0 | 20 |
+| Exploration A | 11 | mean | game | 21 | 0 | 21 |
+| Exploration A | 11 | matched | arithmetic | 24 | 1 | 23 |
+| Exploration A | 11 | matched | order | 24 | 0 | 24 |
+| Exploration A | 11 | matched | riddle | 23 | 2 | 21 |
+| Exploration A | 11 | matched | grid | 0 | 0 | 0 |
+| Exploration A | 11 | matched | reading | 24 | 1 | 23 |
+| Exploration A | 11 | matched | lookup | 20 | 0 | 20 |
+| Exploration A | 11 | matched | game | 21 | 0 | 21 |
+| Exploration A | 11 | permuted | arithmetic | 24 | 0 | 24 |
+| Exploration A | 11 | permuted | order | 24 | 0 | 24 |
+| Exploration A | 11 | permuted | riddle | 23 | 4 | 19 |
+| Exploration A | 11 | permuted | grid | 0 | 0 | 0 |
+| Exploration A | 11 | permuted | reading | 24 | 0 | 24 |
+| Exploration A | 11 | permuted | lookup | 20 | 0 | 20 |
+| Exploration A | 11 | permuted | game | 21 | 0 | 21 |
+| Exploration A | 11 | opposite | arithmetic | 24 | 0 | 24 |
+| Exploration A | 11 | opposite | order | 24 | 1 | 23 |
+| Exploration A | 11 | opposite | riddle | 23 | 2 | 21 |
+| Exploration A | 11 | opposite | grid | 0 | 0 | 0 |
+| Exploration A | 11 | opposite | reading | 24 | 0 | 24 |
+| Exploration A | 11 | opposite | lookup | 20 | 0 | 20 |
+| Exploration A | 11 | opposite | game | 21 | 0 | 21 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

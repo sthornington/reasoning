@@ -983,6 +983,7 @@ def sequence_jobs():
                             import dense_three_depth_tools as depth_evidence
                             import dense_three_depth_trial as depth_three
                             import dense_three_detour_trial as routes_probe
+                            import dense_three_device_serve as device_trials
                             import dense_three_digit_path as digit_path
                             import dense_three_digit_trial as digit_trials
                             import dense_three_direct_reference as short_reference
@@ -2811,6 +2812,7 @@ def sequence_jobs():
                                             response_order = list(response_trials.jobs())
                                             yield from (trial for trial in response_order if trial.key != "portable-exit-sort-teacher")
                                             yield from (trial for trial in response_order if trial.key == "portable-exit-sort-teacher")
+                                            yield from device_trials.jobs()
                                             yield from available_actions.jobs()
                                             yield from arithmetic_trials.jobs()
                                             balance_trials = list(balance_receipts.jobs())

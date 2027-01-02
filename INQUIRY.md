@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[A weight edit recovered 42 and 51 cross-device agreements on two sets.](#can-the-same-weights-make-the-same-decision-on-two-devices)** The predicted nine-block decisions kept all seven previously solved pairs and added three. Against the 120B teacher on the first set the edit still lost 131 of 136 successes.
+
 **[In activation replay the nine-block student kept eight of the 120B teacher’s 136 successes.](#does-the-student-use-all-four-numbers)** On a separate arithmetic test the latest edit raised complete pairs from 12 to 46. Only five of 192 changes that required a different answer were solved consistently.
 
 **[Learning which answers are allowed recovered five pairs on one set and eight on another.](#can-the-student-learn-which-answers-are-allowed)** The edit preserved every YES versus NO preference. Compared with the original student before amplification, it still lost two successful pairs on the first set and six on the second.
@@ -3193,6 +3195,41 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Can the same weights make the same decision on two devices?
+
+**Matching the devices is easier than matching the teacher.** The original nine-block GPU model chose a different action from the CPU replay on 337 of 1,152 requests on set A and 340 on set B. Every token ID matched. Both paths used the same nine action rows. The CPU replay reads a stored state from the longer model’s prefix. The GPU model is physically cut after nine blocks.
+
+Using 384 earlier requests, we asked how much each action score moved between devices. We estimated that difference from the GPU scores alone and folded it into the nine weight rows. This uses no new answers and saves no bytes. We tested the change against adding a constant to each score, shuffling the corrections between prompts and applying the correction in reverse.
+
+| Nine blocks | Same action on A | Same action on B | Complete pairs on A | Complete pairs on B |
+|---|---:|---:|---:|---:|
+| Original GPU execution | 815 | 812 | 3 | 4 |
+| Mean correction | 847 | 845 | 8 | 3 |
+| Matched correction | 857 | 863 | 5 | 5 |
+| Shuffled corrections | 845 | 842 | 7 | 4 |
+| Opposite direction | 747 | 736 | 4 | 4 |
+
+The edited rows are predictions from recorded GPU scores. The margin between the winning score and its competitors exceeded the rounding bound for every decision. A separate run of the exported weights checks this prediction. Each agreement column covers 1,152 possible turns. Each task column requires both versions, with all necessary tool or game actions, under three descriptions of 168 problems.
+
+**The matched correction preserved all seven baseline pairs and added three.** On set A the additions were one arithmetic pair and one reading pair. On set B it gained one riddle. The net gains in agreement were 42 and 51. Resampling whole families gave 95% intervals of 6 to 82 and 14 to 87. The smaller advantages over the mean correction, 10 and 18, both had intervals spanning zero. On set A the mean correction recovered five extra riddles and had the best overall pair count. It lost three old successes on set B.
+
+**At eleven blocks agreement rose by 120 while the model lost two of the three pairs it had solved.** At nine blocks the matched correction retained just five of the deliberating teacher’s 136 successes on set A. It still lost all the teacher’s ordering, lookup and game pairs. We need to measure reasoning after every device change.
+
+**Does the shorter CPU file itself cause the disagreement?** In separate CPU checks, the physically cut model reproduced all 1,920 choices predicted from saved CPU activations across ten runs of 192 requests. The largest score difference was below 0.0000001. Those checks used the earlier availability and arithmetic edits. They narrow the search for the cause of the device difference.
+
+**Which block carries the difference?** On 48 earlier training requests, the CPU and GPU chose the same action 36 times. We changed only the final prompt token after a single block on CPU, then ran the remaining blocks. The strongest shift toward the GPU scores occurred after block eight, just before the final block.
+
+| Intervention on the nine-block model | Fixed disagreements | Broke agreements | Agreements out of 48 |
+|---|---:|---:|---:|
+| Block two, matching GPU state | 2 | 2 | 36 |
+| Block two, reversed change | 3 | 2 | 37 |
+| Block eight, matching GPU state | 9 | 4 | 41 |
+| Block eight, reversed change | 0 | 4 | 32 |
+
+We ranked all eight indirect sites by score error before selecting blocks eight and two for [replication](ACTIVATIONS.md#where-does-the-cpu-decision-diverge-from-the-gpu-decision). Copying the ninth state supplied the answer to the action layer directly. Its perfect agreement serves only as a check. The eighth state can carry a difference introduced elsewhere. The separate weight edit above has no access to another model at inference.
+
+[Read the paired trial](ACTIVATIONS.md#can-a-change-in-the-action-weights-correct-device-differences-on-new-inputs) · [Inspect the differences and the teacher losses](reports/cognition.md#can-a-change-in-the-action-weights-correct-device-differences-on-new-inputs)
 
 ### Does the student use all four numbers?
 

@@ -42,6 +42,7 @@ import dense_three_delivery_report as delivery
 import dense_three_depth_report as depth
 import dense_three_detour_errors as detour_errors
 import dense_three_detour_report as connections
+import dense_three_device_report as device_motion
 import dense_three_digit_report as digit
 import dense_three_digit_shift_report as numerical_shift
 import dense_three_direct_report as short_reference
@@ -345,6 +346,7 @@ def milestones():
     yield from response_sort.milestones()
     yield from response_support.milestones()
     yield from four_operands.milestones()
+    yield from device_motion.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -754,4 +756,5 @@ def report():
         *response_sort.report(),
         *response_support.report(),
         *four_operands.report(),
+        *device_motion.report(),
     ]
