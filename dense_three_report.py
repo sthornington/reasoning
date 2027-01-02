@@ -96,6 +96,7 @@ import dense_three_numeric_report as numeric
 import dense_three_observation_report as observation
 import dense_three_offset_report as offsets
 import dense_three_opening as opening
+import dense_three_operand_report as operand_control
 import dense_three_operator_report as operator_depth
 import dense_three_order_report as record_order
 import dense_three_pair_report as coupled
@@ -323,6 +324,7 @@ def milestones():
     yield from branch_swaps.milestones()
     yield from action_policy.milestones()
     yield from tile_control.milestones()
+    yield from operand_control.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -721,4 +723,5 @@ def report():
         *branch_swaps.report(),
         *action_policy.report(),
         *tile_control.report(),
+        *operand_control.report(),
     ]

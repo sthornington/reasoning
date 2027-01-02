@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 491 MB action model completed 50 new pairs, but kept only three of the original 3B model’s 27.](#did-the-compact-model-learn-to-reason-or-to-follow-a-cue)** When we fixed the number of tiles removed and changed another quantity, the matched model solved just 5 of 144 pairs.
+**[The 431 MB action model kept 44 of the deliberating 120B teacher’s 141 complete pairs.](#how-much-did-the-431-mb-model-retain-from-the-120b-teacher)** It kept 166 of 283 correct decisions. With a short teacher budget and a change in wording or clue order, it kept 83 of 246.
 
 ## How the student reached 712.7 MB
+
+**[The 491 MB action model completed 50 new pairs, but kept only three of the original 3B model’s 27.](#did-the-compact-model-learn-to-reason-or-to-follow-a-cue)** When we fixed the number of tiles removed and changed another quantity, the matched model solved just 5 of 144 pairs.
 
 **[The 431 MB reader completed 768 of 960 familiar comparisons and 0 of 336 fresh decisions.](#does-the-smaller-reader-still-reason-and-play)** With the same 24-token budget the 120B teacher solved 241 new decisions. The 491 MB reference kept 28 of those successes.
 
@@ -3170,6 +3172,57 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### How much did the 431 MB model retain from the 120B teacher?
+
+**What changes when the teacher can deliberate?** With up to 768 tokens on the original wording, the 120B teacher solved 283 of 336 decisions and 141 of 168 pairs. The 431 MB student retained 166 of those decisions and 44 pairs. The larger student kept eight more individual decisions and six more pairs. Both students still missed most of the complete pairs.
+
+| System | Teacher decisions kept of 283 | Teacher decisions lost | Teacher pairs kept of 141 | Teacher pairs lost |
+|---|---:|---:|---:|---:|
+| Original 3B, free replies | 130 | 153 | 26 | 115 |
+| 491 MB, nine actions | 174 | 109 | 50 | 91 |
+| 431 MB, nine actions | 166 | 117 | 44 | 97 |
+
+The 431 MB system retained 11 of 24 arithmetic pairs, 2 of 24 ordering pairs, 8 of 24 riddle pairs and 14 of 24 reading pairs. It kept 4 of 22 lookup pairs and 5 of 23 game pairs. **The grid comparison is inconclusive.** The teacher ran out of tokens on 47 of 48 grid prompts. It solved one decision and no pairs. The student’s 24 correct grid answers also yielded no complete pair.
+
+These measurements use the original held wording. Teacher decisions vary with the token budget. All retained counts compare a specific student against the successes of a specific teacher run.
+
+**How does the comparison change with a short budget?** The 120B teacher answered the same fresh problems twice with a 24-token limit, once in the original wording and once after changes to wording or clue order. We count an answer as retained only when both models got that decision right. A complete pair requires success on both versions of a problem where one relevant detail changes.
+
+| System | Original decisions kept of 240 | Reworded decisions kept of 246 | Original pairs kept of 72 | Reworded pairs kept of 78 |
+|---|---:|---:|---:|---:|
+| Original 3B, free replies | 139 | 146 | 18 | 19 |
+| 491 MB, nine actions | 130 | 104 | 19 | 13 |
+| 431 MB, nine actions | 128 | 83 | 16 | 9 |
+
+These compact layers learned from the longer teacher replies on the training set. The direct teacher is a separate reference at test time. The small models can solve cases that the teacher missed. That distinction matters here. The 431 MB system got 189 decisions right on the original wording, including 61 the teacher missed. It lost 112 that the teacher solved.
+
+**What broke?** On fresh lookup tasks the 431 MB system kept 16 of the teacher’s 45 successes. After the register clues changed order it kept 8 of 43. In the interactive game it kept 23 of 48 and then 15 of 48. The teacher solved all 24 game pairs in both wordings. The student kept five and three, respectively. These are closed simulations with nine available outputs for the compact model. General tool use remains unproven.
+
+The direct teacher also failed to solve both sides of any arithmetic pair, so matching that reference alone would be a poor arithmetic goal. We test the students against exact answers as well. [Inspect the results by skill](reports/cognition.md#can-one-small-layer-learn-when-to-act-from-teacher-decisions).
+
+### Can two edited rows repair a shortcut?
+
+In the [tile experiment](#did-the-compact-model-learn-to-reason-or-to-follow-a-cue), the student tended to answer from a single number. We tried to give it a reason to attend to every quantity. We made 128 training pairs where changing just one of four numbers reverses the answer. The correct answers come from arithmetic. The 120B model supplied training targets for the earlier action layer.
+
+We took the 431 MB student trained on the 324 shared teacher turns and changed only its YES and NO output rows. One version could change any earlier score. Another, called **protected**, had to keep the old YES minus NO scores on 336 other training prompts. Two further versions used that protection and could change only 768 of the 2,816 coordinates. We chose one set by measuring how strongly each coordinate affected the comparison across all four quantities. We drew the other at random.
+
+**First test with new tile counts.** On replay of the CPU activations, the protected edit improved 13 of 16 families, tied on two and lost on one. It corrected 112 individual mistakes while breaking 66 earlier successes. Each column below measures a different way to fail. Switches require two correct answers when the answer should change. False changes count cases where the answer should stay the same.
+
+| Edit | Right out of 384 | Switches solved out of 64 | False changes out of 128 |
+|---|---:|---:|---:|
+| Original | 192 | 1 | 8 |
+| Unrestricted | 200 | 11 | 26 |
+| Protected | 238 | 19 | 32 |
+| Protected, ranked coordinates | 204 | 10 | 39 |
+| Protected, random coordinates | 209 | 11 | 45 |
+| Protected, half the training pairs mislabeled | 203 | 10 | 42 |
+
+After seeing this result we added a stricter test. For each quantity, can the model get the switch and both stable controls right together? The protected edit passed only 4 of 64 such groups. These gains are too brittle to count as reliable arithmetic.
+
+**The gain disappeared on parcels.** All five edits and the original answered NO on all 384 questions. The test was balanced, so each scored 192 of 384 and solved zero of 64 switches. This test changed the numbers and the wording together. A follow-up holds the numbers fixed while changing the wording.
+
+This is a fixed nine-action model. The edit saves no bytes and changes no transformer blocks. A separate GPU test reopens the edited weights, runs complete interactions and checks that restoring the original file restores the scores. [Read the intervention protocol](ACTIVATIONS.md#can-an-edit-make-the-model-use-all-four-quantities) or [see the measurements](reports/cognition.md#can-an-edit-make-the-model-use-all-four-quantities).
+
 ### Did the compact model learn to reason or to follow a cue?
 
 **The student learned to make useful moves. One apparent arithmetic gain depended on a shortcut.** We used the [earlier failed evaluation](#does-the-smaller-reader-still-reason-and-play) for training, then tested the weights on new examples. Each decision has a partner with the opposite answer or a different required response. Scoring both helps reveal a preference for the same output on every request.
@@ -3194,7 +3247,7 @@ The 491 MB student trained on the longer teacher’s actions selected 15 of 24 r
 
 **Which successes carried over?** The original 3B model completed 27 fresh pairs. The longer-teacher action layer at 491 MB kept three of them, lost 24 and completed 47 others. At 431 MB it kept two, lost 25 and completed 42 others. Under rewording, each compact action layer kept only one of the original model’s 23 pairs. The new systems gained skills and lost others. Comparing totals alone would have hidden these losses.
 
-The original 3B model generated free replies with a 24-token limit. The two action layers always choose from nine moves. We cannot attribute differences from the 3B model solely to model size or distillation. The 120B teacher comparison on these new examples is a separate run.
+The original 3B model generated free replies with a 24-token limit. The two action layers always choose from nine moves. We cannot attribute differences from the 3B model solely to model size or distillation. The [120B comparison](#how-much-did-the-431-mb-model-retain-from-the-120b-teacher) tracks which of the teacher’s decisions survived.
 
 **Hold the training inputs fixed.** The longer and direct teachers supplied different numbers of usable actions. Keeping only the same 324 inputs for both fits gave the following complete pair counts out of 168.
 

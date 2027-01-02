@@ -164,6 +164,7 @@ class RefreshTests(TestCase):
             branch_swaps=SimpleNamespace(milestones=list, report=list),
             action_policy=SimpleNamespace(milestones=list, report=list),
             tile_control=SimpleNamespace(milestones=list, report=list),
+            operand_control=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

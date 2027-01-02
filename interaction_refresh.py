@@ -288,6 +288,7 @@ def recent(previous, changed):
         three.branch_swaps,
         three.action_policy,
         three.tile_control,
+        three.operand_control,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):

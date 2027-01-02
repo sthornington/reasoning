@@ -1080,6 +1080,8 @@ def sequence_jobs():
                             import dense_three_offset_teacher as premise_reference
                             import dense_three_offset_trial as premise_offset
                             import dense_three_opening as three_opening
+                            import dense_three_operand_trial as operand_trials
+                            import dense_three_operand_wording as operand_frames
                             import dense_three_operation_time as operation_time
                             import dense_three_operator_context as unit_panel
                             import dense_three_operator_trial as depth_operator
@@ -2750,7 +2752,10 @@ def sequence_jobs():
                                             yield from action_tiles.jobs("joint64")
                                             yield free_3b
                                             yield distilled_actions[-1]
+                                            yield from operand_trials.jobs()
                                             yield action_tiles.teacher_job()
+                                            yield operand_trials.teacher_job()
+                                            yield from operand_frames.jobs()
                                             yield from challenge[11:]
                                             yield from branch_controls[7:]
                                             yield request_direct
