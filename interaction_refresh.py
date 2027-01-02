@@ -229,6 +229,8 @@ def recent(previous, changed):
         three.ffn_exchange,
         three.independent_transfer,
         three.coupled,
+        three.stopping,
+        three.key_repair,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):

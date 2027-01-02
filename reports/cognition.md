@@ -88734,6 +88734,18 @@ Replay of the first generated token. Search includes the next three rows. Read p
 | plain80 | requested | both | 96 | 0 | 96 | 0 | 0 | 0 | 0 | 0 | 0 | 96 |
 | plain80 | requested | read | 48 | 0 | 48 | 0 | 0 | 0 | 0 | 0 | 0 | 48 |
 | plain80 | requested | logic | 192 | 0 | 192 | 23 | 14 | 0 | 0 | 37 | 37 | 192 |
+| plain106 | zero | search | 192 | 0 | 48 | 49 | 39 | 0 | 0 | 39 | 88 | 192 |
+| plain106 | zero | catalog | 48 | 0 | 10 | 1 | 10 | 0 | 0 | 7 | 11 | 48 |
+| plain106 | zero | web | 48 | 0 | 13 | 20 | 12 | 0 | 0 | 12 | 32 | 48 |
+| plain106 | zero | both | 96 | 0 | 25 | 28 | 17 | 0 | 0 | 20 | 45 | 96 |
+| plain106 | zero | read | 48 | 0 | 10 | 1 | 11 | 0 | 0 | 2 | 12 | 48 |
+| plain106 | zero | logic | 192 | 0 | 192 | 0 | 10 | 0 | 0 | 10 | 10 | 192 |
+| plain106 | requested | search | 192 | 0 | 48 | 49 | 39 | 0 | 0 | 39 | 88 | 192 |
+| plain106 | requested | catalog | 48 | 0 | 10 | 1 | 10 | 0 | 0 | 7 | 11 | 48 |
+| plain106 | requested | web | 48 | 0 | 13 | 20 | 12 | 0 | 0 | 12 | 32 | 48 |
+| plain106 | requested | both | 96 | 0 | 25 | 28 | 17 | 0 | 0 | 20 | 45 | 96 |
+| plain106 | requested | read | 48 | 0 | 10 | 1 | 11 | 0 | 0 | 2 | 12 | 48 |
+| plain106 | requested | logic | 192 | 0 | 192 | 0 | 10 | 0 | 0 | 10 | 10 | 192 |
 
 All first tokens matched the independent sessions. The two runs produced identical detector and slot values. Each local intervention restored the natural token. Reopening the original weights reproduced every score and intervention.
 
@@ -91330,7 +91342,7 @@ The reference and rollback reproduced the earlier Factor run. Initial traces and
 
 <a id="can-a-fixed-decision-module-survive-a-smaller-backbone"></a>
 
-The decision module trained on plain80 is frozen. The only change between sizes is the backbone and its adapter. The original panel repeats earlier questions. Price uses new names, two new topics and matched paraphrases. Original results are preliminary, rollback pending. Price results are rollback verified.
+The decision module trained on plain80 is frozen. The only change between sizes is the backbone and its adapter. The original panel repeats earlier questions. Price uses new names, two new topics and matched paraphrases. Original results are rollback verified. Price results are rollback verified.
 
 Exact requires both supporting values, a correct decision and a clean stop. Each of 384 pairs changes only negation. All eight crosses direction, negation and measurement. Both orders requires all sixteen answers for a subject and wording family.
 
@@ -91342,6 +91354,8 @@ Exact requires both supporting values, a correct decision and a clean stop. Each
 | Original | plain106 | factor | 323 | 127 | 5 | 1 |
 | Original | plain80 | teacher | 547 | 246 | 38 | 16 |
 | Original | plain106 | teacher | 400 | 160 | 20 | 7 |
+| Original | plain80 | arbitrary | 323 | 48 | 0 | 0 |
+| Original | plain106 | arbitrary | 247 | 40 | 0 | 0 |
 | Price | plain80 | labels | 317 | 141 | 0 | 0 |
 | Price | plain106 | labels | 319 | 78 | 0 | 0 |
 | Price | plain80 | factor | 428 | 202 | 19 | 9 |
@@ -91358,6 +91372,7 @@ Compression changes from plain80 to plain106. Kept counts answers right at both 
 | Original | labels | 227 | 12 | 157 | -145 | -180 | -114 |
 | Original | factor | 306 | 17 | 270 | -253 | -299 | -207 |
 | Original | teacher | 316 | 84 | 231 | -147 | -206 | -94 |
+| Original | arbitrary | 130 | 117 | 193 | -76 | -116 | -41 |
 | Price | labels | 237 | 82 | 80 | 2 | -29 | 39 |
 | Price | factor | 381 | 100 | 47 | 53 | 12 | 102 |
 | Price | teacher | 359 | 115 | 49 | 66 | 29 | 115 |
@@ -91379,6 +91394,10 @@ Exploratory breakdown by what changes between questions. Except for Answers, eac
 | Original | teacher | Measurement | 384 | 246 | 163 | 82 | 37 | 33 | 3 | -83 | -120 | -51 |
 | Original | teacher | Negation | 384 | 246 | 160 | 89 | 42 | 43 | 2 | -86 | -122 | -56 |
 | Original | teacher | Order | 384 | 250 | 155 | 75 | 54 | 32 | 2 | -95 | -136 | -58 |
+| Original | arbitrary | Answers | 768 | 323 | 247 | 142 | 51 | 117 | 0 | -76 | -116 | -41 |
+| Original | arbitrary | Measurement | 384 | 140 | 102 | 67 | 21 | 50 | 0 | -38 | -61 | -17 |
+| Original | arbitrary | Negation | 384 | 48 | 40 | 19 | 10 | 21 | 0 | -8 | -35 | 15 |
+| Original | arbitrary | Order | 384 | 147 | 97 | 69 | 28 | 47 | 0 | -50 | -76 | -25 |
 | Price | labels | Answers | 768 | 317 | 319 | 70 | 10 | 80 | 2 | 2 | -29 | 39 |
 | Price | labels | Measurement | 384 | 149 | 144 | 32 | 10 | 35 | 2 | -5 | -22 | 16 |
 | Price | labels | Negation | 384 | 141 | 78 | 62 | 7 | 4 | 2 | -63 | -88 | -38 |
@@ -91408,6 +91427,8 @@ Changing the decision weights within a fixed size, relative to the single labels
 | Original | plain106 | factor | 142 | 181 | 97 | 84 | 51 | 115 |
 | Original | plain80 | teacher | 375 | 172 | 9 | 163 | 136 | 192 |
 | Original | plain106 | teacher | 197 | 203 | 42 | 161 | 122 | 201 |
+| Original | plain80 | arbitrary | 204 | 119 | 180 | -61 | -92 | -30 |
+| Original | plain106 | arbitrary | 101 | 146 | 138 | 8 | -16 | 29 |
 | Price | plain80 | factor | 183 | 245 | 134 | 111 | 82 | 141 |
 | Price | plain106 | factor | 213 | 268 | 106 | 162 | 130 | 193 |
 | Price | plain80 | teacher | 189 | 219 | 128 | 91 | 60 | 123 |
@@ -91438,6 +91459,8 @@ Parameter counts cover the body with its adapter. File bytes also include the ex
 | Original | plain106 | factor | 1046616320 | 490912468 | 39.24 | 797.1 |
 | Original | plain80 | teacher | 1102855424 | 515092180 | 41.82 | 820.0 |
 | Original | plain106 | teacher | 1046616320 | 490912468 | 39.04 | 796.9 |
+| Original | plain80 | arbitrary | 1102855424 | 515092180 | 42.01 | 820.0 |
+| Original | plain106 | arbitrary | 1046616320 | 490912468 | 37.76 | 796.8 |
 | Price | plain80 | labels | 1102855424 | 515090064 | 43.94 | 820.3 |
 | Price | plain106 | labels | 1046616320 | 490910352 | 39.82 | 797.1 |
 | Price | plain80 | factor | 1102855424 | 515092180 | 44.86 | 820.1 |
@@ -91632,6 +91655,11 @@ Each wording contains 1,536 unaided decisions on the same 32 worlds. Flip pairs 
 | replica | selected | direct | stable | 278 | 604 | 218 | 386 | 310 | 52 | 370 | 68 |
 | replica | selected | direct | both | 0 | 185 | 0 | 185 | 67 | 0 | 159 | 0 |
 | replica | selected | direct | all | 0 | 57 | 0 | 57 | 13 | 0 | 36 | 0 |
+| replica | matched | direct | answer | 765 | 1233 | 619 | 614 | 514 | 95 | 622 | 148 |
+| replica | matched | direct | flip | 3 | 494 | 3 | 491 | 329 | 3 | 482 | 3 |
+| replica | matched | direct | stable | 378 | 604 | 301 | 303 | 235 | 60 | 294 | 92 |
+| replica | matched | direct | both | 0 | 185 | 0 | 185 | 67 | 0 | 159 | 0 |
+| replica | matched | direct | all | 0 | 57 | 0 | 57 | 13 | 0 | 36 | 0 |
 
 Each family has 384 individual answers per wording, scored against the direct teacher.
 
@@ -91649,6 +91677,10 @@ Each family has 384 individual answers per wording, scored against the direct te
 | replica | selected | inventory | 107 | 206 | 52 | 154 | 138 | 5 | 198 | 31 |
 | replica | selected | order | 184 | 380 | 182 | 198 | 153 | 45 | 155 | 45 |
 | replica | selected | route | 187 | 263 | 118 | 145 | 133 | 13 | 179 | 20 |
+| replica | matched | parcel | 192 | 384 | 192 | 192 | 166 | 33 | 166 | 33 |
+| replica | matched | inventory | 190 | 206 | 107 | 99 | 90 | 12 | 142 | 58 |
+| replica | matched | order | 192 | 380 | 192 | 188 | 135 | 37 | 139 | 37 |
+| replica | matched | route | 191 | 263 | 128 | 135 | 123 | 13 | 175 | 20 |
 
 **Do two weak row edits work together?** [Protocol](ACTIVATIONS.md#do-two-weak-row-edits-work-together).
 
@@ -91693,7 +91725,7 @@ Training replay counts agreement in sign with the 515 MB student on four views o
 | – | 1234 | 11264 | 785 | 909 | 788 | 889 | 3371 | 1.4261 |
 | full | 01234 | 14080 | 1532 | 1532 | 1534 | 1532 | 6130 | 0.2175 |
 
-replica rollback pending. tools rollback pending.
+replica rollback verified. tools rollback pending.
 
 Each wording contains 1,536 unaided replies on 32 worlds. Yes counts signals favoring the affirmative answer after accounting for the answer code. Changed counts replies differing from the predicted symbol. Invalid counts replies outside the requested code. Signal and Signal pairs count correct internal decisions. For the 768 pairs requiring reversal, Ordered counts scores moving in the right direction, even if both stay on one side of zero. Shift is the mean signed change toward the right answer. Noise is the mean absolute change on 768 irrelevant edges. Output and Pairs require generated answers.
 
@@ -91706,6 +91738,8 @@ Each wording contains 1,536 unaided replies on 32 worlds. Yes counts signals fav
 | replica | rule | 796 | 5 | 2 | 770 | 12 | 532 | 0.2112 | 0.3833 | 772 | 15 |
 | replica | mean | 773 | 110 | 79 | 747 | 113 | 405 | 0.2211 | 0.3455 | 728 | 102 |
 | replica | control | 661 | 107 | 64 | 789 | 155 | 402 | 0.2241 | 0.3335 | 764 | 149 |
+| replica | three | 767 | 120 | 86 | 1035 | 279 | 732 | 0.3728 | 0.1692 | 975 | 233 |
+| replica | four | 776 | 116 | 85 | 1172 | 415 | 739 | 0.4441 | 0.1370 | 1099 | 353 |
 
 Kept and Missed refer to successes of the indicated 120B teacher. Shared lost and Teacher gains compare retention with the unedited 491 MB file. Lost and Gained use all successes of that file. Flip and stable require both sides of a relevant or irrelevant change. Both requires the two kinds of pairs in both question directions. All also requires all three answer codes. Both wordings requires the same successes in both.
 
@@ -91717,30 +91751,40 @@ Kept and Missed refer to successes of the indicated 120B teacher. Shared lost an
 | replica | direct | answer | rule | 772 | 1233 | 719 | 514 | 203 | 331 | 372 | 370 |
 | replica | direct | answer | mean | 728 | 1233 | 603 | 630 | 317 | 329 | 399 | 353 |
 | replica | direct | answer | control | 764 | 1233 | 659 | 574 | 319 | 387 | 428 | 418 |
+| replica | direct | answer | three | 975 | 1233 | 846 | 387 | 188 | 443 | 276 | 477 |
+| replica | direct | answer | four | 1099 | 1233 | 950 | 283 | 132 | 491 | 217 | 542 |
 | replica | direct | flip | labels | 20 | 494 | 11 | 483 | 0 | 0 | 0 | 0 |
 | replica | direct | flip | pair | 185 | 494 | 121 | 373 | 9 | 119 | 17 | 182 |
 | replica | direct | flip | full | 427 | 494 | 293 | 201 | 2 | 284 | 5 | 412 |
 | replica | direct | flip | rule | 15 | 494 | 7 | 487 | 7 | 3 | 16 | 11 |
 | replica | direct | flip | mean | 102 | 494 | 86 | 408 | 11 | 86 | 17 | 99 |
 | replica | direct | flip | control | 149 | 494 | 136 | 358 | 11 | 136 | 19 | 148 |
+| replica | direct | flip | three | 233 | 494 | 180 | 314 | 10 | 179 | 15 | 228 |
+| replica | direct | flip | four | 353 | 494 | 252 | 242 | 10 | 251 | 15 | 348 |
 | replica | direct | stable | labels | 374 | 604 | 279 | 325 | 0 | 0 | 0 | 0 |
 | replica | direct | stable | pair | 405 | 604 | 352 | 252 | 109 | 182 | 171 | 202 |
 | replica | direct | stable | full | 558 | 604 | 468 | 136 | 67 | 256 | 106 | 290 |
 | replica | direct | stable | rule | 376 | 604 | 350 | 254 | 93 | 164 | 180 | 182 |
 | replica | direct | stable | mean | 308 | 604 | 256 | 348 | 168 | 145 | 220 | 154 |
 | replica | direct | stable | control | 325 | 604 | 285 | 319 | 173 | 179 | 238 | 189 |
+| replica | direct | stable | three | 434 | 604 | 378 | 226 | 108 | 207 | 160 | 220 |
+| replica | direct | stable | four | 504 | 604 | 431 | 173 | 76 | 228 | 123 | 253 |
 | replica | direct | both | labels | 0 | 185 | 0 | 185 | 0 | 0 | 0 | 0 |
 | replica | direct | both | pair | 26 | 185 | 11 | 174 | 0 | 11 | 0 | 26 |
 | replica | direct | both | full | 141 | 185 | 55 | 130 | 0 | 55 | 0 | 141 |
 | replica | direct | both | rule | 0 | 185 | 0 | 185 | 0 | 0 | 0 | 0 |
 | replica | direct | both | mean | 0 | 185 | 0 | 185 | 0 | 0 | 0 | 0 |
 | replica | direct | both | control | 1 | 185 | 0 | 185 | 0 | 0 | 0 | 1 |
+| replica | direct | both | three | 42 | 185 | 22 | 163 | 0 | 22 | 0 | 42 |
+| replica | direct | both | four | 93 | 185 | 33 | 152 | 0 | 33 | 0 | 93 |
 | replica | direct | all | labels | 0 | 57 | 0 | 57 | 0 | 0 | 0 | 0 |
 | replica | direct | all | pair | 2 | 57 | 1 | 56 | 0 | 1 | 0 | 2 |
 | replica | direct | all | full | 31 | 57 | 8 | 49 | 0 | 8 | 0 | 31 |
 | replica | direct | all | rule | 0 | 57 | 0 | 57 | 0 | 0 | 0 | 0 |
 | replica | direct | all | mean | 0 | 57 | 0 | 57 | 0 | 0 | 0 | 0 |
 | replica | direct | all | control | 0 | 57 | 0 | 57 | 0 | 0 | 0 | 0 |
+| replica | direct | all | three | 8 | 57 | 4 | 53 | 0 | 4 | 0 | 8 |
+| replica | direct | all | four | 13 | 57 | 5 | 52 | 0 | 5 | 0 | 13 |
 
 Direct comparison with the 515 MB student. Shared counts successes of both the larger student and the direct 120B teacher. Retained counts those same successes after compression. Additional counts new teacher successes missed by the larger student.
 
@@ -91752,54 +91796,72 @@ Direct comparison with the 515 MB student. Shared counts successes of both the l
 | replica | answer | parcel | rule | 325 | 192 | 190 | 57 | 325 | 135 | 57 |
 | replica | answer | parcel | mean | 325 | 189 | 161 | 25 | 325 | 164 | 25 |
 | replica | answer | parcel | control | 325 | 189 | 166 | 30 | 325 | 159 | 30 |
+| replica | answer | parcel | three | 325 | 259 | 76 | 10 | 325 | 249 | 10 |
+| replica | answer | parcel | four | 325 | 280 | 57 | 12 | 325 | 268 | 12 |
 | replica | answer | inventory | labels | 274 | 193 | 130 | 49 | 185 | 90 | 6 |
 | replica | answer | inventory | pair | 274 | 207 | 82 | 15 | 185 | 154 | 7 |
 | replica | answer | inventory | full | 274 | 242 | 48 | 16 | 185 | 168 | 10 |
 | replica | answer | inventory | rule | 274 | 189 | 95 | 10 | 185 | 162 | 9 |
 | replica | answer | inventory | mean | 274 | 184 | 137 | 47 | 185 | 90 | 5 |
 | replica | answer | inventory | control | 274 | 181 | 139 | 46 | 185 | 95 | 6 |
+| replica | answer | inventory | three | 274 | 205 | 88 | 19 | 185 | 150 | 9 |
+| replica | answer | inventory | four | 274 | 226 | 61 | 13 | 185 | 161 | 8 |
 | replica | answer | order | labels | 294 | 200 | 123 | 29 | 290 | 167 | 29 |
 | replica | answer | order | pair | 294 | 207 | 138 | 51 | 290 | 152 | 51 |
 | replica | answer | order | full | 294 | 300 | 57 | 63 | 290 | 233 | 63 |
 | replica | answer | order | rule | 294 | 195 | 140 | 41 | 290 | 154 | 41 |
 | replica | answer | order | mean | 294 | 182 | 172 | 60 | 290 | 122 | 60 |
 | replica | answer | order | control | 294 | 204 | 150 | 60 | 290 | 144 | 60 |
+| replica | answer | order | three | 294 | 253 | 92 | 51 | 290 | 198 | 51 |
+| replica | answer | order | four | 294 | 269 | 84 | 59 | 290 | 206 | 59 |
 | replica | answer | route | labels | 346 | 189 | 172 | 15 | 238 | 98 | 9 |
 | replica | answer | route | pair | 346 | 260 | 104 | 18 | 238 | 175 | 14 |
 | replica | answer | route | full | 346 | 367 | 10 | 31 | 238 | 233 | 23 |
 | replica | answer | route | rule | 346 | 196 | 168 | 18 | 238 | 147 | 14 |
 | replica | answer | route | mean | 346 | 173 | 190 | 17 | 238 | 127 | 10 |
 | replica | answer | route | control | 346 | 190 | 178 | 22 | 238 | 151 | 14 |
+| replica | answer | route | three | 346 | 258 | 103 | 15 | 238 | 169 | 10 |
+| replica | answer | route | four | 346 | 324 | 46 | 24 | 238 | 217 | 19 |
 | replica | answer | all | labels | 1239 | 774 | 583 | 118 | 1038 | 522 | 69 |
 | replica | answer | all | pair | 1239 | 931 | 408 | 100 | 1038 | 722 | 88 |
 | replica | answer | all | full | 1239 | 1195 | 167 | 123 | 1038 | 907 | 109 |
 | replica | answer | all | rule | 1239 | 772 | 593 | 126 | 1038 | 598 | 121 |
 | replica | answer | all | mean | 1239 | 728 | 660 | 149 | 1038 | 503 | 100 |
 | replica | answer | all | control | 1239 | 764 | 633 | 158 | 1038 | 549 | 110 |
+| replica | answer | all | three | 1239 | 975 | 359 | 95 | 1038 | 766 | 80 |
+| replica | answer | all | four | 1239 | 1099 | 248 | 108 | 1038 | 852 | 98 |
 | replica | flip | all | labels | 482 | 20 | 472 | 10 | 329 | 5 | 6 |
 | replica | flip | all | pair | 482 | 185 | 322 | 25 | 329 | 101 | 20 |
 | replica | flip | all | full | 482 | 427 | 143 | 88 | 329 | 231 | 62 |
 | replica | flip | all | rule | 482 | 15 | 474 | 7 | 329 | 3 | 4 |
 | replica | flip | all | mean | 482 | 102 | 392 | 12 | 329 | 77 | 9 |
 | replica | flip | all | control | 482 | 149 | 361 | 28 | 329 | 114 | 22 |
+| replica | flip | all | three | 482 | 233 | 285 | 36 | 329 | 154 | 26 |
+| replica | flip | all | four | 482 | 353 | 193 | 64 | 329 | 204 | 48 |
 | replica | stable | all | labels | 580 | 374 | 276 | 70 | 476 | 236 | 43 |
 | replica | stable | all | pair | 580 | 405 | 231 | 56 | 476 | 302 | 50 |
 | replica | stable | all | full | 580 | 558 | 94 | 72 | 476 | 402 | 66 |
 | replica | stable | all | rule | 580 | 376 | 287 | 83 | 476 | 270 | 80 |
 | replica | stable | all | mean | 580 | 308 | 354 | 82 | 476 | 196 | 60 |
 | replica | stable | all | control | 580 | 325 | 336 | 81 | 476 | 223 | 62 |
+| replica | stable | all | three | 580 | 434 | 195 | 49 | 476 | 334 | 44 |
+| replica | stable | all | four | 580 | 504 | 137 | 61 | 476 | 375 | 56 |
 | replica | both | all | labels | 159 | 0 | 159 | 0 | 67 | 0 | 0 |
 | replica | both | all | pair | 159 | 26 | 141 | 8 | 67 | 4 | 7 |
 | replica | both | all | full | 159 | 141 | 62 | 44 | 67 | 35 | 20 |
 | replica | both | all | rule | 159 | 0 | 159 | 0 | 67 | 0 | 0 |
 | replica | both | all | mean | 159 | 0 | 159 | 0 | 67 | 0 | 0 |
 | replica | both | all | control | 159 | 1 | 158 | 0 | 67 | 0 | 0 |
+| replica | both | all | three | 159 | 42 | 129 | 12 | 67 | 12 | 10 |
+| replica | both | all | four | 159 | 93 | 89 | 23 | 67 | 20 | 13 |
 | replica | all | all | labels | 36 | 0 | 36 | 0 | 13 | 0 | 0 |
 | replica | all | all | pair | 36 | 2 | 35 | 1 | 13 | 0 | 1 |
 | replica | all | all | full | 36 | 31 | 17 | 12 | 13 | 5 | 3 |
 | replica | all | all | rule | 36 | 0 | 36 | 0 | 13 | 0 | 0 |
 | replica | all | all | mean | 36 | 0 | 36 | 0 | 13 | 0 | 0 |
 | replica | all | all | control | 36 | 0 | 36 | 0 | 13 | 0 | 0 |
+| replica | all | all | three | 36 | 8 | 31 | 3 | 13 | 2 | 2 |
+| replica | all | all | four | 36 | 13 | 25 | 2 | 13 | 4 | 1 |
 
 Interaction in retained teacher successes equals pair plus baseline minus both single edits. Intervals are exploratory 95% percentiles of 2,000 resamples of worlds within family.
 
@@ -91821,6 +91883,8 @@ Parameters include the body and adapter. Bytes include the decision module too. 
 | replica | rule | 1046616320 | 490910352 | 736.4 | 796.8 | 13.94 |
 | replica | mean | 1046616320 | 490910352 | 736.4 | 796.8 | 13.72 |
 | replica | control | 1046616320 | 490910352 | 736.4 | 796.8 | 13.66 |
+| replica | three | 1046616320 | 490910352 | 736.4 | 796.8 | 13.64 |
+| replica | four | 1046616320 | 490910352 | 736.4 | 796.7 | 13.63 |
 
 Autonomous lookups on frozen sources. Of 240 sessions, 192 require a search and 48 supply all records. Minimal requires both the correct sequence and a grounded answer. Unneeded counts reading controls with an extra request. The students and direct teacher get 24 tokens per action. The deliberating teacher gets 768.
 
@@ -91844,6 +91908,93 @@ Autonomous lookups on frozen sources. Of 240 sessions, 192 require a search and 
 | full | direct | reading | 10 | 33 | 8 | 25 | 0 | 0 | 0 | 0 |
 | full | deliberating | search | 13 | 188 | 13 | 175 | 0 | 0 | 0 | 0 |
 | full | deliberating | reading | 10 | 48 | 10 | 38 | 0 | 0 | 0 | 0 |
+
+**Does an early stop hide the right lookup key?** [Protocol](ACTIVATIONS.md#does-an-early-stop-hide-the-right-lookup-key).
+
+<a id="does-an-early-stop-hide-the-right-lookup-key"></a>
+
+Plain80 is the 515 MB student. Plain106 is the 491 MB student with five updated reasoning rows. Each generated the first reply on all 240 frozen histories. Scores count exact commands on the 144 that require the catalog. At a natural stop after the first or second key token, Second or Third temporarily activates the corresponding copy operation. Both permits both changes. The model selects the source position. Restoring ordinary generation reproduced tokens and traces. This intervention measures opening requests only.
+
+Touched counts replies with an intervention. Other changed counts changed replies outside catalog tasks. Lost and Gained compare the same file under natural generation. Recovered counts fixed incomplete token prefixes on commands plain80 got right. Kept and Missed refer to all correct catalog calls by plain80. Timings and peak host memory include repeat checks and tracing.
+
+| Body | Intervention | Touched | Other changed | Correct | Lost | Gained | Recovered | Kept | Missed | Seconds | RSS MiB |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| plain80 | natural | 0 | 0 | 120 | 0 | 0 | 0 | 120 | 0 | 9.51 | 819.9 |
+| plain80 | second | 27 | 9 | 115 | 11 | 6 | 0 | 109 | 11 | 9.63 | 819.7 |
+| plain80 | third | 155 | 39 | 17 | 109 | 6 | 0 | 11 | 109 | 10.18 | 819.8 |
+| plain80 | both | 182 | 48 | 6 | 120 | 6 | 0 | 0 | 120 | 10.45 | 819.8 |
+| plain106 | natural | 0 | 0 | 70 | 0 | 0 | 0 | 59 | 61 | 8.67 | 796.8 |
+| plain106 | second | 117 | 40 | 123 | 12 | 65 | 58 | 106 | 14 | 9.19 | 796.6 |
+| plain106 | third | 72 | 8 | 18 | 58 | 6 | 0 | 11 | 109 | 9.02 | 796.6 |
+| plain106 | both | 189 | 48 | 6 | 70 | 6 | 0 | 0 | 120 | 9.87 | 796.6 |
+
+The incomplete keys match a proper token prefix of a correct 515 MB command. Prior stop counts raw decoder predictions of the end token before the command mechanism. Enabled checks the detector against 0.7. Stop checks if the operation selector chose termination. Pointer and Copy count correct next tokens at the predicted position and after the usual copy boost. The last three columns are mean activation scores.
+
+| Body | Key tokens | Incomplete | Prior stop | Enabled | Stop | Pointer | Copy | Detector | Continue | Terminate |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| plain106 | 1 | 58 | 0 | 58 | 58 | 58 | 58 | 0.9000 | 0.3179 | 0.4717 |
+
+**Can one learned contrast repair tool requests?** [Protocol](ACTIVATIONS.md#can-one-learned-contrast-repair-tool-requests).
+
+<a id="can-one-learned-contrast-repair-tool-requests"></a>
+
+Each deployment uses 490,910,352 bytes with 1,046,616,320 body and adapter parameters. tools rollback verified. replica rollback pending.
+
+Initial uses all five repaired reasoning rows. Align matches the 515 MB student's difference between copying a second key token and stopping. Targets learns from the correct training action. Reverse applies the opposite of Align. Each edit adds one vector to the copy row and subtracts it from the stop row. The sum of the two scores stays fixed to rounding precision. Generation uses the ordinary decoder with no length intervention.
+
+Training checks use four separate fits with six subjects withheld per fold. On 48 supplied prefix states the next operation should be copy in 32 and stop in 16. Margin counts the correct sign of the difference. Error measures root mean square disagreement with the 515 MB score difference. These measures cannot establish action quality after generation.
+
+| Edit | Copy | Stop | Margin | Error |
+|---|---:|---:|---:|---:|
+| initial | 20 | 16 | 36 | 0.6718 |
+| align | 32 | 16 | 48 | 0.2798 |
+| targets | 32 | 16 | 48 | 0.2710 |
+| reverse | 0 | 16 | 16 | 1.1541 |
+
+First-turn and end-to-end generation on the 240 frozen sessions. Catalog counts correct catalog openings out of 144. Lost and Gained compare those openings against Initial. Shared counts correct openings shared with the 515 MB student. Recovered counts repaired incomplete prefixes among the larger student's successes. Other changed counts first replies that changed outside catalog tasks. First, Sufficient, Grounded and Minimal use the 192 search tasks. Reading and Unneeded use the 48 supplied-record controls. Seconds cover generation.
+
+| Edit | Catalog | Lost | Gained | Shared | Incomplete | Recovered | Other changed | First | Sufficient | Grounded | Minimal | Reading | Unneeded | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| initial | 70 | 0 | 0 | 59 | 58 | 0 | 0 | 86 | 40 | 13 | 13 | 10 | 4 | 15.18 |
+| align | 119 | 1 | 50 | 109 | 58 | 50 | 29 | 135 | 55 | 19 | 18 | 10 | 14 | 20.54 |
+| targets | 119 | 3 | 52 | 108 | 58 | 51 | 29 | 135 | 55 | 19 | 18 | 10 | 14 | 20.75 |
+| reverse | 12 | 58 | 0 | 11 | 58 | 0 | 11 | 28 | 20 | 4 | 4 | 10 | 2 | 10.85 |
+
+| Edit | Required | Count | First | Sufficient | Minimal | Lost | Gained |
+|---|---|---:|---:|---:|---:|---:|---:|
+| initial | catalog | 48 | 24 | 24 | 10 | 0 | 0 |
+| initial | web | 48 | 16 | 16 | 3 | 0 | 0 |
+| initial | both | 96 | 46 | 0 | 0 | 0 | 0 |
+| align | catalog | 48 | 39 | 39 | 15 | 0 | 5 |
+| align | web | 48 | 16 | 16 | 3 | 0 | 0 |
+| align | both | 96 | 80 | 0 | 0 | 0 | 0 |
+| targets | catalog | 48 | 39 | 39 | 15 | 0 | 5 |
+| targets | web | 48 | 16 | 16 | 3 | 0 | 0 |
+| targets | both | 96 | 80 | 0 | 0 | 0 | 0 |
+| reverse | catalog | 48 | 4 | 4 | 1 | 9 | 0 |
+| reverse | web | 48 | 16 | 16 | 3 | 0 | 0 |
+| reverse | both | 96 | 8 | 0 | 0 | 0 | 0 |
+
+Retention of exact teacher successes. Direct allows 24 tokens per action, as for the students. Deliberating allows 768. Minimal search requires the full sequence of necessary requests and a grounded answer. Reading requires a correct reply without extra calls. Shared lost and Teacher gains restrict the comparison with Initial to teacher successes.
+
+| Edit | Teacher | Task | Right | Teacher right | Kept | Missed | Shared lost | Teacher gains | Lost | Gained |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| initial | direct | search | 13 | 47 | 2 | 45 | 0 | 0 | 0 | 0 |
+| initial | direct | reading | 10 | 33 | 8 | 25 | 0 | 0 | 0 | 0 |
+| initial | deliberating | search | 13 | 188 | 13 | 175 | 0 | 0 | 0 | 0 |
+| initial | deliberating | reading | 10 | 48 | 10 | 38 | 0 | 0 | 0 | 0 |
+| align | direct | search | 18 | 47 | 2 | 45 | 0 | 0 | 0 | 5 |
+| align | direct | reading | 10 | 33 | 8 | 25 | 0 | 0 | 0 | 0 |
+| align | deliberating | search | 18 | 188 | 17 | 171 | 0 | 4 | 0 | 5 |
+| align | deliberating | reading | 10 | 48 | 10 | 38 | 0 | 0 | 0 | 0 |
+| targets | direct | search | 18 | 47 | 2 | 45 | 0 | 0 | 0 | 5 |
+| targets | direct | reading | 10 | 33 | 8 | 25 | 0 | 0 | 0 | 0 |
+| targets | deliberating | search | 18 | 188 | 17 | 171 | 0 | 4 | 0 | 5 |
+| targets | deliberating | reading | 10 | 48 | 10 | 38 | 0 | 0 | 0 | 0 |
+| reverse | direct | search | 4 | 47 | 2 | 45 | 0 | 0 | 9 | 0 |
+| reverse | direct | reading | 10 | 33 | 8 | 25 | 0 | 0 | 0 | 0 |
+| reverse | deliberating | search | 4 | 188 | 4 | 184 | 9 | 0 | 9 | 0 |
+| reverse | deliberating | reading | 10 | 48 | 10 | 38 | 0 | 0 | 0 | 0 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

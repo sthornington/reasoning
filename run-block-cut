@@ -493,6 +493,10 @@ elif [[ "${1:-}" == "--alphabet-fit" ]]; then
     script=dense_three_alphabet_fit.py
     ram=2900m
     shift
+elif [[ "${1:-}" == "--catalog-stop-fit" ]]; then
+    script=dense_three_key_stop_fit.py
+    ram=3100m
+    shift
 elif [[ "${1:-}" == "--coupled-rows" ]]; then
     script=dense_three_pair_write.py
     ram=2300m

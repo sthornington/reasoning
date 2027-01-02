@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Five replacement rows raised the 491 MB student from 774 to 1,195 correct answers.](#can-a-few-rows-repair-the-damage)** It still missed 217 decisions the 120B teacher got right. We measured where a change of premise reached the internal score and where it failed to change the answer.
+**[A two-row weight edit recovered 50 of 58 truncated catalog keys.](#why-did-the-student-stop-in-the-middle-of-a-key)** The student finished 18 searches, up from 13, while making more unnecessary lookups. On two-tool tasks it started 80 of 96 correctly and completed none.
 
 ## How the student reached 712.7 MB
+
+**[Five replacement rows raised the 491 MB student from 774 to 1,195 correct answers.](#can-a-few-rows-repair-the-damage)** It still missed 217 decisions the 120B teacher got right. We measured where a change of premise reached the internal score and where it failed to change the answer.
 
 **[Cutting 24 MB took the student from 482 correct pairs to 20 when a premise changed the answer.](#what-did-the-24-mb-cut-cost)** Two weight swaps raised that to 48 and lowered total accuracy. On independent tool tasks, 58 of 61 lost opening requests ended partway through the right lookup key.
 
@@ -3150,6 +3152,30 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### Why did the student stop in the middle of a key?
+
+**The model already pointed at the right next token on all 58 lost requests.** We traced opening replies on 240 frozen sessions at both sizes. On 58 commands the larger student completed, the smaller one stopped after the first token of a two-token name. The command detector stayed active in all 58. The vocabulary alone preferred to keep going. The operation selector chose to stop.
+
+**A temporary intervention tested the cause.** We restored the model's own copy operation at the early stop, without supplying the key or the correct length. All 58 commands completed correctly. Applied whenever a catalog request would stop after the first name token, the intervention gained 65 correct catalog calls, lost 12 and changed 40 other openings. It also lowered the 515 MB model's score from 120 to 115 of 144. Forcing the third piece as well left both students with only six correct calls. [See the diagnostic and restoration checks](reports/cognition.md#does-an-early-stop-hide-the-right-lookup-key).
+
+**We then changed two rows of weights in the 491 MB file.** One row favors copying the second token. The other favors stopping. We added a learned vector to one and subtracted it from the other. In one experiment we learned to match the 515 MB student's difference in scores. In the other we used the correct next operation. Each fit used 48 targeted prefixes from 24 training subjects plus 3,528 control states. Both [physical edits](reports/cognition.md#can-one-learned-contrast-repair-tool-requests) use the ordinary decoder. They retain the five-row reasoning repair and take 490,910,352 bytes.
+
+| Generation result | Original 491 MB | Match 515 MB | Correct actions |
+|---|---:|---:|---:|
+| Correct catalog openings of 144 | 70 | 119 | 119 |
+| Of 58 truncated keys recovered | 0 | 50 | 51 |
+| Earlier correct catalog calls lost | 0 | 1 | 3 |
+| All correct search openings of 192 | 86 | 135 | 135 |
+| Complete searches of 192 | 13 | 18 | 18 |
+| Correct readings of 48 | 10 | 10 | 10 |
+| Unnecessary lookups on readings | 4 | 14 | 14 |
+
+Both edits retained all 13 previous searches and all 10 readings. Four of the five new searches were also solved by the deliberating 120B teacher. That brings retention to 17 of 188. With the same short budget as the student, the direct teacher completed 47 searches. Both edits kept only two of those 47. No advantage for matching the larger model emerged on completed searches.
+
+**Changing the sign makes the problem worse.** Reversing the learned direction reduced correct catalog starts from 70 to 12 and complete searches from 13 to four. Restoring the original rows reproduced every original tool history. On this same sequence of 240 tasks, recorded generation time rose from 15.18 seconds to 20.54 seconds for the transfer edit as the model made more requests. These are total times for different generated trajectories.
+
+**The new bottleneck is the next action.** The entire gain came from tasks requiring only the catalog. Of 96 tasks requiring two tools, matching the larger student improved correct catalog openings from 46 to 80. After those 80 starts it produced 42 invalid responses, 26 premature answers and 12 web calls with the wrong key. No second request was correct. These are model-generated actions on a frozen collection. The earlier failure modes informed the experiment, so a new collection and independent reasoning checks are important.
+
 ### Can a few rows repair the damage?
 
 **Replacing five rows raised the 491 MB student from 774 to 1,195 correct answers.** The model now solved 427 pairs where changing a premise should reverse the answer, up from 20. The 515 MB student solved 482. Each version of the smaller file still takes 490,910,352 bytes.
@@ -3164,9 +3190,11 @@ We kept the compressed network and the tool machinery fixed. The five rows trans
 | Replace mean evidence alone | 728 | 102 | 603 | 86 |
 | Replace direction and mean evidence | 931 | 185 | 810 | 121 |
 | Replace mean evidence and the contrast between records | 764 | 149 | 659 | 136 |
+| Replace three rows | 975 | 233 | 846 | 180 |
+| Replace four rows | 1,099 | 353 | 950 | 252 |
 | Replace all five | 1,195 | 427 | 1,016 | 293 |
 
-**The two rows helped together.** Each lowered total accuracy on its own. The training replay predicted the same pattern. On the evaluation questions, changing direction alone raised the number of correct teacher answers retained by 128 and changing mean evidence alone raised it by 12. Together they gained 219. The difference of 79 beyond the sum of the two effects had an exploratory 95% interval of 21 to 138. For teacher reversal pairs the difference was 39, with an interval of 13 to 65. These intervals resample whole worlds. The [second wording, single-record tasks and restoration tests](ACTIVATIONS.md#do-two-weak-row-edits-work-together) are still pending.
+**The two rows helped together.** Each lowered total accuracy on its own. The training replay predicted the same pattern. On the evaluation questions, changing direction alone raised the number of correct teacher answers retained by 128 and changing mean evidence alone raised it by 12. Together they gained 219. The difference of 79 beyond the sum of the two effects had an exploratory 95% interval of 21 to 138. For teacher reversal pairs the difference was 39, with an interval of 13 to 65. These intervals resample whole worlds. Restoring the original file reproduced all first-wording replies and signals. The [second wording, single-record tasks and tool restoration](ACTIVATIONS.md#do-two-weak-row-edits-work-together) are still pending.
 
 **The ranking depended on the target.** The runner-up pair retained 659 teacher answers against 810 for the selected pair. But it retained 136 of the teacher’s reversal pairs against 121 for the selected pair. Ranking by average sign agreement can still select the wrong repair for a specific reasoning skill.
 
@@ -3224,7 +3252,7 @@ Even perfect copying would leave another question open. On the 96 searches requi
 | Prices, two labels | 428 | 481 | 381 | 100 | 47 | +53 [+12, +102] |
 | Prices, teacher confidence | 408 | 474 | 359 | 115 | 49 | +66 [+29, +115] |
 
-The single projection’s price change is inconclusive. For the other two modules, the intervals exclude zero in opposite directions across tests. On wind and optics the teacher-guided version retained 316 of the 547 answers the larger student solved. Of the 231 losses, 143 had a wrong or missing verdict and 88 kept the verdict but failed on the rest of the reply. Complete negation pairs fell from 246 to 160. Here teacher guidance describes how we trained the module. All retention counts compare students. Restoring the original weights reproduced the price results at both sizes. The wind and optics rollback and direct teacher comparisons remain pending.
+The single projection’s price change is inconclusive. For the other two modules, the intervals exclude zero in opposite directions across tests. On wind and optics the teacher-guided version retained 316 of the 547 answers the larger student solved. Of the 231 losses, 143 had a wrong or missing verdict and 88 kept the verdict but failed on the rest of the reply. Complete negation pairs fell from 246 to 160. Here teacher guidance describes how we trained the module. All retention counts compare students. Restoring the original weights reproduced the price results at both sizes. The wind and optics rollback also reproduced the original results. Direct teacher comparisons remain pending.
 
 ### Did the swap ranking replicate?
 

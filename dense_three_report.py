@@ -70,6 +70,8 @@ import dense_three_inequality_report as inequality_transfer
 import dense_three_inventory_report as inventory
 import dense_three_key_lock_report as key_lock
 import dense_three_key_report as key_transfer
+import dense_three_key_stop_outcomes as key_repair
+import dense_three_key_stop_report as stopping
 import dense_three_local_report as local_skip
 import dense_three_local_rule_report as local_rule
 import dense_three_locator_report as locations
@@ -295,6 +297,8 @@ def milestones():
     yield from ffn_exchange.milestones()
     yield from independent_transfer.milestones()
     yield from coupled.milestones()
+    yield from stopping.milestones()
+    yield from key_repair.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -679,4 +683,6 @@ def report():
         *ffn_exchange.report(),
         *independent_transfer.report(),
         *coupled.report(),
+        *stopping.report(),
+        *key_repair.report(),
     ]

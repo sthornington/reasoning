@@ -1026,6 +1026,8 @@ def sequence_jobs():
                             import dense_three_inventory as shelf_trial
                             import dense_three_key_fit as key_fit
                             import dense_three_key_lock as key_lock
+                            import dense_three_key_stop as key_stop
+                            import dense_three_key_stop_trial as key_repair
                             import dense_three_key_trace as key_trace
                             import dense_three_key_trial as key_trial
                             import dense_three_local_rule_trial as inequality
@@ -2621,6 +2623,15 @@ def sequence_jobs():
                                             yield from paired_sizes[6:]
                                             yield from recut[3:]
                                             yield from paired_rows[6:]
+                                            yield key_stop.build_job()
+                                            yield key_stop.job(key_stop.SMALL)
+                                            yield key_stop.job(key_stop.BIG)
+                                            yield single_calibration.job(new_states.CUTS[1])
+                                            yield command_probe.job(new_states.CUTS[1])
+                                            yield command_capture.job(new_states.CUTS[1])
+                                            yield request_capture.job(new_states.CUTS[1])
+                                            yield key_repair.fit.job()
+                                            yield from key_repair.jobs(key_repair.TOOLS)
                                             yield from independent_logic[2:]
                                             yield from paired_tools[3:]
                                             later_controls = []
@@ -2632,6 +2643,7 @@ def sequence_jobs():
                                                 yield from treatments[:3]
                                                 later_controls.extend(treatments[3:])
                                                 later_controls.extend(original[1:])
+                                            yield from key_repair.jobs(key_repair.LOGIC)
                                             yield from later_controls
                                             yield from subject_tests[9:18]
                                             yield polarity_teacher.job()
@@ -2676,10 +2688,6 @@ def sequence_jobs():
                                             yield from polarity_checks[18:]
                                             yield from operator_tests[14:]
                                             yield from field_jobs[14:]
-                                            yield single_calibration.job(new_states.CUTS[1])
-                                            yield command_probe.job(new_states.CUTS[1])
-                                            yield command_capture.job(new_states.CUTS[1])
-                                            yield request_capture.job(new_states.CUTS[1])
                                             yield from command_trial.jobs(new_states.CUTS[1])
                                             yield answer_steps.job(new_states.CUTS[1])
                                             yield from answer_layout.jobs(new_states.CUTS[1])

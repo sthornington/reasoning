@@ -150,6 +150,8 @@ class RefreshTests(TestCase):
             ffn_exchange=SimpleNamespace(milestones=list, report=list),
             independent_transfer=SimpleNamespace(milestones=list, report=list),
             coupled=SimpleNamespace(milestones=list, report=list),
+            stopping=SimpleNamespace(milestones=list, report=list),
+            key_repair=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],
