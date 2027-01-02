@@ -177,6 +177,7 @@ class RefreshTests(TestCase):
             four_operands=SimpleNamespace(milestones=list, report=list),
             device_motion=SimpleNamespace(milestones=list, report=list),
             lexicon_cuts=SimpleNamespace(milestones=list, report=list),
+            reasoning_budgets=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

@@ -1,5 +1,6 @@
 """Score independently generated decisions after installing the layer 13 reader."""
 
+import dense_reasoning_report as reasoning_budgets
 import dense_scale_transfer_report as scoring
 import dense_three_absorb_report as deeper_cuts
 import dense_three_action_exit_mentor_report as exit_mentor
@@ -349,6 +350,7 @@ def milestones():
     yield from four_operands.milestones()
     yield from device_motion.milestones()
     yield from lexicon_cuts.milestones()
+    yield from reasoning_budgets.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -760,4 +762,5 @@ def report():
         *four_operands.report(),
         *device_motion.report(),
         *lexicon_cuts.report(),
+        *reasoning_budgets.report(),
     ]

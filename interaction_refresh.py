@@ -301,6 +301,7 @@ def recent(previous, changed):
         three.four_operands,
         three.device_motion,
         three.lexicon_cuts,
+        three.reasoning_budgets,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):

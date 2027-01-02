@@ -689,6 +689,10 @@ def sequence_jobs():
                             import dense_ready_audit
                             import dense_ready_trial
                             import dense_reason_order
+                            import dense_reasoning_budget as reasoning_budget
+                            import dense_reasoning_precision as reasoning_precision
+                            import dense_reasoning_rank as reasoning_rank
+                            import dense_reasoning_restore as reasoning_restore
                             import dense_rebalance
                             import dense_rebalance_teach
                             import dense_rebalance_trial
@@ -2815,7 +2819,15 @@ def sequence_jobs():
                                             response_order = list(response_trials.jobs())
                                             yield from (trial for trial in response_order if trial.key != "portable-exit-sort-teacher")
                                             yield from (trial for trial in response_order if trial.key == "portable-exit-sort-teacher")
+                                            brief, deliberate = reasoning_budget.jobs(reasoning_budget.SMALL)
+                                            yield brief
+                                            yield reasoning_rank.job()
+                                            precision_checks = list(reasoning_precision.jobs(reasoning_budget.DIRECT))
+                                            yield from precision_checks[:2]
+                                            yield reasoning_restore.job()
+                                            yield deliberate
                                             yield from device_trials.jobs()
+                                            yield from precision_checks[2:]
                                             available_runs = list(available_actions.jobs())
                                             yield from available_runs[:-1]
                                             yield from lexicon_trials.jobs()
@@ -2827,6 +2839,8 @@ def sequence_jobs():
                                                     ("flock", ".local/lexicon.lock", "python3", "-Bu", local_actions.SCRIPT.name, str(export_depth)),
                                                     (local_actions.v.marker(local_actions.v.CPU, export_depth, len(local_actions.v.ORDER)-1),),
                                                 )
+                                            yield from reasoning_budget.jobs(reasoning_budget.MEDIUM)
+                                            yield from reasoning_precision.jobs(reasoning_budget.LONG)
                                             yield available_runs[-1]
                                             yield from arithmetic_trials.jobs()
                                             balance_trials = list(balance_receipts.jobs())

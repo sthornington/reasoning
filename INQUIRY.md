@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[The 120B teacher went from 55 complete pairs to 134 when it could deliberate.](#can-an-uncut-student-keep-more-reasoning-with-the-same-token-allowance)** The original 3B model kept nine in direct mode. [Swapping selected channels in layer 18](#which-channels-need-more-precision-when-the-answer-changes) changed the preference for the teacher’s answers on two sets. Giving those channels more precision still left just one complete pair in the 2.03 GB file.
+
 **[A 20.4% smaller file reproduced every score on 96 CPU requests.](#can-we-shrink-the-token-table-without-changing-the-answer)** The 244.47 MB model preserved tokenization on 3,456 evaluation requests. It also preserved the original model’s failure to solve any of the teacher’s 12 complete pilot pairs. Mixed-script inputs became much longer.
 
 **[A weight edit recovered 42 and 51 cross-device agreements on two sets.](#can-the-same-weights-make-the-same-decision-on-two-devices)** The predicted nine-block decisions kept all seven previously solved pairs and added three. Against the 120B teacher on the first set the edit still lost 131 of 136 successes.
@@ -3197,6 +3199,54 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Can an uncut student keep more reasoning with the same token allowance?
+
+**Giving the 120B teacher time to deliberate gained 85 pairs and lost six.** We tested 168 pairs under three wordings. Each pair changes a premise, a rule or a piece of evidence. The model must answer both versions correctly under every wording, including all required tool calls and game moves. It generates its own replies. The lookup and game tasks are closed simulations.
+
+| Complete pairs out of 24 per skill | 120B direct | 120B deliberating | Original 3B direct |
+|---|---:|---:|---:|
+| Arithmetic | 0 | 24 | 0 |
+| Order | 13 | 24 | 9 |
+| Riddles | 0 | 24 | 0 |
+| Grid | 0 | 0 | 0 |
+| Reading | 12 | 24 | 0 |
+| Lookup | 6 | 18 | 0 |
+| Game | 24 | 20 | 0 |
+| Total out of 168 | 55 | 134 | 9 |
+
+The 120B teacher used 2,539 generated tokens in direct mode and 298,074 when deliberating. The net gain was 79 pairs, with a descriptive 95% bootstrap interval of 68 to 90. Both the response prefix and the limit changed. The caps were 24 and 768 tokens per turn. Even with the longer allowance, the teacher ran out of tokens on 143 of 144 grid requests. A comparison restricted to the teacher’s successes tells us nothing about conserving grid reasoning.
+
+**What explains the 3B losses?** On a separate two-wording study, 94 of 121 missed teacher pairs included a completed, well-formed wrong choice. The remaining 27 might benefit from an interface repair. On the new three-wording set, the 3B model missed 125 teacher pairs. Eight included a wrong opening move and another 94 a wrong final answer. In the game, all 20 misses involved a token limit or malformed reply. Arithmetic was different. It consistently got 24 of 48 individual answers right and never solved both sides.
+
+[Matched budget protocol](ACTIVATIONS.md#can-an-uncut-student-keep-more-reasoning-with-the-same-token-allowance) · [Scores, costs and losses by skill](reports/cognition.md#can-an-uncut-student-keep-more-reasoning-with-the-same-token-allowance)
+
+### Which channels need more precision when the answer changes?
+
+**We found a repeatable effect in layer 18 of the original 3B model.** On 144 training pairs where the teacher switched its final choice, we estimated how strongly each feed-forward channel affected the preference for those choices. We then exchanged the activations of the 576 highest-ranked channels between paired prompts, one layer at a time. We used two separate sets of 24 pairs. Every original score returned after removing the intervention.
+
+| Mean decrease in preference, logit units | First set | Second set |
+|---|---:|---:|
+| Layer 18, highest ranked | 0.1909 | 0.1881 |
+| Layer 18, lowest ranked | 0.0038 | −0.0015 |
+| Layer 18, largest activations | −0.0100 | −0.0131 |
+| Layer 18, random | −0.0015 | 0.0004 |
+
+In each set the preference fell on 19 of 24 pairs. Reading supplied the largest effect, about 0.57 in both. Arithmetic contributed only 0.010 and 0.017. Layers 4, 11 and 24 showed much smaller effects under the same ranking. We picked layer 18 after examining both sets. A change in the average preference between two answers can leave both generated decisions unchanged.
+
+**The same ranking failed as a general compression rule.** On the 3B model we assigned five bits to the higher-ranked half of each feed-forward layer and three to the rest. A second file used four bits throughout those layers. Both kept the full vocabulary, all 26 layers and all 3,429,006,336 text parameters. Each packed file used 2,025,277,449 bytes, down 70.5% from the equivalent BF16 text weights. With configuration, checksum and tokenizer, each package occupied 2,042,392,478 bytes. Loading restored BF16 execution. Peak PyTorch allocation was 7.66 GB for each.
+
+| Direct generation | Right across all wordings | Teacher decisions kept of 268 | Teacher pairs kept of 134 | Turns reaching the limit |
+|---|---:|---:|---:|---:|
+| Original | 117 | 93 | 9 | 25 |
+| Uniform four-bit feed-forward weights | 60 | 37 | 0 | 294 |
+| Ranked five and three bits | 29 | 12 | 1 | 444 |
+
+Neither packed file earned a follow-up turn. Both made 864 opening calls. The original made 1,036 calls including earned observations. Identical tokenization and a strong effect on decision margins gave us no guarantee of preserving the steps needed to finish an answer.
+
+**Restoring the original weights in the same loader recovered all replies.** All 864 openings and 172 follow-ups matched the original text, token counts and stop flags. All 1,008 version scores matched. The direct losses arose when the weight values changed. Separating the effects of embedding, attention and feed-forward precision will require additional controls.
+
+[Channel selection and controls](ACTIVATIONS.md#which-channels-need-more-precision-when-the-answer-changes) · [All measured changes](reports/cognition.md#which-channels-need-more-precision-when-the-answer-changes)
 
 ### Can we shrink the token table without changing the answer?
 
