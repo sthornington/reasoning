@@ -95803,6 +95803,271 @@ Swap the chosen 768 normalized activation coordinates between paired prompts in 
 
 Replay follows the model’s own actions using precomputed turns. Each skill has 48 decisions and 24 complete pairs. Changes compare the edited and original choices on the same backend. Open counts earned observations.
 
+| Run | Test | Edit | Skill | Right | Pairs | Gained | Lost | Pairs gained | Pairs lost | Open |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| replay | fresh | before | arithmetic | 24 | 0 | 0 | 0 | 0 | 0 |  |
+| replay | fresh | before | order | 20 | 1 | 0 | 0 | 0 | 0 |  |
+| replay | fresh | before | riddle | 27 | 3 | 0 | 0 | 0 | 0 |  |
+| replay | fresh | before | grid | 15 | 0 | 0 | 0 | 0 | 0 |  |
+| replay | fresh | before | reading | 36 | 12 | 0 | 0 | 0 | 0 |  |
+| replay | fresh | before | lookup | 10 | 3 | 0 | 0 | 0 | 0 | 11 |
+| replay | fresh | before | game | 12 | 0 | 0 | 0 | 0 | 0 | 12 |
+| replay | fresh | open | arithmetic | 33 | 10 | 14 | 5 | 10 | 0 |  |
+| replay | fresh | open | order | 23 | 2 | 16 | 13 | 2 | 1 |  |
+| replay | fresh | open | riddle | 25 | 2 | 14 | 16 | 2 | 3 |  |
+| replay | fresh | open | grid | 0 | 0 | 0 | 15 | 0 | 0 |  |
+| replay | fresh | open | reading | 21 | 1 | 4 | 19 | 1 | 12 |  |
+| replay | fresh | open | lookup | 10 | 1 | 8 | 8 | 1 | 3 | 12 |
+| replay | fresh | open | game | 12 | 0 | 0 | 0 | 0 | 0 | 12 |
+| replay | fresh | protected | arithmetic | 28 | 6 | 8 | 4 | 6 | 0 |  |
+| replay | fresh | protected | order | 22 | 1 | 4 | 2 | 1 | 1 |  |
+| replay | fresh | protected | riddle | 27 | 4 | 4 | 4 | 3 | 2 |  |
+| replay | fresh | protected | grid | 24 | 0 | 9 | 0 | 0 | 0 |  |
+| replay | fresh | protected | reading | 31 | 7 | 2 | 7 | 2 | 7 |  |
+| replay | fresh | protected | lookup | 10 | 0 | 4 | 4 | 0 | 3 | 11 |
+| replay | fresh | protected | game | 12 | 0 | 0 | 0 | 0 | 0 | 12 |
+| replay | fresh | ranked | arithmetic | 25 | 4 | 9 | 8 | 4 | 0 |  |
+| replay | fresh | ranked | order | 23 | 1 | 5 | 2 | 1 | 1 |  |
+| replay | fresh | ranked | riddle | 25 | 1 | 2 | 4 | 1 | 3 |  |
+| replay | fresh | ranked | grid | 21 | 0 | 7 | 1 | 0 | 0 |  |
+| replay | fresh | ranked | reading | 28 | 7 | 4 | 12 | 2 | 7 |  |
+| replay | fresh | ranked | lookup | 7 | 0 | 2 | 5 | 0 | 3 | 8 |
+| replay | fresh | ranked | game | 12 | 0 | 0 | 0 | 0 | 0 | 12 |
+| replay | fresh | random | arithmetic | 24 | 4 | 9 | 9 | 4 | 0 |  |
+| replay | fresh | random | order | 22 | 1 | 6 | 4 | 1 | 1 |  |
+| replay | fresh | random | riddle | 30 | 7 | 7 | 4 | 5 | 1 |  |
+| replay | fresh | random | grid | 24 | 0 | 9 | 0 | 0 | 0 |  |
+| replay | fresh | random | reading | 28 | 5 | 3 | 11 | 2 | 9 |  |
+| replay | fresh | random | lookup | 10 | 1 | 5 | 5 | 1 | 3 | 12 |
+| replay | fresh | random | game | 0 | 0 | 0 | 12 | 0 | 0 | 11 |
+| replay | fresh | flipped | arithmetic | 28 | 6 | 8 | 4 | 6 | 0 |  |
+| replay | fresh | flipped | order | 24 | 2 | 14 | 10 | 2 | 1 |  |
+| replay | fresh | flipped | riddle | 29 | 5 | 9 | 7 | 5 | 3 |  |
+| replay | fresh | flipped | grid | 11 | 0 | 11 | 15 | 0 | 0 |  |
+| replay | fresh | flipped | reading | 26 | 4 | 4 | 14 | 2 | 10 |  |
+| replay | fresh | flipped | lookup | 10 | 0 | 3 | 3 | 0 | 3 | 11 |
+| replay | fresh | flipped | game | 12 | 0 | 0 | 0 | 0 | 0 | 12 |
+| replay | reworded | before | arithmetic | 25 | 1 | 0 | 0 | 0 | 0 |  |
+| replay | reworded | before | order | 25 | 3 | 0 | 0 | 0 | 0 |  |
+| replay | reworded | before | riddle | 29 | 5 | 0 | 0 | 0 | 0 |  |
+| replay | reworded | before | grid | 23 | 0 | 0 | 0 | 0 | 0 |  |
+| replay | reworded | before | reading | 28 | 5 | 0 | 0 | 0 | 0 |  |
+| replay | reworded | before | lookup | 4 | 0 | 0 | 0 | 0 | 0 | 8 |
+| replay | reworded | before | game | 13 | 1 | 0 | 0 | 0 | 0 | 12 |
+| replay | reworded | open | arithmetic | 30 | 6 | 11 | 6 | 6 | 1 |  |
+| replay | reworded | open | order | 25 | 2 | 12 | 12 | 2 | 3 |  |
+| replay | reworded | open | riddle | 23 | 2 | 11 | 17 | 2 | 5 |  |
+| replay | reworded | open | grid | 7 | 0 | 0 | 16 | 0 | 0 |  |
+| replay | reworded | open | reading | 26 | 3 | 6 | 8 | 3 | 5 |  |
+| replay | reworded | open | lookup | 8 | 1 | 7 | 3 | 1 | 0 | 8 |
+| replay | reworded | open | game | 13 | 1 | 0 | 0 | 0 | 0 | 12 |
+| replay | reworded | protected | arithmetic | 27 | 5 | 8 | 6 | 5 | 1 |  |
+| replay | reworded | protected | order | 24 | 0 | 14 | 15 | 0 | 3 |  |
+| replay | reworded | protected | riddle | 31 | 7 | 11 | 9 | 6 | 4 |  |
+| replay | reworded | protected | grid | 9 | 0 | 5 | 19 | 0 | 0 |  |
+| replay | reworded | protected | reading | 29 | 5 | 5 | 4 | 4 | 4 |  |
+| replay | reworded | protected | lookup | 5 | 2 | 3 | 2 | 2 | 0 | 8 |
+| replay | reworded | protected | game | 13 | 1 | 0 | 0 | 0 | 0 | 12 |
+| replay | reworded | ranked | arithmetic | 24 | 0 | 22 | 23 | 0 | 1 |  |
+| replay | reworded | ranked | order | 24 | 1 | 13 | 14 | 1 | 3 |  |
+| replay | reworded | ranked | riddle | 29 | 5 | 3 | 3 | 2 | 2 |  |
+| replay | reworded | ranked | grid | 24 | 0 | 1 | 0 | 0 | 0 |  |
+| replay | reworded | ranked | reading | 29 | 6 | 2 | 1 | 2 | 1 |  |
+| replay | reworded | ranked | lookup | 5 | 0 | 1 | 0 | 0 | 0 | 8 |
+| replay | reworded | ranked | game | 8 | 0 | 0 | 5 | 0 | 1 | 12 |
+| replay | reworded | random | arithmetic | 24 | 0 | 1 | 2 | 0 | 1 |  |
+| replay | reworded | random | order | 25 | 1 | 14 | 14 | 1 | 3 |  |
+| replay | reworded | random | riddle | 21 | 0 | 12 | 20 | 0 | 5 |  |
+| replay | reworded | random | grid | 23 | 0 | 1 | 1 | 0 | 0 |  |
+| replay | reworded | random | reading | 27 | 3 | 5 | 6 | 3 | 5 |  |
+| replay | reworded | random | lookup | 5 | 1 | 4 | 3 | 1 | 0 | 8 |
+| replay | reworded | random | game | 0 | 0 | 0 | 13 | 0 | 1 | 8 |
+| replay | reworded | flipped | arithmetic | 27 | 3 | 4 | 2 | 3 | 1 |  |
+| replay | reworded | flipped | order | 25 | 5 | 5 | 5 | 3 | 1 |  |
+| replay | reworded | flipped | riddle | 24 | 1 | 16 | 21 | 1 | 5 |  |
+| replay | reworded | flipped | grid | 24 | 0 | 1 | 0 | 0 | 0 |  |
+| replay | reworded | flipped | reading | 29 | 5 | 4 | 3 | 3 | 3 |  |
+| replay | reworded | flipped | lookup | 7 | 0 | 3 | 0 | 0 | 0 | 8 |
+| replay | reworded | flipped | game | 13 | 1 | 0 | 0 | 0 | 0 | 12 |
+
+| Run | Test | Edit | Teacher | Skill | Teacher right | Kept | Lost | Teacher pairs | Kept pairs |
+|---|---|---|---|---|---:|---:|---:|---:|---:|
+| replay | fresh | before | direct | arithmetic | 24 | 0 | 24 | 0 | 0 |
+| replay | fresh | before | deliberating | arithmetic | 48 | 24 | 24 | 24 | 0 |
+| replay | fresh | before | direct | order | 40 | 15 | 25 | 16 | 1 |
+| replay | fresh | before | deliberating | order | 48 | 20 | 28 | 24 | 1 |
+| replay | fresh | before | direct | riddle | 24 | 5 | 19 | 0 | 0 |
+| replay | fresh | before | deliberating | riddle | 48 | 27 | 21 | 24 | 3 |
+| replay | fresh | before | direct | grid | 25 | 1 | 24 | 1 | 0 |
+| replay | fresh | before | deliberating | grid | 1 | 1 | 0 | 0 | 0 |
+| replay | fresh | before | direct | reading | 34 | 28 | 6 | 10 | 5 |
+| replay | fresh | before | deliberating | reading | 48 | 36 | 12 | 24 | 12 |
+| replay | fresh | before | direct | lookup | 45 | 10 | 35 | 21 | 3 |
+| replay | fresh | before | deliberating | lookup | 44 | 10 | 34 | 22 | 3 |
+| replay | fresh | before | direct | game | 48 | 12 | 36 | 24 | 0 |
+| replay | fresh | before | deliberating | game | 46 | 12 | 34 | 23 | 0 |
+| replay | fresh | open | direct | arithmetic | 24 | 14 | 10 | 0 | 0 |
+| replay | fresh | open | deliberating | arithmetic | 48 | 33 | 15 | 24 | 10 |
+| replay | fresh | open | direct | order | 40 | 22 | 18 | 16 | 2 |
+| replay | fresh | open | deliberating | order | 48 | 23 | 25 | 24 | 2 |
+| replay | fresh | open | direct | riddle | 24 | 19 | 5 | 0 | 0 |
+| replay | fresh | open | deliberating | riddle | 48 | 25 | 23 | 24 | 2 |
+| replay | fresh | open | direct | grid | 25 | 0 | 25 | 1 | 0 |
+| replay | fresh | open | deliberating | grid | 1 | 0 | 1 | 0 | 0 |
+| replay | fresh | open | direct | reading | 34 | 21 | 13 | 10 | 1 |
+| replay | fresh | open | deliberating | reading | 48 | 21 | 27 | 24 | 1 |
+| replay | fresh | open | direct | lookup | 45 | 10 | 35 | 21 | 1 |
+| replay | fresh | open | deliberating | lookup | 44 | 10 | 34 | 22 | 1 |
+| replay | fresh | open | direct | game | 48 | 12 | 36 | 24 | 0 |
+| replay | fresh | open | deliberating | game | 46 | 12 | 34 | 23 | 0 |
+| replay | fresh | protected | direct | arithmetic | 24 | 8 | 16 | 0 | 0 |
+| replay | fresh | protected | deliberating | arithmetic | 48 | 28 | 20 | 24 | 6 |
+| replay | fresh | protected | direct | order | 40 | 17 | 23 | 16 | 1 |
+| replay | fresh | protected | deliberating | order | 48 | 22 | 26 | 24 | 1 |
+| replay | fresh | protected | direct | riddle | 24 | 7 | 17 | 0 | 0 |
+| replay | fresh | protected | deliberating | riddle | 48 | 27 | 21 | 24 | 4 |
+| replay | fresh | protected | direct | grid | 25 | 1 | 24 | 1 | 0 |
+| replay | fresh | protected | deliberating | grid | 1 | 1 | 0 | 0 | 0 |
+| replay | fresh | protected | direct | reading | 34 | 28 | 6 | 10 | 4 |
+| replay | fresh | protected | deliberating | reading | 48 | 31 | 17 | 24 | 7 |
+| replay | fresh | protected | direct | lookup | 45 | 10 | 35 | 21 | 0 |
+| replay | fresh | protected | deliberating | lookup | 44 | 10 | 34 | 22 | 0 |
+| replay | fresh | protected | direct | game | 48 | 12 | 36 | 24 | 0 |
+| replay | fresh | protected | deliberating | game | 46 | 12 | 34 | 23 | 0 |
+| replay | fresh | ranked | direct | arithmetic | 24 | 9 | 15 | 0 | 0 |
+| replay | fresh | ranked | deliberating | arithmetic | 48 | 25 | 23 | 24 | 4 |
+| replay | fresh | ranked | direct | order | 40 | 16 | 24 | 16 | 1 |
+| replay | fresh | ranked | deliberating | order | 48 | 23 | 25 | 24 | 1 |
+| replay | fresh | ranked | direct | riddle | 24 | 1 | 23 | 0 | 0 |
+| replay | fresh | ranked | deliberating | riddle | 48 | 25 | 23 | 24 | 1 |
+| replay | fresh | ranked | direct | grid | 25 | 1 | 24 | 1 | 0 |
+| replay | fresh | ranked | deliberating | grid | 1 | 1 | 0 | 0 | 0 |
+| replay | fresh | ranked | direct | reading | 34 | 18 | 16 | 10 | 4 |
+| replay | fresh | ranked | deliberating | reading | 48 | 28 | 20 | 24 | 7 |
+| replay | fresh | ranked | direct | lookup | 45 | 7 | 38 | 21 | 0 |
+| replay | fresh | ranked | deliberating | lookup | 44 | 7 | 37 | 22 | 0 |
+| replay | fresh | ranked | direct | game | 48 | 12 | 36 | 24 | 0 |
+| replay | fresh | ranked | deliberating | game | 46 | 12 | 34 | 23 | 0 |
+| replay | fresh | random | direct | arithmetic | 24 | 9 | 15 | 0 | 0 |
+| replay | fresh | random | deliberating | arithmetic | 48 | 24 | 24 | 24 | 4 |
+| replay | fresh | random | direct | order | 40 | 16 | 24 | 16 | 0 |
+| replay | fresh | random | deliberating | order | 48 | 22 | 26 | 24 | 1 |
+| replay | fresh | random | direct | riddle | 24 | 10 | 14 | 0 | 0 |
+| replay | fresh | random | deliberating | riddle | 48 | 30 | 18 | 24 | 7 |
+| replay | fresh | random | direct | grid | 25 | 1 | 24 | 1 | 0 |
+| replay | fresh | random | deliberating | grid | 1 | 1 | 0 | 0 | 0 |
+| replay | fresh | random | direct | reading | 34 | 24 | 10 | 10 | 4 |
+| replay | fresh | random | deliberating | reading | 48 | 28 | 20 | 24 | 5 |
+| replay | fresh | random | direct | lookup | 45 | 10 | 35 | 21 | 1 |
+| replay | fresh | random | deliberating | lookup | 44 | 10 | 34 | 22 | 1 |
+| replay | fresh | random | direct | game | 48 | 0 | 48 | 24 | 0 |
+| replay | fresh | random | deliberating | game | 46 | 0 | 46 | 23 | 0 |
+| replay | fresh | flipped | direct | arithmetic | 24 | 8 | 16 | 0 | 0 |
+| replay | fresh | flipped | deliberating | arithmetic | 48 | 28 | 20 | 24 | 6 |
+| replay | fresh | flipped | direct | order | 40 | 22 | 18 | 16 | 0 |
+| replay | fresh | flipped | deliberating | order | 48 | 24 | 24 | 24 | 2 |
+| replay | fresh | flipped | direct | riddle | 24 | 14 | 10 | 0 | 0 |
+| replay | fresh | flipped | deliberating | riddle | 48 | 29 | 19 | 24 | 5 |
+| replay | fresh | flipped | direct | grid | 25 | 11 | 14 | 1 | 0 |
+| replay | fresh | flipped | deliberating | grid | 1 | 0 | 1 | 0 | 0 |
+| replay | fresh | flipped | direct | reading | 34 | 26 | 8 | 10 | 4 |
+| replay | fresh | flipped | deliberating | reading | 48 | 26 | 22 | 24 | 4 |
+| replay | fresh | flipped | direct | lookup | 45 | 10 | 35 | 21 | 0 |
+| replay | fresh | flipped | deliberating | lookup | 44 | 10 | 34 | 22 | 0 |
+| replay | fresh | flipped | direct | game | 48 | 12 | 36 | 24 | 0 |
+| replay | fresh | flipped | deliberating | game | 46 | 12 | 34 | 23 | 0 |
+| replay | reworded | before | direct | arithmetic | 24 | 2 | 22 | 0 | 0 |
+| replay | reworded | before | direct | order | 40 | 20 | 20 | 16 | 2 |
+| replay | reworded | before | direct | riddle | 24 | 7 | 17 | 0 | 0 |
+| replay | reworded | before | direct | grid | 25 | 1 | 24 | 1 | 0 |
+| replay | reworded | before | direct | reading | 42 | 27 | 15 | 18 | 4 |
+| replay | reworded | before | direct | lookup | 43 | 3 | 40 | 19 | 0 |
+| replay | reworded | before | direct | game | 48 | 13 | 35 | 24 | 1 |
+| replay | reworded | open | direct | arithmetic | 24 | 13 | 11 | 0 | 0 |
+| replay | reworded | open | direct | order | 40 | 25 | 15 | 16 | 2 |
+| replay | reworded | open | direct | riddle | 24 | 18 | 6 | 0 | 0 |
+| replay | reworded | open | direct | grid | 25 | 1 | 24 | 1 | 0 |
+| replay | reworded | open | direct | reading | 42 | 26 | 16 | 18 | 3 |
+| replay | reworded | open | direct | lookup | 43 | 7 | 36 | 19 | 0 |
+| replay | reworded | open | direct | game | 48 | 13 | 35 | 24 | 1 |
+| replay | reworded | protected | direct | arithmetic | 24 | 9 | 15 | 0 | 0 |
+| replay | reworded | protected | direct | order | 40 | 24 | 16 | 16 | 0 |
+| replay | reworded | protected | direct | riddle | 24 | 18 | 6 | 0 | 0 |
+| replay | reworded | protected | direct | grid | 25 | 5 | 20 | 1 | 0 |
+| replay | reworded | protected | direct | reading | 42 | 29 | 13 | 18 | 5 |
+| replay | reworded | protected | direct | lookup | 43 | 4 | 39 | 19 | 1 |
+| replay | reworded | protected | direct | game | 48 | 13 | 35 | 24 | 1 |
+| replay | reworded | ranked | direct | arithmetic | 24 | 24 | 0 | 0 | 0 |
+| replay | reworded | ranked | direct | order | 40 | 24 | 16 | 16 | 1 |
+| replay | reworded | ranked | direct | riddle | 24 | 8 | 16 | 0 | 0 |
+| replay | reworded | ranked | direct | grid | 25 | 1 | 24 | 1 | 0 |
+| replay | reworded | ranked | direct | reading | 42 | 28 | 14 | 18 | 5 |
+| replay | reworded | ranked | direct | lookup | 43 | 4 | 39 | 19 | 0 |
+| replay | reworded | ranked | direct | game | 48 | 8 | 40 | 24 | 0 |
+| replay | reworded | random | direct | arithmetic | 24 | 0 | 24 | 0 | 0 |
+| replay | reworded | random | direct | order | 40 | 24 | 16 | 16 | 1 |
+| replay | reworded | random | direct | riddle | 24 | 19 | 5 | 0 | 0 |
+| replay | reworded | random | direct | grid | 25 | 1 | 24 | 1 | 0 |
+| replay | reworded | random | direct | reading | 42 | 27 | 15 | 18 | 3 |
+| replay | reworded | random | direct | lookup | 43 | 4 | 39 | 19 | 0 |
+| replay | reworded | random | direct | game | 48 | 0 | 48 | 24 | 0 |
+| replay | reworded | flipped | direct | arithmetic | 24 | 6 | 18 | 0 | 0 |
+| replay | reworded | flipped | direct | order | 40 | 22 | 18 | 16 | 3 |
+| replay | reworded | flipped | direct | riddle | 24 | 23 | 1 | 0 | 0 |
+| replay | reworded | flipped | direct | grid | 25 | 1 | 24 | 1 | 0 |
+| replay | reworded | flipped | direct | reading | 42 | 28 | 14 | 18 | 4 |
+| replay | reworded | flipped | direct | lookup | 43 | 6 | 37 | 19 | 0 |
+| replay | reworded | flipped | direct | game | 48 | 13 | 35 | 24 | 1 |
+
+**Can the compact action model end at the block that makes the decision?** [Protocol](ACTIVATIONS.md#can-the-compact-action-model-end-at-the-block-that-makes-the-decision).
+
+<a id="can-the-compact-action-model-end-at-the-block-that-makes-the-decision"></a>
+
+The same projection and 15-block weights run on both backends. CPU uses recorded activations, GPU uses the earlier matched long teacher policy. Agree is the number of equal first actions for identical token sequences. Right, shared and unique counts cover completed decisions including earned observations.
+
+| Test | Skill | First | Agree | CPU right | GPU right | Shared | CPU only | GPU only |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| fresh | arithmetic | 48 | 19 | 24 | 35 | 15 | 9 | 20 |
+| fresh | order | 48 | 25 | 20 | 23 | 11 | 9 | 12 |
+| fresh | riddle | 48 | 30 | 27 | 31 | 20 | 7 | 11 |
+| fresh | grid | 48 | 33 | 15 | 15 | 12 | 3 | 3 |
+| fresh | reading | 48 | 36 | 36 | 30 | 27 | 9 | 3 |
+| fresh | lookup | 24 | 15 | 10 | 16 | 4 | 6 | 12 |
+| fresh | game | 24 | 13 | 12 | 23 | 7 | 5 | 16 |
+| reworded | arithmetic | 48 | 44 | 25 | 24 | 24 | 1 | 0 |
+| reworded | order | 48 | 26 | 25 | 22 | 14 | 11 | 8 |
+| reworded | riddle | 48 | 33 | 29 | 32 | 23 | 6 | 9 |
+| reworded | grid | 48 | 46 | 23 | 22 | 22 | 1 | 0 |
+| reworded | reading | 48 | 39 | 28 | 26 | 24 | 4 | 2 |
+| reworded | lookup | 24 | 12 | 4 | 8 | 0 | 4 | 8 |
+| reworded | game | 24 | 2 | 13 | 15 | 1 | 12 | 14 |
+
+CPU arithmetic replay. The first three values describe YES minus NO. Toward counts the switch pairs where the correct YES case scored higher than the NO case, out of 64, even if neither action changed. The upper bound gives an oracle every possible constant threshold on the 384 examples, using the answers and ignoring the seven competing actions. It is a diagnostic limit for that comparison, never a fitted result.
+
+| Test | Edit | Min | Mean | Max | Toward | Right | Upper bound |
+|---|---|---:|---:|---:|---:|---:|---:|
+| repeat | before | -0.308 | 0.403 | 1.358 | 31 | 192 | 207 |
+| repeat | open | -0.724 | -0.068 | 0.736 | 36 | 200 | 209 |
+| repeat | protected | -1.003 | -0.032 | 1.051 | 37 | 238 | 240 |
+| repeat | ranked | -1.181 | -0.042 | 1.326 | 30 | 204 | 219 |
+| repeat | random | -1.228 | -0.077 | 1.136 | 38 | 209 | 219 |
+| repeat | flipped | -1.398 | -0.066 | 0.917 | 34 | 203 | 216 |
+| transfer | before | -2.042 | -1.377 | -0.718 | 40 | 192 | 216 |
+| transfer | open | -2.759 | -2.051 | -1.344 | 40 | 192 | 226 |
+| transfer | protected | -3.201 | -2.170 | -0.997 | 37 | 192 | 214 |
+| transfer | ranked | -7.898 | -6.580 | -4.935 | 39 | 192 | 212 |
+| transfer | random | -4.002 | -2.336 | -0.978 | 28 | 192 | 210 |
+| transfer | flipped | -2.554 | -1.627 | -0.422 | 29 | 192 | 202 |
+
+Physical cuts include the adapter and nine-action file. Edge ends at the decision. Buffer keeps one more block. Same counts unchanged actions on the same backend. Error is the largest absolute change in any of the nine scores. Timing includes repeated decisions and excludes setup. RSS is peak process memory and excludes separate device allocations. Compare costs within a backend only.
+
+| Backend | File | Blocks | Parameters | Bytes | Actions | Same | Error | RSS MiB | ms per action |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| cpu | full | 15 | 908183561 | 430575400 | 48 | 48 | 0 | 665.4 | 941.59 |
+| cpu | edge | 11 | 709591049 | 336247720 | 48 | 48 | 6.037e-08 | 566.9 | 658.49 |
+| cpu | buffer | 12 | 739153417 | 351257704 | 48 | 48 | 0 | 582.4 | 706.44 |
+| cpu | restore | 15 | 908183561 | 430575400 | 48 | 48 | 0 | 665.7 | 953.63 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

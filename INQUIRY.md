@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 431 MB action model kept 44 of the deliberating 120B teacher’s 141 complete pairs.](#how-much-did-the-431-mb-model-retain-from-the-120b-teacher)** It kept 166 of 283 correct decisions. With a short teacher budget and a change in wording or clue order, it kept 83 of 246.
+**[The 336 MB version repeated all 48 actions of the 431 MB model in a CPU trial.](#can-we-cut-four-blocks-from-the-431-mb-student)** Removing four blocks saved 21.9% of the bytes in nine-action mode. The earlier 431 MB model kept only 44 of the deliberating teacher’s 141 complete pairs.
 
 ## How the student reached 712.7 MB
+
+**[The 431 MB action model kept 44 of the deliberating 120B teacher’s 141 complete pairs.](#how-much-did-the-431-mb-model-retain-from-the-120b-teacher)** It kept 166 of 283 correct decisions. With a short teacher budget and a change in wording or clue order, it kept 83 of 246.
 
 **[The 491 MB action model completed 50 new pairs, but kept only three of the original 3B model’s 27.](#did-the-compact-model-learn-to-reason-or-to-follow-a-cue)** When we fixed the number of tiles removed and changed another quantity, the matched model solved just 5 of 144 pairs.
 
@@ -3171,6 +3173,27 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Can we cut four blocks from the 431 MB student?
+
+**Yes, in a small CPU test of its nine-action mode.** That decision uses the state after the eleventh block. We removed all weights and adapter entries for the four blocks that come later. A second version retains one extra block so the runtime still treats the decision block as an intermediate layer.
+
+Each new file ran in a separate process on the same 48 prompts, covering every skill and some follow-ups. All 48 actions matched the original for both cuts. These are matches to the student, including any wrong answers. Comparing against the teacher remains essential.
+
+| File | Parameters with action layer | Bytes | Peak process memory | Milliseconds per action |
+|---|---:|---:|---:|---:|
+| Original, 15 blocks | 908,183,561 | 430,575,400 | 665.4 MiB | 942 |
+| End at 11 | 709,591,049 | 336,247,720 | 566.9 MiB | 658 |
+| End at 12 | 739,153,417 | 351,257,704 | 582.4 MiB | 706 |
+| Restore 15 | 908,183,561 | 430,575,400 | 665.7 MiB | 954 |
+
+The 11-block file saved **21.9% of the bytes**. The largest score change was about 0.00000006. At 12 blocks even the scores matched exactly. Restoring the full model reproduced its files and scores exactly. Each timing is one run on a busy machine with two repeats included. The experiment keeps the vocabulary weights and computes the regular logits. It has not established that free text generation survives the cut.
+
+**Does changing the hardware matter?** On the full 15-block model, CPU replay and the earlier GPU run agreed on only 171 of 288 first actions. With the same prompts and the same weights fitted on GPU states, CPU replay solved 144 of 336 decisions and the GPU solved 173. In the interactive game only seven successes overlapped. We need to measure whether the projection relies on features that change between backends. A separate GPU check covers 768 requests on the original and shortened models.
+
+**What about the arithmetic edit?** On the CPU, protecting the training margins still lost 17 previously correct non-math decisions and gained 23 others on fresh problems. After rewording it lost 49 and gained 38. When every parcel response was NO, we gave the comparison a further advantage. Even picking the best possible YES versus NO threshold with the answers in hand could reach only 214 of 384 with the protected edit. A constant bias correction cannot make this comparison reliable.
+
+[Read the deployment checks](ACTIVATIONS.md#can-the-compact-action-model-end-at-the-block-that-makes-the-decision) · [Inspect the numbers](reports/cognition.md#can-the-compact-action-model-end-at-the-block-that-makes-the-decision)
 
 ### How much did the 431 MB model retain from the 120B teacher?
 

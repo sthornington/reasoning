@@ -2,6 +2,7 @@
 
 import dense_scale_transfer_report as scoring
 import dense_three_absorb_report as deeper_cuts
+import dense_three_action_prefix_report as action_prefix
 import dense_three_action_report as action_transfer
 import dense_three_address_report as address
 import dense_three_after_report as after_study
@@ -325,6 +326,7 @@ def milestones():
     yield from action_policy.milestones()
     yield from tile_control.milestones()
     yield from operand_control.milestones()
+    yield from action_prefix.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -724,4 +726,5 @@ def report():
         *action_policy.report(),
         *tile_control.report(),
         *operand_control.report(),
+        *action_prefix.report(),
     ]

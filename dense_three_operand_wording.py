@@ -108,6 +108,7 @@ def run():
     for s in TEST:
         e.checked(s)
     e.cap.checked(panel.OTHER)
+    capture().ROOT.mkdir(parents=True, exist_ok=True)
     capture().run()
 
 

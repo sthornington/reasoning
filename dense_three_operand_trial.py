@@ -7,6 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import dense_three_operand_eval as e
+import dense_three_operand_resume as resume
 from binding_portable import checksum
 from dense_action_parent import isolated
 from skills_probe import digest
@@ -151,7 +152,7 @@ def teacher_job():
 
 
 def jobs():
-    yield from e.cap.jobs()
+    yield from resume.jobs()
     yield f.job()
     yield e.job()
     prev = e.job().marker
