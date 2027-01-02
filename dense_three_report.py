@@ -131,6 +131,7 @@ import dense_three_stop_report as stop
 import dense_three_stream_report as stream_width
 import dense_three_subject_generation_report as generated_fields
 import dense_three_subject_report as subject
+import dense_three_subset_report as subset_results
 import dense_three_sum_report as sum_study
 import dense_three_syntax_report as wording_factors
 import dense_three_tail_report as continuation
@@ -311,6 +312,7 @@ def milestones():
     yield from mobile.milestones()
     yield from observation.milestones()
     yield from calendar_link.milestones()
+    yield from subset_results.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -703,4 +705,5 @@ def report():
         *mobile.report(),
         *observation.report(),
         *calendar_link.report(),
+        *subset_results.report(),
     ]

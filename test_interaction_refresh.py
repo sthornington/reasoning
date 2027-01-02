@@ -158,6 +158,7 @@ class RefreshTests(TestCase):
             mobile=SimpleNamespace(milestones=list, report=list),
             observation=SimpleNamespace(milestones=list, report=list),
             calendar_link=SimpleNamespace(milestones=list, report=list),
+            subset_results=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

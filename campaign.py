@@ -1158,6 +1158,12 @@ def sequence_jobs():
                             import dense_three_subject_shift as subject_shift
                             import dense_three_subject_state as subject_state
                             import dense_three_subject_trial as subject_trial
+                            import dense_three_subset as subset_plan
+                            import dense_three_subset_export as subset_export
+                            import dense_three_subset_panel as subset_panel
+                            import dense_three_subset_route as subset_route
+                            import dense_three_subset_sessions as subset_sessions
+                            import dense_three_subset_trial as subset_trial
                             import dense_three_sum_cases as sum_inputs
                             import dense_three_sum_fit as removal_fit
                             import dense_three_sum_trial as removal_transfer
@@ -2703,21 +2709,33 @@ def sequence_jobs():
                                             yield calendar_fit.job()
                                             yield calendar_trial.job()
                                             yield from calendar_swap.jobs()
+                                            yield subset_plan.job()
+                                            yield subset_export.job()
+                                            host_build, *subset_runs = subset_trial.jobs()
+                                            yield host_build
                                             mobile_tools = list(mobile_trial.jobs(mobile_trial.TOOLS))
                                             yield from mobile_tools[:4]
                                             yield from unit_trial.jobs(unit_trial.LOGIC)
                                             yield mobile_long
+                                            yield from (j for j in subset_runs if j.key.startswith("subset-gpu-"))
+                                            yield from subset_route.jobs()
                                             yield request_direct
                                             close_direct, close_long = calendar_panel.jobs()
                                             yield close_direct
+                                            third_direct, third_long = subset_panel.jobs()
+                                            yield third_direct
                                             yield from mobile_tools[4:]
                                             yield from observation_sessions.jobs(observation_sessions.TOOLS)
                                             yield from calendar_sessions.jobs(calendar_sessions.TOOLS)
-                                            yield request_long
-                                            yield close_long
+                                            yield from subset_sessions.jobs(subset_sessions.TOOLS)
                                             yield from mobile_trial.jobs(mobile_trial.LOGIC)
                                             yield from observation_sessions.jobs(observation_sessions.LOGIC)
                                             yield from calendar_sessions.jobs(calendar_sessions.LOGIC)
+                                            yield from subset_sessions.jobs(subset_sessions.LOGIC)
+                                            yield from (j for j in subset_runs if j.key.startswith("subset-cpu-"))
+                                            yield request_long
+                                            yield close_long
+                                            yield third_long
                                             yield from later_controls
                                             yield from subject_tests[9:18]
                                             yield polarity_teacher.job()

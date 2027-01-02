@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 491 MB student improved from 191 to 379 complete answers on 384 new comparisons.](#can-four-weights-connect-a-date-to-the-right-record)** Swapping the early activation for one date digit made all 384 replies follow the other request. These tests supplied the records. Independent searches remain a separate challenge.
+**[The 491 MB student completed 953 of 960 comparisons. At 461 MB and 431 MB it completed zero.](#can-the-student-survive-removing-another-30-or-60-mb)** The failure repeated with two ways of selecting channels and on a CPU pilot. Restoring the original weights recovered every reply.
 
 ## How the student reached 712.7 MB
+
+**[The 491 MB student improved from 191 to 379 complete answers on 384 new comparisons.](#can-four-weights-connect-a-date-to-the-right-record)** Swapping the early activation for one date digit made all 384 replies follow the other request. These tests supplied the records. Independent searches remain a separate challenge.
 
 **[The student scored 322 of 384 when the requested measurement came last. Reordering the records exposed why.](#does-the-student-follow-the-month-or-the-last-value)** On a new test it completed 192 of 192 when the requested record came last and 7 of 192 when it came first.
 
@@ -3162,6 +3164,26 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### Can the student survive removing another 30 or 60 MB?
+
+**All four cuts failed.** The 491 MB student gave 953 complete answers on 960 supplied histories. Neither way of making a 461 MB or 431 MB model produced a single complete answer. The smaller files retained the exact decision weights, date connection and first transformer block. These are failed experiments, so the 491 MB model remains our reference.
+
+| GPU run | Body and adapter parameters | Stored bytes | Correct decisions | Correct supporting values | Complete | Seconds | Peak RSS (MiB) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Intact | 1,046,616,320 | 490,908,724 | 960 | 953 | 953 | 55.33 | 795.5 |
+| Joint, 32 groups | 977,381,632 | 461,114,420 | 233 | 0 | 0 | 43.46 | 767.4 |
+| Single, 32 groups | 977,381,632 | 461,114,420 | 398 | 0 | 0 | 53.39 | 767.4 |
+| Joint, 64 groups | 908,158,208 | 431,342,644 | 0 | 0 | 0 | 50.46 | 753.5 |
+| Single, 64 groups | 908,158,208 | 431,342,644 | 0 | 0 | 0 | 21.02 | 753.3 |
+
+Each time covers the same prompts and repeats. Output lengths varied. A fast failure gives no evidence of faster useful generation. Stored bytes include the decision weights and exclude the runtime. Peak RSS measures process memory on the GB10.
+
+**Did the new reader work with an extra record?** The intact student made the right decision on every new comparison. It completed 94 of 96 answers with two records and 96 of 96 with a third, irrelevant record added. The 192 new histories reuse 12 held name families. The other 768 are the two earlier panels. A CPU pilot on 48 of the new histories scored 48 for the intact model and zero for every cut.
+
+**Did accounting for interactions help?** We priced each removal by the estimated loss in activation responses. Joint checked every allowed combination of channel groups within each eligible layer. Single sorted groups by their individual costs at the same layer widths. The methods agreed on 28 of 32 removals and 51 of 64. Joint had a slightly lower reserved activation cost at 64 groups and a slightly higher one at 32. Neither preserved the ability to answer. The estimates used activations captured before earlier reductions, so they could miss how the latest model depends on the remaining channels.
+
+Restoring the original files reproduced every CPU and GPU reply. The next check separates the student’s choice to answer from its ability to retrieve and compare the numbers. Autonomous tools, unaided reasoning and teacher comparisons are scored separately. [Measurements](reports/cognition.md#can-simultaneous-removals-preserve-more-of-the-491-mb-student) · [Protocol](ACTIVATIONS.md#can-simultaneous-removals-preserve-more-of-the-491-mb-student).
+
 ### Can four weights connect a date to the right record?
 
 **With the records already supplied, the 491 MB student picked the right measurement in all 384 new cases.** It made the correct decision each time. In five replies it stopped after the first digit of the supporting measurement, omitting a nonzero decimal. All five were errors. The other 379 answers were complete, up from 191. None of the baseline successes were lost.
@@ -3193,7 +3215,7 @@ This experiment isolates reading supplied records. It leaves open how much of th
 
 We held the [comparison reader](#can-the-student-still-read-the-rule-when-the-words-move) fixed. The previous measurement reader combined activations around each candidate number with four scores for nearby mentions of the subject. Removing the four scores dropped the result to 157. Reversing their contribution dropped it to 142. Removing them and relearning 56 weights from separate examples brought it to 322. The new weights copied the correct value on every question, including all 192 with another measurement present. The file stayed at 490,908,724 bytes. Restoring the previous file reproduced all replies.
 
-**The short-answer teacher comparison still leaves a substantial gap.** The 120B teacher answered 272 of 384 correctly with the same 24-token budget. The new student kept 234 of them and missed 38. It also completed 88 tasks the teacher missed. With this budget the teacher missed at least one question in every four-question group. On the [earlier 192 questions](#why-did-the-student-find-the-number-and-still-miss-the-comparison), increasing the budget took the teacher from 144 to a perfect 192. The longer teacher comparison matters here as well.
+**Deliberation exposed a 62-answer gap.** The 120B teacher answered 272 of 384 correctly with the same 24-token budget. Refit kept 234 of them, missed 38 and completed 88 the teacher missed. When allowed 768 tokens including its answer, the teacher got all 384 right. Refit’s 322 successes under the short budget still leave 62 teacher successes unrecovered. This comparison used the original record order, before the month connection.
 
 **Moving the records exposed a shortcut.** We gave each question two dated measurements on opposite sides of the threshold. We changed the requested month on the card and in the recorded lookup, keeping the measurements fixed. We also reversed the comparison and independently swapped the records. Every set of eight required the student to handle all three changes. The 12 name families appeared in the earlier evaluation. These histories were new.
 

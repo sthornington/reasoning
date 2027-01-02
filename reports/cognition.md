@@ -92609,7 +92609,7 @@ Right counts correct first tokens out of 80. Fields counts parseable replies wit
 
 <a id="can-the-student-separate-the-comparison-words-from-the-number"></a>
 
-The 491 MB student uses 490,910,352 bytes throughout. tools rollback verified. replica rollback pending.
+The 491 MB student uses 490,910,352 bytes throughout. tools rollback verified. replica rollback verified.
 
 The position edit changes 176 of the 2,816 coefficients scoring candidate thresholds. Words replaces the 529 coefficients that read the comparison relative to a threshold. Joint combines the two. Intent and Answer use the same position edit and learn direction from the 120B teacher. Bare trains the direction on the 192 histories without an intervening unit word. Reverse negates the Joint direction. Receipt is the unmodified reference.
 
@@ -92986,6 +92986,16 @@ Unaided control on the first wording of 1,536 reasoning decisions. Identical cou
 | answer | direct | stable | 1536 | 558 | 604 | 468 | 136 | 0 | 0 | 0 | 0 | 22.55 | 795.9 |
 | answer | direct | both | 1536 | 141 | 185 | 55 | 130 | 0 | 0 | 0 | 0 | 22.55 | 795.9 |
 | answer | direct | all | 1536 | 31 | 57 | 8 | 49 | 0 | 0 | 0 | 0 | 22.55 | 795.9 |
+| bare | direct | answer | 1536 | 1195 | 1233 | 1016 | 217 | 0 | 0 | 0 | 0 | 22.54 | 795.8 |
+| bare | direct | flip | 1536 | 427 | 494 | 293 | 201 | 0 | 0 | 0 | 0 | 22.54 | 795.8 |
+| bare | direct | stable | 1536 | 558 | 604 | 468 | 136 | 0 | 0 | 0 | 0 | 22.54 | 795.8 |
+| bare | direct | both | 1536 | 141 | 185 | 55 | 130 | 0 | 0 | 0 | 0 | 22.54 | 795.8 |
+| bare | direct | all | 1536 | 31 | 57 | 8 | 49 | 0 | 0 | 0 | 0 | 22.54 | 795.8 |
+| reverse | direct | answer | 1536 | 1195 | 1233 | 1016 | 217 | 0 | 0 | 0 | 0 | 22.46 | 795.9 |
+| reverse | direct | flip | 1536 | 427 | 494 | 293 | 201 | 0 | 0 | 0 | 0 | 22.46 | 795.9 |
+| reverse | direct | stable | 1536 | 558 | 604 | 468 | 136 | 0 | 0 | 0 | 0 | 22.46 | 795.9 |
+| reverse | direct | both | 1536 | 141 | 185 | 55 | 130 | 0 | 0 | 0 | 0 | 22.46 | 795.9 |
+| reverse | direct | all | 1536 | 31 | 57 | 8 | 49 | 0 | 0 | 0 | 0 | 22.46 | 795.9 |
 
 **Can two local projections follow a comparison when its words move?** [Protocol](ACTIVATIONS.md#can-two-local-projections-follow-a-comparison-when-its-words-move).
 
@@ -93020,13 +93030,14 @@ We repeated the internal test after the initial results with 128 random sets of 
 | recombined | 96 | 96.0 | 12 | 96 | 41 | 87 | 0 |
 | new root | 36 | 33.0 | 0 | 96 | 64 | 4 | 60 |
 
-All changed replies matched the predicted sign change. Restoring Joint reproduced every reply. Direct teacher available with 24 reply tokens. Deliberating teacher pending.
+All changed replies matched the predicted sign change. Restoring Joint reproduced every reply. Direct teacher available with 24 reply tokens. Deliberating teacher available with 768 tokens.
 
 There are 384 supplied histories on 12 held subjects. The verdict is the first word. A complete answer also needs the right card, measurement and stop. Instruction and Observation require both complete replies when only the question or the measurement changes. Each has 192 pairs. Four requires all four combinations in one of 96 groups.
 
 | Reader | Verdict | Complete | Instruction | Observation | Four verdicts | Four complete |
 |---|---:|---:|---:|---:|---:|---:|
 | direct | 272 | 272 | 80 | 80 | 0 | 0 |
+| deliberating | 384 | 384 | 192 | 192 | 96 | 96 |
 | joint | 190 | 100 | 0 | 42 | 0 | 0 |
 | window | 168 | 77 | 5 | 31 | 2 | 2 |
 | late | 162 | 71 | 22 | 28 | 9 | 8 |
@@ -93040,6 +93051,7 @@ There are 384 supplied histories on 12 held subjects. The verdict is the first w
 | Reader | Plain comparison | Known negation | Recombined | New root | No unit | With unit |
 |---|---:|---:|---:|---:|---:|---:|
 | direct | 72 | 68 | 60 | 72 | 136 | 136 |
+| deliberating | 96 | 96 | 96 | 96 | 192 | 192 |
 | joint | 22 | 22 | 25 | 31 | 49 | 51 |
 | window | 27 | 22 | 7 | 21 | 40 | 37 |
 | late | 22 | 49 | 0 | 0 | 37 | 34 |
@@ -93068,14 +93080,23 @@ Shared losses and teacher gains count changes among teacher successes relative t
 | Reader | Teacher | Right | Teacher right | Kept | Missed | Shared lost | Teacher gains | Lost | Gained |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | joint | direct | 100 | 272 | 93 | 179 | 0 | 0 | 0 | 0 |
+| joint | deliberating | 100 | 384 | 100 | 284 | 0 | 0 | 0 | 0 |
 | window | direct | 77 | 272 | 62 | 210 | 41 | 10 | 46 | 23 |
+| window | deliberating | 77 | 384 | 77 | 307 | 46 | 23 | 46 | 23 |
 | late | direct | 71 | 272 | 55 | 217 | 50 | 12 | 56 | 27 |
+| late | deliberating | 71 | 384 | 71 | 313 | 56 | 27 | 56 | 27 |
 | early | direct | 137 | 272 | 92 | 180 | 31 | 30 | 31 | 68 |
+| early | deliberating | 137 | 384 | 137 | 247 | 31 | 68 | 31 | 68 |
 | label | direct | 137 | 272 | 92 | 180 | 31 | 30 | 31 | 68 |
+| label | deliberating | 137 | 384 | 137 | 247 | 31 | 68 | 31 | 68 |
 | clamp | direct | 115 | 272 | 91 | 181 | 19 | 17 | 25 | 40 |
+| clamp | deliberating | 115 | 384 | 115 | 269 | 25 | 40 | 25 | 40 |
 | swap | direct | 88 | 272 | 39 | 233 | 93 | 39 | 100 | 88 |
+| swap | deliberating | 88 | 384 | 88 | 296 | 100 | 88 | 100 | 88 |
 | sorted | direct | 162 | 272 | 117 | 155 | 6 | 30 | 6 | 68 |
+| sorted | deliberating | 162 | 384 | 162 | 222 | 6 | 68 | 6 | 68 |
 | random | direct | 134 | 272 | 86 | 186 | 40 | 33 | 40 | 74 |
+| random | deliberating | 134 | 384 | 134 | 250 | 40 | 74 | 40 | 74 |
 
 The original recording shows which card and measurement positions the student selected. Only the direction reader changes between deployments. Each condition has 192 histories. Other includes any position outside the reported measurements.
 
@@ -93212,9 +93233,13 @@ Each condition has 192 histories. The third response field must match the reques
 | Reader | Teacher | Right | Teacher right | Kept | Missed | Shared lost | Teacher gains | Lost | Gained |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | sorted | direct | 162 | 272 | 117 | 155 | 0 | 0 | 0 | 0 |
+| sorted | deliberating | 162 | 384 | 162 | 222 | 0 | 0 | 0 | 0 |
 | zero | direct | 157 | 272 | 112 | 160 | 6 | 1 | 6 | 1 |
+| zero | deliberating | 157 | 384 | 157 | 227 | 6 | 1 | 6 | 1 |
 | invert | direct | 142 | 272 | 102 | 170 | 16 | 1 | 21 | 1 |
+| invert | deliberating | 142 | 384 | 142 | 242 | 21 | 1 | 21 | 1 |
 | refit | direct | 322 | 272 | 234 | 38 | 0 | 117 | 0 | 160 |
+| refit | deliberating | 322 | 384 | 322 | 62 | 0 | 160 | 0 | 160 |
 
 On 384 new histories the two supplied measurements fall on opposite sides of a fixed threshold. Change the month on the card and in the recorded lookup together, reverse the comparison or exchange the record order. Keep the two measurement records intact. Both runs of Sorted matched token for token.
 
@@ -93329,6 +93354,132 @@ Diagnostic swaps on the 384 single-digit histories. Each intervention replays ev
 | both | 0 | 379 | 0 | 0 | 0 |
 
 Additional rollback checks pending for tools, replica.
+
+**Can simultaneous removals preserve more of the 491 MB student?** [Protocol](ACTIVATIONS.md#can-simultaneous-removals-preserve-more-of-the-491-mb-student).
+
+<a id="can-simultaneous-removals-preserve-more-of-the-491-mb-student"></a>
+
+Starting from Link, freeze all decision weights and the first block. Select whole groups of 256 feed-forward channels from the other twelve blocks. Joint prices simultaneous removals. Single ranks one group at a time using its individual response cost. Different counts groups unique to that selection at the same budget.
+
+Parameters count body and adapter. Bytes include the decision file and exclude the runtime. Fit and Reserved sum each layer’s worst normalized squared response error over seven activation measurements. Decision, Contrast and Command show three reserved components. These estimates use archived states from before earlier cuts.
+
+| Model | Parameters | Bytes | Groups removed | Different | Fit | Reserved | Decision | Contrast | Command |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| intact | 1046616320 | 490908724 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| joint32 | 977381632 | 461114420 | 32 | 4 | 1.89659 | 1.94374 | 1.77018 | 1.88753 | 1.61729 |
+| single32 | 977381632 | 461114420 | 32 | 4 | 1.95093 | 1.91981 | 1.76516 | 1.90185 | 1.57916 |
+| joint64 | 908158208 | 431342644 | 64 | 13 | 4.19955 | 4.30680 | 3.89388 | 4.28265 | 3.54867 |
+| single64 | 908158208 | 431342644 | 64 | 13 | 4.37127 | 4.35922 | 3.76585 | 4.32664 | 3.47852 |
+
+CPU pilot on 48 of the new prompts. Each subject uses one order and instruction.
+
+| Panel | Model | Count | Verdict | Value | Complete | Both requested months |
+|---|---|---:|---:|---:|---:|---:|
+| pilot | intact | 48 | 48 | 48 | 48 | 24 |
+| pilot | joint32 | 48 | 0 | 0 | 0 | 0 |
+| pilot | single32 | 48 | 2 | 0 | 0 | 0 |
+| pilot | joint64 | 48 | 0 | 0 | 0 | 0 |
+| pilot | single64 | 48 | 0 | 0 | 0 | 0 |
+
+| Model | Per condition | Two records | Three records | Both |
+|---|---:|---:|---:|---:|
+| intact | 24 | 24 | 24 | 24 |
+| joint32 | 24 | 0 | 0 | 0 |
+| single32 | 24 | 0 | 0 | 0 |
+| joint64 | 24 | 0 | 0 | 0 |
+| single64 | 24 | 0 | 0 | 0 |
+
+Changes count complete replies. The final two columns give a 95% interval from 2,000 resamples of the 12 name families. The comparison to Single uses the same layer widths as Joint.
+
+| Panel | Model | Against | Lost | Gained | Change | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|
+| pilot | intact | intact | 0 | 0 | 0 | 0 | 0 |
+| pilot | joint32 | intact | 48 | 0 | -48 | -48 | -48 |
+| pilot | single32 | intact | 48 | 0 | -48 | -48 | -48 |
+| pilot | joint32 | single32 | 0 | 0 | 0 | 0 | 0 |
+| pilot | joint64 | intact | 48 | 0 | -48 | -48 | -48 |
+| pilot | single64 | intact | 48 | 0 | -48 | -48 | -48 |
+| pilot | joint64 | single64 | 0 | 0 | 0 | 0 | 0 |
+
+Times and peak process memory include repeats. Rollback verified.
+
+| Model | Seconds | RSS MiB |
+|---|---:|---:|
+| intact | 150.44 | 744.5 |
+| joint32 | 130.56 | 712.2 |
+| single32 | 112.73 | 712.2 |
+| joint64 | 98.59 | 684.4 |
+| single64 | 88.65 | 684.7 |
+| restore | 124.29 | 744.4 |
+
+GPU run on the two earlier panels and the paired addition of an irrelevant record. The 120B references have 24 tokens for direct answers and 768 with deliberation.
+
+| Panel | Model | Count | Verdict | Value | Complete | Both requested months |
+|---|---|---:|---:|---:|---:|---:|
+| crossed | intact | 384 | 384 | 384 | 384 | 192 |
+| crossed | joint32 | 384 | 83 | 0 | 0 | 0 |
+| crossed | single32 | 384 | 174 | 0 | 0 | 0 |
+| crossed | joint64 | 384 | 0 | 0 | 0 | 0 |
+| crossed | single64 | 384 | 0 | 0 | 0 | 0 |
+| digit | intact | 384 | 384 | 379 | 379 | 188 |
+| digit | joint32 | 384 | 122 | 0 | 0 | 0 |
+| digit | single32 | 384 | 168 | 0 | 0 | 0 |
+| digit | joint64 | 384 | 0 | 0 | 0 | 0 |
+| digit | single64 | 384 | 0 | 0 | 0 | 0 |
+| distractor | intact | 192 | 192 | 190 | 190 | 94 |
+| distractor | joint32 | 192 | 28 | 0 | 0 | 0 |
+| distractor | single32 | 192 | 56 | 0 | 0 | 0 |
+| distractor | joint64 | 192 | 0 | 0 | 0 | 0 |
+| distractor | single64 | 192 | 0 | 0 | 0 | 0 |
+
+| Model | Per condition | Two records | Three records | Both |
+|---|---:|---:|---:|---:|
+| intact | 96 | 94 | 96 | 94 |
+| joint32 | 96 | 0 | 0 | 0 |
+| single32 | 96 | 0 | 0 | 0 |
+| joint64 | 96 | 0 | 0 | 0 |
+| single64 | 96 | 0 | 0 | 0 |
+
+Changes count complete replies. The final two columns give a 95% interval from 2,000 resamples of the 12 name families. The comparison to Single uses the same layer widths as Joint.
+
+| Panel | Model | Against | Lost | Gained | Change | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|
+| crossed | intact | intact | 0 | 0 | 0 | 0 | 0 |
+| crossed | joint32 | intact | 384 | 0 | -384 | -384 | -384 |
+| crossed | single32 | intact | 384 | 0 | -384 | -384 | -384 |
+| crossed | joint32 | single32 | 0 | 0 | 0 | 0 | 0 |
+| crossed | joint64 | intact | 384 | 0 | -384 | -384 | -384 |
+| crossed | single64 | intact | 384 | 0 | -384 | -384 | -384 |
+| crossed | joint64 | single64 | 0 | 0 | 0 | 0 | 0 |
+| digit | intact | intact | 0 | 0 | 0 | 0 | 0 |
+| digit | joint32 | intact | 379 | 0 | -379 | -384 | -369 |
+| digit | single32 | intact | 379 | 0 | -379 | -384 | -369 |
+| digit | joint32 | single32 | 0 | 0 | 0 | 0 | 0 |
+| digit | joint64 | intact | 379 | 0 | -379 | -384 | -369 |
+| digit | single64 | intact | 379 | 0 | -379 | -384 | -369 |
+| digit | joint64 | single64 | 0 | 0 | 0 | 0 | 0 |
+| distractor | intact | intact | 0 | 0 | 0 | 0 | 0 |
+| distractor | joint32 | intact | 190 | 0 | -190 | -192 | -186 |
+| distractor | single32 | intact | 190 | 0 | -190 | -192 | -186 |
+| distractor | joint32 | single32 | 0 | 0 | 0 | 0 | 0 |
+| distractor | joint64 | intact | 190 | 0 | -190 | -192 | -186 |
+| distractor | single64 | intact | 190 | 0 | -190 | -192 | -186 |
+| distractor | joint64 | single64 | 0 | 0 | 0 | 0 | 0 |
+
+Times and peak process memory include repeats. Rollback verified.
+
+| Model | Seconds | RSS MiB |
+|---|---:|---:|
+| intact | 55.33 | 795.5 |
+| joint32 | 43.46 | 767.4 |
+| single32 | 53.39 | 767.4 |
+| joint64 | 50.46 | 753.5 |
+| single64 | 21.02 | 753.3 |
+| restore | 54.37 | 795.8 |
+
+Transfer and rollback pending for tools.
+
+Transfer and rollback pending for replica.
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
