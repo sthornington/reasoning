@@ -118,6 +118,7 @@ import dense_three_readapt_report as new_readers
 import dense_three_recast_report as recast
 import dense_three_receipt_decision_report as receipt_decisions
 import dense_three_receipt_report as receipts
+import dense_three_receipts_balance_report as receipt_balance
 import dense_three_receipts_report as receipt_language
 import dense_three_refold_report as refold
 import dense_three_reinstate_report as block_tests
@@ -333,6 +334,7 @@ def milestones():
     yield from action_port.milestones()
     yield from action_repeat.milestones()
     yield from receipt_language.milestones()
+    yield from receipt_balance.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -736,4 +738,5 @@ def report():
         *action_port.report(),
         *action_repeat.report(),
         *receipt_language.report(),
+        *receipt_balance.report(),
     ]

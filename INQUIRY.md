@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[Correcting a position bias raised consistent answers from one family to 12 of 24.](#can-a-key-weight-edit-remove-the-first-position-bias)** The gain depended on asking the question first. Across all layouts the 336.5 MB student lost six answers. On a separate [seven-skill comparison](#did-matching-the-two-machines-preserve-more-reasoning), none of eight compact policies kept any of the 48 pairs the 120B teacher solved under all three phrasings.
+
 **[The student went from 27 correct answers to 197 of 384, yet kept none of 70 teacher pairs outside copying.](#what-survived-when-the-student-read-the-prompt-again)** Asking the model to handle both sides of a change under two phrasings exposed a reliance on fixed positions.
 
 **[Asking first moved the student from nine to 20 correct pairs out of 24.](#why-did-asking-first-change-the-answer)** The question order changed where the model represented the choice. Editing the same query weights helped in one order and hurt in the other. A second phrasing yielded zero correct pairs in either order.
@@ -3182,6 +3184,34 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### Can a key weight edit remove the first position bias?
+
+**The student could distinguish the two requests internally even when it usually chose the first number.** We gave it two site names and their three-digit register numbers, then asked for each site in turn. A complete pair requires both answers. For each of 24 new lists we tested four phrasings, with the question before or after the evidence. The student generated each answer independently from its full vocabulary.
+
+We estimated the first-position preference from activations on 16 separate lists. We changed only the 16 × 2,816 matrix used to produce attention keys from block ten, preserving the measured response to changes of site in the calibration lists. A control shuffled the position labels and matched the size of the weight change. The test names and numbers were disjoint from calibration. This edit uses the student’s activations. The comparison with the 120B teacher on these specific lists runs separately.
+
+| Complete pairs out of 24 on CPU | Original | Edited | Shuffled |
+|---|---:|---:|---:|
+| Question first, first phrasing | 15 | 19 | 10 |
+| Question first, second phrasing | 2 | 18 | 1 |
+| Question first, parallel sentences | 19 | 17 | 18 |
+| Question first, number before name | 1 | 1 | 1 |
+| Same pair in the first three phrasings, question first | 1 | 12 | 0 |
+| Same pair in the first three phrasings, question last | 0 | 0 | 0 |
+| Same pair across all eight layouts | 0 | 0 | 0 |
+
+**The strongest change was in the second phrasing with the question first.** The original chose the earlier number’s starting position in 46 of 48 cases. The edit reduced that to 25. The mean preference for the earlier position fell from 5.78 to 1.09 attention score units, while the response to the requested site held at 3.59, previously 3.62. The correct starting position won on both questions for 23 pairs, up from two. Exchanging the keys at the two number starts between matched questions reversed all 23 selections. Swapping the queries or the preceding keys reversed none. Two simpler edits also reached 23, so this test cannot isolate the contribution of the protection constraint.
+
+The model finished both answers for 18 of those 24 lists, gaining 16 and losing zero against the original. On parallel sentences it gained three pairs and lost five. An exploratory check requiring all six replies across the first three question-first phrasings kept the original success and added 11. The paired 95% interval for the net gain was six to 16 families. This interval resamples lists and does not adjust for the comparisons we explored.
+
+**Where the edit failed.** Question-first answers rose from 126 to 141 of 192. Question-last answers fell from 88 to 67 of 192. Across all requests, copying the other site’s number fell from 141 to 91, but writing a number absent from the two choices rose from 29 to 85. That left 208 correct replies out of 384, down from 214. Every reply contained three digits and stopped. After restoring the original weights, every generated token matched.
+
+On 152 question-last cases with different leading digits, each file started correctly 76 times. Eight of those starts failed to finish correctly with the original weights and 26 with the edit. A [follow-up experiment](ACTIVATIONS.md#does-the-key-edit-help-choose-a-start-and-hurt-the-continuation) restricts the edit to the first token or to the rest of the answer.
+
+**Size and cost.** Each file has 709,655,872 parameters and 336,507,024 bytes. Peak process memory was 579.7 MiB on CPU. The original took 205.5 seconds for 384 replies and the edit took 210.7 seconds, about 535 and 549 milliseconds per reply. These single runs shared the machine with other experiments. The edit saved no space.
+
+**Reading twice.** In an eight-family pilot on the second phrasing, the protected model answered seven question-first pairs and no question-last pairs. Repeating the entire prompt and using the second copy’s keys gave one pair in each order. Using the first copy’s keys with the same doubled input gave five and zero. Returning to a single pass reproduced all 128 pilot outputs. [Protocol](ACTIVATIONS.md#can-we-remove-a-fixed-preference-for-the-first-position) · [Detailed results](reports/cognition.md#can-we-remove-a-fixed-preference-for-the-first-position) · [Second read](reports/cognition.md#can-a-second-read-recover-choices-when-the-question-comes-last).
+
 ### What survived when the student read the prompt again?
 
 **Giving the 336.5 MB student access to its earlier activations raised complete answers from 27 to 197 of 384.** It copied every code. It still lost 185 of the direct teacher’s 377 successes. Two versions tied for the best total. One reads block ten and encourages attention to continue one position beyond its previous selection. The other uses ordinary continued training of the last query. We tested several alternatives on the same problems. [How the weights work](#can-prompt-attention-recover-the-decision).
@@ -3382,7 +3412,7 @@ We froze the 324 teacher decisions and fitted the action layer six ways. Each ve
 
 Pooling gave the highest GPU count. It picked up five teacher pairs and lost two that the original fit retained. On CPU it picked up ten and lost all six earlier pairs. The gain on one set of problems came with losses on others. With so few retained pairs and several fits compared, the small lead needs an [independent replication](ACTIVATIONS.md#does-pooled-action-training-repeat-on-new-problems). We then froze the weights and added a third wording to every problem.
 
-**The early lead faded on new problems.** Among 168 new pairs, the 11-block GPU model solved 13 in both of the first two wordings with the original decision layer and 11 with pooling. Requiring all three wordings left three and one respectively. On the 15-block CPU replay, pooling moved the counts from six to nine and from one to four. These are [student results on all pairs](reports/cognition.md#does-pooled-action-training-repeat-on-new-problems). The planned comparison on pairs the teacher solves requires the separate 120B run.
+**The early lead faded on new problems.** Among 168 new pairs, the 11-block GPU model solved 13 in both of the first two wordings with the original decision layer and 11 with pooling. Requiring all three wordings left three and one respectively. On the 15-block CPU replay, pooling moved the counts from six to nine and from one to four. These are [student results on all pairs](reports/cognition.md#does-pooled-action-training-repeat-on-new-problems). The short-budget 120B teacher solved 66 pairs under the first two descriptions. With the original weights the 11-block GPU model kept eight of those pairs, and pooling kept seven. Requiring all three descriptions left 48 teacher pairs and zero retained by any of the eight compact variants. We score the longer teacher run separately.
 
 On the 336 MB model, pooling kept one lookup pair and two game pairs under both wordings. That is still a severe shortfall for interactive reasoning. Removing all differences between devices improved agreement in training and reduced the number of teacher pairs retained on both tests.
 

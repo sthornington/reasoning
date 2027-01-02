@@ -169,6 +169,7 @@ class RefreshTests(TestCase):
             action_port=SimpleNamespace(milestones=list, report=list),
             action_repeat=SimpleNamespace(milestones=list, report=list),
             receipt_language=SimpleNamespace(milestones=list, report=list),
+            receipt_balance=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

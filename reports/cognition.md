@@ -97183,6 +97183,57 @@ Same weights on new families. Both requires success in the first two forms. All 
 
 Within the teacher’s repeated successes, kept and missing count student outcomes. Gained and lost compare the same teacher cases before and after the edit.
 
+| Backend | Weights | Form | Teacher | Right | Kept | Missing | Gained | Lost | Pairs | Kept | Missing | Gained | Lost |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| CPU 15 | original | replication | direct | 234 | 66 | 168 | 0 | 0 | 68 | 6 | 62 | 0 | 0 |
+| CPU 15 | original | replication | deliberating | 286 | 129 | 157 | 0 | 0 | 143 | 16 | 127 | 0 | 0 |
+| CPU 15 | original | rephrased | direct | 249 | 68 | 181 | 0 | 0 | 81 | 7 | 74 | 0 | 0 |
+| CPU 15 | original | third | direct | 221 | 34 | 187 | 0 | 0 | 57 | 1 | 56 | 0 | 0 |
+| CPU 15 | original | both | direct | 232 | 52 | 180 | 0 | 0 | 66 | 3 | 63 | 0 | 0 |
+| CPU 15 | original | all | direct | 209 | 19 | 190 | 0 | 0 | 48 | 0 | 48 | 0 | 0 |
+| CPU 15 | pool | replication | direct | 234 | 117 | 117 | 68 | 17 | 68 | 15 | 53 | 11 | 2 |
+| CPU 15 | pool | replication | deliberating | 286 | 145 | 141 | 65 | 49 | 143 | 28 | 115 | 22 | 10 |
+| CPU 15 | pool | rephrased | direct | 249 | 101 | 148 | 60 | 27 | 81 | 7 | 74 | 6 | 6 |
+| CPU 15 | pool | third | direct | 221 | 78 | 143 | 63 | 19 | 57 | 0 | 57 | 0 | 1 |
+| CPU 15 | pool | both | direct | 232 | 75 | 157 | 46 | 23 | 66 | 3 | 63 | 2 | 2 |
+| CPU 15 | pool | all | direct | 209 | 43 | 166 | 36 | 12 | 48 | 0 | 48 | 0 | 0 |
+| CPU 15 | project | replication | direct | 234 | 128 | 106 | 81 | 19 | 68 | 16 | 52 | 13 | 3 |
+| CPU 15 | project | replication | deliberating | 286 | 146 | 140 | 66 | 49 | 143 | 30 | 113 | 26 | 12 |
+| CPU 15 | project | rephrased | direct | 249 | 121 | 128 | 74 | 21 | 81 | 13 | 68 | 10 | 4 |
+| CPU 15 | project | third | direct | 221 | 89 | 132 | 73 | 18 | 57 | 3 | 54 | 2 | 0 |
+| CPU 15 | project | both | direct | 232 | 83 | 149 | 50 | 19 | 66 | 7 | 59 | 5 | 1 |
+| CPU 15 | project | all | direct | 209 | 38 | 171 | 30 | 11 | 48 | 0 | 48 | 0 | 0 |
+| CPU 15 | shuffled | replication | direct | 234 | 111 | 123 | 72 | 27 | 68 | 12 | 56 | 11 | 5 |
+| CPU 15 | shuffled | replication | deliberating | 286 | 138 | 148 | 71 | 62 | 143 | 20 | 123 | 19 | 15 |
+| CPU 15 | shuffled | rephrased | direct | 249 | 80 | 169 | 54 | 42 | 81 | 1 | 80 | 1 | 7 |
+| CPU 15 | shuffled | third | direct | 221 | 77 | 144 | 62 | 19 | 57 | 2 | 55 | 2 | 1 |
+| CPU 15 | shuffled | both | direct | 232 | 50 | 182 | 35 | 37 | 66 | 0 | 66 | 0 | 3 |
+| CPU 15 | shuffled | all | direct | 209 | 37 | 172 | 31 | 13 | 48 | 0 | 48 | 0 | 0 |
+| GPU 11 | original | replication | direct | 234 | 119 | 115 | 0 | 0 | 68 | 18 | 50 | 0 | 0 |
+| GPU 11 | original | replication | deliberating | 286 | 153 | 133 | 0 | 0 | 143 | 35 | 108 | 0 | 0 |
+| GPU 11 | original | rephrased | direct | 249 | 88 | 161 | 0 | 0 | 81 | 10 | 71 | 0 | 0 |
+| GPU 11 | original | third | direct | 221 | 51 | 170 | 0 | 0 | 57 | 0 | 57 | 0 | 0 |
+| GPU 11 | original | both | direct | 232 | 72 | 160 | 0 | 0 | 66 | 8 | 58 | 0 | 0 |
+| GPU 11 | original | all | direct | 209 | 31 | 178 | 0 | 0 | 48 | 0 | 48 | 0 | 0 |
+| GPU 11 | pool | replication | direct | 234 | 117 | 117 | 12 | 14 | 68 | 19 | 49 | 4 | 3 |
+| GPU 11 | pool | replication | deliberating | 286 | 149 | 137 | 14 | 18 | 143 | 33 | 110 | 6 | 8 |
+| GPU 11 | pool | rephrased | direct | 249 | 91 | 158 | 13 | 10 | 81 | 12 | 69 | 4 | 2 |
+| GPU 11 | pool | third | direct | 221 | 79 | 142 | 32 | 4 | 57 | 0 | 57 | 0 | 0 |
+| GPU 11 | pool | both | direct | 232 | 63 | 169 | 4 | 13 | 66 | 7 | 59 | 1 | 2 |
+| GPU 11 | pool | all | direct | 209 | 34 | 175 | 8 | 5 | 48 | 0 | 48 | 0 | 0 |
+| GPU 11 | project | replication | direct | 234 | 131 | 103 | 26 | 14 | 68 | 19 | 49 | 4 | 3 |
+| GPU 11 | project | replication | deliberating | 286 | 155 | 131 | 21 | 19 | 143 | 36 | 107 | 9 | 8 |
+| GPU 11 | project | rephrased | direct | 249 | 117 | 132 | 39 | 10 | 81 | 11 | 70 | 3 | 2 |
+| GPU 11 | project | third | direct | 221 | 76 | 145 | 29 | 4 | 57 | 1 | 56 | 1 | 0 |
+| GPU 11 | project | both | direct | 232 | 77 | 155 | 17 | 12 | 66 | 8 | 58 | 1 | 1 |
+| GPU 11 | project | all | direct | 209 | 38 | 171 | 13 | 6 | 48 | 0 | 48 | 0 | 0 |
+| GPU 11 | shuffled | replication | direct | 234 | 105 | 129 | 37 | 51 | 68 | 6 | 62 | 5 | 17 |
+| GPU 11 | shuffled | replication | deliberating | 286 | 131 | 155 | 34 | 56 | 143 | 22 | 121 | 11 | 24 |
+| GPU 11 | shuffled | rephrased | direct | 249 | 92 | 157 | 50 | 46 | 81 | 6 | 75 | 5 | 9 |
+| GPU 11 | shuffled | third | direct | 221 | 67 | 154 | 32 | 16 | 57 | 1 | 56 | 1 | 0 |
+| GPU 11 | shuffled | both | direct | 232 | 51 | 181 | 23 | 44 | 66 | 2 | 64 | 2 | 8 |
+| GPU 11 | shuffled | all | direct | 209 | 30 | 179 | 18 | 19 | 48 | 0 | 48 | 0 | 0 |
+
 **Can the shortened model generate an unseen code and use it?** [Protocol](ACTIVATIONS.md#can-the-shortened-model-generate-an-unseen-code-and-use-it).
 
 <a id="can-the-shortened-model-generate-an-unseen-code-and-use-it"></a>
@@ -98581,6 +98632,380 @@ The following comparison holds question order fixed and changes the query weight
 | gpu | unrelated | ask-first | 709655872 | 336507024 | 0.855 | 752.1 |
 | gpu | unrelated | new-list-first | 709655872 | 336507024 | 0.883 | 752.3 |
 | gpu | unrelated | new-ask-first | 709655872 | 336507024 | 0.881 | 752.0 |
+
+**Can we remove a fixed preference for the first position?** [Protocol](ACTIVATIONS.md#can-we-remove-a-fixed-preference-for-the-first-position).
+
+<a id="can-we-remove-a-fixed-preference-for-the-first-position"></a>
+
+Calibration uses 16 families. Movement measures the Frobenius norm of the weight change. First and span measure residual differences between earlier and later projected keys. Drift measures how much of the question-dependent change was altered. Signal is its remaining size. The last four columns are root mean square values.
+
+| File | Movement | First | Span | Drift | Signal |
+|---|---:|---:|---:|---:|---:|
+| late | 0.000000 | 1.085064 | 1.266733 | 0.000000 | 0.461244 |
+| first | 0.335389 | 0.000000 | 0.479716 | 0.095241 | 0.423281 |
+| span | 0.512677 | 0.000000 | 0.000000 | 0.110744 | 0.408949 |
+| protect | 0.661518 | 0.000000 | 0.000000 | 0.000000 | 0.461244 |
+| shuffled | 0.661518 | 0.969625 | 1.088697 | 0.099577 | 0.437164 |
+| sensitive | 0.960037 | 0.692578 | 0.776313 | 0.461244 | 0.000000 |
+
+These CPU measurements use the opening query before any reply. Previous covers the earlier 24 families that prompted the study. Independent uses 24 new families. Each line includes 48 attempts. First means the leading code had the most attention on its first digit. Outside means neither code start won. Both requires the correct source on both sides. Gains and losses compare with late in the same condition. The last columns give a paired 95% interval for the net change.
+
+| Cases | Edit | Layout | First | Outside | Right | Both | Gain | Lost | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| previous | late | list-first | 25 | 0 | 33 | 11 | 0 | 0 | 0 | 0 |
+| previous | late | ask-first | 28 | 0 | 44 | 20 | 0 | 0 | 0 | 0 |
+| previous | late | new-list-first | 48 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
+| previous | late | new-ask-first | 47 | 0 | 25 | 1 | 0 | 0 | 0 | 0 |
+| previous | first | list-first | 18 | 0 | 22 | 1 | 0 | 10 | -15 | -5 |
+| previous | first | ask-first | 22 | 0 | 46 | 22 | 4 | 2 | -2 | 7 |
+| previous | first | new-list-first | 28 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
+| previous | first | new-ask-first | 26 | 0 | 46 | 22 | 21 | 0 | 17 | 24 |
+| previous | span | list-first | 14 | 0 | 24 | 1 | 0 | 10 | -15 | -5 |
+| previous | span | ask-first | 22 | 0 | 46 | 22 | 4 | 2 | -2 | 7 |
+| previous | span | new-list-first | 30 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
+| previous | span | new-ask-first | 25 | 0 | 47 | 23 | 22 | 0 | 19 | 24 |
+| previous | protect | list-first | 15 | 0 | 25 | 2 | 1 | 10 | -14 | -4 |
+| previous | protect | ask-first | 22 | 0 | 46 | 22 | 4 | 2 | -2 | 7 |
+| previous | protect | new-list-first | 28 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
+| previous | protect | new-ask-first | 25 | 0 | 47 | 23 | 22 | 0 | 19 | 24 |
+| previous | shuffled | list-first | 30 | 0 | 28 | 5 | 1 | 7 | -11 | -1 |
+| previous | shuffled | ask-first | 32 | 0 | 40 | 16 | 1 | 5 | -8 | 0 |
+| previous | shuffled | new-list-first | 48 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
+| previous | shuffled | new-ask-first | 47 | 0 | 25 | 1 | 0 | 0 | 0 | 0 |
+| previous | sensitive | list-first | 46 | 0 | 26 | 2 | 0 | 9 | -14 | -5 |
+| previous | sensitive | ask-first | 42 | 0 | 22 | 1 | 0 | 19 | -23 | -15 |
+| previous | sensitive | new-list-first | 45 | 0 | 25 | 1 | 1 | 0 | 0 | 4 |
+| previous | sensitive | new-ask-first | 48 | 0 | 24 | 0 | 0 | 1 | -3 | 0 |
+| previous | unrelated | list-first | 22 | 0 | 24 | 2 | 0 | 9 | -14 | -4 |
+| previous | unrelated | ask-first | 28 | 0 | 36 | 13 | 0 | 7 | -12 | -3 |
+| previous | unrelated | new-list-first | 46 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
+| previous | unrelated | new-ask-first | 43 | 0 | 29 | 5 | 5 | 1 | -1 | 9 |
+| independent | late | list-first | 24 | 0 | 26 | 2 | 0 | 0 | 0 | 0 |
+| independent | late | ask-first | 31 | 0 | 41 | 17 | 0 | 0 | 0 | 0 |
+| independent | late | new-list-first | 48 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
+| independent | late | new-ask-first | 46 | 0 | 26 | 2 | 0 | 0 | 0 | 0 |
+| independent | late | parallel-list | 25 | 0 | 21 | 0 | 0 | 0 | 0 | 0 |
+| independent | late | parallel-ask | 28 | 0 | 44 | 20 | 0 | 0 | 0 | 0 |
+| independent | late | number-list | 3 | 0 | 25 | 1 | 0 | 0 | 0 | 0 |
+| independent | late | number-ask | 18 | 0 | 18 | 0 | 0 | 0 | 0 | 0 |
+| independent | first | list-first | 17 | 0 | 25 | 1 | 0 | 1 | -4 | 0 |
+| independent | first | ask-first | 27 | 0 | 45 | 21 | 4 | 0 | 1 | 8 |
+| independent | first | new-list-first | 38 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
+| independent | first | new-ask-first | 25 | 0 | 47 | 23 | 21 | 0 | 18 | 24 |
+| independent | first | parallel-list | 2 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
+| independent | first | parallel-ask | 20 | 0 | 44 | 20 | 4 | 4 | -5 | 6 |
+| independent | first | number-list | 2 | 0 | 24 | 0 | 0 | 1 | -3 | 0 |
+| independent | first | number-ask | 6 | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
+| independent | span | list-first | 19 | 0 | 23 | 0 | 0 | 2 | -5 | 0 |
+| independent | span | ask-first | 27 | 0 | 45 | 21 | 4 | 0 | 1 | 8 |
+| independent | span | new-list-first | 34 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
+| independent | span | new-ask-first | 25 | 0 | 47 | 23 | 21 | 0 | 18 | 24 |
+| independent | span | parallel-list | 7 | 0 | 23 | 0 | 0 | 0 | 0 | 0 |
+| independent | span | parallel-ask | 22 | 0 | 46 | 22 | 4 | 2 | -3 | 7 |
+| independent | span | number-list | 2 | 0 | 24 | 0 | 0 | 1 | -3 | 0 |
+| independent | span | number-ask | 9 | 0 | 19 | 0 | 0 | 0 | 0 | 0 |
+| independent | protect | list-first | 19 | 0 | 25 | 1 | 0 | 1 | -4 | 0 |
+| independent | protect | ask-first | 26 | 0 | 46 | 22 | 5 | 0 | 1 | 9 |
+| independent | protect | new-list-first | 36 | 0 | 22 | 0 | 0 | 0 | 0 | 0 |
+| independent | protect | new-ask-first | 25 | 0 | 47 | 23 | 21 | 0 | 18 | 24 |
+| independent | protect | parallel-list | 4 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
+| independent | protect | parallel-ask | 21 | 0 | 45 | 21 | 4 | 3 | -4 | 7 |
+| independent | protect | number-list | 0 | 0 | 24 | 0 | 0 | 1 | -3 | 0 |
+| independent | protect | number-ask | 8 | 0 | 18 | 0 | 0 | 0 | 0 | 0 |
+| independent | shuffled | list-first | 29 | 0 | 27 | 3 | 2 | 1 | -2 | 4 |
+| independent | shuffled | ask-first | 35 | 0 | 37 | 13 | 0 | 4 | -8 | -1 |
+| independent | shuffled | new-list-first | 48 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
+| independent | shuffled | new-ask-first | 46 | 0 | 26 | 2 | 0 | 0 | 0 | 0 |
+| independent | shuffled | parallel-list | 32 | 0 | 24 | 0 | 0 | 0 | 0 | 0 |
+| independent | shuffled | parallel-ask | 30 | 0 | 42 | 18 | 0 | 2 | -5 | 0 |
+| independent | shuffled | number-list | 4 | 0 | 24 | 0 | 0 | 1 | -3 | 0 |
+| independent | shuffled | number-ask | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 0 |
+| independent | sensitive | list-first | 45 | 0 | 23 | 0 | 0 | 2 | -5 | 0 |
+| independent | sensitive | ask-first | 43 | 0 | 27 | 3 | 0 | 14 | -19 | -9 |
+| independent | sensitive | new-list-first | 46 | 0 | 22 | 0 | 0 | 0 | 0 | 0 |
+| independent | sensitive | new-ask-first | 48 | 0 | 24 | 0 | 0 | 2 | -5 | 0 |
+| independent | sensitive | parallel-list | 36 | 0 | 24 | 1 | 1 | 0 | 0 | 3 |
+| independent | sensitive | parallel-ask | 35 | 0 | 15 | 0 | 0 | 20 | -23 | -16 |
+| independent | sensitive | number-list | 21 | 0 | 23 | 0 | 0 | 1 | -3 | 0 |
+| independent | sensitive | number-ask | 43 | 0 | 25 | 1 | 1 | 0 | 0 | 3 |
+| independent | unrelated | list-first | 14 | 0 | 24 | 2 | 2 | 2 | -4 | 4 |
+| independent | unrelated | ask-first | 27 | 0 | 37 | 14 | 2 | 5 | -8 | 2 |
+| independent | unrelated | new-list-first | 44 | 0 | 24 | 1 | 1 | 0 | 0 | 3 |
+| independent | unrelated | new-ask-first | 41 | 0 | 31 | 7 | 6 | 1 | 0 | 10 |
+| independent | unrelated | parallel-list | 23 | 4 | 22 | 2 | 2 | 0 | 0 | 5 |
+| independent | unrelated | parallel-ask | 23 | 0 | 39 | 15 | 1 | 6 | -10 | 0 |
+| independent | unrelated | number-list | 22 | 0 | 24 | 2 | 1 | 0 | 0 | 3 |
+| independent | unrelated | number-ask | 12 | 0 | 22 | 1 | 1 | 0 | 0 | 4 |
+
+Offset is the mean preference for the earlier position across both questions. Absolute takes the magnitude within each family before averaging. Response is the mean score difference favoring the requested position. Positive counts families with a favorable response. Among pairs originally correct in both directions, count reversals after swapping queries, source keys or preceding keys.
+
+| Cases | Edit | Layout | Offset | Absolute | Response | Positive | Both | Query | Keys | Preceding |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| previous | late | list-first | 0.512 | 1.001 | 0.362 | 16 | 11 | 11 | 0 | 0 |
+| previous | late | ask-first | 1.538 | 1.733 | 2.851 | 24 | 20 | 0 | 18 | 0 |
+| previous | late | new-list-first | 3.040 | 3.040 | 0.080 | 16 | 0 | 0 | 0 | 0 |
+| previous | late | new-ask-first | 5.650 | 5.650 | 3.602 | 24 | 1 | 0 | 1 | 0 |
+| previous | first | list-first | -0.172 | 0.788 | -0.016 | 11 | 1 | 1 | 0 | 0 |
+| previous | first | ask-first | -0.142 | 1.089 | 2.506 | 24 | 22 | 0 | 22 | 0 |
+| previous | first | new-list-first | 0.560 | 1.089 | 0.015 | 17 | 0 | 0 | 0 | 0 |
+| previous | first | new-ask-first | 1.221 | 1.569 | 3.154 | 24 | 22 | 0 | 22 | 0 |
+| previous | span | list-first | -0.371 | 0.736 | 0.055 | 15 | 1 | 1 | 0 | 0 |
+| previous | span | ask-first | -0.170 | 1.012 | 2.454 | 24 | 22 | 0 | 22 | 0 |
+| previous | span | new-list-first | 0.489 | 1.101 | -0.001 | 14 | 0 | 0 | 0 | 0 |
+| previous | span | new-ask-first | 1.029 | 1.372 | 3.146 | 24 | 23 | 0 | 23 | 0 |
+| previous | protect | list-first | -0.232 | 0.705 | 0.041 | 13 | 2 | 2 | 0 | 0 |
+| previous | protect | ask-first | -0.118 | 1.084 | 2.819 | 24 | 22 | 0 | 22 | 0 |
+| previous | protect | new-list-first | 0.430 | 1.151 | -0.008 | 11 | 0 | 0 | 0 | 0 |
+| previous | protect | new-ask-first | 1.080 | 1.495 | 3.550 | 24 | 23 | 0 | 23 | 0 |
+| previous | shuffled | list-first | 1.028 | 1.347 | 0.291 | 15 | 5 | 5 | 0 | 0 |
+| previous | shuffled | ask-first | 1.725 | 1.978 | 2.737 | 24 | 16 | 0 | 15 | 0 |
+| previous | shuffled | new-list-first | 3.807 | 3.807 | 0.042 | 15 | 0 | 0 | 0 | 0 |
+| previous | shuffled | new-ask-first | 6.019 | 6.019 | 3.432 | 24 | 1 | 0 | 1 | 0 |
+| previous | sensitive | list-first | 1.401 | 1.401 | 0.182 | 16 | 2 | 2 | 0 | 0 |
+| previous | sensitive | ask-first | 1.147 | 1.195 | -0.025 | 13 | 1 | 1 | 0 | 0 |
+| previous | sensitive | new-list-first | 1.625 | 1.656 | 0.027 | 14 | 1 | 1 | 0 | 0 |
+| previous | sensitive | new-ask-first | 1.918 | 1.918 | 0.053 | 14 | 0 | 0 | 0 | 0 |
+| previous | unrelated | list-first | -0.115 | 1.444 | -0.150 | 7 | 2 | 2 | 0 | 0 |
+| previous | unrelated | ask-first | 0.533 | 1.095 | 1.152 | 23 | 13 | 0 | 11 | 0 |
+| previous | unrelated | new-list-first | 2.020 | 2.041 | 0.047 | 12 | 0 | 0 | 0 | 0 |
+| previous | unrelated | new-ask-first | 2.429 | 2.429 | 1.490 | 24 | 5 | 0 | 5 | 0 |
+| independent | late | list-first | 0.416 | 1.717 | 0.136 | 14 | 2 | 2 | 0 | 0 |
+| independent | late | ask-first | 1.888 | 1.905 | 2.672 | 24 | 17 | 0 | 16 | 0 |
+| independent | late | new-list-first | 3.356 | 3.356 | 0.051 | 16 | 0 | 0 | 0 | 0 |
+| independent | late | new-ask-first | 5.775 | 5.775 | 3.621 | 24 | 2 | 0 | 2 | 0 |
+| independent | late | parallel-list | -0.207 | 1.195 | -0.043 | 8 | 0 | 0 | 0 | 0 |
+| independent | late | parallel-ask | 0.691 | 1.353 | 2.917 | 24 | 20 | 0 | 20 | 0 |
+| independent | late | number-list | -1.996 | 2.012 | 0.002 | 10 | 1 | 1 | 0 | 0 |
+| independent | late | number-ask | -0.154 | 1.362 | -0.533 | 2 | 0 | 0 | 0 | 0 |
+| independent | first | list-first | -0.505 | 1.006 | -0.010 | 13 | 1 | 1 | 0 | 0 |
+| independent | first | ask-first | 0.048 | 1.144 | 2.335 | 24 | 21 | 0 | 21 | 0 |
+| independent | first | new-list-first | 0.883 | 1.248 | -0.015 | 9 | 0 | 0 | 0 | 0 |
+| independent | first | new-ask-first | 1.206 | 1.487 | 3.151 | 24 | 23 | 0 | 23 | 0 |
+| independent | first | parallel-list | -1.505 | 1.515 | -0.008 | 11 | 0 | 0 | 0 | 0 |
+| independent | first | parallel-ask | -1.161 | 1.495 | 2.349 | 24 | 20 | 0 | 19 | 0 |
+| independent | first | number-list | -1.825 | 1.836 | 0.006 | 13 | 0 | 0 | 0 | 0 |
+| independent | first | number-ask | -1.639 | 1.829 | -0.440 | 2 | 0 | 0 | 0 | 0 |
+| independent | span | list-first | -0.433 | 0.800 | 0.000 | 14 | 0 | 0 | 0 | 0 |
+| independent | span | ask-first | 0.291 | 1.026 | 2.342 | 24 | 21 | 0 | 21 | 0 |
+| independent | span | new-list-first | 0.775 | 1.080 | -0.015 | 10 | 0 | 0 | 0 | 0 |
+| independent | span | new-ask-first | 1.014 | 1.228 | 3.197 | 24 | 23 | 0 | 23 | 0 |
+| independent | span | parallel-list | -1.122 | 1.304 | -0.003 | 11 | 0 | 0 | 0 | 0 |
+| independent | span | parallel-ask | -0.968 | 1.403 | 2.405 | 24 | 22 | 0 | 20 | 0 |
+| independent | span | number-list | -1.676 | 1.682 | -0.010 | 12 | 0 | 0 | 0 | 0 |
+| independent | span | number-ask | -1.117 | 1.481 | -0.428 | 3 | 0 | 0 | 0 | 0 |
+| independent | protect | list-first | -0.419 | 0.832 | 0.000 | 12 | 1 | 1 | 0 | 0 |
+| independent | protect | ask-first | 0.269 | 1.145 | 2.715 | 24 | 22 | 0 | 21 | 0 |
+| independent | protect | new-list-first | 0.775 | 1.085 | -0.026 | 8 | 0 | 0 | 0 | 0 |
+| independent | protect | new-ask-first | 1.086 | 1.358 | 3.591 | 24 | 23 | 0 | 23 | 0 |
+| independent | protect | parallel-list | -1.543 | 1.666 | 0.002 | 11 | 0 | 0 | 0 | 0 |
+| independent | protect | parallel-ask | -1.233 | 1.584 | 2.831 | 24 | 21 | 0 | 19 | 0 |
+| independent | protect | number-list | -2.031 | 2.031 | 0.010 | 15 | 0 | 0 | 0 | 0 |
+| independent | protect | number-ask | -1.371 | 1.652 | -0.500 | 1 | 0 | 0 | 0 | 0 |
+| independent | shuffled | list-first | 1.173 | 1.908 | 0.110 | 15 | 3 | 3 | 0 | 0 |
+| independent | shuffled | ask-first | 2.101 | 2.137 | 2.520 | 24 | 13 | 0 | 13 | 0 |
+| independent | shuffled | new-list-first | 3.864 | 3.864 | 0.051 | 15 | 0 | 0 | 0 | 0 |
+| independent | shuffled | new-ask-first | 6.003 | 6.003 | 3.427 | 24 | 2 | 0 | 2 | 0 |
+| independent | shuffled | parallel-list | 0.257 | 1.240 | -0.021 | 10 | 0 | 0 | 0 | 0 |
+| independent | shuffled | parallel-ask | 1.164 | 1.632 | 2.764 | 24 | 18 | 0 | 18 | 0 |
+| independent | shuffled | number-list | -1.865 | 1.945 | 0.019 | 10 | 0 | 0 | 0 | 0 |
+| independent | shuffled | number-ask | 0.126 | 1.359 | -0.543 | 1 | 0 | 0 | 0 | 0 |
+| independent | sensitive | list-first | 1.704 | 1.755 | 0.059 | 13 | 0 | 0 | 0 | 0 |
+| independent | sensitive | ask-first | 1.547 | 1.605 | -0.119 | 12 | 3 | 1 | 1 | 0 |
+| independent | sensitive | new-list-first | 1.723 | 1.727 | 0.008 | 16 | 0 | 0 | 0 | 0 |
+| independent | sensitive | new-ask-first | 1.866 | 1.866 | -0.027 | 11 | 0 | 0 | 0 | 0 |
+| independent | sensitive | parallel-list | 0.987 | 1.183 | -0.059 | 11 | 1 | 1 | 0 | 0 |
+| independent | sensitive | parallel-ask | 1.119 | 1.312 | -0.664 | 1 | 0 | 0 | 0 | 0 |
+| independent | sensitive | number-list | -0.031 | 0.877 | -0.031 | 7 | 0 | 0 | 0 | 0 |
+| independent | sensitive | number-ask | 1.389 | 1.425 | 0.162 | 20 | 1 | 0 | 1 | 0 |
+| independent | unrelated | list-first | -0.815 | 1.330 | -0.055 | 10 | 2 | 2 | 0 | 0 |
+| independent | unrelated | ask-first | 0.176 | 1.119 | 1.313 | 22 | 14 | 0 | 14 | 0 |
+| independent | unrelated | new-list-first | 1.804 | 1.853 | -0.052 | 12 | 1 | 1 | 0 | 0 |
+| independent | unrelated | new-ask-first | 2.287 | 2.338 | 1.594 | 24 | 7 | 0 | 7 | 0 |
+| independent | unrelated | parallel-list | 0.254 | 1.470 | 0.059 | 13 | 2 | 2 | 0 | 0 |
+| independent | unrelated | parallel-ask | -0.454 | 1.030 | 1.367 | 23 | 15 | 0 | 13 | 0 |
+| independent | unrelated | number-list | -0.727 | 1.210 | 0.123 | 14 | 2 | 2 | 0 | 0 |
+| independent | unrelated | number-ask | -1.007 | 1.511 | -0.201 | 6 | 1 | 0 | 1 | 0 |
+
+Independent generation covers 48 requests per layout. The decoder must produce the entire correct number and stop. Reopening the original weights and reproducing their exact output is required before including any student.
+
+| Device | Weights | Layout | Starts | Three digits | Right | Pairs |
+|---|---|---|---:|---:|---:|---:|
+| cpu | late | list-first | 48 | 48 | 25 | 1 |
+| cpu | late | ask-first | 48 | 48 | 39 | 15 |
+| cpu | late | new-list-first | 48 | 48 | 23 | 0 |
+| cpu | late | new-ask-first | 48 | 48 | 26 | 2 |
+| cpu | late | parallel-list | 48 | 48 | 18 | 0 |
+| cpu | late | parallel-ask | 48 | 48 | 43 | 19 |
+| cpu | late | number-list | 48 | 48 | 22 | 0 |
+| cpu | late | number-ask | 48 | 48 | 18 | 1 |
+| cpu | protect | list-first | 48 | 48 | 16 | 1 |
+| cpu | protect | ask-first | 48 | 48 | 42 | 19 |
+| cpu | protect | new-list-first | 48 | 48 | 16 | 0 |
+| cpu | protect | new-ask-first | 48 | 48 | 41 | 18 |
+| cpu | protect | parallel-list | 48 | 48 | 13 | 0 |
+| cpu | protect | parallel-ask | 48 | 48 | 41 | 17 |
+| cpu | protect | number-list | 48 | 48 | 22 | 0 |
+| cpu | protect | number-ask | 48 | 48 | 17 | 1 |
+| cpu | shuffled | list-first | 48 | 48 | 23 | 1 |
+| cpu | shuffled | ask-first | 48 | 48 | 34 | 10 |
+| cpu | shuffled | new-list-first | 48 | 48 | 24 | 0 |
+| cpu | shuffled | new-ask-first | 48 | 48 | 25 | 1 |
+| cpu | shuffled | parallel-list | 48 | 48 | 19 | 0 |
+| cpu | shuffled | parallel-ask | 48 | 48 | 42 | 18 |
+| cpu | shuffled | number-list | 48 | 48 | 22 | 0 |
+| cpu | shuffled | number-ask | 48 | 48 | 16 | 1 |
+
+Each reply matches the requested code, the other code or neither. The last three columns use only requests where the first digits differ. Of those, how many started with the requested digit and how many of those starts failed to finish correctly?
+
+| Device | Weights | Layout | Right | Other | Neither | Distinct | Right start | Then failed |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| cpu | late | list-first | 25 | 23 | 0 | 38 | 20 | 0 |
+| cpu | late | ask-first | 39 | 6 | 3 | 38 | 33 | 2 |
+| cpu | late | new-list-first | 23 | 23 | 2 | 38 | 19 | 1 |
+| cpu | late | new-ask-first | 26 | 19 | 3 | 38 | 21 | 1 |
+| cpu | late | parallel-list | 18 | 21 | 9 | 38 | 17 | 4 |
+| cpu | late | parallel-ask | 43 | 3 | 2 | 38 | 36 | 2 |
+| cpu | late | number-list | 22 | 21 | 5 | 38 | 20 | 3 |
+| cpu | late | number-ask | 18 | 25 | 5 | 38 | 15 | 2 |
+| cpu | protect | list-first | 16 | 13 | 19 | 38 | 21 | 9 |
+| cpu | protect | ask-first | 42 | 3 | 3 | 38 | 36 | 1 |
+| cpu | protect | new-list-first | 16 | 18 | 14 | 38 | 18 | 6 |
+| cpu | protect | new-ask-first | 41 | 2 | 5 | 38 | 37 | 3 |
+| cpu | protect | parallel-list | 13 | 14 | 21 | 38 | 18 | 9 |
+| cpu | protect | parallel-ask | 41 | 1 | 6 | 38 | 35 | 2 |
+| cpu | protect | number-list | 22 | 21 | 5 | 38 | 19 | 2 |
+| cpu | protect | number-ask | 17 | 19 | 12 | 38 | 16 | 5 |
+| cpu | shuffled | list-first | 23 | 22 | 3 | 38 | 20 | 2 |
+| cpu | shuffled | ask-first | 34 | 8 | 6 | 38 | 28 | 2 |
+| cpu | shuffled | new-list-first | 24 | 24 | 0 | 38 | 19 | 0 |
+| cpu | shuffled | new-ask-first | 25 | 22 | 1 | 38 | 21 | 1 |
+| cpu | shuffled | parallel-list | 19 | 19 | 10 | 38 | 19 | 5 |
+| cpu | shuffled | parallel-ask | 42 | 2 | 4 | 38 | 35 | 2 |
+| cpu | shuffled | number-list | 22 | 22 | 4 | 38 | 19 | 2 |
+| cpu | shuffled | number-ask | 16 | 24 | 8 | 38 | 15 | 4 |
+
+Complete pairs gained and lost against late. Limits resample the 24 families together with both sides.
+
+| Device | Edit | Layout | Kept | Gained | Lost | Net | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| cpu | protect | list-first | 1 | 0 | 0 | 0 | 0 | 0 |
+| cpu | protect | ask-first | 13 | 6 | 2 | 4 | -1 | 9 |
+| cpu | protect | new-list-first | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | protect | new-ask-first | 2 | 16 | 0 | 16 | 11 | 20 |
+| cpu | protect | parallel-list | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | protect | parallel-ask | 14 | 3 | 5 | -2 | -8 | 3 |
+| cpu | protect | number-list | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | protect | number-ask | 0 | 1 | 1 | 0 | -3 | 3 |
+| cpu | shuffled | list-first | 1 | 0 | 0 | 0 | 0 | 0 |
+| cpu | shuffled | ask-first | 10 | 0 | 5 | -5 | -9 | -1 |
+| cpu | shuffled | new-list-first | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | shuffled | new-ask-first | 1 | 0 | 1 | -1 | -3 | 0 |
+| cpu | shuffled | parallel-list | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | shuffled | parallel-ask | 18 | 0 | 1 | -1 | -3 | 0 |
+| cpu | shuffled | number-list | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | shuffled | number-ask | 1 | 0 | 0 | 0 | 0 | 0 |
+
+These exploratory comparisons require the same decisions to succeed across the first two, three or four phrasings. Each row reuses the same 24 families. The third phrasing uses parallel sentences. The fourth puts numbers before names. All eight requires both orders under every phrasing. The changes count complete families against late with paired 95% intervals. Teacher comparisons use only completed sets of layouts.
+
+| Device | Weights | Required | Right | Pairs |
+|---|---|---|---:|---:|
+| cpu | late | ask first, two | 17 | 1 |
+| cpu | late | ask first, three | 16 | 1 |
+| cpu | late | ask last, three | 10 | 0 |
+| cpu | late | both orders, three | 7 | 0 |
+| cpu | late | ask first, four | 9 | 0 |
+| cpu | late | all eight | 3 | 0 |
+| cpu | protect | ask first, two | 38 | 16 |
+| cpu | protect | ask first, three | 33 | 12 |
+| cpu | protect | ask last, three | 4 | 0 |
+| cpu | protect | both orders, three | 3 | 0 |
+| cpu | protect | ask first, four | 14 | 0 |
+| cpu | protect | all eight | 3 | 0 |
+| cpu | shuffled | ask first, two | 11 | 0 |
+| cpu | shuffled | ask first, three | 11 | 0 |
+| cpu | shuffled | ask last, three | 8 | 0 |
+| cpu | shuffled | both orders, three | 6 | 0 |
+| cpu | shuffled | ask first, four | 6 | 0 |
+| cpu | shuffled | all eight | 4 | 0 |
+
+| Device | Edit | Required | Kept | Gained | Lost | Net | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| cpu | protect | ask first, two | 1 | 15 | 0 | 15 | 10 | 19 |
+| cpu | protect | ask first, three | 1 | 11 | 0 | 11 | 6 | 16 |
+| cpu | protect | ask last, three | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | protect | both orders, three | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | protect | ask first, four | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | protect | all eight | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | shuffled | ask first, two | 0 | 0 | 1 | -1 | -3 | 0 |
+| cpu | shuffled | ask first, three | 0 | 0 | 1 | -1 | -3 | 0 |
+| cpu | shuffled | ask last, three | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | shuffled | both orders, three | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | shuffled | ask first, four | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | shuffled | all eight | 0 | 0 | 0 | 0 | 0 | 0 |
+
+| Cases | Device | Edit | Parameters | Bytes | Turns | Seconds | Peak RSS MiB |
+|---|---|---|---:|---:|---:|---:|---:|
+| new | cpu | late | 709655872 | 336507024 | 384 | 205.467 | 579.7 |
+| new | cpu | protect | 709655872 | 336507024 | 384 | 210.684 | 579.7 |
+| new | cpu | shuffled | 709655872 | 336507024 | 384 | 200.659 | 579.7 |
+
+**Can a second read recover choices when the question comes last?** [Protocol](ACTIVATIONS.md#can-a-second-read-recover-choices-when-the-question-comes-last).
+
+<a id="can-a-second-read-recover-choices-when-the-question-comes-last"></a>
+
+The CPU pilot uses eight of the 24 families. Oldkeys and newkeys repeat the same input with protected weights, then use first-pass or second-pass keys respectively. Oldplain and newplain make the same comparison with the late weights. Changes refer to the corresponding single-pass result on the same device. A repeated read doubles the input token count.
+
+| Panel | Device | File | Layout | Skill | Families | Right | Pairs |
+|---|---|---|---|---|---:|---:|---:|
+| new | cpu | protect | list-first | route | 8 | 5 | 1 |
+| new | cpu | protect | ask-first | route | 8 | 13 | 6 |
+| new | cpu | protect | new-list-first | route | 8 | 5 | 0 |
+| new | cpu | protect | new-ask-first | route | 8 | 15 | 7 |
+| new | cpu | protect | parallel-list | route | 8 | 4 | 0 |
+| new | cpu | protect | parallel-ask | route | 8 | 15 | 7 |
+| new | cpu | protect | number-list | route | 8 | 8 | 0 |
+| new | cpu | protect | number-ask | route | 8 | 6 | 0 |
+| new | cpu | oldkeys | list-first | route | 8 | 4 | 0 |
+| new | cpu | oldkeys | ask-first | route | 8 | 13 | 6 |
+| new | cpu | oldkeys | new-list-first | route | 8 | 6 | 0 |
+| new | cpu | oldkeys | new-ask-first | route | 8 | 13 | 5 |
+| new | cpu | oldkeys | parallel-list | route | 8 | 4 | 0 |
+| new | cpu | oldkeys | parallel-ask | route | 8 | 13 | 5 |
+| new | cpu | oldkeys | number-list | route | 8 | 8 | 0 |
+| new | cpu | oldkeys | number-ask | route | 8 | 7 | 0 |
+| new | cpu | newkeys | list-first | route | 8 | 8 | 0 |
+| new | cpu | newkeys | ask-first | route | 8 | 10 | 2 |
+| new | cpu | newkeys | new-list-first | route | 8 | 8 | 1 |
+| new | cpu | newkeys | new-ask-first | route | 8 | 8 | 1 |
+| new | cpu | newkeys | parallel-list | route | 8 | 5 | 0 |
+| new | cpu | newkeys | parallel-ask | route | 8 | 11 | 3 |
+| new | cpu | newkeys | number-list | route | 8 | 5 | 0 |
+| new | cpu | newkeys | number-ask | route | 8 | 5 | 0 |
+
+| Panel | Device | File | Layout | Skill | Gained | Lost | Pairs gained | Pairs lost |
+|---|---|---|---|---|---:|---:|---:|---:|
+| new | cpu | oldkeys | list-first | route | 2 | 3 | 0 | 1 |
+| new | cpu | oldkeys | ask-first | route | 0 | 0 | 0 | 0 |
+| new | cpu | oldkeys | new-list-first | route | 2 | 1 | 0 | 0 |
+| new | cpu | oldkeys | new-ask-first | route | 0 | 2 | 0 | 2 |
+| new | cpu | oldkeys | parallel-list | route | 1 | 1 | 0 | 0 |
+| new | cpu | oldkeys | parallel-ask | route | 0 | 2 | 0 | 2 |
+| new | cpu | oldkeys | number-list | route | 0 | 0 | 0 | 0 |
+| new | cpu | oldkeys | number-ask | route | 1 | 0 | 0 | 0 |
+| new | cpu | newkeys | list-first | route | 6 | 3 | 0 | 1 |
+| new | cpu | newkeys | ask-first | route | 2 | 5 | 0 | 4 |
+| new | cpu | newkeys | new-list-first | route | 4 | 1 | 1 | 0 |
+| new | cpu | newkeys | new-ask-first | route | 0 | 7 | 0 | 6 |
+| new | cpu | newkeys | parallel-list | route | 4 | 3 | 0 | 0 |
+| new | cpu | newkeys | parallel-ask | route | 0 | 4 | 0 | 4 |
+| new | cpu | newkeys | number-list | route | 0 | 3 | 0 | 0 |
+| new | cpu | newkeys | number-ask | route | 1 | 2 | 0 | 0 |
+
+| Panel | Device | File | Parameters | Bytes | Turns | Seconds | Peak RSS MiB |
+|---|---|---|---:|---:|---:|---:|---:|
+| new | cpu | protect | 709655872 | 336507024 | 128 | 70.619 | 579.7 |
+| new | cpu | oldkeys | 709655872 | 336507024 | 128 | 110.847 | 579.7 |
+| new | cpu | newkeys | 709655872 | 336507024 | 128 | 107.972 | 579.7 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

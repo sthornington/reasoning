@@ -293,6 +293,7 @@ def recent(previous, changed):
         three.action_port,
         three.action_repeat,
         three.receipt_language,
+        three.receipt_balance,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):
