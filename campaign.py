@@ -911,6 +911,7 @@ def sequence_jobs():
                             import dense_thought_trial
                             import dense_three_absorb_trial as deeper_cuts
                             import dense_three_action_cross as action_cross
+                            import dense_three_action_exit_replay as action_exits
                             import dense_three_action_fields as action_fields
                             import dense_three_action_port as action_port
                             import dense_three_action_prefix_trial as action_depth
@@ -2795,6 +2796,7 @@ def sequence_jobs():
                                             order_trials = list(order_receipts.jobs())
                                             yield from order_trials[:-2]
                                             yield replay_actions[-1]
+                                            yield from action_exits.jobs()
                                             balance_trials = list(balance_receipts.jobs())
                                             yield from balance_trials[:-2]
                                             yield inspect_receipts.job()

@@ -2,6 +2,7 @@
 
 import dense_scale_transfer_report as scoring
 import dense_three_absorb_report as deeper_cuts
+import dense_three_action_exit_report as action_exits
 import dense_three_action_port_report as action_port
 import dense_three_action_prefix_report as action_prefix
 import dense_three_action_repeat_report as action_repeat
@@ -335,6 +336,7 @@ def milestones():
     yield from action_repeat.milestones()
     yield from receipt_language.milestones()
     yield from receipt_balance.milestones()
+    yield from action_exits.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -739,4 +741,5 @@ def report():
         *action_repeat.report(),
         *receipt_language.report(),
         *receipt_balance.report(),
+        *action_exits.report(),
     ]

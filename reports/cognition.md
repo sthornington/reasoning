@@ -97188,51 +97188,126 @@ Within the teacher’s repeated successes, kept and missing count student outcom
 | CPU 15 | original | replication | direct | 234 | 66 | 168 | 0 | 0 | 68 | 6 | 62 | 0 | 0 |
 | CPU 15 | original | replication | deliberating | 286 | 129 | 157 | 0 | 0 | 143 | 16 | 127 | 0 | 0 |
 | CPU 15 | original | rephrased | direct | 249 | 68 | 181 | 0 | 0 | 81 | 7 | 74 | 0 | 0 |
+| CPU 15 | original | rephrased | deliberating | 279 | 115 | 164 | 0 | 0 | 139 | 10 | 129 | 0 | 0 |
 | CPU 15 | original | third | direct | 221 | 34 | 187 | 0 | 0 | 57 | 1 | 56 | 0 | 0 |
 | CPU 15 | original | both | direct | 232 | 52 | 180 | 0 | 0 | 66 | 3 | 63 | 0 | 0 |
+| CPU 15 | original | both | deliberating | 276 | 103 | 173 | 0 | 0 | 138 | 6 | 132 | 0 | 0 |
 | CPU 15 | original | all | direct | 209 | 19 | 190 | 0 | 0 | 48 | 0 | 48 | 0 | 0 |
 | CPU 15 | pool | replication | direct | 234 | 117 | 117 | 68 | 17 | 68 | 15 | 53 | 11 | 2 |
 | CPU 15 | pool | replication | deliberating | 286 | 145 | 141 | 65 | 49 | 143 | 28 | 115 | 22 | 10 |
 | CPU 15 | pool | rephrased | direct | 249 | 101 | 148 | 60 | 27 | 81 | 7 | 74 | 6 | 6 |
+| CPU 15 | pool | rephrased | deliberating | 279 | 131 | 148 | 53 | 37 | 139 | 21 | 118 | 20 | 9 |
 | CPU 15 | pool | third | direct | 221 | 78 | 143 | 63 | 19 | 57 | 0 | 57 | 0 | 1 |
 | CPU 15 | pool | both | direct | 232 | 75 | 157 | 46 | 23 | 66 | 3 | 63 | 2 | 2 |
+| CPU 15 | pool | both | deliberating | 276 | 99 | 177 | 43 | 47 | 138 | 9 | 129 | 8 | 5 |
 | CPU 15 | pool | all | direct | 209 | 43 | 166 | 36 | 12 | 48 | 0 | 48 | 0 | 0 |
 | CPU 15 | project | replication | direct | 234 | 128 | 106 | 81 | 19 | 68 | 16 | 52 | 13 | 3 |
 | CPU 15 | project | replication | deliberating | 286 | 146 | 140 | 66 | 49 | 143 | 30 | 113 | 26 | 12 |
 | CPU 15 | project | rephrased | direct | 249 | 121 | 128 | 74 | 21 | 81 | 13 | 68 | 10 | 4 |
+| CPU 15 | project | rephrased | deliberating | 279 | 127 | 152 | 51 | 39 | 139 | 16 | 123 | 13 | 7 |
 | CPU 15 | project | third | direct | 221 | 89 | 132 | 73 | 18 | 57 | 3 | 54 | 2 | 0 |
 | CPU 15 | project | both | direct | 232 | 83 | 149 | 50 | 19 | 66 | 7 | 59 | 5 | 1 |
+| CPU 15 | project | both | deliberating | 276 | 83 | 193 | 33 | 53 | 138 | 8 | 130 | 6 | 4 |
 | CPU 15 | project | all | direct | 209 | 38 | 171 | 30 | 11 | 48 | 0 | 48 | 0 | 0 |
 | CPU 15 | shuffled | replication | direct | 234 | 111 | 123 | 72 | 27 | 68 | 12 | 56 | 11 | 5 |
 | CPU 15 | shuffled | replication | deliberating | 286 | 138 | 148 | 71 | 62 | 143 | 20 | 123 | 19 | 15 |
 | CPU 15 | shuffled | rephrased | direct | 249 | 80 | 169 | 54 | 42 | 81 | 1 | 80 | 1 | 7 |
+| CPU 15 | shuffled | rephrased | deliberating | 279 | 113 | 166 | 56 | 58 | 139 | 6 | 133 | 6 | 10 |
 | CPU 15 | shuffled | third | direct | 221 | 77 | 144 | 62 | 19 | 57 | 2 | 55 | 2 | 1 |
 | CPU 15 | shuffled | both | direct | 232 | 50 | 182 | 35 | 37 | 66 | 0 | 66 | 0 | 3 |
+| CPU 15 | shuffled | both | deliberating | 276 | 68 | 208 | 36 | 71 | 138 | 0 | 138 | 0 | 6 |
 | CPU 15 | shuffled | all | direct | 209 | 37 | 172 | 31 | 13 | 48 | 0 | 48 | 0 | 0 |
 | GPU 11 | original | replication | direct | 234 | 119 | 115 | 0 | 0 | 68 | 18 | 50 | 0 | 0 |
 | GPU 11 | original | replication | deliberating | 286 | 153 | 133 | 0 | 0 | 143 | 35 | 108 | 0 | 0 |
 | GPU 11 | original | rephrased | direct | 249 | 88 | 161 | 0 | 0 | 81 | 10 | 71 | 0 | 0 |
+| GPU 11 | original | rephrased | deliberating | 279 | 128 | 151 | 0 | 0 | 139 | 18 | 121 | 0 | 0 |
 | GPU 11 | original | third | direct | 221 | 51 | 170 | 0 | 0 | 57 | 0 | 57 | 0 | 0 |
 | GPU 11 | original | both | direct | 232 | 72 | 160 | 0 | 0 | 66 | 8 | 58 | 0 | 0 |
+| GPU 11 | original | both | deliberating | 276 | 101 | 175 | 0 | 0 | 138 | 12 | 126 | 0 | 0 |
 | GPU 11 | original | all | direct | 209 | 31 | 178 | 0 | 0 | 48 | 0 | 48 | 0 | 0 |
 | GPU 11 | pool | replication | direct | 234 | 117 | 117 | 12 | 14 | 68 | 19 | 49 | 4 | 3 |
 | GPU 11 | pool | replication | deliberating | 286 | 149 | 137 | 14 | 18 | 143 | 33 | 110 | 6 | 8 |
 | GPU 11 | pool | rephrased | direct | 249 | 91 | 158 | 13 | 10 | 81 | 12 | 69 | 4 | 2 |
+| GPU 11 | pool | rephrased | deliberating | 279 | 123 | 156 | 10 | 15 | 139 | 20 | 119 | 6 | 4 |
 | GPU 11 | pool | third | direct | 221 | 79 | 142 | 32 | 4 | 57 | 0 | 57 | 0 | 0 |
 | GPU 11 | pool | both | direct | 232 | 63 | 169 | 4 | 13 | 66 | 7 | 59 | 1 | 2 |
+| GPU 11 | pool | both | deliberating | 276 | 88 | 188 | 5 | 18 | 138 | 11 | 127 | 1 | 2 |
 | GPU 11 | pool | all | direct | 209 | 34 | 175 | 8 | 5 | 48 | 0 | 48 | 0 | 0 |
 | GPU 11 | project | replication | direct | 234 | 131 | 103 | 26 | 14 | 68 | 19 | 49 | 4 | 3 |
 | GPU 11 | project | replication | deliberating | 286 | 155 | 131 | 21 | 19 | 143 | 36 | 107 | 9 | 8 |
 | GPU 11 | project | rephrased | direct | 249 | 117 | 132 | 39 | 10 | 81 | 11 | 70 | 3 | 2 |
+| GPU 11 | project | rephrased | deliberating | 279 | 123 | 156 | 17 | 22 | 139 | 14 | 125 | 5 | 9 |
 | GPU 11 | project | third | direct | 221 | 76 | 145 | 29 | 4 | 57 | 1 | 56 | 1 | 0 |
 | GPU 11 | project | both | direct | 232 | 77 | 155 | 17 | 12 | 66 | 8 | 58 | 1 | 1 |
+| GPU 11 | project | both | deliberating | 276 | 83 | 193 | 7 | 25 | 138 | 9 | 129 | 2 | 5 |
 | GPU 11 | project | all | direct | 209 | 38 | 171 | 13 | 6 | 48 | 0 | 48 | 0 | 0 |
 | GPU 11 | shuffled | replication | direct | 234 | 105 | 129 | 37 | 51 | 68 | 6 | 62 | 5 | 17 |
 | GPU 11 | shuffled | replication | deliberating | 286 | 131 | 155 | 34 | 56 | 143 | 22 | 121 | 11 | 24 |
 | GPU 11 | shuffled | rephrased | direct | 249 | 92 | 157 | 50 | 46 | 81 | 6 | 75 | 5 | 9 |
+| GPU 11 | shuffled | rephrased | deliberating | 279 | 123 | 156 | 55 | 60 | 139 | 9 | 130 | 7 | 16 |
 | GPU 11 | shuffled | third | direct | 221 | 67 | 154 | 32 | 16 | 57 | 1 | 56 | 1 | 0 |
 | GPU 11 | shuffled | both | direct | 232 | 51 | 181 | 23 | 44 | 66 | 2 | 64 | 2 | 8 |
+| GPU 11 | shuffled | both | deliberating | 276 | 74 | 202 | 29 | 56 | 138 | 3 | 135 | 3 | 12 |
 | GPU 11 | shuffled | all | direct | 209 | 30 | 179 | 18 | 19 | 48 | 0 | 48 | 0 | 0 |
+
+| Backend | Weights | Form | Skill | Right | Kept | Missing | Gained | Lost | Pairs | Kept | Missing | Gained | Lost |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| CPU 15 | original | both | arithmetic | 48 | 24 | 24 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
+| CPU 15 | original | both | order | 48 | 16 | 32 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
+| CPU 15 | original | both | riddle | 48 | 24 | 24 | 0 | 0 | 24 | 1 | 23 | 0 | 0 |
+| CPU 15 | original | both | grid | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| CPU 15 | original | both | reading | 48 | 27 | 21 | 0 | 0 | 24 | 5 | 19 | 0 | 0 |
+| CPU 15 | original | both | lookup | 42 | 3 | 39 | 0 | 0 | 21 | 0 | 21 | 0 | 0 |
+| CPU 15 | original | both | game | 42 | 9 | 33 | 0 | 0 | 21 | 0 | 21 | 0 | 0 |
+| CPU 15 | pool | both | arithmetic | 48 | 21 | 27 | 9 | 12 | 24 | 2 | 22 | 2 | 0 |
+| CPU 15 | pool | both | order | 48 | 15 | 33 | 8 | 9 | 24 | 0 | 24 | 0 | 0 |
+| CPU 15 | pool | both | riddle | 48 | 24 | 24 | 9 | 9 | 24 | 4 | 20 | 4 | 1 |
+| CPU 15 | pool | both | grid | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| CPU 15 | pool | both | reading | 48 | 26 | 22 | 5 | 6 | 24 | 3 | 21 | 2 | 4 |
+| CPU 15 | pool | both | lookup | 42 | 6 | 36 | 5 | 2 | 21 | 0 | 21 | 0 | 0 |
+| CPU 15 | pool | both | game | 42 | 7 | 35 | 7 | 9 | 21 | 0 | 21 | 0 | 0 |
+| CPU 15 | project | both | arithmetic | 48 | 12 | 36 | 0 | 12 | 24 | 0 | 24 | 0 | 0 |
+| CPU 15 | project | both | order | 48 | 16 | 32 | 7 | 7 | 24 | 1 | 23 | 1 | 0 |
+| CPU 15 | project | both | riddle | 48 | 13 | 35 | 8 | 19 | 24 | 0 | 24 | 0 | 1 |
+| CPU 15 | project | both | grid | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| CPU 15 | project | both | reading | 48 | 27 | 21 | 5 | 5 | 24 | 4 | 20 | 2 | 3 |
+| CPU 15 | project | both | lookup | 42 | 9 | 33 | 7 | 1 | 21 | 3 | 18 | 3 | 0 |
+| CPU 15 | project | both | game | 42 | 6 | 36 | 6 | 9 | 21 | 0 | 21 | 0 | 0 |
+| CPU 15 | shuffled | both | arithmetic | 48 | 15 | 33 | 3 | 12 | 24 | 0 | 24 | 0 | 0 |
+| CPU 15 | shuffled | both | order | 48 | 12 | 36 | 4 | 8 | 24 | 0 | 24 | 0 | 0 |
+| CPU 15 | shuffled | both | riddle | 48 | 17 | 31 | 12 | 19 | 24 | 0 | 24 | 0 | 1 |
+| CPU 15 | shuffled | both | grid | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| CPU 15 | shuffled | both | reading | 48 | 11 | 37 | 5 | 21 | 24 | 0 | 24 | 0 | 5 |
+| CPU 15 | shuffled | both | lookup | 42 | 6 | 36 | 5 | 2 | 21 | 0 | 21 | 0 | 0 |
+| CPU 15 | shuffled | both | game | 42 | 7 | 35 | 7 | 9 | 21 | 0 | 21 | 0 | 0 |
+| GPU 11 | original | both | arithmetic | 48 | 14 | 34 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
+| GPU 11 | original | both | order | 48 | 15 | 33 | 0 | 0 | 24 | 0 | 24 | 0 | 0 |
+| GPU 11 | original | both | riddle | 48 | 28 | 20 | 0 | 0 | 24 | 5 | 19 | 0 | 0 |
+| GPU 11 | original | both | grid | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| GPU 11 | original | both | reading | 48 | 26 | 22 | 0 | 0 | 24 | 4 | 20 | 0 | 0 |
+| GPU 11 | original | both | lookup | 42 | 9 | 33 | 0 | 0 | 21 | 2 | 19 | 0 | 0 |
+| GPU 11 | original | both | game | 42 | 9 | 33 | 0 | 0 | 21 | 1 | 20 | 0 | 0 |
+| GPU 11 | pool | both | arithmetic | 48 | 13 | 35 | 0 | 1 | 24 | 0 | 24 | 0 | 0 |
+| GPU 11 | pool | both | order | 48 | 14 | 34 | 2 | 3 | 24 | 1 | 23 | 1 | 0 |
+| GPU 11 | pool | both | riddle | 48 | 22 | 26 | 2 | 8 | 24 | 4 | 20 | 0 | 1 |
+| GPU 11 | pool | both | grid | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| GPU 11 | pool | both | reading | 48 | 27 | 21 | 1 | 0 | 24 | 4 | 20 | 0 | 0 |
+| GPU 11 | pool | both | lookup | 42 | 3 | 39 | 0 | 6 | 21 | 1 | 20 | 0 | 1 |
+| GPU 11 | pool | both | game | 42 | 9 | 33 | 0 | 0 | 21 | 1 | 20 | 0 | 0 |
+| GPU 11 | project | both | arithmetic | 48 | 12 | 36 | 0 | 2 | 24 | 0 | 24 | 0 | 0 |
+| GPU 11 | project | both | order | 48 | 13 | 35 | 2 | 4 | 24 | 0 | 24 | 0 | 0 |
+| GPU 11 | project | both | riddle | 48 | 16 | 32 | 2 | 14 | 24 | 2 | 22 | 1 | 4 |
+| GPU 11 | project | both | grid | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| GPU 11 | project | both | reading | 48 | 27 | 21 | 1 | 0 | 24 | 5 | 19 | 1 | 0 |
+| GPU 11 | project | both | lookup | 42 | 5 | 37 | 1 | 5 | 21 | 1 | 20 | 0 | 1 |
+| GPU 11 | project | both | game | 42 | 10 | 32 | 1 | 0 | 21 | 1 | 20 | 0 | 0 |
+| GPU 11 | shuffled | both | arithmetic | 48 | 16 | 32 | 2 | 0 | 24 | 0 | 24 | 0 | 0 |
+| GPU 11 | shuffled | both | order | 48 | 10 | 38 | 8 | 13 | 24 | 0 | 24 | 0 | 0 |
+| GPU 11 | shuffled | both | riddle | 48 | 16 | 32 | 3 | 15 | 24 | 0 | 24 | 0 | 5 |
+| GPU 11 | shuffled | both | grid | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| GPU 11 | shuffled | both | reading | 48 | 14 | 34 | 3 | 15 | 24 | 0 | 24 | 0 | 4 |
+| GPU 11 | shuffled | both | lookup | 42 | 6 | 36 | 4 | 7 | 21 | 1 | 20 | 1 | 2 |
+| GPU 11 | shuffled | both | game | 42 | 12 | 30 | 9 | 6 | 21 | 2 | 19 | 2 | 1 |
 
 **Can the shortened model generate an unseen code and use it?** [Protocol](ACTIVATIONS.md#can-the-shortened-model-generate-an-unseen-code-and-use-it).
 
@@ -99006,6 +99081,218 @@ The CPU pilot uses eight of the 24 families. Oldkeys and newkeys repeat the same
 | new | cpu | protect | 709655872 | 336507024 | 128 | 70.619 | 579.7 |
 | new | cpu | oldkeys | 709655872 | 336507024 | 128 | 110.847 | 579.7 |
 | new | cpu | newkeys | 709655872 | 336507024 | 128 | 107.972 | 579.7 |
+
+**Does the key edit help choose a start and hurt the continuation?** [Protocol](ACTIVATIONS.md#does-the-key-edit-help-choose-a-start-and-hurt-the-continuation).
+
+<a id="does-the-key-edit-help-choose-a-start-and-hurt-the-continuation"></a>
+
+Opening uses the protected keys on just the first token of each reply. Later applies them on subsequent tokens only. Placebo uses shuffled keys on the first token. Other steps use the original keys. Late is the duplicate original and supplies the change baseline. Protect and shuffled use their respective edit throughout, scored on the same families as the crossed runs.
+
+Right counts requests and Pairs counts complete pairs summed over four phrasings. Three and Four require both answers in each of the first three or all four phrasings of the same family. The CPU pilot reuses eight families.
+
+| Device | File | Order | Families | Right | Pairs | Three | Four |
+|---|---|---|---:|---:|---:|---:|---:|
+| cpu | late | ask first | 8 | 43 | 13 | 0 | 0 |
+| cpu | late | ask last | 8 | 31 | 1 | 0 | 0 |
+| cpu | protect | ask first | 8 | 49 | 20 | 6 | 0 |
+| cpu | protect | ask last | 8 | 22 | 1 | 0 | 0 |
+| cpu | shuffled | ask first | 8 | 41 | 12 | 0 | 0 |
+| cpu | shuffled | ask last | 8 | 30 | 1 | 0 | 0 |
+| cpu | opening | ask first | 8 | 50 | 18 | 3 | 0 |
+| cpu | opening | ask last | 8 | 31 | 1 | 0 | 0 |
+| cpu | later | ask first | 8 | 38 | 11 | 0 | 0 |
+| cpu | later | ask last | 8 | 22 | 1 | 0 | 0 |
+| cpu | placebo | ask first | 8 | 42 | 12 | 0 | 0 |
+| cpu | placebo | ask last | 8 | 30 | 1 | 0 | 0 |
+
+| Panel | Device | File | Layout | Skill | Families | Right | Pairs |
+|---|---|---|---|---|---:|---:|---:|
+| new | cpu | late | list-first | route | 8 | 9 | 1 |
+| new | cpu | late | ask-first | route | 8 | 14 | 6 |
+| new | cpu | late | new-list-first | route | 8 | 7 | 0 |
+| new | cpu | late | new-ask-first | route | 8 | 8 | 0 |
+| new | cpu | late | parallel-list | route | 8 | 7 | 0 |
+| new | cpu | late | parallel-ask | route | 8 | 15 | 7 |
+| new | cpu | late | number-list | route | 8 | 8 | 0 |
+| new | cpu | late | number-ask | route | 8 | 6 | 0 |
+| new | cpu | opening | list-first | route | 8 | 9 | 1 |
+| new | cpu | opening | ask-first | route | 8 | 15 | 7 |
+| new | cpu | opening | new-list-first | route | 8 | 6 | 0 |
+| new | cpu | opening | new-ask-first | route | 8 | 12 | 4 |
+| new | cpu | opening | parallel-list | route | 8 | 8 | 0 |
+| new | cpu | opening | parallel-ask | route | 8 | 15 | 7 |
+| new | cpu | opening | number-list | route | 8 | 8 | 0 |
+| new | cpu | opening | number-ask | route | 8 | 8 | 0 |
+| new | cpu | later | list-first | route | 8 | 5 | 1 |
+| new | cpu | later | ask-first | route | 8 | 12 | 5 |
+| new | cpu | later | new-list-first | route | 8 | 5 | 0 |
+| new | cpu | later | new-ask-first | route | 8 | 8 | 0 |
+| new | cpu | later | parallel-list | route | 8 | 4 | 0 |
+| new | cpu | later | parallel-ask | route | 8 | 14 | 6 |
+| new | cpu | later | number-list | route | 8 | 8 | 0 |
+| new | cpu | later | number-ask | route | 8 | 4 | 0 |
+| new | cpu | placebo | list-first | route | 8 | 9 | 1 |
+| new | cpu | placebo | ask-first | route | 8 | 13 | 5 |
+| new | cpu | placebo | new-list-first | route | 8 | 7 | 0 |
+| new | cpu | placebo | new-ask-first | route | 8 | 8 | 0 |
+| new | cpu | placebo | parallel-list | route | 8 | 7 | 0 |
+| new | cpu | placebo | parallel-ask | route | 8 | 15 | 7 |
+| new | cpu | placebo | number-list | route | 8 | 7 | 0 |
+| new | cpu | placebo | number-ask | route | 8 | 6 | 0 |
+
+| Panel | Device | File | Layout | Skill | Gained | Lost | Pairs gained | Pairs lost |
+|---|---|---|---|---|---:|---:|---:|---:|
+| new | cpu | opening | list-first | route | 0 | 0 | 0 | 0 |
+| new | cpu | opening | ask-first | route | 1 | 0 | 1 | 0 |
+| new | cpu | opening | new-list-first | route | 2 | 3 | 0 | 0 |
+| new | cpu | opening | new-ask-first | route | 4 | 0 | 4 | 0 |
+| new | cpu | opening | parallel-list | route | 3 | 2 | 0 | 0 |
+| new | cpu | opening | parallel-ask | route | 0 | 0 | 0 | 0 |
+| new | cpu | opening | number-list | route | 0 | 0 | 0 | 0 |
+| new | cpu | opening | number-ask | route | 2 | 0 | 0 | 0 |
+| new | cpu | later | list-first | route | 0 | 4 | 0 | 0 |
+| new | cpu | later | ask-first | route | 0 | 2 | 0 | 1 |
+| new | cpu | later | new-list-first | route | 0 | 2 | 0 | 0 |
+| new | cpu | later | new-ask-first | route | 0 | 0 | 0 | 0 |
+| new | cpu | later | parallel-list | route | 0 | 3 | 0 | 0 |
+| new | cpu | later | parallel-ask | route | 0 | 1 | 0 | 1 |
+| new | cpu | later | number-list | route | 0 | 0 | 0 | 0 |
+| new | cpu | later | number-ask | route | 0 | 2 | 0 | 0 |
+| new | cpu | placebo | list-first | route | 0 | 0 | 0 | 0 |
+| new | cpu | placebo | ask-first | route | 0 | 1 | 0 | 1 |
+| new | cpu | placebo | new-list-first | route | 0 | 0 | 0 | 0 |
+| new | cpu | placebo | new-ask-first | route | 0 | 0 | 0 | 0 |
+| new | cpu | placebo | parallel-list | route | 0 | 0 | 0 | 0 |
+| new | cpu | placebo | parallel-ask | route | 0 | 0 | 0 | 0 |
+| new | cpu | placebo | number-list | route | 0 | 1 | 0 | 0 |
+| new | cpu | placebo | number-ask | route | 1 | 1 | 0 | 0 |
+
+| Panel | Device | File | Parameters | Bytes | Turns | Seconds | Peak RSS MiB |
+|---|---|---|---:|---:|---:|---:|---:|
+| new | cpu | late | 709700944 | 336687312 | 128 | 69.692 | 579.9 |
+| new | cpu | opening | 709700944 | 336687312 | 128 | 70.703 | 579.9 |
+| new | cpu | later | 709700944 | 336687312 | 128 | 69.939 | 580.0 |
+| new | cpu | placebo | 709700944 | 336687312 | 128 | 70.152 | 579.9 |
+
+**How early can a teacher decision survive a physical cut?** [Protocol](ACTIVATIONS.md#how-early-can-a-teacher-decision-survive-a-physical-cut).
+
+<a id="how-early-can-a-teacher-decision-survive-a-physical-cut"></a>
+
+Exploratory diagnosis of the earlier replication. Start with pairs the 120B teacher solved in all three phrasings. For the original 11-block GPU policy require each condition across all three. Direction means changing the evidence moved the margin between the two correct alternatives the right way. Cross means that both requests preferred their own answer. Pick means both won against all nine actions. Finish also requires the correct first action to earn the observation. The earlier columns inspect saved states, including turns the student could not reach alone.
+
+| Teacher | Skill | Pairs | Direction | Cross | Pick | Finish |
+|---|---|---:|---:|---:|---:|---:|
+| direct | arithmetic | 0 | 0 | 0 | 0 | 0 |
+| direct | order | 13 | 2 | 0 | 0 | 0 |
+| direct | riddle | 0 | 0 | 0 | 0 | 0 |
+| direct | grid | 0 | 0 | 0 | 0 | 0 |
+| direct | reading | 8 | 8 | 0 | 0 | 0 |
+| direct | lookup | 3 | 2 | 0 | 0 | 0 |
+| direct | game | 24 | 11 | 0 | 0 | 0 |
+| direct | all | 48 | 23 | 0 | 0 | 0 |
+
+Single uses the original 324 deliberating teacher decisions. Pooled, oriented and random-sign use the same 993 usable teacher actions across three earlier panels. Seven skill columns count complete pairs. A pair requires correct responses to both changes in every listed phrasing. Gains and losses use the indicated reference student. The 95% intervals on net changes resample 1,000 sets of whole family indices with all skills together. The three-family pilot gives very limited uncertainty information.
+
+CPU pilot on the first three earlier families per skill, two descriptions. Each row covers 42 decisions and 21 pairs. The single fit predates use of these particular cases as calibration. Each run precomputes all possible turns. Only earned turns contribute to the score. Timings include repeat checks and are divided by unique requests. Peak RSS measures host memory. Sizes include one deployed action layer. Every original score matched after rollback.
+
+| Run | Depth | Fit | Parameters | Bytes | Earned turns | Requests | Seconds | ms per request | Peak RSS MiB |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| cpu | 11 | single | 709591049 | 336247720 | 80 | 96 | 59.335 | 618.1 | 566.8 |
+| cpu | 4 | single | 513397257 | 237541000 | 78 | 96 | 26.690 | 278.0 | 466.1 |
+| cpu | 7 | single | 595613705 | 279074600 | 80 | 96 | 40.699 | 424.0 | 508.4 |
+| cpu | 9 | single | 650447881 | 306934184 | 80 | 96 | 50.913 | 530.3 | 537.0 |
+
+| Run | Depth | Fit | Right | Pairs | Arithmetic | Order | Riddle | Grid | Reading | Lookup | Game |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| cpu | 11 | single | 11 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | 4 | single | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | 7 | single | 9 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| cpu | 9 | single | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+| Run | Depth | Fit | Base depth | Base fit | Kept | Gained | Lost | Net | Low | High |
+|---|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| cpu | 4 | single | 11 | single | 0 | 0 | 1 | -1 | -3 | 0 |
+| cpu | 7 | single | 11 | single | 0 | 0 | 1 | -1 | -3 | 0 |
+| cpu | 9 | single | 11 | single | 0 | 0 | 1 | -1 | -3 | 0 |
+
+| Run | Depth | Fit | Teacher | Right | Kept | Lost | Pairs | Kept | Lost | Extra pairs |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| cpu | 11 | single | direct | 30 | 8 | 22 | 9 | 0 | 9 | 1 |
+| cpu | 4 | single | direct | 30 | 5 | 25 | 9 | 0 | 9 | 0 |
+| cpu | 7 | single | direct | 30 | 3 | 27 | 9 | 0 | 9 | 0 |
+| cpu | 9 | single | direct | 30 | 4 | 26 | 9 | 0 | 9 | 0 |
+| cpu | 11 | single | deliberating | 36 | 11 | 25 | 18 | 1 | 17 | 0 |
+| cpu | 4 | single | deliberating | 36 | 7 | 29 | 18 | 0 | 18 | 0 |
+| cpu | 7 | single | deliberating | 36 | 6 | 30 | 18 | 0 | 18 | 0 |
+| cpu | 9 | single | deliberating | 36 | 7 | 29 | 18 | 0 | 18 | 0 |
+
+| Run | Depth | Fit | Teacher | Skill | Pairs | Kept | Lost |
+|---|---|---|---|---|---:|---:|---:|
+| cpu | 11 | single | direct | arithmetic | 0 | 0 | 0 |
+| cpu | 11 | single | direct | order | 3 | 0 | 3 |
+| cpu | 11 | single | direct | riddle | 0 | 0 | 0 |
+| cpu | 11 | single | direct | grid | 0 | 0 | 0 |
+| cpu | 11 | single | direct | reading | 1 | 0 | 1 |
+| cpu | 11 | single | direct | lookup | 2 | 0 | 2 |
+| cpu | 11 | single | direct | game | 3 | 0 | 3 |
+| cpu | 4 | single | direct | arithmetic | 0 | 0 | 0 |
+| cpu | 4 | single | direct | order | 3 | 0 | 3 |
+| cpu | 4 | single | direct | riddle | 0 | 0 | 0 |
+| cpu | 4 | single | direct | grid | 0 | 0 | 0 |
+| cpu | 4 | single | direct | reading | 1 | 0 | 1 |
+| cpu | 4 | single | direct | lookup | 2 | 0 | 2 |
+| cpu | 4 | single | direct | game | 3 | 0 | 3 |
+| cpu | 7 | single | direct | arithmetic | 0 | 0 | 0 |
+| cpu | 7 | single | direct | order | 3 | 0 | 3 |
+| cpu | 7 | single | direct | riddle | 0 | 0 | 0 |
+| cpu | 7 | single | direct | grid | 0 | 0 | 0 |
+| cpu | 7 | single | direct | reading | 1 | 0 | 1 |
+| cpu | 7 | single | direct | lookup | 2 | 0 | 2 |
+| cpu | 7 | single | direct | game | 3 | 0 | 3 |
+| cpu | 9 | single | direct | arithmetic | 0 | 0 | 0 |
+| cpu | 9 | single | direct | order | 3 | 0 | 3 |
+| cpu | 9 | single | direct | riddle | 0 | 0 | 0 |
+| cpu | 9 | single | direct | grid | 0 | 0 | 0 |
+| cpu | 9 | single | direct | reading | 1 | 0 | 1 |
+| cpu | 9 | single | direct | lookup | 2 | 0 | 2 |
+| cpu | 9 | single | direct | game | 3 | 0 | 3 |
+| cpu | 11 | single | deliberating | arithmetic | 3 | 1 | 2 |
+| cpu | 11 | single | deliberating | order | 3 | 0 | 3 |
+| cpu | 11 | single | deliberating | riddle | 3 | 0 | 3 |
+| cpu | 11 | single | deliberating | grid | 0 | 0 | 0 |
+| cpu | 11 | single | deliberating | reading | 3 | 0 | 3 |
+| cpu | 11 | single | deliberating | lookup | 3 | 0 | 3 |
+| cpu | 11 | single | deliberating | game | 3 | 0 | 3 |
+| cpu | 4 | single | deliberating | arithmetic | 3 | 0 | 3 |
+| cpu | 4 | single | deliberating | order | 3 | 0 | 3 |
+| cpu | 4 | single | deliberating | riddle | 3 | 0 | 3 |
+| cpu | 4 | single | deliberating | grid | 0 | 0 | 0 |
+| cpu | 4 | single | deliberating | reading | 3 | 0 | 3 |
+| cpu | 4 | single | deliberating | lookup | 3 | 0 | 3 |
+| cpu | 4 | single | deliberating | game | 3 | 0 | 3 |
+| cpu | 7 | single | deliberating | arithmetic | 3 | 0 | 3 |
+| cpu | 7 | single | deliberating | order | 3 | 0 | 3 |
+| cpu | 7 | single | deliberating | riddle | 3 | 0 | 3 |
+| cpu | 7 | single | deliberating | grid | 0 | 0 | 0 |
+| cpu | 7 | single | deliberating | reading | 3 | 0 | 3 |
+| cpu | 7 | single | deliberating | lookup | 3 | 0 | 3 |
+| cpu | 7 | single | deliberating | game | 3 | 0 | 3 |
+| cpu | 9 | single | deliberating | arithmetic | 3 | 0 | 3 |
+| cpu | 9 | single | deliberating | order | 3 | 0 | 3 |
+| cpu | 9 | single | deliberating | riddle | 3 | 0 | 3 |
+| cpu | 9 | single | deliberating | grid | 0 | 0 | 0 |
+| cpu | 9 | single | deliberating | reading | 3 | 0 | 3 |
+| cpu | 9 | single | deliberating | lookup | 3 | 0 | 3 |
+| cpu | 9 | single | deliberating | game | 3 | 0 | 3 |
+
+For each CPU pilot request, recompute all nine scores directly from the saved intermediate activation of the 11-block file. Compare with the standalone model at that depth. This includes potential second turns for which the first action was incorrect. Maximum error is the largest absolute difference in any score.
+
+| Depth | Fit | Requests | Same action | Changed | Maximum error |
+|---|---|---:|---:|---:|---:|
+| 11 | single | 96 | 96 | 0 | 1.35e-14 |
+| 4 | single | 96 | 96 | 0 | 4.76e-08 |
+| 7 | single | 96 | 96 | 0 | 2.35e-14 |
+| 9 | single | 96 | 96 | 0 | 8.27e-08 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

@@ -1,5 +1,7 @@
 # Can the student conserve reasoning and tool use?
 
+**[We cut the action model from 336.25 MB to 237.54 MB.](#how-much-does-the-four-block-model-retain)** The smaller file ran in less than half the time. In a seven-skill pilot it kept seven of the deliberating teacher’s 36 repeatable decisions and none of its 18 complete pairs.
+
 **[Correcting a position bias raised consistent answers from one family to 12 of 24.](#can-a-key-weight-edit-remove-the-first-position-bias)** The gain depended on asking the question first. Across all layouts the 336.5 MB student lost six answers. On a separate [seven-skill comparison](#did-matching-the-two-machines-preserve-more-reasoning), none of eight compact policies kept any of the 48 pairs the 120B teacher solved under all three phrasings.
 
 **[The student went from 27 correct answers to 197 of 384, yet kept none of 70 teacher pairs outside copying.](#what-survived-when-the-student-read-the-prompt-again)** Asking the model to handle both sides of a change under two phrasings exposed a reliance on fixed positions.
@@ -3184,6 +3186,43 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### How much does the four-block model retain?
+
+**The 237.5 MB file ran in 26.7 seconds. It lost four of the 11 teacher successes retained by the 336.2 MB file and the only pair it got right.** We tested arithmetic, ordering, riddles, grid rules, reading, choosing a register and a two-move game. Each skill contributed three pairs. A success had to survive a change in wording. A pair additionally required the model to solve both versions of the problem when the answer changed. The deliberating 120B teacher solved 36 of the 42 decisions and 18 of the 21 pairs.
+
+| Blocks | Parameters | File size | Peak process memory | Time | Teacher decisions kept out of 36 | Teacher pairs kept out of 18 |
+|---|---:|---:|---:|---:|---:|---:|
+| 11 | 709,591,049 | 336.25 MB | 566.8 MiB | 59.3 s | 11 | 1 |
+| 9 | 650,447,881 | 306.93 MB | 537.0 MiB | 50.9 s | 7 | 0 |
+| 7 | 595,613,705 | 279.07 MB | 508.4 MiB | 40.7 s | 6 | 0 |
+| 4 | 513,397,257 | 237.54 MB | 466.1 MiB | 26.7 s | 7 | 0 |
+
+We cut the files at each depth and fitted a separate nine-action layer using the same 324 decisions from the deliberating teacher. The files operate independently. This tests a small set of decisions and actions. It tells us little about free-form language. Our CPU timing includes checks on repeated inputs and all 96 possible requests, even if the model failed to earn a second turn. Only earned turns count toward task scores. Other jobs shared the GB10, so treat timing as approximate. Reopening the 11-block file reproduced every score.
+
+**Can we predict a cut before building the file?** We took each intermediate activation from the 11-block model and applied the action layer for that depth. Across the same 96 requests at four depths, all 384 predicted actions matched the corresponding standalone deployment. The largest absolute difference among the 3,456 action scores was 0.000000083. This gives us a cheap way to screen new action layers on this CPU before running physical cuts. It does not guarantee agreement after internal weight changes, on GPU or for free-form generation.
+
+**Why we check the same cases.** The nine-block model answered 38 of 84 individual questions correctly across both wordings and the 11-block model answered 36. When we required both wordings of the same decision, the counts fell to ten and 11. The smaller model retained seven of those 11, lost four and added three that the deliberating teacher also missed. Its apparent lead on individual questions disappeared. The 11-block model’s one complete pair was arithmetic.
+
+**A clue from the earlier test.** On the separate three-phrasing test, the short-budget teacher solved 48 complete pairs. On 23 of those, changing the premise moved the original student’s preference between the two correct answers in the right direction under every phrasing. That included all eight reading pairs the teacher solved. In zero of the 48 did the preference cross far enough for both questions to favor their own answer under all three phrasings. The score comparisons include possible second turns. The final evaluation still requires choosing the right first action.
+
+**Next comparison.** We are reusing the pilot material for calibration, then testing 24 new families per skill. The next edit uses directions that responded to the same change across two phrasings when the teacher gave consistent answers. It has to beat a fit using the same teacher data and a control with randomly reversed directions. [How we built the files](ACTIVATIONS.md#how-early-can-a-teacher-decision-survive-a-physical-cut) · [Scores and losses](reports/cognition.md#how-early-can-a-teacher-decision-survive-a-physical-cut).
+
+### Does the timing of the edit matter?
+
+**Editing only the first token raised correct answers from 74 to 81 out of 128.** In an eight-family CPU pilot, we changed which keys connected the current question to its evidence. We tested the two possible timings, a shuffled edit and a duplicate of the unmodified weights. Every first token matched the model supplying the first set of keys. When the first token also matched the other model, its entire continuation matched too. Reopening the duplicate control restored every output.
+
+| Attention keys used | Question first, out of 64 | Question last, out of 64 | Total | Consistent question-first families out of 8 |
+|---|---:|---:|---:|---:|
+| Original | 43 | 31 | 74 | 0 |
+| Protected throughout | 49 | 22 | 71 | 6 |
+| Protected for the first token only | 50 | 31 | 81 | 3 |
+| Protected after the first token only | 38 | 22 | 60 | 0 |
+| Shuffled for the first token only | 42 | 30 | 72 | 0 |
+
+Consistency requires six correct answers across the first three phrasings. No file solved a family consistently when the question came last, or when all four phrasings were required. Changing the first token alone gained 12 individual answers and lost five compared with the original. It preserved fewer complete families than the full edit on the question-first subset. We reused the first eight families from the original test, so this result needs independent replication.
+
+The two sets of keys add 180,288 bytes. The opening-only file used 709,700,944 parameters, 336,687,312 bytes, 579.9 MiB of peak process memory and 70.7 seconds for the 128 requests. [Intervention](ACTIVATIONS.md#does-the-key-edit-help-choose-a-start-and-hurt-the-continuation) · [Detailed results](reports/cognition.md#does-the-key-edit-help-choose-a-start-and-hurt-the-continuation).
+
 ### Can a key weight edit remove the first position bias?
 
 **The student could distinguish the two requests internally even when it usually chose the first number.** We gave it two site names and their three-digit register numbers, then asked for each site in turn. A complete pair requires both answers. For each of 24 new lists we tested four phrasings, with the question before or after the evidence. The student generated each answer independently from its full vocabulary.
@@ -3412,7 +3451,7 @@ We froze the 324 teacher decisions and fitted the action layer six ways. Each ve
 
 Pooling gave the highest GPU count. It picked up five teacher pairs and lost two that the original fit retained. On CPU it picked up ten and lost all six earlier pairs. The gain on one set of problems came with losses on others. With so few retained pairs and several fits compared, the small lead needs an [independent replication](ACTIVATIONS.md#does-pooled-action-training-repeat-on-new-problems). We then froze the weights and added a third wording to every problem.
 
-**The early lead faded on new problems.** Among 168 new pairs, the 11-block GPU model solved 13 in both of the first two wordings with the original decision layer and 11 with pooling. Requiring all three wordings left three and one respectively. On the 15-block CPU replay, pooling moved the counts from six to nine and from one to four. These are [student results on all pairs](reports/cognition.md#does-pooled-action-training-repeat-on-new-problems). The short-budget 120B teacher solved 66 pairs under the first two descriptions. With the original weights the 11-block GPU model kept eight of those pairs, and pooling kept seven. Requiring all three descriptions left 48 teacher pairs and zero retained by any of the eight compact variants. We score the longer teacher run separately.
+**The early lead faded on new problems.** Among 168 new pairs, the 11-block GPU model solved 13 in both of the first two wordings with the original decision layer and 11 with pooling. Requiring all three wordings left three and one respectively. On the 15-block CPU replay, pooling moved the counts from six to nine and from one to four. These are [student results on all pairs](reports/cognition.md#does-pooled-action-training-repeat-on-new-problems). The short-budget 120B teacher solved 66 pairs under the first two descriptions. With the original weights the 11-block GPU model kept eight of those pairs, and pooling kept seven. Requiring all three descriptions left 48 teacher pairs and zero retained by any of the eight compact variants. With deliberation the teacher solved 138 pairs under the first two descriptions. The original GPU policy retained 12 and pooling retained 11. The third description is scored separately.
 
 On the 336 MB model, pooling kept one lookup pair and two game pairs under both wordings. That is still a severe shortfall for interactive reasoning. Removing all differences between devices improved agreement in training and reduced the number of teacher pairs retained on both tests.
 

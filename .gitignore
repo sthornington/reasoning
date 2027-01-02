@@ -57,6 +57,12 @@ checkpoint-*/
 *.mlpackage/
 *.params
 *.model
+# Local action weights, attention weights and tokenizer output
+*.head
+*.attention
+*.adapter
+*.ids
+*.trace
 *.tar*
 *.zip
 *.gz

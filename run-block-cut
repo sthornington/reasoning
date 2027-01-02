@@ -502,6 +502,14 @@ elif [[ "${1:-}" == "--action-backends" || "${1:-}" == "--action-port" || "${1:-
     else
         shift
     fi
+elif [[ "${1:-}" == "--action-exit" ]]; then
+    case "${2:-}" in
+        dense_three_action_exit_fit.py|dense_three_action_exit_replay.py) script="$2" ;;
+        *) exit 2 ;;
+    esac
+    mounts=(-v "$HOME/.cache/reasoning/models:/models:ro")
+    ram=1100m
+    shift 2
 elif [[ "${1:-}" == "--open-receipts" ]]; then
     script=dense_three_receipts_map.py
     mounts=(-v "$HOME/.cache/reasoning/models:/models:ro")
@@ -1185,6 +1193,9 @@ elif [[ "${1:-}" == "--card-union" ]]; then
     shift
 fi
 workers=2
+if [[ "$script" == dense_three_action_exit_*.py ]]; then
+    workers=1
+fi
 if [[ "$script" == dense_three_receipts_balance.py || "$script" == dense_three_receipts_inspect.py ]]; then
     workers=1
 fi
