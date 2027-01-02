@@ -222,6 +222,7 @@ def recent(previous, changed):
         three.local_rule,
         three.inequality_transfer,
         three.contrast,
+        three.contrast_reason,
     )
     markers = [set(section.milestones()) for section in suffix]
     if not changed or not changed <= set().union(*markers):

@@ -953,6 +953,7 @@ def sequence_jobs():
                             import dense_three_compose_trial as compose_trial
                             import dense_three_confirm as confirm_gate
                             import dense_three_contrast_capture as contrast_capture
+                            import dense_three_contrast_reason as contrast_reason
                             import dense_three_contrast_teacher as contrast_teacher
                             import dense_three_contrast_trial as contrast_trial
                             import dense_three_coverage as three_coverage
@@ -2554,6 +2555,7 @@ def sequence_jobs():
                                             yield contrast_trial.fit.job(new_states.CUTS[0])
                                             contrast_checks = list(contrast_trial.jobs(new_states.CUTS[0]))
                                             yield from contrast_checks[:7]
+                                            yield contrast_reason.job()
                                             yield from rule_checks[3:7]
                                             yield from transfer_replies[3:]
                                             yield from subject_tests[9:18]

@@ -143,6 +143,7 @@ class RefreshTests(TestCase):
             local_rule=SimpleNamespace(milestones=list, report=list),
             inequality_transfer=SimpleNamespace(milestones=list, report=list),
             contrast=SimpleNamespace(milestones=list, report=list),
+            contrast_reason=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],
