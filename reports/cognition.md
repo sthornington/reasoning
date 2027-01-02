@@ -91502,8 +91502,126 @@ Only the stored intercept of the original smaller body’s single projection cha
 | Panel | Intercept | Signs | Exact | Pairs | Kept | Gained | Lost | Net | Low | High | Seconds | RSS MiB |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Original | labels | 378 | 239 | 38 | 239 | 0 | 0 | 0 | 0 | 0 | 38.09 | 796.5 |
+| Original | recenter | 386 | 242 | 46 | 224 | 18 | 15 | 3 | -13 | 19 | 37.63 | 796.8 |
+| Price | labels | 335 | 319 | 78 | 319 | 0 | 0 | 0 | 0 | 0 | 39.18 | 796.7 |
+| Price | recenter | 311 | 298 | 83 | 271 | 27 | 48 | -21 | -42 | -2 | 39.08 | 796.7 |
 
-Original rollback pending.
+Original rollback pending. Price rollback pending.
+
+**What did a smaller backbone keep on independent tasks?** [Protocol](ACTIVATIONS.md#what-did-a-smaller-backbone-keep-on-independent-tasks).
+
+<a id="what-did-a-smaller-backbone-keep-on-independent-tasks"></a>
+
+Plain80 is the 515 MB reference. Base is the 491 MB body. The other bodies change feed-forward groups at the same smaller size. The single decision projection and all other decision weights are identical. Kept and Missed count teacher successes. Lost shared counts successes of both the teacher and plain80 that this body missed. Gained teacher counts teacher successes that plain80 missed and this body recovered. All lost and All gained use plain80 alone as the reference.
+
+tools rollback pending. replica rollback pending.
+
+Independent sessions on a frozen source collection. Of 240 cases, 192 require a search and 48 supply all records. First counts correct first tool and key. Sufficient counts sessions that collected every required record. Grounded requires those records and a correct answer with supporting details. Minimal also requires the exact lookup sequence. Unneeded counts reading controls with a lookup. Seconds cover generation across both collections.
+
+| Body | First | Sufficient | Grounded | Minimal | Reading | Unneeded | Seconds |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| plain80 | 136 | 60 | 27 | 25 | 13 | 17 | 21.91 |
+| base | 86 | 40 | 13 | 13 | 10 | 4 | 15.10 |
+| selected | 91 | 39 | 13 | 13 | 9 | 4 | 15.30 |
+
+Each call is classified using the generated text and verified parser. Wrong key uses another valid key for the requested tool. Format includes an unregistered key or malformed arguments after the correct verb. Wrong tool includes malformed calls with the other verb. Early is a complete answer before obtaining the required evidence. Web after catalog includes only correct first catalog calls on two-step searches. Source first successes restricts the first call to sessions where plain80 requested the correct tool and key.
+
+| Body | Step | Attempts | Exact | Wrong key | Format | Wrong tool | Early | Invalid | Cutoff |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| plain80 | Catalog first | 144 | 120 | 0 | 24 | 0 | 0 | 0 | 0 |
+| plain80 | Web first | 48 | 16 | 0 | 0 | 28 | 2 | 2 | 0 |
+| plain80 | Web after catalog | 81 | 5 | 12 | 0 | 0 | 30 | 34 | 0 |
+| plain80 | Source first successes | 136 | 136 | 0 | 0 | 0 | 0 | 0 | 0 |
+| base | Catalog first | 144 | 70 | 0 | 74 | 0 | 0 | 0 | 0 |
+| base | Web first | 48 | 16 | 0 | 0 | 28 | 2 | 2 | 0 |
+| base | Web after catalog | 46 | 0 | 6 | 0 | 0 | 18 | 22 | 0 |
+| base | Source first successes | 136 | 75 | 0 | 61 | 0 | 0 | 0 | 0 |
+| selected | Catalog first | 144 | 75 | 0 | 69 | 0 | 0 | 0 | 0 |
+| selected | Web first | 48 | 16 | 0 | 0 | 28 | 2 | 2 | 0 |
+| selected | Web after catalog | 52 | 0 | 7 | 0 | 0 | 17 | 28 | 0 |
+| selected | Source first successes | 136 | 84 | 0 | 52 | 0 | 0 | 0 | 0 |
+
+Malformed opening catalog calls with the right verb. Prefix means the model ended its reply with one argument that was a nonempty, incomplete prefix of the required key. Extra means the argument text starts with the whole key and continues, ignoring whitespace. Source correct restricts these counts to calls the 515 MB student got right. No command is repaired for scoring.
+
+| Body | Subset | Malformed | Prefix | Extra | Missing | Other |
+|---|---|---:|---:|---:|---:|---:|
+| plain80 | All | 24 | 13 | 7 | 0 | 4 |
+| plain80 | Source correct | 0 | 0 | 0 | 0 | 0 |
+| base | All | 74 | 71 | 3 | 0 | 0 |
+| base | Source correct | 61 | 58 | 3 | 0 | 0 |
+| selected | All | 69 | 66 | 3 | 0 | 0 |
+| selected | Source correct | 52 | 49 | 3 | 0 | 0 |
+
+Teacher comparisons use 24 tokens per action in direct mode and 768 in deliberating mode. The students have 24. For searches we require minimal success. Reading requires a correct answer without extra calls.
+
+| Body | Teacher | Task | Right | Teacher right | Kept | Missed | Lost shared | Gained teacher | All lost | All gained |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| plain80 | Direct | search | 25 | 47 | 4 | 43 | 0 | 0 | 0 | 0 |
+| plain80 | Direct | reading | 13 | 33 | 10 | 23 | 0 | 0 | 0 | 0 |
+| plain80 | Deliberating | search | 25 | 188 | 25 | 163 | 0 | 0 | 0 | 0 |
+| plain80 | Deliberating | reading | 13 | 48 | 13 | 35 | 0 | 0 | 0 | 0 |
+| base | Direct | search | 13 | 47 | 2 | 45 | 2 | 0 | 14 | 2 |
+| base | Direct | reading | 10 | 33 | 8 | 25 | 3 | 1 | 4 | 1 |
+| base | Deliberating | search | 13 | 188 | 13 | 175 | 14 | 2 | 14 | 2 |
+| base | Deliberating | reading | 10 | 48 | 10 | 38 | 4 | 1 | 4 | 1 |
+| selected | Direct | search | 13 | 47 | 3 | 44 | 2 | 1 | 15 | 3 |
+| selected | Direct | reading | 9 | 33 | 7 | 26 | 3 | 0 | 4 | 0 |
+| selected | Deliberating | search | 13 | 188 | 13 | 175 | 15 | 3 | 15 | 3 |
+| selected | Deliberating | reading | 9 | 48 | 9 | 39 | 4 | 0 | 4 | 0 |
+
+Breakdown by the required action sequence, compared to the deliberating teacher. Both requires a catalog query followed by a measurement lookup.
+
+| Body | Requirement | Count | First | Right | Teacher right | Kept | Missed | Lost shared | Gained teacher | All lost | All gained |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| plain80 | both | 96 | 81 | 1 | 94 | 1 | 93 | 0 | 0 | 0 | 0 |
+| plain80 | catalog | 48 | 39 | 17 | 46 | 17 | 29 | 0 | 0 | 0 | 0 |
+| plain80 | web | 48 | 16 | 7 | 48 | 7 | 41 | 0 | 0 | 0 | 0 |
+| plain80 | read | 48 | – | 13 | 48 | 13 | 35 | 0 | 0 | 0 | 0 |
+| base | both | 96 | 46 | 0 | 94 | 0 | 94 | 1 | 0 | 1 | 0 |
+| base | catalog | 48 | 24 | 10 | 46 | 10 | 36 | 9 | 2 | 9 | 2 |
+| base | web | 48 | 16 | 3 | 48 | 3 | 45 | 4 | 0 | 4 | 0 |
+| base | read | 48 | – | 10 | 48 | 10 | 38 | 4 | 1 | 4 | 1 |
+| selected | both | 96 | 52 | 0 | 94 | 0 | 94 | 1 | 0 | 1 | 0 |
+| selected | catalog | 48 | 23 | 10 | 46 | 10 | 36 | 9 | 2 | 9 | 2 |
+| selected | web | 48 | 16 | 3 | 48 | 3 | 45 | 5 | 1 | 5 | 1 |
+| selected | read | 48 | – | 9 | 48 | 9 | 39 | 4 | 0 | 4 | 0 |
+
+Each wording contains 1,536 unaided decisions on the same 32 worlds. Flip pairs change the relevant input. Stable pairs change an irrelevant input. Both requires both kinds of pairs in both question directions. All additionally requires all three answer codes. Each row is scored against the specified 120B mode.
+
+| Panel | Body | Mode | Unit | Right | Teacher right | Kept | Missed | Lost shared | Gained teacher | All lost | All gained |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| replica | plain80 | direct | answer | 1239 | 1233 | 1038 | 195 | 0 | 0 | 0 | 0 |
+| replica | plain80 | direct | flip | 482 | 494 | 329 | 165 | 0 | 0 | 0 | 0 |
+| replica | plain80 | direct | stable | 580 | 604 | 476 | 128 | 0 | 0 | 0 | 0 |
+| replica | plain80 | direct | both | 159 | 185 | 67 | 118 | 0 | 0 | 0 | 0 |
+| replica | plain80 | direct | all | 36 | 57 | 13 | 44 | 0 | 0 | 0 | 0 |
+| replica | base | direct | answer | 774 | 1233 | 591 | 642 | 516 | 69 | 583 | 118 |
+| replica | base | direct | flip | 20 | 494 | 11 | 483 | 324 | 6 | 472 | 10 |
+| replica | base | direct | stable | 374 | 604 | 279 | 325 | 240 | 43 | 276 | 70 |
+| replica | base | direct | both | 0 | 185 | 0 | 185 | 67 | 0 | 159 | 0 |
+| replica | base | direct | all | 0 | 57 | 0 | 57 | 13 | 0 | 36 | 0 |
+| replica | selected | direct | answer | 644 | 1233 | 518 | 715 | 610 | 90 | 718 | 123 |
+| replica | selected | direct | flip | 48 | 494 | 31 | 463 | 311 | 13 | 450 | 16 |
+| replica | selected | direct | stable | 278 | 604 | 218 | 386 | 310 | 52 | 370 | 68 |
+| replica | selected | direct | both | 0 | 185 | 0 | 185 | 67 | 0 | 159 | 0 |
+| replica | selected | direct | all | 0 | 57 | 0 | 57 | 13 | 0 | 36 | 0 |
+
+Each family has 384 individual answers per wording, scored against the direct teacher.
+
+| Panel | Body | Family | Right | Teacher right | Kept | Missed | Lost shared | Gained teacher | All lost | All gained |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| replica | plain80 | parcel | 325 | 384 | 325 | 59 | 0 | 0 | 0 | 0 |
+| replica | plain80 | inventory | 274 | 206 | 185 | 21 | 0 | 0 | 0 | 0 |
+| replica | plain80 | order | 294 | 380 | 290 | 90 | 0 | 0 | 0 | 0 |
+| replica | plain80 | route | 346 | 263 | 238 | 25 | 0 | 0 | 0 | 0 |
+| replica | base | parcel | 192 | 384 | 192 | 192 | 158 | 25 | 158 | 25 |
+| replica | base | inventory | 193 | 206 | 96 | 110 | 95 | 6 | 130 | 49 |
+| replica | base | order | 200 | 380 | 196 | 184 | 123 | 29 | 123 | 29 |
+| replica | base | route | 189 | 263 | 107 | 156 | 140 | 9 | 172 | 15 |
+| replica | selected | parcel | 166 | 384 | 166 | 218 | 186 | 27 | 186 | 27 |
+| replica | selected | inventory | 107 | 206 | 52 | 154 | 138 | 5 | 198 | 31 |
+| replica | selected | order | 184 | 380 | 182 | 198 | 153 | 45 | 155 | 45 |
+| replica | selected | route | 187 | 263 | 118 | 145 | 133 | 13 | 179 | 20 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

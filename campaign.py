@@ -992,6 +992,7 @@ def sequence_jobs():
                             import dense_three_evidence_worker as session_worker
                             import dense_three_exchange_offset as ffn_offset
                             import dense_three_exchange_repeat as ffn_repeat
+                            import dense_three_exchange_source as ffn_source
                             import dense_three_exchange_trial as ffn_exchange
                             import dense_three_factorial_trial as factorial_trial
                             import dense_three_fifth_tools as fifth_actions
@@ -2595,6 +2596,14 @@ def sequence_jobs():
                                             yield ffn_offset.job()
                                             intercept_tests = list(ffn_offset.jobs())
                                             yield from intercept_tests[:4]
+                                            independent_search = list(ffn_exchange.jobs(ffn_exchange.TOOL))
+                                            independent_logic = list(ffn_exchange.jobs(ffn_exchange.LOGIC[0]))
+                                            yield independent_search[0]
+                                            yield ffn_source.job(ffn_exchange.TOOL)
+                                            yield independent_logic[0]
+                                            yield ffn_source.job(ffn_exchange.LOGIC[0])
+                                            yield independent_search[1]
+                                            yield independent_logic[1]
                                             yield depth_operator.fit.fit.p.job(new_states.CUTS[0])
                                             yield depth_operator.fit.fit.job(new_states.CUTS[0])
                                             yield depth_operator.fit.build()
@@ -2604,10 +2613,10 @@ def sequence_jobs():
                                             yield from intercept_tests[4:]
                                             yield from paired_sizes[6:]
                                             yield from recut[3:]
-                                            yield from ffn_exchange.jobs(ffn_exchange.LOGIC[0])
+                                            yield from independent_logic[2:]
                                             yield from subject_tests[9:18]
                                             yield polarity_teacher.job()
-                                            yield from ffn_exchange.jobs(ffn_exchange.TOOL)
+                                            yield from independent_search[2:]
                                             yield from decision_jobs[7:14]
                                             yield from span_checks[10:20]
                                             yield from rule_checks[7:14]
@@ -2619,6 +2628,7 @@ def sequence_jobs():
                                                 yield from ffn_exchange.jobs(ffn_exchange.TASK, module)
                                             for test in ffn_exchange.LOGIC[1:]:
                                                 yield from ffn_exchange.jobs(test)
+                                                yield ffn_source.job(test)
                                             yield subject_generate.reference()
                                             field_jobs = list(subject_generate.jobs(new_states.CUTS[0]))
                                             yield from field_jobs[:14]

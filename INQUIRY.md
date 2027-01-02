@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The same cut raised the teacher-guided student’s score by 66 on prices and lowered it by 147 on wind and optics.](#did-the-gains-survive-a-change-of-subject)** A smaller file that performs better on one set of questions still loses hundreds of earlier successes on another. [The swap test](#did-the-swap-ranking-replicate) points to a small correction worth testing.
+**[Cutting 24 MB took the student from 482 correct pairs to 20 when a premise changed the answer.](#what-did-the-24-mb-cut-cost)** Two weight swaps raised that to 48 and lowered total accuracy. On independent tool tasks, 58 of 61 lost opening requests ended partway through the right lookup key.
 
 ## How the student reached 712.7 MB
+
+**[The same cut raised the teacher-guided student’s score by 66 on prices and lowered it by 147 on wind and optics.](#did-the-gains-survive-a-change-of-subject)** A smaller file that performs better on one set of questions still loses hundreds of earlier successes on another. [The swap test](#did-the-swap-ranking-replicate) points to a small correction worth testing.
 
 **[The 491 MB student solved 481 of 768 price questions, up from 428 at 515 MB using identical decision weights.](#did-separating-negation-protect-the-smaller-model)** It lost 47 earlier successes. A separate [weight swap test](#can-two-feed-forward-swaps-restore-the-larger-models-comparisons) showed why matching differences between activation scores can miss decision errors.
 
@@ -3145,6 +3147,37 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### What did the 24 MB cut cost?
+
+**The smaller student lost 583 previously correct answers and gained 118.** We kept the decision weights fixed across the two deployments. The independent [reasoning and tool tests](reports/cognition.md#what-did-a-smaller-backbone-keep-on-independent-tasks) also include the smaller student with two feed-forward groups exchanged in blocks 3 and 9. These are preliminary results from one wording. Matched controls, rollbacks and other wordings are queued.
+
+| Model | Correct of 1,536 | Direct teacher successes kept of 1,233 | Correct pairs when the answer must change, of 768 | Correct pairs when it must stay the same, of 768 |
+|---|---:|---:|---:|---:|
+| 120B direct teacher | 1,233 | 1,233 | 494 | 604 |
+| 515 MB | 1,239 | 1,038 | 482 | 580 |
+| 491 MB | 774 | 591 | 20 | 374 |
+| 491 MB with swaps | 644 | 518 | 48 | 278 |
+
+Arithmetic, inventory, ordering and route questions reuse 32 worlds. The 515 MB student missed 195 answers the teacher got right and solved 201 the teacher missed. Its six-answer lead hides that disagreement. The largest failure after compression was on pairs where a changed premise should reverse the answer. The swaps recovered some of these pairs while lowering the overall score.
+
+**Tool use exposes two distinct problems.** These sessions use the same frozen catalog and web records for everyone. A successful search requires exactly the needed lookups, the right decision and supporting evidence. Reading controls supply the records and require no lookup.
+
+| Model | Tokens per action | Complete searches of 192 | Reading controls of 48 |
+|---|---:|---:|---:|
+| 120B direct | 24 | 47 | 33 |
+| 120B deliberating | 768 | 188 | 48 |
+| 515 MB | 24 | 25 | 13 |
+| 491 MB | 24 | 13 | 10 |
+| 491 MB with swaps | 24 | 13 | 9 |
+
+The smaller student lost 61 opening calls and gained 11. In 58 losses it ended the command after copying only a prefix of the right catalog key. In three it continued past the key. None hit the token limit. This gives us a precise place to test whether the end-of-response signal fires too soon.
+
+Even perfect copying would leave another question open. On the 96 searches requiring two tools, the original 491 MB student correctly requested the catalog 46 times. On the next step it answered too early 18 times, produced 22 invalid responses and requested six wrong web keys. The edited student also made zero correct second requests after 52 correct starts. Even the 515 MB student completed just one of these 96 searches. The deliberating teacher completed 94.
+
+### Did correcting the average score help generated answers?
+
+**The calibration gain did not generalize reliably.** Changing one stored intercept by 0.2805 raised the 491 MB student from 239 to 242 complete replies on wind and optics. The estimated 95% interval for the change ran from −13 to +19. On prices it went from 319 to 298, losing 48 correct answers and gaining 27. The interval ran from −42 to −2. Both tests use 768 supplied histories. The [control and rollback tests](reports/cognition.md#which-equal-size-feed-forward-swaps-recover-a-comparison) are pending.
 
 ### Did the gains survive a change of subject?
 
