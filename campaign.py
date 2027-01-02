@@ -1089,6 +1089,9 @@ def sequence_jobs():
                             import dense_three_phase_trial as phase_trial
                             import dense_three_plane_capture as readout_capture
                             import dense_three_plane_trial as residual_repair
+                            import dense_three_policy_common as common_actions
+                            import dense_three_policy_controls as free_policy
+                            import dense_three_policy_tiles as action_tiles
                             import dense_three_policy_trial as policy_trial
                             import dense_three_port_trial as ported
                             import dense_three_preference_trial as preference_trial
@@ -2736,11 +2739,20 @@ def sequence_jobs():
                                             distilled_actions = list(policy_trial.jobs())
                                             yield from branch_controls[:4]
                                             yield from distilled_actions[:8]
+                                            free_491, free_431, free_3b = free_policy.jobs()
+                                            yield free_491
+                                            yield from common_actions.jobs("intact")
                                             yield from branch_controls[4:7]
                                             yield from distilled_actions[8:-1]
+                                            yield from action_tiles.jobs("intact")
+                                            yield free_431
+                                            yield from common_actions.jobs("joint64")
+                                            yield from action_tiles.jobs("joint64")
+                                            yield free_3b
+                                            yield distilled_actions[-1]
+                                            yield action_tiles.teacher_job()
                                             yield from challenge[11:]
                                             yield from branch_controls[7:]
-                                            yield distilled_actions[-1]
                                             yield request_direct
                                             close_direct, close_long = calendar_panel.jobs()
                                             yield close_direct

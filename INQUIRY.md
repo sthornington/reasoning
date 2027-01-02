@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[The 431 MB reader completed 768 of 960 familiar comparisons and 0 of 336 fresh decisions.](#does-the-smaller-reader-still-reason-and-play)** With the same 24-token budget the 120B teacher solved 241 new decisions. The 491 MB reference kept 28 of those successes.
+**[The 491 MB model completed 50 new pairs after action training, up from four. A shortcut explained much of the arithmetic result.](#did-the-compact-model-learn-to-reason-or-to-follow-a-cue)** When we fixed the number of tiles removed and changed another quantity, the matched model solved just 5 of 144 pairs.
 
 ## How the student reached 712.7 MB
+
+**[The 431 MB reader completed 768 of 960 familiar comparisons and 0 of 336 fresh decisions.](#does-the-smaller-reader-still-reason-and-play)** With the same 24-token budget the 120B teacher solved 241 new decisions. The 491 MB reference kept 28 of those successes.
 
 **[At 431 MB, joint channel selection recovered 768 of 960 complete replies. Individual sorting recovered 320.](#what-survived-inside-the-431-mb-model)** Both received the same controller edit and answer formatting. The 491 MB reference completed 953. These comparisons supplied the evidence.
 
@@ -3167,6 +3169,43 @@ That saves 265,455,616 parameters and 123,146,560 bytes. This is a physical cut.
 Correct replies can start with whitespace. Short lost 61 of 62 correct starts and generated 1,979 tokens, up from 789 for Thought. The smaller deployment used less memory and took longer per request. The results include tracing and use the same 24-token limit.
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
+
+### Did the compact model learn to reason or to follow a cue?
+
+**The student learned to make useful moves. One apparent arithmetic gain depended on a shortcut.** We used the [earlier failed evaluation](#does-the-smaller-reader-still-reason-and-play) for training, then tested the weights on new examples. Each decision has a partner with the opposite answer or a different required response. Scoring both helps reveal a preference for the same output on every request.
+
+We bypassed the earlier evidence controller and inspected the underlying 491 MB model. Even when asked to choose among the permitted answers at the output, it completed no pairs in the earlier set. That held with and without the low-rank adapter. Its preference for a game exit moved with the observed signal in 20 of 24 pairs without the adapter. It chose the same exit on all 48 trials.
+
+**Can we make the internal differences usable?** We exchanged the final prompt activation between paired requests at one block at a time. We ranked blocks by how often the scores moved toward the direct teacher’s choices in both directions, subtracting moves in the opposite direction. We excluded the final block because swapping it copies the final scores. The best site was block 13 at 491 MB and block 10 at 431 MB.
+
+We replaced the evidence controller with one 101,416-byte layer trained to choose among nine actions using the selected block. The model decides which action to take without a task label. It must earn its own observations. The output vocabulary covers the simulation only. The old system had to generate its replies as text.
+
+| System | Fresh decisions out of 336 | Fresh pairs out of 168 | Reworded decisions out of 336 | Reworded pairs out of 168 |
+|---|---:|---:|---:|---:|
+| 491 MB, earlier free replies | 19 | 4 | 25 | 0 |
+| 491 MB, direct teacher actions | 172 | 24 | 146 | 12 |
+| 491 MB, longer teacher actions | 195 | 50 | 158 | 19 |
+| 431 MB, direct teacher actions | 152 | 13 | 139 | 13 |
+| 431 MB, longer teacher actions | 189 | 44 | 147 | 22 |
+
+The 491 MB student trained on the longer teacher’s actions selected 15 of 24 requested registers and 20 of 24 working scanners on the fresh examples. It completed both possible responses on six lookup pairs and five game pairs. The 431 MB student completed four lookup pairs and five game pairs. With the order of the register and scanner clues reversed, those counts fell to two and three. The teacher comparison on these new examples is a separate run.
+
+**Hold the training inputs fixed.** The longer and direct teachers supplied different numbers of usable actions. Keeping only the same 324 inputs for both fits gave the following complete pair counts for the 491 MB system.
+
+| Training targets and layer | Fresh | Reworded |
+|---|---:|---:|
+| Direct teacher, block 13 | 23 | 15 |
+| Longer teacher, block 13 | 49 | 16 |
+| Longer teacher, final block | 39 | 27 |
+| Longer teacher, shuffled within skill and turn | 16 | 3 |
+
+The advantage of the selected block reversed under rewording. We do not yet have a reliable way to choose the layer for unfamiliar prompts.
+
+**Test the arithmetic directly.** The model saw the counts of red and blue tiles, how many were removed and a required minimum. On the fresh arithmetic examples, the matched longer-teacher layer at block 13 answered 36 of 48 correctly. We investigated a possible shortcut after seeing the scores. A rule fitted to the original training examples said YES whenever at most nine tiles were removed. It predicted all 48 of the student’s responses.
+
+On a new set of 432 decisions with familiar wording, the layer agreed with this rule 415 times. We fixed the removal count and changed one other number enough to reverse the answer in 144 pairs. The student completed only five pairs. When the removal crossed nine and the correct answer stayed fixed, it changed its answer in 45 of 48 pairs. The evidence supports a strong dependence on one quantity. It leaves open how the network encodes that dependence.
+
+[Activation swaps](reports/cognition.md#can-the-compressed-body-still-distinguish-the-permitted-moves) · [Action results](reports/cognition.md#can-one-small-layer-learn-when-to-act-from-teacher-decisions) · [Arithmetic interventions](reports/cognition.md#did-the-student-compare-tile-counts-or-learn-a-shortcut) · [Methods](ACTIVATIONS.md#can-one-small-layer-learn-when-to-act-from-teacher-decisions)
 
 ### Does the smaller reader still reason and play?
 

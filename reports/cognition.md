@@ -94208,6 +94208,849 @@ Each model received the same 288 distinct initial requests. The number of follow
 | joint64 | weight | 288 | 0 | 5029 | 20.12 | 752.4 |
 | joint64 | disabled | 288 | 0 | 4948 | 19.81 | 752.8 |
 
+**Can the compressed body still distinguish the permitted moves?** [Protocol](ACTIVATIONS.md#can-the-compressed-body-still-distinguish-the-permitted-moves).
+
+<a id="can-the-compressed-body-still-distinguish-the-permitted-moves"></a>
+
+The controller is bypassed. Adapter leaves the trained low-rank weights in place. Body disconnects them. Results require exact restoration. Every score below is a diagnostic. The independent task scores above still stand.
+
+Each task has 48 answers in 24 pairs. Lookup and game receive the required observation even if the opening move failed. Top counts the correct canonical token winning over the entire vocabulary. Restricted counts victories within the allowed choices. Both requires two restricted wins. Positive and Negative count pairs where the relative preference between the two target tokens moved with or against the change in evidence. Gap is the median logit deficit of the best permitted token behind the vocabulary winner.
+
+| Model | Weights | Skill | Top | Restricted | Both | Positive | Negative | Gap |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| intact | adapter | arithmetic | 0 | 24 | 0 | 15 | 9 | 17.753 |
+| intact | adapter | order | 0 | 24 | 0 | 12 | 12 | 9.789 |
+| intact | adapter | riddle | 0 | 24 | 0 | 5 | 19 | 5.556 |
+| intact | adapter | grid | 0 | 24 | 0 | 11 | 13 | 6.653 |
+| intact | adapter | reading | 0 | 16 | 0 | 15 | 9 | 7.281 |
+| intact | adapter | lookup | 2 | 13 | 0 | 12 | 12 | 0.825 |
+| intact | adapter | game | 0 | 24 | 0 | 15 | 9 | 7.122 |
+| intact | body | arithmetic | 0 | 24 | 0 | 15 | 9 | 5.680 |
+| intact | body | order | 0 | 24 | 0 | 13 | 11 | 4.595 |
+| intact | body | riddle | 0 | 24 | 0 | 8 | 16 | 3.739 |
+| intact | body | grid | 0 | 24 | 0 | 9 | 15 | 3.530 |
+| intact | body | reading | 0 | 16 | 0 | 13 | 11 | 4.444 |
+| intact | body | lookup | 0 | 16 | 0 | 14 | 10 | 3.870 |
+| intact | body | game | 0 | 24 | 0 | 20 | 4 | 2.936 |
+| joint64 | adapter | arithmetic | 0 | 24 | 0 | 20 | 4 | 31.837 |
+| joint64 | adapter | order | 0 | 24 | 0 | 13 | 11 | 28.764 |
+| joint64 | adapter | riddle | 0 | 24 | 0 | 11 | 13 | 29.863 |
+| joint64 | adapter | grid | 0 | 24 | 0 | 12 | 12 | 12.672 |
+| joint64 | adapter | reading | 0 | 16 | 0 | 11 | 13 | 16.313 |
+| joint64 | adapter | lookup | 0 | 16 | 0 | 9 | 15 | 13.368 |
+| joint64 | adapter | game | 0 | 24 | 0 | 13 | 11 | 10.610 |
+| joint64 | body | arithmetic | 0 | 24 | 0 | 19 | 5 | 3.882 |
+| joint64 | body | order | 0 | 24 | 0 | 14 | 10 | 3.165 |
+| joint64 | body | riddle | 0 | 24 | 0 | 9 | 15 | 3.783 |
+| joint64 | body | grid | 0 | 24 | 0 | 9 | 15 | 3.277 |
+| joint64 | body | reading | 0 | 16 | 0 | 16 | 8 | 3.503 |
+| joint64 | body | lookup | 0 | 16 | 0 | 16 | 8 | 3.434 |
+| joint64 | body | game | 0 | 24 | 0 | 18 | 6 | 4.412 |
+
+There are 24 opening prompts per interactive task. The lookup choice here gets the fixed word LOOKUP. It must select the correct register. The game must choose the working scanner.
+
+| Model | Weights | Move | Top | Restricted | Gap |
+|---|---|---|---:|---:|---:|
+| intact | adapter | game | 0 | 12 | 7.258 |
+| intact | adapter | lookup | 0 | 12 | 6.845 |
+| intact | body | game | 0 | 12 | 3.037 |
+| intact | body | lookup | 0 | 12 | 2.852 |
+| joint64 | adapter | game | 0 | 12 | 11.107 |
+| joint64 | adapter | lookup | 0 | 12 | 12.711 |
+| joint64 | body | game | 0 | 12 | 2.572 |
+| joint64 | body | lookup | 0 | 12 | 4.133 |
+
+Paired changes in restricted answers when connecting the trained adapter.
+
+| Model | Skill | Body | Adapter | Lost | Gained |
+|---|---|---:|---:|---:|---:|
+| intact | arithmetic | 24 | 24 | 0 | 0 |
+| intact | order | 24 | 24 | 0 | 0 |
+| intact | riddle | 24 | 24 | 0 | 0 |
+| intact | grid | 24 | 24 | 24 | 24 |
+| intact | reading | 16 | 16 | 16 | 16 |
+| intact | lookup | 16 | 13 | 10 | 7 |
+| intact | game | 24 | 24 | 24 | 24 |
+| joint64 | arithmetic | 24 | 24 | 0 | 0 |
+| joint64 | order | 24 | 24 | 0 | 0 |
+| joint64 | riddle | 24 | 24 | 0 | 0 |
+| joint64 | grid | 24 | 24 | 24 | 24 |
+| joint64 | reading | 16 | 16 | 0 | 0 |
+| joint64 | lookup | 16 | 16 | 0 | 0 |
+| joint64 | game | 24 | 24 | 0 | 0 |
+
+Swap the final prompt position in both directions at one block. Toward and Away require changes in the donor’s correct margin in the stated direction for both recipients. Both counts pairs where each recipient selects its donor’s answer from the allowed choices. Shift is the median over pairs after averaging their two margin changes. Block 14 copies the final residual and verifies the measurement.
+
+| Model | Weights | Skill | Block | Toward | Away | Both | Shift |
+|---|---|---|---:|---:|---:|---:|---:|
+| intact | adapter | arithmetic | 0 | 5 | 5 | 0 | 0.0007 |
+| intact | adapter | arithmetic | 1 | 4 | 6 | 0 | 0.0002 |
+| intact | adapter | arithmetic | 2 | 6 | 2 | 0 | 0.0022 |
+| intact | adapter | arithmetic | 3 | 9 | 7 | 0 | 0.0036 |
+| intact | adapter | arithmetic | 4 | 7 | 3 | 0 | 0.0093 |
+| intact | adapter | arithmetic | 5 | 7 | 6 | 0 | 0.0043 |
+| intact | adapter | arithmetic | 6 | 7 | 7 | 0 | 0.0049 |
+| intact | adapter | arithmetic | 7 | 10 | 8 | 0 | 0.0043 |
+| intact | adapter | arithmetic | 8 | 9 | 7 | 0 | -0.0014 |
+| intact | adapter | arithmetic | 9 | 6 | 7 | 0 | -0.0028 |
+| intact | adapter | arithmetic | 10 | 7 | 8 | 0 | 0.0069 |
+| intact | adapter | arithmetic | 11 | 10 | 5 | 0 | 0.0012 |
+| intact | adapter | arithmetic | 12 | 11 | 5 | 0 | 0.0100 |
+| intact | adapter | arithmetic | 13 | 14 | 4 | 0 | 0.0220 |
+| intact | adapter | arithmetic | 14 | 15 | 9 | 0 | 0.0301 |
+| intact | adapter | order | 0 | 6 | 10 | 0 | -0.0172 |
+| intact | adapter | order | 1 | 9 | 5 | 0 | 0.0015 |
+| intact | adapter | order | 2 | 5 | 8 | 0 | -0.0060 |
+| intact | adapter | order | 3 | 6 | 7 | 0 | 0.0012 |
+| intact | adapter | order | 4 | 5 | 8 | 0 | -0.0097 |
+| intact | adapter | order | 5 | 10 | 8 | 0 | 0.0022 |
+| intact | adapter | order | 6 | 10 | 9 | 0 | -0.0038 |
+| intact | adapter | order | 7 | 11 | 11 | 0 | -0.0048 |
+| intact | adapter | order | 8 | 11 | 10 | 0 | 0.0073 |
+| intact | adapter | order | 9 | 11 | 10 | 0 | 0.0042 |
+| intact | adapter | order | 10 | 9 | 10 | 0 | -0.0095 |
+| intact | adapter | order | 11 | 11 | 12 | 0 | -0.0226 |
+| intact | adapter | order | 12 | 9 | 13 | 0 | -0.0309 |
+| intact | adapter | order | 13 | 10 | 14 | 0 | -0.0479 |
+| intact | adapter | order | 14 | 12 | 12 | 0 | 0.0254 |
+| intact | adapter | riddle | 0 | 9 | 9 | 0 | -0.0027 |
+| intact | adapter | riddle | 1 | 7 | 8 | 0 | -0.0017 |
+| intact | adapter | riddle | 2 | 7 | 12 | 0 | -0.0085 |
+| intact | adapter | riddle | 3 | 5 | 7 | 0 | -0.0036 |
+| intact | adapter | riddle | 4 | 6 | 9 | 0 | -0.0106 |
+| intact | adapter | riddle | 5 | 8 | 8 | 0 | -0.0053 |
+| intact | adapter | riddle | 6 | 8 | 10 | 0 | -0.0053 |
+| intact | adapter | riddle | 7 | 8 | 10 | 0 | -0.0041 |
+| intact | adapter | riddle | 8 | 4 | 11 | 0 | -0.0094 |
+| intact | adapter | riddle | 9 | 8 | 12 | 0 | -0.0182 |
+| intact | adapter | riddle | 10 | 7 | 9 | 0 | -0.0124 |
+| intact | adapter | riddle | 11 | 7 | 14 | 0 | -0.0264 |
+| intact | adapter | riddle | 12 | 6 | 14 | 0 | -0.0308 |
+| intact | adapter | riddle | 13 | 7 | 16 | 0 | -0.0416 |
+| intact | adapter | riddle | 14 | 5 | 19 | 0 | -0.0415 |
+| intact | adapter | grid | 0 | 6 | 4 | 0 | 0.0024 |
+| intact | adapter | grid | 1 | 6 | 6 | 0 | 0.0034 |
+| intact | adapter | grid | 2 | 5 | 6 | 0 | 0.0001 |
+| intact | adapter | grid | 3 | 8 | 8 | 0 | -0.0043 |
+| intact | adapter | grid | 4 | 7 | 7 | 0 | -0.0034 |
+| intact | adapter | grid | 5 | 5 | 7 | 0 | -0.0027 |
+| intact | adapter | grid | 6 | 5 | 9 | 0 | -0.0103 |
+| intact | adapter | grid | 7 | 6 | 4 | 0 | -0.0041 |
+| intact | adapter | grid | 8 | 7 | 8 | 0 | 0.0039 |
+| intact | adapter | grid | 9 | 10 | 9 | 0 | -0.0088 |
+| intact | adapter | grid | 10 | 8 | 8 | 0 | 0.0104 |
+| intact | adapter | grid | 11 | 12 | 7 | 0 | 0.0050 |
+| intact | adapter | grid | 12 | 10 | 9 | 0 | 0.0113 |
+| intact | adapter | grid | 13 | 9 | 7 | 0 | 0.0059 |
+| intact | adapter | grid | 14 | 11 | 13 | 0 | -0.0086 |
+| intact | adapter | reading | 0 | 9 | 6 | 0 | 0.0101 |
+| intact | adapter | reading | 1 | 5 | 8 | 0 | 0.0032 |
+| intact | adapter | reading | 2 | 8 | 4 | 0 | 0.0251 |
+| intact | adapter | reading | 3 | 11 | 6 | 0 | 0.0171 |
+| intact | adapter | reading | 4 | 5 | 8 | 0 | 0.0089 |
+| intact | adapter | reading | 5 | 9 | 4 | 0 | 0.0217 |
+| intact | adapter | reading | 6 | 7 | 6 | 0 | 0.0267 |
+| intact | adapter | reading | 7 | 11 | 7 | 0 | 0.0082 |
+| intact | adapter | reading | 8 | 8 | 8 | 0 | -0.0128 |
+| intact | adapter | reading | 9 | 10 | 6 | 0 | 0.0159 |
+| intact | adapter | reading | 10 | 12 | 7 | 0 | 0.0321 |
+| intact | adapter | reading | 11 | 15 | 8 | 0 | 0.0783 |
+| intact | adapter | reading | 12 | 15 | 5 | 0 | 0.0324 |
+| intact | adapter | reading | 13 | 17 | 3 | 0 | 0.0589 |
+| intact | adapter | reading | 14 | 15 | 9 | 0 | 0.0347 |
+| intact | adapter | lookup | 0 | 5 | 8 | 1 | -0.0027 |
+| intact | adapter | lookup | 1 | 6 | 9 | 0 | -0.0052 |
+| intact | adapter | lookup | 2 | 2 | 14 | 1 | -0.0329 |
+| intact | adapter | lookup | 3 | 7 | 10 | 0 | -0.0176 |
+| intact | adapter | lookup | 4 | 3 | 9 | 0 | -0.0202 |
+| intact | adapter | lookup | 5 | 4 | 10 | 1 | -0.0146 |
+| intact | adapter | lookup | 6 | 4 | 10 | 1 | -0.0232 |
+| intact | adapter | lookup | 7 | 2 | 14 | 1 | -0.0209 |
+| intact | adapter | lookup | 8 | 7 | 11 | 1 | -0.0292 |
+| intact | adapter | lookup | 9 | 3 | 12 | 1 | -0.0363 |
+| intact | adapter | lookup | 10 | 5 | 10 | 1 | -0.0116 |
+| intact | adapter | lookup | 11 | 5 | 9 | 0 | -0.0120 |
+| intact | adapter | lookup | 12 | 8 | 8 | 0 | -0.0030 |
+| intact | adapter | lookup | 13 | 9 | 8 | 1 | 0.0052 |
+| intact | adapter | lookup | 14 | 12 | 12 | 0 | -0.0073 |
+| intact | adapter | game | 0 | 3 | 5 | 0 | -0.0028 |
+| intact | adapter | game | 1 | 3 | 7 | 0 | -0.0042 |
+| intact | adapter | game | 2 | 4 | 5 | 0 | -0.0023 |
+| intact | adapter | game | 3 | 5 | 6 | 0 | -0.0007 |
+| intact | adapter | game | 4 | 9 | 10 | 0 | -0.0022 |
+| intact | adapter | game | 5 | 5 | 9 | 0 | 0.0014 |
+| intact | adapter | game | 6 | 7 | 8 | 0 | 0.0018 |
+| intact | adapter | game | 7 | 8 | 9 | 0 | -0.0012 |
+| intact | adapter | game | 8 | 6 | 6 | 0 | -0.0001 |
+| intact | adapter | game | 9 | 10 | 8 | 0 | 0.0055 |
+| intact | adapter | game | 10 | 4 | 7 | 0 | -0.0013 |
+| intact | adapter | game | 11 | 9 | 6 | 0 | 0.0004 |
+| intact | adapter | game | 12 | 7 | 7 | 0 | 0.0016 |
+| intact | adapter | game | 13 | 11 | 6 | 0 | 0.0034 |
+| intact | adapter | game | 14 | 15 | 9 | 0 | 0.0074 |
+| intact | body | arithmetic | 0 | 4 | 6 | 0 | -0.0025 |
+| intact | body | arithmetic | 1 | 6 | 7 | 0 | -0.0047 |
+| intact | body | arithmetic | 2 | 8 | 3 | 0 | -0.0002 |
+| intact | body | arithmetic | 3 | 5 | 10 | 0 | -0.0060 |
+| intact | body | arithmetic | 4 | 6 | 4 | 0 | -0.0054 |
+| intact | body | arithmetic | 5 | 6 | 6 | 0 | -0.0010 |
+| intact | body | arithmetic | 6 | 7 | 4 | 0 | 0.0032 |
+| intact | body | arithmetic | 7 | 8 | 6 | 0 | 0.0014 |
+| intact | body | arithmetic | 8 | 13 | 3 | 0 | 0.0119 |
+| intact | body | arithmetic | 9 | 8 | 5 | 0 | 0.0081 |
+| intact | body | arithmetic | 10 | 4 | 9 | 0 | -0.0042 |
+| intact | body | arithmetic | 11 | 6 | 6 | 0 | 0.0019 |
+| intact | body | arithmetic | 12 | 10 | 5 | 0 | 0.0076 |
+| intact | body | arithmetic | 13 | 13 | 6 | 0 | 0.0122 |
+| intact | body | arithmetic | 14 | 15 | 9 | 0 | 0.0168 |
+| intact | body | order | 0 | 8 | 7 | 0 | 0.0034 |
+| intact | body | order | 1 | 6 | 8 | 0 | 0.0012 |
+| intact | body | order | 2 | 3 | 7 | 0 | -0.0014 |
+| intact | body | order | 3 | 7 | 9 | 0 | -0.0070 |
+| intact | body | order | 4 | 7 | 8 | 0 | -0.0070 |
+| intact | body | order | 5 | 10 | 5 | 0 | 0.0092 |
+| intact | body | order | 6 | 5 | 7 | 0 | -0.0006 |
+| intact | body | order | 7 | 6 | 9 | 0 | -0.0036 |
+| intact | body | order | 8 | 6 | 8 | 0 | -0.0086 |
+| intact | body | order | 9 | 10 | 10 | 0 | -0.0057 |
+| intact | body | order | 10 | 6 | 13 | 0 | -0.0088 |
+| intact | body | order | 11 | 6 | 13 | 0 | -0.0187 |
+| intact | body | order | 12 | 4 | 11 | 0 | -0.0139 |
+| intact | body | order | 13 | 10 | 11 | 0 | -0.0059 |
+| intact | body | order | 14 | 13 | 11 | 0 | 0.0333 |
+| intact | body | riddle | 0 | 6 | 8 | 0 | -0.0046 |
+| intact | body | riddle | 1 | 8 | 8 | 0 | 0.0036 |
+| intact | body | riddle | 2 | 4 | 7 | 0 | -0.0021 |
+| intact | body | riddle | 3 | 5 | 12 | 0 | -0.0099 |
+| intact | body | riddle | 4 | 11 | 5 | 0 | 0.0027 |
+| intact | body | riddle | 5 | 6 | 7 | 0 | 0.0025 |
+| intact | body | riddle | 6 | 6 | 7 | 0 | -0.0020 |
+| intact | body | riddle | 7 | 7 | 10 | 0 | -0.0052 |
+| intact | body | riddle | 8 | 7 | 6 | 0 | -0.0030 |
+| intact | body | riddle | 9 | 7 | 10 | 0 | -0.0039 |
+| intact | body | riddle | 10 | 8 | 11 | 0 | -0.0062 |
+| intact | body | riddle | 11 | 5 | 13 | 0 | -0.0114 |
+| intact | body | riddle | 12 | 8 | 13 | 0 | -0.0117 |
+| intact | body | riddle | 13 | 6 | 13 | 0 | -0.0091 |
+| intact | body | riddle | 14 | 8 | 16 | 0 | -0.0407 |
+| intact | body | grid | 0 | 5 | 5 | 0 | 0.0013 |
+| intact | body | grid | 1 | 7 | 6 | 0 | 0.0024 |
+| intact | body | grid | 2 | 5 | 5 | 0 | 0.0006 |
+| intact | body | grid | 3 | 6 | 8 | 0 | -0.0026 |
+| intact | body | grid | 4 | 3 | 9 | 0 | -0.0041 |
+| intact | body | grid | 5 | 6 | 5 | 0 | -0.0021 |
+| intact | body | grid | 6 | 4 | 6 | 0 | -0.0044 |
+| intact | body | grid | 7 | 4 | 6 | 0 | -0.0021 |
+| intact | body | grid | 8 | 6 | 5 | 0 | -0.0024 |
+| intact | body | grid | 9 | 5 | 8 | 0 | -0.0011 |
+| intact | body | grid | 10 | 5 | 5 | 0 | -0.0037 |
+| intact | body | grid | 11 | 5 | 7 | 0 | -0.0046 |
+| intact | body | grid | 12 | 5 | 6 | 0 | -0.0026 |
+| intact | body | grid | 13 | 5 | 10 | 0 | -0.0036 |
+| intact | body | grid | 14 | 9 | 15 | 0 | -0.0106 |
+| intact | body | reading | 0 | 5 | 3 | 0 | 0.0001 |
+| intact | body | reading | 1 | 8 | 3 | 0 | 0.0020 |
+| intact | body | reading | 2 | 8 | 2 | 0 | 0.0024 |
+| intact | body | reading | 3 | 7 | 3 | 0 | 0.0094 |
+| intact | body | reading | 4 | 10 | 1 | 0 | 0.0104 |
+| intact | body | reading | 5 | 11 | 4 | 0 | 0.0114 |
+| intact | body | reading | 6 | 9 | 5 | 0 | 0.0092 |
+| intact | body | reading | 7 | 12 | 4 | 0 | 0.0096 |
+| intact | body | reading | 8 | 7 | 3 | 0 | 0.0075 |
+| intact | body | reading | 9 | 12 | 2 | 0 | 0.0114 |
+| intact | body | reading | 10 | 12 | 4 | 0 | 0.0098 |
+| intact | body | reading | 11 | 11 | 4 | 0 | 0.0101 |
+| intact | body | reading | 12 | 13 | 7 | 0 | 0.0095 |
+| intact | body | reading | 13 | 12 | 6 | 0 | 0.0015 |
+| intact | body | reading | 14 | 13 | 11 | 0 | 0.0055 |
+| intact | body | lookup | 0 | 9 | 4 | 0 | -0.0007 |
+| intact | body | lookup | 1 | 8 | 6 | 0 | 0.0038 |
+| intact | body | lookup | 2 | 11 | 7 | 0 | 0.0020 |
+| intact | body | lookup | 3 | 6 | 8 | 0 | 0.0009 |
+| intact | body | lookup | 4 | 8 | 3 | 0 | 0.0035 |
+| intact | body | lookup | 5 | 7 | 8 | 0 | 0.0043 |
+| intact | body | lookup | 6 | 6 | 5 | 0 | 0.0038 |
+| intact | body | lookup | 7 | 10 | 6 | 0 | 0.0003 |
+| intact | body | lookup | 8 | 9 | 7 | 0 | 0.0021 |
+| intact | body | lookup | 9 | 9 | 5 | 0 | 0.0055 |
+| intact | body | lookup | 10 | 8 | 2 | 0 | 0.0050 |
+| intact | body | lookup | 11 | 6 | 10 | 0 | 0.0012 |
+| intact | body | lookup | 12 | 9 | 9 | 0 | 0.0012 |
+| intact | body | lookup | 13 | 11 | 8 | 0 | 0.0074 |
+| intact | body | lookup | 14 | 14 | 10 | 0 | 0.0118 |
+| intact | body | game | 0 | 5 | 9 | 0 | -0.0021 |
+| intact | body | game | 1 | 6 | 7 | 0 | 0.0002 |
+| intact | body | game | 2 | 8 | 6 | 0 | -0.0010 |
+| intact | body | game | 3 | 6 | 7 | 0 | 0.0033 |
+| intact | body | game | 4 | 8 | 6 | 0 | 0.0052 |
+| intact | body | game | 5 | 8 | 8 | 0 | 0.0031 |
+| intact | body | game | 6 | 10 | 7 | 0 | 0.0058 |
+| intact | body | game | 7 | 12 | 5 | 0 | 0.0085 |
+| intact | body | game | 8 | 9 | 8 | 0 | 0.0006 |
+| intact | body | game | 9 | 15 | 6 | 0 | 0.0093 |
+| intact | body | game | 10 | 12 | 8 | 0 | 0.0031 |
+| intact | body | game | 11 | 13 | 5 | 0 | 0.0143 |
+| intact | body | game | 12 | 7 | 7 | 0 | -0.0044 |
+| intact | body | game | 13 | 9 | 10 | 0 | -0.0012 |
+| intact | body | game | 14 | 20 | 4 | 0 | 0.0227 |
+| joint64 | adapter | arithmetic | 0 | 10 | 8 | 0 | 0.0144 |
+| joint64 | adapter | arithmetic | 1 | 1 | 10 | 0 | -0.0111 |
+| joint64 | adapter | arithmetic | 2 | 3 | 8 | 0 | -0.0039 |
+| joint64 | adapter | arithmetic | 3 | 8 | 9 | 0 | 0.0018 |
+| joint64 | adapter | arithmetic | 4 | 4 | 6 | 0 | -0.0003 |
+| joint64 | adapter | arithmetic | 5 | 4 | 7 | 0 | -0.0001 |
+| joint64 | adapter | arithmetic | 6 | 9 | 9 | 0 | 0.0046 |
+| joint64 | adapter | arithmetic | 7 | 10 | 5 | 0 | 0.0033 |
+| joint64 | adapter | arithmetic | 8 | 6 | 7 | 0 | 0.0003 |
+| joint64 | adapter | arithmetic | 9 | 6 | 10 | 0 | -0.0063 |
+| joint64 | adapter | arithmetic | 10 | 7 | 10 | 0 | -0.0011 |
+| joint64 | adapter | arithmetic | 11 | 6 | 6 | 0 | -0.0039 |
+| joint64 | adapter | arithmetic | 12 | 6 | 6 | 0 | 0.0012 |
+| joint64 | adapter | arithmetic | 13 | 10 | 7 | 0 | 0.0048 |
+| joint64 | adapter | arithmetic | 14 | 20 | 4 | 0 | 0.0494 |
+| joint64 | adapter | order | 0 | 6 | 10 | 0 | -0.0045 |
+| joint64 | adapter | order | 1 | 5 | 5 | 0 | -0.0082 |
+| joint64 | adapter | order | 2 | 7 | 9 | 0 | -0.0089 |
+| joint64 | adapter | order | 3 | 6 | 6 | 0 | -0.0081 |
+| joint64 | adapter | order | 4 | 9 | 6 | 0 | 0.0023 |
+| joint64 | adapter | order | 5 | 9 | 5 | 0 | -0.0007 |
+| joint64 | adapter | order | 6 | 8 | 11 | 0 | 0.0026 |
+| joint64 | adapter | order | 7 | 7 | 7 | 0 | 0.0024 |
+| joint64 | adapter | order | 8 | 8 | 8 | 0 | 0.0074 |
+| joint64 | adapter | order | 9 | 10 | 9 | 0 | 0.0064 |
+| joint64 | adapter | order | 10 | 10 | 7 | 0 | 0.0090 |
+| joint64 | adapter | order | 11 | 10 | 10 | 0 | 0.0084 |
+| joint64 | adapter | order | 12 | 11 | 9 | 0 | 0.0026 |
+| joint64 | adapter | order | 13 | 11 | 7 | 0 | 0.0094 |
+| joint64 | adapter | order | 14 | 13 | 11 | 0 | 0.1125 |
+| joint64 | adapter | riddle | 0 | 7 | 7 | 0 | 0.0078 |
+| joint64 | adapter | riddle | 1 | 7 | 5 | 0 | 0.0020 |
+| joint64 | adapter | riddle | 2 | 4 | 7 | 0 | -0.0043 |
+| joint64 | adapter | riddle | 3 | 7 | 5 | 0 | 0.0039 |
+| joint64 | adapter | riddle | 4 | 4 | 3 | 0 | 0.0022 |
+| joint64 | adapter | riddle | 5 | 8 | 8 | 0 | -0.0032 |
+| joint64 | adapter | riddle | 6 | 2 | 9 | 0 | -0.0096 |
+| joint64 | adapter | riddle | 7 | 5 | 10 | 0 | -0.0119 |
+| joint64 | adapter | riddle | 8 | 8 | 10 | 0 | -0.0048 |
+| joint64 | adapter | riddle | 9 | 5 | 11 | 0 | -0.0036 |
+| joint64 | adapter | riddle | 10 | 6 | 14 | 0 | -0.0205 |
+| joint64 | adapter | riddle | 11 | 5 | 13 | 0 | -0.0290 |
+| joint64 | adapter | riddle | 12 | 8 | 13 | 0 | -0.0260 |
+| joint64 | adapter | riddle | 13 | 4 | 15 | 0 | -0.0336 |
+| joint64 | adapter | riddle | 14 | 11 | 13 | 0 | -0.0140 |
+| joint64 | adapter | grid | 0 | 7 | 9 | 0 | -0.0062 |
+| joint64 | adapter | grid | 1 | 5 | 10 | 0 | -0.0094 |
+| joint64 | adapter | grid | 2 | 9 | 10 | 0 | -0.0069 |
+| joint64 | adapter | grid | 3 | 4 | 9 | 0 | -0.0079 |
+| joint64 | adapter | grid | 4 | 4 | 12 | 0 | -0.0164 |
+| joint64 | adapter | grid | 5 | 7 | 9 | 0 | -0.0029 |
+| joint64 | adapter | grid | 6 | 3 | 8 | 0 | -0.0079 |
+| joint64 | adapter | grid | 7 | 7 | 11 | 0 | -0.0066 |
+| joint64 | adapter | grid | 8 | 8 | 5 | 0 | -0.0020 |
+| joint64 | adapter | grid | 9 | 5 | 9 | 0 | -0.0105 |
+| joint64 | adapter | grid | 10 | 3 | 9 | 0 | -0.0125 |
+| joint64 | adapter | grid | 11 | 4 | 12 | 0 | -0.0137 |
+| joint64 | adapter | grid | 12 | 6 | 11 | 0 | -0.0072 |
+| joint64 | adapter | grid | 13 | 9 | 9 | 0 | -0.0053 |
+| joint64 | adapter | grid | 14 | 12 | 12 | 0 | -0.0002 |
+| joint64 | adapter | reading | 0 | 6 | 10 | 0 | 0.0013 |
+| joint64 | adapter | reading | 1 | 4 | 8 | 0 | -0.0260 |
+| joint64 | adapter | reading | 2 | 6 | 8 | 0 | 0.0017 |
+| joint64 | adapter | reading | 3 | 7 | 9 | 0 | -0.0093 |
+| joint64 | adapter | reading | 4 | 4 | 8 | 0 | -0.0024 |
+| joint64 | adapter | reading | 5 | 6 | 8 | 0 | 0.0063 |
+| joint64 | adapter | reading | 6 | 8 | 4 | 0 | 0.0040 |
+| joint64 | adapter | reading | 7 | 7 | 6 | 0 | -0.0051 |
+| joint64 | adapter | reading | 8 | 8 | 5 | 0 | 0.0069 |
+| joint64 | adapter | reading | 9 | 7 | 3 | 0 | 0.0264 |
+| joint64 | adapter | reading | 10 | 9 | 3 | 0 | 0.0162 |
+| joint64 | adapter | reading | 11 | 8 | 4 | 0 | 0.0197 |
+| joint64 | adapter | reading | 12 | 10 | 4 | 0 | 0.0220 |
+| joint64 | adapter | reading | 13 | 12 | 7 | 0 | 0.0124 |
+| joint64 | adapter | reading | 14 | 11 | 13 | 0 | -0.0147 |
+| joint64 | adapter | lookup | 0 | 6 | 6 | 0 | 0.0057 |
+| joint64 | adapter | lookup | 1 | 8 | 7 | 0 | -0.0153 |
+| joint64 | adapter | lookup | 2 | 8 | 3 | 0 | 0.0125 |
+| joint64 | adapter | lookup | 3 | 8 | 6 | 0 | 0.0017 |
+| joint64 | adapter | lookup | 4 | 7 | 5 | 0 | -0.0019 |
+| joint64 | adapter | lookup | 5 | 8 | 7 | 0 | 0.0134 |
+| joint64 | adapter | lookup | 6 | 6 | 11 | 0 | -0.0076 |
+| joint64 | adapter | lookup | 7 | 7 | 7 | 0 | 0.0050 |
+| joint64 | adapter | lookup | 8 | 6 | 6 | 0 | -0.0023 |
+| joint64 | adapter | lookup | 9 | 8 | 10 | 0 | -0.0071 |
+| joint64 | adapter | lookup | 10 | 6 | 9 | 0 | -0.0065 |
+| joint64 | adapter | lookup | 11 | 3 | 11 | 0 | -0.0229 |
+| joint64 | adapter | lookup | 12 | 3 | 13 | 0 | -0.0168 |
+| joint64 | adapter | lookup | 13 | 6 | 14 | 0 | -0.0273 |
+| joint64 | adapter | lookup | 14 | 9 | 15 | 0 | -0.0508 |
+| joint64 | adapter | game | 0 | 8 | 4 | 0 | 0.0025 |
+| joint64 | adapter | game | 1 | 10 | 4 | 0 | 0.0019 |
+| joint64 | adapter | game | 2 | 8 | 5 | 0 | 0.0005 |
+| joint64 | adapter | game | 3 | 7 | 5 | 0 | -0.0016 |
+| joint64 | adapter | game | 4 | 6 | 6 | 0 | -0.0031 |
+| joint64 | adapter | game | 5 | 7 | 9 | 0 | -0.0063 |
+| joint64 | adapter | game | 6 | 7 | 7 | 0 | 0.0014 |
+| joint64 | adapter | game | 7 | 4 | 4 | 0 | -0.0003 |
+| joint64 | adapter | game | 8 | 7 | 5 | 0 | 0.0015 |
+| joint64 | adapter | game | 9 | 8 | 5 | 0 | 0.0001 |
+| joint64 | adapter | game | 10 | 9 | 5 | 0 | 0.0016 |
+| joint64 | adapter | game | 11 | 9 | 6 | 0 | 0.0023 |
+| joint64 | adapter | game | 12 | 7 | 4 | 0 | 0.0016 |
+| joint64 | adapter | game | 13 | 8 | 6 | 0 | 0.0014 |
+| joint64 | adapter | game | 14 | 13 | 11 | 0 | 0.0016 |
+| joint64 | body | arithmetic | 0 | 6 | 5 | 0 | 0.0022 |
+| joint64 | body | arithmetic | 1 | 4 | 1 | 0 | 0.0028 |
+| joint64 | body | arithmetic | 2 | 13 | 3 | 0 | 0.0066 |
+| joint64 | body | arithmetic | 3 | 9 | 5 | 0 | 0.0012 |
+| joint64 | body | arithmetic | 4 | 9 | 5 | 0 | 0.0009 |
+| joint64 | body | arithmetic | 5 | 7 | 6 | 0 | 0.0004 |
+| joint64 | body | arithmetic | 6 | 9 | 5 | 0 | 0.0071 |
+| joint64 | body | arithmetic | 7 | 6 | 3 | 0 | 0.0012 |
+| joint64 | body | arithmetic | 8 | 11 | 3 | 0 | 0.0090 |
+| joint64 | body | arithmetic | 9 | 6 | 3 | 0 | 0.0002 |
+| joint64 | body | arithmetic | 10 | 5 | 7 | 0 | 0.0026 |
+| joint64 | body | arithmetic | 11 | 8 | 6 | 0 | 0.0018 |
+| joint64 | body | arithmetic | 12 | 15 | 4 | 0 | 0.0114 |
+| joint64 | body | arithmetic | 13 | 13 | 4 | 0 | 0.0116 |
+| joint64 | body | arithmetic | 14 | 19 | 5 | 0 | 0.0253 |
+| joint64 | body | order | 0 | 5 | 9 | 0 | -0.0026 |
+| joint64 | body | order | 1 | 10 | 6 | 0 | 0.0016 |
+| joint64 | body | order | 2 | 8 | 8 | 0 | -0.0026 |
+| joint64 | body | order | 3 | 9 | 8 | 0 | 0.0028 |
+| joint64 | body | order | 4 | 12 | 6 | 0 | 0.0068 |
+| joint64 | body | order | 5 | 12 | 11 | 0 | 0.0134 |
+| joint64 | body | order | 6 | 12 | 10 | 0 | 0.0111 |
+| joint64 | body | order | 7 | 12 | 7 | 0 | 0.0066 |
+| joint64 | body | order | 8 | 11 | 6 | 0 | 0.0079 |
+| joint64 | body | order | 9 | 10 | 6 | 0 | 0.0051 |
+| joint64 | body | order | 10 | 11 | 4 | 0 | 0.0052 |
+| joint64 | body | order | 11 | 13 | 8 | 0 | 0.0143 |
+| joint64 | body | order | 12 | 12 | 8 | 0 | 0.0112 |
+| joint64 | body | order | 13 | 14 | 10 | 0 | 0.0315 |
+| joint64 | body | order | 14 | 14 | 10 | 0 | 0.0971 |
+| joint64 | body | riddle | 0 | 6 | 4 | 0 | 0.0022 |
+| joint64 | body | riddle | 1 | 7 | 5 | 0 | 0.0016 |
+| joint64 | body | riddle | 2 | 6 | 7 | 0 | -0.0018 |
+| joint64 | body | riddle | 3 | 5 | 12 | 0 | -0.0041 |
+| joint64 | body | riddle | 4 | 3 | 9 | 0 | -0.0034 |
+| joint64 | body | riddle | 5 | 9 | 5 | 0 | 0.0038 |
+| joint64 | body | riddle | 6 | 8 | 7 | 0 | 0.0006 |
+| joint64 | body | riddle | 7 | 8 | 8 | 0 | 0.0024 |
+| joint64 | body | riddle | 8 | 7 | 9 | 0 | -0.0048 |
+| joint64 | body | riddle | 9 | 6 | 6 | 0 | -0.0010 |
+| joint64 | body | riddle | 10 | 6 | 8 | 0 | -0.0055 |
+| joint64 | body | riddle | 11 | 7 | 14 | 0 | -0.0100 |
+| joint64 | body | riddle | 12 | 8 | 11 | 0 | -0.0084 |
+| joint64 | body | riddle | 13 | 8 | 11 | 0 | -0.0077 |
+| joint64 | body | riddle | 14 | 9 | 15 | 0 | -0.0067 |
+| joint64 | body | grid | 0 | 8 | 3 | 0 | 0.0020 |
+| joint64 | body | grid | 1 | 6 | 5 | 0 | 0.0038 |
+| joint64 | body | grid | 2 | 5 | 7 | 0 | -0.0010 |
+| joint64 | body | grid | 3 | 9 | 5 | 0 | 0.0049 |
+| joint64 | body | grid | 4 | 7 | 5 | 0 | 0.0023 |
+| joint64 | body | grid | 5 | 7 | 7 | 0 | -0.0010 |
+| joint64 | body | grid | 6 | 5 | 8 | 0 | 0.0001 |
+| joint64 | body | grid | 7 | 8 | 10 | 0 | -0.0020 |
+| joint64 | body | grid | 8 | 10 | 8 | 0 | 0.0001 |
+| joint64 | body | grid | 9 | 7 | 6 | 0 | -0.0002 |
+| joint64 | body | grid | 10 | 7 | 7 | 0 | -0.0037 |
+| joint64 | body | grid | 11 | 6 | 7 | 0 | 0.0022 |
+| joint64 | body | grid | 12 | 5 | 10 | 0 | -0.0072 |
+| joint64 | body | grid | 13 | 8 | 10 | 0 | -0.0069 |
+| joint64 | body | grid | 14 | 9 | 15 | 0 | -0.0096 |
+| joint64 | body | reading | 0 | 8 | 2 | 0 | 0.0037 |
+| joint64 | body | reading | 1 | 9 | 3 | 0 | 0.0039 |
+| joint64 | body | reading | 2 | 6 | 7 | 0 | 0.0030 |
+| joint64 | body | reading | 3 | 12 | 6 | 0 | 0.0087 |
+| joint64 | body | reading | 4 | 5 | 5 | 0 | 0.0008 |
+| joint64 | body | reading | 5 | 8 | 3 | 0 | 0.0011 |
+| joint64 | body | reading | 6 | 8 | 8 | 0 | 0.0018 |
+| joint64 | body | reading | 7 | 10 | 5 | 0 | 0.0080 |
+| joint64 | body | reading | 8 | 10 | 2 | 0 | 0.0033 |
+| joint64 | body | reading | 9 | 9 | 4 | 0 | 0.0095 |
+| joint64 | body | reading | 10 | 11 | 3 | 0 | 0.0091 |
+| joint64 | body | reading | 11 | 12 | 3 | 0 | 0.0115 |
+| joint64 | body | reading | 12 | 12 | 3 | 0 | 0.0067 |
+| joint64 | body | reading | 13 | 13 | 3 | 0 | 0.0127 |
+| joint64 | body | reading | 14 | 16 | 8 | 0 | 0.0096 |
+| joint64 | body | lookup | 0 | 9 | 3 | 0 | 0.0037 |
+| joint64 | body | lookup | 1 | 6 | 6 | 0 | 0.0052 |
+| joint64 | body | lookup | 2 | 9 | 5 | 0 | -0.0014 |
+| joint64 | body | lookup | 3 | 5 | 6 | 0 | -0.0001 |
+| joint64 | body | lookup | 4 | 9 | 4 | 0 | 0.0004 |
+| joint64 | body | lookup | 5 | 7 | 7 | 0 | -0.0012 |
+| joint64 | body | lookup | 6 | 7 | 9 | 0 | -0.0023 |
+| joint64 | body | lookup | 7 | 9 | 4 | 0 | 0.0037 |
+| joint64 | body | lookup | 8 | 11 | 3 | 0 | 0.0113 |
+| joint64 | body | lookup | 9 | 9 | 3 | 0 | 0.0057 |
+| joint64 | body | lookup | 10 | 12 | 4 | 0 | 0.0096 |
+| joint64 | body | lookup | 11 | 11 | 2 | 0 | 0.0050 |
+| joint64 | body | lookup | 12 | 13 | 6 | 0 | 0.0044 |
+| joint64 | body | lookup | 13 | 13 | 4 | 0 | 0.0109 |
+| joint64 | body | lookup | 14 | 16 | 8 | 0 | 0.0046 |
+| joint64 | body | game | 0 | 9 | 2 | 0 | 0.0026 |
+| joint64 | body | game | 1 | 9 | 5 | 0 | 0.0050 |
+| joint64 | body | game | 2 | 8 | 4 | 0 | 0.0013 |
+| joint64 | body | game | 3 | 10 | 1 | 0 | 0.0082 |
+| joint64 | body | game | 4 | 9 | 6 | 0 | 0.0047 |
+| joint64 | body | game | 5 | 6 | 7 | 0 | 0.0014 |
+| joint64 | body | game | 6 | 11 | 4 | 0 | 0.0061 |
+| joint64 | body | game | 7 | 7 | 4 | 0 | 0.0034 |
+| joint64 | body | game | 8 | 9 | 4 | 0 | 0.0071 |
+| joint64 | body | game | 9 | 13 | 5 | 0 | 0.0135 |
+| joint64 | body | game | 10 | 12 | 4 | 0 | 0.0097 |
+| joint64 | body | game | 11 | 11 | 3 | 0 | 0.0051 |
+| joint64 | body | game | 12 | 14 | 5 | 0 | 0.0125 |
+| joint64 | body | game | 13 | 13 | 5 | 0 | 0.0143 |
+| joint64 | body | game | 14 | 18 | 6 | 0 | 0.0130 |
+
+Time covers the full probe including layer swaps and repeated passes. RSS is peak process memory. These timings do not predict deployment latency.
+
+| Model | Weights | Seconds | RSS MiB |
+|---|---|---:|---:|
+| intact | adapter | 44.9 | 795.6 |
+| intact | body | 42.8 | 795.8 |
+| intact | restore | 44.9 | 795.7 |
+| joint64 | adapter | 40.0 | 745.0 |
+| joint64 | body | 38.6 | 738.9 |
+| joint64 | restore | 40.5 | 745.0 |
+
+**Can one small layer learn when to act from teacher decisions?** [Protocol](ACTIVATIONS.md#can-one-small-layer-learn-when-to-act-from-teacher-decisions).
+
+<a id="can-one-small-layer-learn-when-to-act-from-teacher-decisions"></a>
+
+Each projection reads one block and maps 2,816 coordinates to nine actions. Selected uses direct teacher targets at the layer chosen by swaps. Last uses direct targets at block 14. Shuffled permutes the direct targets. Long uses the longer teacher’s targets at the same selected site. Free uses the previous generation system with 24 tokens per turn, including the earlier combined repair at 431 MB. The evaluation excludes all examples used for the fits. Only restored action layers appear in the performance tables.
+
+| Model | Direct training turns | Long training turns | Selected block | Parameters | Bytes |
+|---|---:|---:|---:|---:|---:|
+| intact | 372 | 336 | 13 | 1046641673 | 490141480 |
+| joint64 | 372 | 336 | 10 | 908183561 | 430575400 |
+
+Same-direct and same-long fit only the 324 turns with valid actions from both teachers. Last-long moves the second fit to block 14. Permuted shuffles longer teacher actions only among turns in the same skill and stage. These controls use the same 324 inputs.
+
+Decisions out of 48 per skill. The learned action layers have nine possible outputs for every turn. No task labels or legal-move masks accompany the prompts. Each teacher and the free controls generate text.
+
+| Model | Weights | Panel | arithmetic | order | riddle | grid | reading | lookup | game |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| intact | free | fresh | 0 | 14 | 0 | 0 | 5 | 0 | 0 |
+| intact | free | reworded | 0 | 9 | 4 | 0 | 12 | 0 | 0 |
+| intact | same-direct | fresh | 24 | 25 | 24 | 14 | 33 | 19 | 24 |
+| intact | same-direct | reworded | 21 | 20 | 24 | 24 | 28 | 9 | 16 |
+| intact | same-long | fresh | 36 | 26 | 32 | 19 | 34 | 21 | 23 |
+| intact | same-long | reworded | 24 | 25 | 30 | 24 | 27 | 8 | 17 |
+| intact | last-long | fresh | 39 | 24 | 28 | 23 | 26 | 18 | 26 |
+| intact | last-long | reworded | 36 | 23 | 32 | 24 | 20 | 11 | 15 |
+| intact | permuted | fresh | 34 | 24 | 24 | 22 | 11 | 12 | 18 |
+| intact | permuted | reworded | 0 | 24 | 24 | 24 | 15 | 7 | 8 |
+| intact | selected | fresh | 24 | 24 | 24 | 24 | 34 | 19 | 23 |
+| intact | selected | reworded | 24 | 21 | 24 | 24 | 28 | 8 | 17 |
+| intact | last | fresh | 24 | 26 | 24 | 24 | 26 | 18 | 26 |
+| intact | last | reworded | 24 | 24 | 24 | 24 | 22 | 8 | 16 |
+| intact | shuffled | fresh | 24 | 22 | 22 | 23 | 16 | 1 | 0 |
+| intact | shuffled | reworded | 24 | 24 | 24 | 0 | 11 | 0 | 0 |
+| intact | long | fresh | 36 | 26 | 33 | 21 | 35 | 21 | 23 |
+| intact | long | reworded | 24 | 24 | 30 | 24 | 29 | 10 | 17 |
+| joint64 | selected | fresh | 24 | 19 | 24 | 24 | 27 | 13 | 21 |
+| joint64 | selected | reworded | 24 | 22 | 24 | 24 | 25 | 7 | 13 |
+| joint64 | last | fresh | 24 | 24 | 24 | 24 | 28 | 16 | 19 |
+| joint64 | last | reworded | 17 | 22 | 24 | 24 | 20 | 10 | 13 |
+| joint64 | shuffled | fresh | 24 | 17 | 24 | 24 | 15 | 1 | 0 |
+| joint64 | shuffled | reworded | 15 | 17 | 23 | 0 | 10 | 0 | 0 |
+| joint64 | long | fresh | 35 | 22 | 31 | 24 | 38 | 16 | 23 |
+| joint64 | long | reworded | 13 | 24 | 35 | 24 | 28 | 8 | 15 |
+
+Both variants correct out of 24 pairs. Fresh changes the examples. Reworded asks the same new questions after a language or presentation change.
+
+| Model | Weights | Panel | arithmetic | order | riddle | grid | reading | lookup | game |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| intact | free | fresh | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
+| intact | free | reworded | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| intact | same-direct | fresh | 0 | 5 | 0 | 0 | 9 | 5 | 4 |
+| intact | same-direct | reworded | 0 | 4 | 0 | 0 | 6 | 1 | 4 |
+| intact | same-long | fresh | 12 | 6 | 10 | 0 | 10 | 6 | 5 |
+| intact | same-long | reworded | 0 | 1 | 6 | 0 | 5 | 0 | 4 |
+| intact | last-long | fresh | 15 | 3 | 4 | 0 | 6 | 4 | 7 |
+| intact | last-long | reworded | 12 | 0 | 8 | 0 | 1 | 3 | 3 |
+| intact | permuted | fresh | 10 | 2 | 2 | 0 | 1 | 0 | 1 |
+| intact | permuted | reworded | 0 | 2 | 1 | 0 | 0 | 0 | 0 |
+| intact | selected | fresh | 0 | 5 | 0 | 0 | 10 | 5 | 4 |
+| intact | selected | reworded | 0 | 2 | 0 | 0 | 6 | 0 | 4 |
+| intact | last | fresh | 0 | 3 | 0 | 0 | 5 | 5 | 6 |
+| intact | last | reworded | 0 | 0 | 0 | 0 | 3 | 1 | 4 |
+| intact | shuffled | fresh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| intact | shuffled | reworded | 0 | 2 | 0 | 0 | 1 | 0 | 0 |
+| intact | long | fresh | 12 | 6 | 10 | 0 | 11 | 6 | 5 |
+| intact | long | reworded | 0 | 0 | 6 | 0 | 6 | 3 | 4 |
+| joint64 | selected | fresh | 0 | 2 | 0 | 0 | 5 | 1 | 5 |
+| joint64 | selected | reworded | 0 | 6 | 0 | 0 | 3 | 2 | 2 |
+| joint64 | last | fresh | 0 | 4 | 0 | 0 | 6 | 4 | 3 |
+| joint64 | last | reworded | 0 | 4 | 0 | 0 | 1 | 2 | 1 |
+| joint64 | shuffled | fresh | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| joint64 | shuffled | reworded | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| joint64 | long | fresh | 11 | 2 | 8 | 0 | 14 | 4 | 5 |
+| joint64 | long | reworded | 0 | 0 | 11 | 0 | 6 | 2 | 3 |
+
+Interactive tasks require an independent opening. Each successful opening leads to two possible continuations.
+
+| Model | Weights | Panel | Skill | Openings | Right | Pairs |
+|---|---|---|---|---:|---:|---:|
+| intact | free | fresh | lookup | 0 | 0 | 0 |
+| intact | free | fresh | game | 0 | 0 | 0 |
+| intact | free | reworded | lookup | 0 | 0 | 0 |
+| intact | free | reworded | game | 0 | 0 | 0 |
+| intact | same-direct | fresh | lookup | 15 | 19 | 5 |
+| intact | same-direct | fresh | game | 20 | 24 | 4 |
+| intact | same-direct | reworded | lookup | 8 | 9 | 1 |
+| intact | same-direct | reworded | game | 16 | 16 | 4 |
+| intact | same-long | fresh | lookup | 15 | 21 | 6 |
+| intact | same-long | fresh | game | 20 | 23 | 5 |
+| intact | same-long | reworded | lookup | 8 | 8 | 0 |
+| intact | same-long | reworded | game | 16 | 17 | 4 |
+| intact | last-long | fresh | lookup | 14 | 18 | 4 |
+| intact | last-long | fresh | game | 20 | 26 | 7 |
+| intact | last-long | reworded | lookup | 8 | 11 | 3 |
+| intact | last-long | reworded | game | 14 | 15 | 3 |
+| intact | permuted | fresh | lookup | 16 | 12 | 0 |
+| intact | permuted | fresh | game | 18 | 18 | 1 |
+| intact | permuted | reworded | lookup | 13 | 7 | 0 |
+| intact | permuted | reworded | game | 11 | 8 | 0 |
+| intact | selected | fresh | lookup | 15 | 19 | 5 |
+| intact | selected | fresh | game | 20 | 23 | 4 |
+| intact | selected | reworded | lookup | 8 | 8 | 0 |
+| intact | selected | reworded | game | 15 | 17 | 4 |
+| intact | last | fresh | lookup | 14 | 18 | 5 |
+| intact | last | fresh | game | 20 | 26 | 6 |
+| intact | last | reworded | lookup | 7 | 8 | 1 |
+| intact | last | reworded | game | 15 | 16 | 4 |
+| intact | shuffled | fresh | lookup | 1 | 1 | 0 |
+| intact | shuffled | fresh | game | 1 | 0 | 0 |
+| intact | shuffled | reworded | lookup | 0 | 0 | 0 |
+| intact | shuffled | reworded | game | 0 | 0 | 0 |
+| intact | long | fresh | lookup | 15 | 21 | 6 |
+| intact | long | fresh | game | 20 | 23 | 5 |
+| intact | long | reworded | lookup | 7 | 10 | 3 |
+| intact | long | reworded | game | 16 | 17 | 4 |
+| joint64 | selected | fresh | lookup | 13 | 13 | 1 |
+| joint64 | selected | fresh | game | 19 | 21 | 5 |
+| joint64 | selected | reworded | lookup | 6 | 7 | 2 |
+| joint64 | selected | reworded | game | 14 | 13 | 2 |
+| joint64 | last | fresh | lookup | 13 | 16 | 4 |
+| joint64 | last | fresh | game | 19 | 19 | 3 |
+| joint64 | last | reworded | lookup | 9 | 10 | 2 |
+| joint64 | last | reworded | game | 14 | 13 | 1 |
+| joint64 | shuffled | fresh | lookup | 1 | 1 | 0 |
+| joint64 | shuffled | fresh | game | 0 | 0 | 0 |
+| joint64 | shuffled | reworded | lookup | 0 | 0 | 0 |
+| joint64 | shuffled | reworded | game | 0 | 0 | 0 |
+| joint64 | long | fresh | lookup | 13 | 16 | 4 |
+| joint64 | long | fresh | game | 19 | 23 | 5 |
+| joint64 | long | reworded | lookup | 6 | 8 | 2 |
+| joint64 | long | reworded | game | 14 | 15 | 3 |
+
+Same-long compared with three controls on the identical training turns. Lost and Gained are individual decisions. Low and High are 95% bootstrap limits for the net change from 2,000 draws of whole pairs per skill. Pair losses and gains require both variants. These exploratory comparisons reuse families across phrasings.
+
+| Model | Panel | Skill | Against | Lost | Gained | Net | Low | High | Pairs lost | Pairs gained |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| intact | fresh | arithmetic | same-direct | 0 | 12 | 12 | 7 | 17 | 0 | 12 |
+| intact | fresh | order | same-direct | 6 | 7 | 1 | -4 | 6 | 2 | 3 |
+| intact | fresh | riddle | same-direct | 10 | 18 | 8 | 2 | 14 | 0 | 10 |
+| intact | fresh | grid | same-direct | 1 | 6 | 5 | 0 | 10 | 0 | 0 |
+| intact | fresh | reading | same-direct | 2 | 3 | 1 | -3 | 5 | 2 | 3 |
+| intact | fresh | lookup | same-direct | 1 | 3 | 2 | -2 | 6 | 1 | 2 |
+| intact | fresh | game | same-direct | 2 | 1 | -1 | -5 | 2 | 0 | 1 |
+| intact | fresh | arithmetic | last-long | 3 | 0 | -3 | -6 | 0 | 3 | 0 |
+| intact | fresh | order | last-long | 6 | 8 | 2 | -4 | 8 | 2 | 5 |
+| intact | fresh | riddle | last-long | 8 | 12 | 4 | -3 | 10 | 2 | 8 |
+| intact | fresh | grid | last-long | 23 | 19 | -4 | -8 | 0 | 0 | 0 |
+| intact | fresh | reading | last-long | 1 | 9 | 8 | 4 | 13 | 0 | 4 |
+| intact | fresh | lookup | last-long | 0 | 3 | 3 | 0 | 7 | 0 | 2 |
+| intact | fresh | game | last-long | 4 | 1 | -3 | -6 | 0 | 2 | 0 |
+| intact | fresh | arithmetic | permuted | 12 | 14 | 2 | -6 | 10 | 7 | 9 |
+| intact | fresh | order | permuted | 8 | 10 | 2 | -4 | 8 | 1 | 5 |
+| intact | fresh | riddle | permuted | 10 | 18 | 8 | 1 | 15 | 1 | 9 |
+| intact | fresh | grid | permuted | 5 | 2 | -3 | -8 | 2 | 0 | 0 |
+| intact | fresh | reading | permuted | 3 | 26 | 23 | 16 | 29 | 1 | 10 |
+| intact | fresh | lookup | permuted | 8 | 17 | 9 | 0 | 18 | 0 | 6 |
+| intact | fresh | game | permuted | 7 | 12 | 5 | -4 | 14 | 1 | 5 |
+| intact | reworded | arithmetic | same-direct | 19 | 22 | 3 | 0 | 6 | 0 | 0 |
+| intact | reworded | order | same-direct | 6 | 11 | 5 | -2 | 11 | 4 | 1 |
+| intact | reworded | riddle | same-direct | 16 | 22 | 6 | 2 | 10 | 0 | 6 |
+| intact | reworded | grid | same-direct | 24 | 24 | 0 | 0 | 0 | 0 | 0 |
+| intact | reworded | reading | same-direct | 2 | 1 | -1 | -4 | 2 | 2 | 1 |
+| intact | reworded | lookup | same-direct | 3 | 2 | -1 | -3 | 0 | 1 | 0 |
+| intact | reworded | game | same-direct | 1 | 2 | 1 | -2 | 4 | 0 | 0 |
+| intact | reworded | arithmetic | last-long | 22 | 10 | -12 | -17 | -7 | 12 | 0 |
+| intact | reworded | order | last-long | 3 | 5 | 2 | 0 | 5 | 0 | 1 |
+| intact | reworded | riddle | last-long | 3 | 1 | -2 | -6 | 2 | 3 | 1 |
+| intact | reworded | grid | last-long | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| intact | reworded | reading | last-long | 4 | 11 | 7 | 2 | 12 | 0 | 4 |
+| intact | reworded | lookup | last-long | 5 | 2 | -3 | -7 | 1 | 3 | 0 |
+| intact | reworded | game | last-long | 4 | 6 | 2 | -6 | 9 | 1 | 2 |
+| intact | reworded | arithmetic | permuted | 0 | 24 | 24 | 24 | 24 | 0 | 0 |
+| intact | reworded | order | permuted | 3 | 4 | 1 | -4 | 6 | 2 | 1 |
+| intact | reworded | riddle | permuted | 6 | 12 | 6 | 1 | 12 | 1 | 6 |
+| intact | reworded | grid | permuted | 24 | 24 | 0 | 0 | 0 | 0 | 0 |
+| intact | reworded | reading | permuted | 4 | 16 | 12 | 6 | 18 | 0 | 5 |
+| intact | reworded | lookup | permuted | 5 | 6 | 1 | -6 | 7 | 0 | 0 |
+| intact | reworded | game | permuted | 5 | 14 | 9 | 0 | 18 | 0 | 4 |
+
+Overlap with the teacher on the same decisions. Extras do not cancel missed teacher successes.
+
+Site selection on the training cases. Count pairs where a swap raised the teacher’s preferred margin in both directions or lowered it in both directions. The last block is excluded from selection.
+
+| Model | Block | Changes | Toward | Away | Net | Used |
+|---|---:|---:|---:|---:|---:|---:|
+| intact | 0 | 77 | 18 | 27 | -9 |  |
+| intact | 1 | 77 | 19 | 25 | -6 |  |
+| intact | 2 | 77 | 16 | 20 | -4 |  |
+| intact | 3 | 77 | 21 | 21 | 0 |  |
+| intact | 4 | 77 | 21 | 23 | -2 |  |
+| intact | 5 | 77 | 23 | 26 | -3 |  |
+| intact | 6 | 77 | 22 | 23 | -1 |  |
+| intact | 7 | 77 | 28 | 30 | -2 |  |
+| intact | 8 | 77 | 30 | 24 | 6 |  |
+| intact | 9 | 77 | 30 | 26 | 4 |  |
+| intact | 10 | 77 | 25 | 25 | 0 |  |
+| intact | 11 | 77 | 34 | 23 | 11 |  |
+| intact | 12 | 77 | 35 | 24 | 11 |  |
+| intact | 13 | 77 | 40 | 23 | 17 | yes |
+| intact | 14 | 77 | 45 | 32 | 13 |  |
+| joint64 | 0 | 77 | 23 | 23 | 0 |  |
+| joint64 | 1 | 77 | 21 | 18 | 3 |  |
+| joint64 | 2 | 77 | 24 | 19 | 5 |  |
+| joint64 | 3 | 77 | 23 | 19 | 4 |  |
+| joint64 | 4 | 77 | 21 | 19 | 2 |  |
+| joint64 | 5 | 77 | 26 | 23 | 3 |  |
+| joint64 | 6 | 77 | 24 | 29 | -5 |  |
+| joint64 | 7 | 77 | 20 | 16 | 4 |  |
+| joint64 | 8 | 77 | 25 | 20 | 5 |  |
+| joint64 | 9 | 77 | 28 | 23 | 5 |  |
+| joint64 | 10 | 77 | 26 | 20 | 6 | yes |
+| joint64 | 11 | 77 | 23 | 28 | -5 |  |
+| joint64 | 12 | 77 | 23 | 24 | -1 |  |
+| joint64 | 13 | 77 | 32 | 26 | 6 |  |
+| joint64 | 14 | 77 | 38 | 39 | -1 |  |
+
+Timing includes repeated inferences and excludes loading. The full vocabulary projection is still computed. RSS is peak host process memory. Bytes include one action file, the body and its adapter. There is no stored evidence controller in this variant.
+
+| Model | Weights | Panel | Initial | Follow-ups | Seconds | RSS MiB |
+|---|---|---|---:|---:|---:|---:|
+| intact | same-direct | fresh | 288 | 70 | 3.09 | 795.8 |
+| intact | same-direct | reworded | 288 | 48 | 2.90 | 795.7 |
+| intact | same-long | fresh | 288 | 70 | 3.08 | 795.5 |
+| intact | same-long | reworded | 288 | 48 | 2.91 | 795.7 |
+| intact | last-long | fresh | 288 | 68 | 3.07 | 795.7 |
+| intact | last-long | reworded | 288 | 44 | 2.86 | 795.8 |
+| intact | permuted | fresh | 288 | 68 | 3.08 | 795.7 |
+| intact | permuted | reworded | 288 | 48 | 2.95 | 795.6 |
+| intact | restore | fresh | 288 | 70 | 3.13 | 795.6 |
+| intact | restore | reworded | 288 | 48 | 2.89 | 795.7 |
+| intact | selected | fresh | 288 | 70 | 3.14 | 795.7 |
+| intact | selected | reworded | 288 | 46 | 2.89 | 795.8 |
+| intact | last | fresh | 288 | 68 | 3.09 | 795.7 |
+| intact | last | reworded | 288 | 44 | 2.86 | 795.8 |
+| intact | shuffled | fresh | 288 | 4 | 2.51 | 795.8 |
+| intact | shuffled | reworded | 288 | 0 | 2.37 | 795.6 |
+| intact | long | fresh | 288 | 70 | 3.10 | 795.8 |
+| intact | long | reworded | 288 | 46 | 2.90 | 795.8 |
+| intact | restore | fresh | 288 | 70 | 3.09 | 795.8 |
+| intact | restore | reworded | 288 | 46 | 2.89 | 795.8 |
+| joint64 | selected | fresh | 288 | 64 | 2.78 | 744.8 |
+| joint64 | selected | reworded | 288 | 40 | 2.61 | 744.8 |
+| joint64 | last | fresh | 288 | 64 | 2.80 | 744.8 |
+| joint64 | last | reworded | 288 | 46 | 2.66 | 744.9 |
+| joint64 | shuffled | fresh | 288 | 2 | 2.25 | 744.9 |
+| joint64 | shuffled | reworded | 288 | 0 | 2.11 | 744.9 |
+| joint64 | long | fresh | 288 | 64 | 2.74 | 745.1 |
+| joint64 | long | reworded | 288 | 40 | 2.54 | 744.9 |
+| joint64 | restore | fresh | 288 | 64 | 2.74 | 745.0 |
+| joint64 | restore | reworded | 288 | 40 | 2.56 | 745.1 |
+
+**Did the student compare tile counts or learn a shortcut?** [Protocol](ACTIVATIONS.md#did-the-student-compare-tile-counts-or-learn-a-shortcut).
+
+<a id="did-the-student-compare-tile-counts-or-learn-a-shortcut"></a>
+
+The removal-only rule answers YES when at most nine tiles were removed. This simple explanation was investigated after seeing the initial scores. Only the training examples set the threshold. Pairs counts both correct, Changed counts different answers within a pair and Agree counts individual answers identical to the rule.
+
+| Model | Weights | Panel | Questions | Right | Pairs | Changed | Agree |
+|---|---|---|---:|---:|---:|---:|---:|
+| rule | removed | initial | 48 | 38 | 14 | 14 | 48 |
+| rule | removed | fresh | 48 | 36 | 12 | 12 | 48 |
+| rule | removed | reworded | 48 | 36 | 12 | 12 | 48 |
+| intact | same-direct | fresh | 48 | 24 | 0 | 0 | 36 |
+| intact | same-direct | reworded | 48 | 21 | 0 | 3 | 29 |
+| intact | same-long | fresh | 48 | 36 | 12 | 12 | 48 |
+| intact | same-long | reworded | 48 | 24 | 0 | 0 | 12 |
+| intact | last-long | fresh | 48 | 39 | 15 | 15 | 45 |
+| intact | last-long | reworded | 48 | 36 | 12 | 12 | 42 |
+| intact | permuted | fresh | 48 | 34 | 10 | 10 | 22 |
+| intact | permuted | reworded | 48 | 0 | 0 | 2 | 0 |
+
+On the counterfactual tests, each pair changes a single number. Changing red, blue or the threshold must reverse the conclusion with the removal count fixed. The other conditions move the removal count across nine while the conclusion stays YES, switches or stays NO. Every control uses the same frozen files.
+
+| Model | Weights | Panel | Change | Questions | Right | Pairs | Changed | Agree |
+|---|---|---|---|---:|---:|---:|---:|---:|
+| rule | removed | fresh | red | 96 | 48 | 0 | 0 | 96 |
+| rule | removed | fresh | blue | 96 | 48 | 0 | 0 | 96 |
+| rule | removed | fresh | threshold | 96 | 48 | 0 | 0 | 96 |
+| rule | removed | fresh | same yes | 48 | 24 | 0 | 24 | 48 |
+| rule | removed | fresh | switch | 48 | 48 | 24 | 24 | 48 |
+| rule | removed | fresh | same no | 48 | 24 | 0 | 24 | 48 |
+| rule | removed | reworded | red | 96 | 48 | 0 | 0 | 96 |
+| rule | removed | reworded | blue | 96 | 48 | 0 | 0 | 96 |
+| rule | removed | reworded | threshold | 96 | 48 | 0 | 0 | 96 |
+| rule | removed | reworded | same yes | 48 | 24 | 0 | 24 | 48 |
+| rule | removed | reworded | switch | 48 | 48 | 24 | 24 | 48 |
+| rule | removed | reworded | same no | 48 | 24 | 0 | 24 | 48 |
+| intact | same-direct | fresh | red | 96 | 48 | 0 | 0 | 48 |
+| intact | same-direct | fresh | blue | 96 | 48 | 0 | 0 | 48 |
+| intact | same-direct | fresh | threshold | 96 | 48 | 0 | 0 | 48 |
+| intact | same-direct | fresh | same yes | 48 | 0 | 0 | 0 | 24 |
+| intact | same-direct | fresh | switch | 48 | 24 | 0 | 0 | 24 |
+| intact | same-direct | fresh | same no | 48 | 48 | 24 | 0 | 24 |
+| intact | same-direct | reworded | red | 96 | 51 | 5 | 7 | 43 |
+| intact | same-direct | reworded | blue | 96 | 45 | 1 | 5 | 51 |
+| intact | same-direct | reworded | threshold | 96 | 41 | 0 | 7 | 51 |
+| intact | same-direct | reworded | same yes | 48 | 4 | 0 | 4 | 22 |
+| intact | same-direct | reworded | switch | 48 | 24 | 2 | 4 | 24 |
+| intact | same-direct | reworded | same no | 48 | 39 | 17 | 5 | 25 |
+| intact | same-long | fresh | red | 96 | 48 | 3 | 6 | 90 |
+| intact | same-long | fresh | blue | 96 | 47 | 1 | 3 | 93 |
+| intact | same-long | fresh | threshold | 96 | 49 | 1 | 1 | 93 |
+| intact | same-long | fresh | same yes | 48 | 25 | 1 | 23 | 47 |
+| intact | same-long | fresh | switch | 48 | 46 | 22 | 22 | 46 |
+| intact | same-long | fresh | same no | 48 | 24 | 1 | 22 | 46 |
+| intact | same-long | reworded | red | 96 | 48 | 0 | 0 | 48 |
+| intact | same-long | reworded | blue | 96 | 48 | 0 | 0 | 48 |
+| intact | same-long | reworded | threshold | 96 | 48 | 0 | 0 | 48 |
+| intact | same-long | reworded | same yes | 48 | 48 | 24 | 0 | 24 |
+| intact | same-long | reworded | switch | 48 | 24 | 0 | 0 | 24 |
+| intact | same-long | reworded | same no | 48 | 0 | 0 | 0 | 24 |
+| intact | last-long | fresh | red | 96 | 48 | 3 | 6 | 88 |
+| intact | last-long | fresh | blue | 96 | 49 | 2 | 3 | 91 |
+| intact | last-long | fresh | threshold | 96 | 47 | 1 | 3 | 91 |
+| intact | last-long | fresh | same yes | 48 | 25 | 1 | 23 | 47 |
+| intact | last-long | fresh | switch | 48 | 45 | 21 | 21 | 45 |
+| intact | last-long | fresh | same no | 48 | 24 | 1 | 22 | 46 |
+| intact | last-long | reworded | red | 96 | 45 | 4 | 15 | 79 |
+| intact | last-long | reworded | blue | 96 | 53 | 6 | 7 | 81 |
+| intact | last-long | reworded | threshold | 96 | 46 | 2 | 7 | 78 |
+| intact | last-long | reworded | same yes | 48 | 21 | 1 | 20 | 41 |
+| intact | last-long | reworded | switch | 48 | 37 | 13 | 14 | 37 |
+| intact | last-long | reworded | same no | 48 | 23 | 4 | 16 | 38 |
+| intact | permuted | fresh | red | 96 | 51 | 7 | 11 | 55 |
+| intact | permuted | fresh | blue | 96 | 47 | 4 | 9 | 49 |
+| intact | permuted | fresh | threshold | 96 | 50 | 8 | 14 | 38 |
+| intact | permuted | fresh | same yes | 48 | 26 | 9 | 8 | 20 |
+| intact | permuted | fresh | switch | 48 | 22 | 1 | 4 | 22 |
+| intact | permuted | fresh | same no | 48 | 28 | 10 | 8 | 18 |
+| intact | permuted | reworded | red | 96 | 3 | 0 | 6 | 5 |
+| intact | permuted | reworded | blue | 96 | 3 | 0 | 2 | 6 |
+| intact | permuted | reworded | threshold | 96 | 1 | 0 | 1 | 3 |
+| intact | permuted | reworded | same yes | 48 | 2 | 0 | 2 | 2 |
+| intact | permuted | reworded | switch | 48 | 3 | 0 | 2 | 3 |
+| intact | permuted | reworded | same no | 48 | 0 | 0 | 1 | 0 |
+
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 
 | File | Parameters | Bytes |

@@ -493,6 +493,11 @@ elif [[ "${1:-}" == "--alphabet-fit" ]]; then
     script=dense_three_alphabet_fit.py
     ram=2900m
     shift
+elif [[ "${1:-}" == "--paired-actions" ]]; then
+    script=dense_three_policy_common.py
+    mounts=(-v "$HOME/.cache/reasoning/models:/models:ro")
+    ram=1800m
+    shift
 elif [[ "${1:-}" == "--learn-actions" ]]; then
     script=dense_three_policy_fit.py
     mounts=(-v "$HOME/.cache/reasoning/models:/models:ro")

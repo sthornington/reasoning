@@ -1,6 +1,8 @@
 """Conditional and independent measures for the held action projection study."""
 
 import dense_three_blind_report as blind
+import dense_three_policy_common as common
+import dense_three_policy_controls as free
 import dense_three_policy_trial as t
 from dense_channel_report import table
 from followups import row
@@ -11,7 +13,12 @@ ANCHOR = "can-one-small-layer-learn-when-to-act-from-teacher-decisions"
 
 
 def milestones():
+    for c in (*n.MODELS, free.FULL):
+        for split in p.TEST:
+            yield free.marker(c, split)
     for c in n.MODELS:
+        for a in common.ARMS:
+            yield common.study().marker(c, a)
         yield fit.marker(c)
         for a in fit.ARMS:
             yield t.marker(c, a)
@@ -34,6 +41,7 @@ def decisions(result):
 
 def metrics(records):
     acc, pairs, actions, retained = [], [], [], []
+    comparisons = []
     for (model, a, s), results in records.items():
         t0 = decisions(results)
         key = [model, a, s]
@@ -44,6 +52,23 @@ def metrics(records):
             actions.append(row(*key, k, opens, len(hits), len(both)))
         if a == "teacher":
             continue
+        if a == common.DEEP:
+            for base in (common.DIRECT, common.FINAL, common.ORDERED):
+                control = decisions(records[model, base, s])
+                for k in q.SKILLS:
+                    wins, full, _ = t0[k]
+                    old, pair, _ = control[k]
+                    comparisons.append(
+                        row(
+                            model,
+                            s,
+                            k,
+                            base,
+                            *blind.interval(wins, old),
+                            len(pair - full),
+                            len(full - pair),
+                        )
+                    )
         for m in p.ref.MODES:
             other = records.get((m, "teacher", s))
             if other is None:
@@ -67,7 +92,7 @@ def metrics(records):
                 )
     fields = "Model/Weights/Panel/" + "/".join(q.SKILLS)
     return [
-        "Decisions out of 48 per skill. Each compact system has nine possible outputs for every turn. No task labels or legal-move masks accompany the prompts. Each teacher generates text.",
+        "Decisions out of 48 per skill. The learned action layers have nine possible outputs for every turn. No task labels or legal-move masks accompany the prompts. Each teacher and the free controls generate text.",
         "",
         *table(fields, acc, 3),
         "Both variants correct out of 24 pairs. Fresh changes the examples. Reworded asks the same new questions after a language or presentation change.",
@@ -76,6 +101,13 @@ def metrics(records):
         "Interactive tasks require an independent opening. Each successful opening leads to two possible continuations.",
         "",
         *table("Model/Weights/Panel/Skill/Openings/Right/Pairs", actions, 4),
+        "Same-long compared with three controls on the identical training turns. Lost and Gained are individual decisions. Low and High are 95% bootstrap limits for the net change from 2,000 draws of whole pairs per skill. Pair losses and gains require both variants. These exploratory comparisons reuse families across phrasings.",
+        "",
+        *table(
+            "Model/Panel/Skill/Against/Lost/Gained/Net/Low/High/Pairs lost/Pairs gained",
+            comparisons,
+            4,
+        ),
         "Overlap with the teacher on the same decisions. Extras do not cancel missed teacher successes.",
         "",
         *table(
@@ -88,6 +120,10 @@ def metrics(records):
 
 def report():
     records = {}
+    for c in (*n.MODELS, free.FULL):
+        for split in p.TEST:
+            if free.marker(c, split).is_file():
+                records[c, "free", split] = free.checked(c, split)
     sites, costs, speed = [], [], []
     for split in p.TEST:
         ref = p.reference(split)
@@ -95,6 +131,25 @@ def report():
             if ref.marker(mode).is_file():
                 records[mode, "teacher", split] = ref.checked(mode)
     for c in n.MODELS:
+        study = common.study()
+        if study.marker(c, common.RESET).is_file():
+            for a in common.ARMS:
+                for split, res in study.checked(c, a).items():
+                    if a != common.RESET:
+                        if res[3][:288] != t.checked(c, fit.RESET)[split][3][:288]:
+                            raise ValueError("Different matched prompts")
+                        records[c, a, split] = res
+                    speed.append(
+                        row(
+                            c,
+                            a,
+                            split,
+                            len(res[1]),
+                            len(res[2]),
+                            f"{res[4]:.2f}",
+                            f"{res[5]:.1f}",
+                        )
+                    )
         if not fit.marker(c).exists():
             continue
         d = fit.checked(c)
@@ -148,13 +203,15 @@ def report():
         "",
         f'<a id="{ANCHOR}"></a>',
         "",
-        "Each projection reads one block and maps 2,816 coordinates to nine actions. Selected uses direct teacher targets at the layer chosen by swaps. Last uses direct targets at block 14. Shuffled permutes the direct targets. Long uses the longer teacher’s targets at the same selected site. The evaluation excludes all examples used for the fits. Only restored compact systems appear in the performance tables.",
+        "Each projection reads one block and maps 2,816 coordinates to nine actions. Selected uses direct teacher targets at the layer chosen by swaps. Last uses direct targets at block 14. Shuffled permutes the direct targets. Long uses the longer teacher’s targets at the same selected site. Free uses the previous generation system with 24 tokens per turn, including the earlier combined repair at 431 MB. The evaluation excludes all examples used for the fits. Only restored action layers appear in the performance tables.",
         "",
         *table(
             "Model/Direct training turns/Long training turns/Selected block/Parameters/Bytes",
             costs,
             1,
         ),
+        "Same-direct and same-long fit only the 324 turns with valid actions from both teachers. Last-long moves the second fit to block 14. Permuted shuffles longer teacher actions only among turns in the same skill and stage. These controls use the same 324 inputs.",
+        "",
         *metrics(records),
         "Site selection on the training cases. Count pairs where a swap raised the teacher’s preferred margin in both directions or lowered it in both directions. The last block is excluded from selection.",
         "",

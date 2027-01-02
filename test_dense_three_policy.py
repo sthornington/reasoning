@@ -127,7 +127,48 @@ class ActionTests(TestCase):
         self.assertEqual(len(items), 16)
         self.assertEqual(len({x.key for x in items}), 16)
         self.assertEqual(len({x.marker for x in items}), 16)
-        self.assertEqual(len(set(report.milestones())), 16)
+        self.assertEqual(len(set(report.milestones())), 32)
         for c in n.MODELS:
             reset = next(x for x in items if x.marker == t.marker(c, fit.RESET))
             self.assertIn(t.marker(c, fit.LONG), reset.requires)
+
+    def test_same_training_turns_and_permutation(self):
+        c = report.common
+        groups = c.groups()
+        self.assertEqual(len(groups), 384)
+        self.assertEqual(len(set(groups)), 9)
+        a, b = [i % 9 for i in range(384)], [(i + 2) % 9 for i in range(384)]
+        a[2], b[9] = -1, -1
+        labels = c.aligned(a, b, groups)
+        for answers in labels.values():
+            self.assertEqual([i for i, v in enumerate(answers) if v < 0], [2, 9])
+        self.assertEqual(labels[c.FINAL], labels[c.DEEP])
+        self.assertNotEqual(labels[c.ORDERED], labels[c.DEEP])
+        for group in set(groups):
+
+            def within(k, target=group):
+                return sorted(
+                    v for v, g in zip(labels[k], groups, strict=True) if g == target
+                )
+
+            self.assertEqual(within(c.ORDERED), within(c.DEEP))
+        self.assertRaises(ValueError, c.aligned, a, b[:-1], groups)
+        for model in n.MODELS:
+            self.assertEqual(c.head(model, c.DIRECT), c.head(model, c.RESET))
+            self.assertNotEqual(c.fit_marker(model), fit.marker(model))
+            self.assertEqual(len(list(c.jobs(model))), 6)
+
+    def test_free_reference_isolation(self):
+        control = report.free
+        jobs = list(control.jobs())
+        self.assertEqual(len({j.marker for j in jobs}), 3)
+        for split in p.TEST:
+            held = control.stage(split, False)
+            self.assertEqual(held.panel.panel(), p.panel(split))
+            self.assertNotEqual(held.ROOT, n.z.ROOT)
+            self.assertNotEqual(
+                control.stage(split, True).ROOT, p.reference(split).ROOT
+            )
+            self.assertNotEqual(
+                control.marker(control.FULL, split), control.source.DONE
+            )
