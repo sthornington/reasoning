@@ -90663,6 +90663,91 @@ At runtime the model locates the cutoff. Shift reads the operator projection one
 | shift | 29 | 868288 | 33676 |
 | negate | 29 | 868288 | 33676 |
 
+On 96 pairs only the threshold changes across the same observation. Signs requires both correct opening verdicts. Exact and Teacher require both complete replies. Gains and losses count changes on successful teacher pairs relative to Full.
+
+| Write | Signs | Exact | Teacher | Kept | Missed | Gained | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| full | 52 | 33 | 34 | 12 | 22 | 0 | 0 |
+| operator | 92 | 61 | 34 | 23 | 11 | 11 | 0 |
+| space | 92 | 61 | 34 | 23 | 11 | 11 | 0 |
+| digit | 88 | 61 | 34 | 23 | 11 | 11 | 0 |
+| shift | 48 | 33 | 34 | 17 | 17 | 7 | 2 |
+| negate | 0 | 0 | 34 | 0 | 34 | 0 | 12 |
+
+Split each study by required sign. Right counts the correct first token. The Teacher subset includes only histories that the teacher completed correctly.
+
+| Subset | Required | Write | Total | YES | NO | Other | Right | Exact |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| All | YES | full | 96 | 52 | 40 | 4 | 52 | 37 |
+| All | YES | operator | 96 | 92 | 0 | 4 | 92 | 65 |
+| All | YES | space | 96 | 92 | 0 | 4 | 92 | 65 |
+| All | YES | digit | 96 | 88 | 4 | 4 | 88 | 65 |
+| All | YES | shift | 96 | 48 | 44 | 4 | 48 | 33 |
+| All | YES | negate | 96 | 0 | 92 | 4 | 0 | 0 |
+| All | NO | full | 96 | 40 | 52 | 4 | 52 | 44 |
+| All | NO | operator | 96 | 0 | 92 | 4 | 92 | 80 |
+| All | NO | space | 96 | 0 | 92 | 4 | 92 | 80 |
+| All | NO | digit | 96 | 0 | 92 | 4 | 92 | 80 |
+| All | NO | shift | 96 | 44 | 48 | 4 | 48 | 44 |
+| All | NO | negate | 96 | 92 | 0 | 4 | 0 | 0 |
+| Teacher | YES | full | 39 | 20 | 18 | 1 | 20 | 17 |
+| Teacher | YES | operator | 39 | 38 | 0 | 1 | 38 | 29 |
+| Teacher | YES | space | 39 | 38 | 0 | 1 | 38 | 29 |
+| Teacher | YES | digit | 39 | 38 | 0 | 1 | 38 | 29 |
+| Teacher | YES | shift | 39 | 30 | 8 | 1 | 30 | 22 |
+| Teacher | YES | negate | 39 | 0 | 38 | 1 | 0 | 0 |
+| Teacher | NO | full | 75 | 30 | 41 | 4 | 41 | 33 |
+| Teacher | NO | operator | 75 | 0 | 71 | 4 | 71 | 61 |
+| Teacher | NO | space | 75 | 0 | 71 | 4 | 71 | 61 |
+| Teacher | NO | digit | 75 | 0 | 71 | 4 | 71 | 61 |
+| Teacher | NO | shift | 75 | 44 | 27 | 4 | 27 | 25 |
+| Teacher | NO | negate | 75 | 71 | 0 | 4 | 0 | 0 |
+
+Full repeated the earlier two-locator deployment. Comparison signals, replies outside the predicted gate, continuations after identical opening tokens and rollback agreed. Gains and losses compare with Full on teacher successes.
+
+| Order | Write | First | Catalog | Date | Verdict | Exact | Teacher | Kept | Missed | Gained | Lost |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Initial | full | 352 | 112 | 65 | 40 | 217 | 247 | 144 | 103 | 0 | 0 |
+| Reordered | full | 360 | 112 | 69 | 41 | 222 | 263 | 142 | 121 | 0 | 0 |
+| Initial | operator | 352 | 112 | 65 | 72 | 249 | 247 | 156 | 91 | 12 | 0 |
+| Reordered | operator | 360 | 112 | 69 | 73 | 254 | 263 | 170 | 93 | 28 | 0 |
+| Initial | space | 352 | 112 | 65 | 72 | 249 | 247 | 156 | 91 | 12 | 0 |
+| Reordered | space | 360 | 112 | 69 | 73 | 254 | 263 | 170 | 93 | 28 | 0 |
+| Initial | digit | 352 | 112 | 65 | 72 | 249 | 247 | 156 | 91 | 12 | 0 |
+| Reordered | digit | 360 | 112 | 69 | 73 | 254 | 263 | 170 | 93 | 28 | 0 |
+| Initial | shift | 352 | 112 | 65 | 38 | 215 | 247 | 137 | 110 | 4 | 11 |
+| Reordered | shift | 360 | 112 | 69 | 39 | 220 | 263 | 146 | 117 | 16 | 12 |
+| Initial | negate | 352 | 112 | 65 | 0 | 177 | 247 | 112 | 135 | 0 | 32 |
+| Reordered | negate | 360 | 112 | 69 | 0 | 181 | 263 | 124 | 139 | 0 | 18 |
+
+Exact paired replies out of 288 changed and 288 stable pairs per order. Groups require all eight replies in a group of related histories, out of 48 groups.
+
+| Order | Write | Exact | Change | Stable | Groups |
+|---|---|---:|---:|---:|---:|
+| Initial | full | 217 | 104 | 163 | 12 |
+| Reordered | full | 222 | 107 | 164 | 11 |
+| Initial | operator | 249 | 148 | 179 | 19 |
+| Reordered | operator | 254 | 158 | 180 | 22 |
+| Initial | space | 249 | 148 | 179 | 19 |
+| Reordered | space | 254 | 158 | 180 | 22 |
+| Initial | digit | 249 | 148 | 179 | 19 |
+| Reordered | digit | 254 | 158 | 180 | 22 |
+| Initial | shift | 215 | 92 | 162 | 7 |
+| Reordered | shift | 220 | 101 | 164 | 9 |
+| Initial | negate | 177 | 42 | 143 | 0 |
+| Reordered | negate | 181 | 47 | 145 | 0 |
+
+Seconds cover generation across both orders and the repeated controls. RSS is peak host process memory in MiB.
+
+| Write | Seconds | RSS |
+|---|---:|---:|
+| full | 33.04 | 818.3 |
+| operator | 32.99 | 818.5 |
+| space | 33.47 | 818.5 |
+| digit | 34.11 | 820.1 |
+| shift | 33.92 | 819.9 |
+| negate | 34.19 | 820.2 |
+
 **Does the comparison direction transfer to unseen wording?** [Protocol](ACTIVATIONS.md#does-the-comparison-direction-transfer-to-unseen-wording).
 
 <a id="does-the-comparison-direction-transfer-to-unseen-wording"></a>
@@ -90687,6 +90772,18 @@ Each wording has 192 replies from 24 new subjects under two record orders, both 
 | plain80 | space | Above or below | 33 | 26 | 0 | 0 | 4 | 0 | 4 | 0 | 0 |
 | plain80 | space | Lower with negation | 88 | 66 | 0 | 0 | 3 | 0 | 3 | 0 | 0 |
 | plain80 | space | More with negation | 170 | 132 | 35 | 24 | 14 | 6 | 8 | 6 | 0 |
+| plain80 | digit | Familiar | 152 | 118 | 28 | 20 | 3 | 1 | 2 | 1 | 0 |
+| plain80 | digit | Above or below | 95 | 78 | 0 | 0 | 4 | 0 | 4 | 0 | 0 |
+| plain80 | digit | Lower with negation | 96 | 77 | 0 | 0 | 3 | 0 | 3 | 0 | 0 |
+| plain80 | digit | More with negation | 79 | 57 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| plain80 | shift | Familiar | 96 | 78 | 0 | 0 | 3 | 0 | 3 | 0 | 0 |
+| plain80 | shift | Above or below | 77 | 61 | 4 | 3 | 4 | 0 | 4 | 0 | 0 |
+| plain80 | shift | Lower with negation | 96 | 79 | 0 | 0 | 3 | 0 | 3 | 0 | 0 |
+| plain80 | shift | More with negation | 99 | 76 | 0 | 0 | 14 | 0 | 14 | 0 | 0 |
+| plain80 | negate | Familiar | 4 | 2 | 0 | 0 | 3 | 0 | 3 | 0 | 0 |
+| plain80 | negate | Above or below | 97 | 75 | 0 | 0 | 4 | 0 | 4 | 0 | 0 |
+| plain80 | negate | Lower with negation | 64 | 48 | 0 | 0 | 3 | 0 | 3 | 0 | 0 |
+| plain80 | negate | More with negation | 59 | 48 | 2 | 1 | 14 | 0 | 14 | 0 | 0 |
 
 Require all four phrasings in one record order for each of 48 subject and order combinations. Then require both orders for each of 24 subjects. Repeated records are related.
 
@@ -90700,8 +90797,12 @@ Require all four phrasings in one record order for each of 48 subject and order 
 | plain80 | operator | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
 | plain80 | space | 48 | 0 | 1 | 0 | 1 | 0 | 0 |
 | plain80 | space | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
-
-Interim comparison for plain80. The first three files have matching upstream traces and identical continuations after identical openings. The other controls and rollback are pending.
+| plain80 | digit | 48 | 0 | 1 | 0 | 1 | 0 | 0 |
+| plain80 | digit | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | shift | 48 | 0 | 1 | 0 | 1 | 0 | 0 |
+| plain80 | shift | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
+| plain80 | negate | 48 | 0 | 1 | 0 | 1 | 0 | 0 |
+| plain80 | negate | 24 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Individual replies. Gained and Lost count changes on the same teacher successes relative to Full. Up, Equal and Down count subjects by their net change in teacher successes kept. Topic rows have 12 subjects each. New wording excludes the familiar family.
 
@@ -90731,6 +90832,30 @@ Individual replies. Gained and Lost count changes on the same teacher successes 
 | plain80 | space | Above or below | 192 | 26 | 101 | 18 | 83 | 2 | 30 | 1 | 10 | 13 |
 | plain80 | space | Lower with negation | 192 | 66 | 106 | 25 | 81 | 13 | 44 | 0 | 9 | 15 |
 | plain80 | space | More with negation | 192 | 132 | 112 | 75 | 37 | 46 | 3 | 15 | 9 | 0 |
+| plain80 | digit | All | 768 | 330 | 422 | 191 | 231 | 55 | 60 | 6 | 8 | 10 |
+| plain80 | digit | New wording | 576 | 212 | 319 | 127 | 192 | 43 | 50 | 4 | 13 | 7 |
+| plain80 | digit | Topic 1 | 384 | 150 | 248 | 113 | 135 | 38 | 22 | 6 | 3 | 3 |
+| plain80 | digit | Topic 2 | 384 | 180 | 174 | 78 | 96 | 17 | 38 | 0 | 5 | 7 |
+| plain80 | digit | Familiar | 192 | 118 | 103 | 64 | 39 | 12 | 10 | 7 | 12 | 5 |
+| plain80 | digit | Above or below | 192 | 78 | 101 | 49 | 52 | 10 | 7 | 2 | 21 | 1 |
+| plain80 | digit | Lower with negation | 192 | 77 | 106 | 41 | 65 | 14 | 29 | 3 | 12 | 9 |
+| plain80 | digit | More with negation | 192 | 57 | 112 | 37 | 75 | 19 | 14 | 9 | 11 | 4 |
+| plain80 | shift | All | 768 | 294 | 422 | 192 | 230 | 48 | 52 | 5 | 9 | 10 |
+| plain80 | shift | New wording | 576 | 216 | 319 | 139 | 180 | 41 | 36 | 8 | 11 | 5 |
+| plain80 | shift | Topic 1 | 384 | 124 | 248 | 98 | 150 | 32 | 31 | 4 | 3 | 5 |
+| plain80 | shift | Topic 2 | 384 | 170 | 174 | 94 | 80 | 16 | 21 | 1 | 6 | 5 |
+| plain80 | shift | Familiar | 192 | 78 | 103 | 53 | 50 | 7 | 16 | 2 | 11 | 11 |
+| plain80 | shift | Above or below | 192 | 61 | 101 | 33 | 68 | 4 | 17 | 1 | 16 | 7 |
+| plain80 | shift | Lower with negation | 192 | 79 | 106 | 56 | 50 | 13 | 13 | 5 | 13 | 6 |
+| plain80 | shift | More with negation | 192 | 76 | 112 | 50 | 62 | 24 | 6 | 10 | 14 | 0 |
+| plain80 | negate | All | 768 | 173 | 422 | 94 | 328 | 33 | 135 | 1 | 5 | 18 |
+| plain80 | negate | New wording | 576 | 171 | 319 | 92 | 227 | 31 | 73 | 3 | 7 | 14 |
+| plain80 | negate | Topic 1 | 384 | 56 | 248 | 30 | 218 | 19 | 86 | 0 | 2 | 10 |
+| plain80 | negate | Topic 2 | 384 | 117 | 174 | 64 | 110 | 14 | 49 | 1 | 3 | 8 |
+| plain80 | negate | Familiar | 192 | 2 | 103 | 2 | 101 | 2 | 62 | 1 | 6 | 17 |
+| plain80 | negate | Above or below | 192 | 75 | 101 | 39 | 62 | 11 | 18 | 0 | 18 | 6 |
+| plain80 | negate | Lower with negation | 192 | 48 | 106 | 27 | 79 | 8 | 37 | 1 | 7 | 16 |
+| plain80 | negate | More with negation | 192 | 48 | 112 | 26 | 86 | 12 | 18 | 6 | 9 | 9 |
 
 Complete deployment size, generation time including repeats and peak host process memory.
 
@@ -90739,6 +90864,9 @@ Complete deployment size, generation time including repeats and peak host proces
 | plain80 | full | 515121740 | 43.37 | 819.6 |
 | plain80 | operator | 515088064 | 43.07 | 819.6 |
 | plain80 | space | 515088064 | 43.84 | 819.6 |
+| plain80 | digit | 515088064 | 43.71 | 820.2 |
+| plain80 | shift | 515088064 | 43.22 | 820.0 |
+| plain80 | negate | 515088064 | 43.46 | 820.0 |
 
 **Can teacher contrasts teach an inequality independently of its wording?** [Protocol](ACTIVATIONS.md#can-teacher-contrasts-teach-an-inequality-independently-of-its-wording).
 
@@ -91153,6 +91281,49 @@ The body and adapter have 1,102,855,424 parameters. Only the base comparison row
 | sample | 177 | 870996 | 515090772 |
 | late | 2817 | 881556 | 515101332 |
 | shuffle | 2817 | 881556 | 515101332 |
+
+**Can a fixed decision module survive a smaller backbone?** [Protocol](ACTIVATIONS.md#can-a-fixed-decision-module-survive-a-smaller-backbone).
+
+<a id="can-a-fixed-decision-module-survive-a-smaller-backbone"></a>
+
+The decision module trained on plain80 is frozen. The only change between sizes is the backbone and its adapter. The original panel repeats earlier questions. Price uses new names, two new topics and matched paraphrases. Price results are preliminary, rollback pending.
+
+Exact requires both supporting values, a correct decision and a clean stop. Each of 384 pairs changes only negation. All eight crosses direction, negation and measurement. Both orders requires all sixteen answers for a subject and wording family.
+
+| Panel | Body | Module | Exact of 768 | Pairs | All eight of 96 | Both orders of 48 |
+|---|---|---|---:|---:|---:|---:|
+| Price | plain80 | labels | 317 | 141 | 0 | 0 |
+| Price | plain106 | labels | 319 | 78 | 0 | 0 |
+
+Compression changes from plain80 to plain106. Kept counts answers right at both sizes. Lost counts previous successes missed on the smaller body. Net intervals use the middle 95% of 1,000 paired subject resamples within topic.
+
+| Panel | Module | Kept | Gained | Lost | Net | Low | High |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Price | labels | 237 | 82 | 80 | 2 | -29 | 39 |
+
+Exploratory breakdown by what changes between questions. Except for Answers, each unit needs both complete replies. A lost decision has at least one wrong or absent opening verdict on the smaller body. Other losses retain every opening but fail on the supporting details or termination. Gains use the same classification on the larger body. Net intervals resample subjects separately for each row.
+
+| Panel | Module | Unit | Total | Right 80 | Right 106 | Lost decision | Other lost | Gained decision | Other gained | Net | Low | High |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Price | labels | Answers | 768 | 317 | 319 | 70 | 10 | 80 | 2 | 2 | -29 | 39 |
+| Price | labels | Measurement | 384 | 149 | 144 | 32 | 10 | 35 | 2 | -5 | -22 | 16 |
+| Price | labels | Negation | 384 | 141 | 78 | 62 | 7 | 4 | 2 | -63 | -88 | -38 |
+| Price | labels | Order | 384 | 158 | 151 | 35 | 10 | 37 | 1 | -7 | -25 | 14 |
+| Price | labels | Paraphrase | 384 | 142 | 102 | 54 | 6 | 20 | 0 | -40 | -60 | -18 |
+
+The 384 price comparisons appear once with higher or lower and once with north or south. Both requires the two complete answers. Perfect requires all 32 variations for a subject.
+
+| Body | Module | Literal | Idiom | Both | Literal only | Idiom only | Perfect of 24 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| plain80 | labels | 165 | 152 | 142 | 23 | 10 | 0 |
+| plain106 | labels | 167 | 152 | 102 | 65 | 50 | 0 |
+
+Parameter counts cover the body with its adapter. File bytes also include the external decision module. Native generation time includes 32 repeat checks. Peak process memory excludes separate device allocations.
+
+| Panel | Body | Module | Body parameters | File bytes | Run seconds | Peak RSS MiB |
+|---|---|---|---:|---:|---:|---:|
+| Price | plain80 | labels | 1102855424 | 515090064 | 43.94 | 820.3 |
+| Price | plain106 | labels | 1046616320 | 490910352 | 39.82 | 797.1 |
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

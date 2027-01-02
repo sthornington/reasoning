@@ -52,6 +52,36 @@ def effect(qs, base, now):
     )
 
 
+def paired_hits(hits, mask):
+    if mask not in (0, 1, 6, 8, 16):
+        raise ValueError("Unknown counterfactual")
+    return {i for i in hits if i <= (i ^ mask) and (i ^ mask) in hits}
+
+
+def diagnostics(qs, price, earlier, later):
+    """Partition lost successes by whether the opening decision still passed."""
+    choices = [("Answers", 0), ("Measurement", 1), ("Negation", 6), ("Order", 16)]
+    if price:
+        choices.append(("Paraphrase", 8))
+    if any(not exact <= signs for signs, exact in (earlier, later)):
+        raise ValueError("Complete reply without correct opening")
+    for label, mask in choices:
+        space = paired_hits(set(range(len(qs))), mask)
+        old_sign, old, sign, new = (paired_hits(s, mask) for s in (*earlier, *later))
+        lost, gained = old - new, new - old
+        yield (
+            label,
+            len(space),
+            len(old),
+            len(new),
+            len(lost - sign),
+            len(lost & sign),
+            len(gained - old_sign),
+            len(gained & old_sign),
+            *prior.earlier.interval(qs, space, old, new),
+        )
+
+
 def overlap(before, after, teacher):
     first, second = before & teacher, after & teacher
     return (
@@ -117,7 +147,7 @@ def match(x, y):
 
 def report():
     changes, performance, costs, phrases, retention, within = [], [], [], [], [], []
-    notes = []
+    notes, pairs = [], []
     for p, name in ((m.OLD, "Original"), (m.NEW, "Price")):
         arms = completed(p)
         if not arms:
@@ -148,9 +178,10 @@ def report():
             match(large[1], small[1])
             if a == m.RESET:
                 continue
-            correct = []
+            correct, decisions = [], []
             for c, (_, cfg, raw, cost) in zip(SIZES, (large, small), strict=True):
-                exact = prior.earlier.study.score.hits(qs, raw)[1]
+                signs, exact = prior.earlier.study.score.hits(qs, raw)
+                decisions.append((signs, exact))
                 correct.append(exact)
                 performance.append(row(name, c, a, *counts(exact)))
                 costs.append(row(name, c, a, *cost))
@@ -161,6 +192,10 @@ def report():
                 else:
                     within.append(row(name, c, a, *effect(qs, reference[c], exact)))
             changes.append(row(name, a, *effect(qs, *correct)))
+            pairs.extend(
+                row(name, a, *counts_)
+                for counts_ in diagnostics(qs, p == m.NEW, *decisions)
+            )
             for mode, target in refs.items():
                 for key, i in (("Answers", 0), ("Groups", 2)):
                     sets = [prior.units(s)[i] for s in (*correct, target)]
@@ -185,6 +220,13 @@ def report():
         "Compression changes from plain80 to plain106. Kept counts answers right at both sizes. Lost counts previous successes missed on the smaller body. Net intervals use the middle 95% of 1,000 paired subject resamples within topic.",
         "",
         *table("Panel/Module/Kept/Gained/Lost/Net/Low/High", changes, 2),
+        "Exploratory breakdown by what changes between questions. Except for Answers, each unit needs both complete replies. A lost decision has at least one wrong or absent opening verdict on the smaller body. Other losses retain every opening but fail on the supporting details or termination. Gains use the same classification on the larger body. Net intervals resample subjects separately for each row.",
+        "",
+        *table(
+            "Panel/Module/Unit/Total/Right 80/Right 106/Lost decision/Other lost/Gained decision/Other gained/Net/Low/High",
+            pairs,
+            3,
+        ),
     ]
     if within:
         out.extend(

@@ -92,6 +92,25 @@ class FrozenTests(unittest.TestCase):
             r.overlap({0, 1, 2}, {1, 2, 3}, {0, 1, 3, 4}), (4, 2, 2, 1, 1, 2)
         )
 
+    def test_pairing_and_attribution(self):
+        hits = set(range(768))
+        self.assertEqual(r.paired_hits(hits, 6), r.prior.units(hits)[1])
+        self.assertEqual(r.paired_hits({0, 1, 6, 8}, 8), {0})
+        self.assertEqual(r.paired_hits({0, 1, 6, 8}, 6), {0})
+        self.assertEqual(r.paired_hits({0, 1, 6, 8}, 0), {0, 1, 6, 8})
+        with self.assertRaises(ValueError):
+            r.paired_hits(hits, 2)
+        before = hits - {1, 2}
+        after = hits - {0, 3}
+        rows = list(
+            r.diagnostics(self.qs, True, (hits - {1}, before), (hits - {3}, after))
+        )
+        self.assertEqual(rows[0][:9], ("Answers", 768, 766, 766, 1, 1, 1, 1, 0))
+        self.assertEqual(rows[2][:9], ("Negation", 384, 382, 382, 1, 1, 1, 1, 0))
+        self.assertEqual(rows[4][0], "Paraphrase")
+        with self.assertRaises(ValueError):
+            list(r.diagnostics(self.qs, False, (before, hits), (after, after)))
+
     def test_configuration_match(self):
         source = {
             "panel": m.NEW,

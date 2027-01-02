@@ -1,8 +1,10 @@
 # Can the student conserve reasoning and tool use?
 
-**[Separating negation raised complete replies from 384 to 576 on 768 new questions.](#did-the-student-handle-negation-on-new-evidence)** The highest scoring edit lost 60 earlier successes. Training with teacher confidence lost only nine and reached 547. These are preliminary results from the 515 MB student.
+**[The smaller model gained two answers overall but lost 63 complete negation pairs.](#what-survives-when-the-decision-weights-stay-fixed)** The first frozen comparison reduced the deployment from 515 to 491 MB. Most lost answers failed on the decision itself. The two-projection edits are next.
 
 ## How the student reached 712.7 MB
+
+**[Separating negation raised complete replies from 384 to 576 on 768 new questions.](#did-the-student-handle-negation-on-new-evidence)** The highest scoring edit lost 60 earlier successes. Training with teacher confidence lost only nine and reached 547. These are preliminary results from the 515 MB student.
 
 **[The 120B teacher gained 272 correct replies with deliberation. Our student edits showed no clear gain on those questions.](#did-the-student-keep-the-answers-the-teacher-gained-by-thinking)** The longer teacher run solved 767 of 768. The strongest student by total score kept 506, missing 261. Most of the student’s progress was on cases both teacher modes already solved.
 
@@ -3140,6 +3142,24 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### What survives when the decision weights stay fixed?
+
+**Reducing the student from 515 MB to 491 MB left the total almost unchanged while losing 80 of 317 correct answers.** The smaller version added 82 elsewhere. On matched pairs that differed only by “not”, it lost 69 complete pairs and gained six. On paraphrases that should leave the answer unchanged it lost 60 and gained 20.
+
+We held the entire decision module fixed and [changed the backbone and its adapter](ACTIVATIONS.md#can-a-fixed-decision-module-survive-a-smaller-backbone). Both students received the same 768 supplied records and questions on ticket prices and retail costs. These first results use the single projection. The versions with separate comparison and negation projections, their controls, the teacher runs and rollback are pending.
+
+| Complete replies | 515 MB | 491 MB | Change | 95% interval for change |
+|---|---:|---:|---:|---:|
+| Individual answers of 768 | 317 | 319 | +2 | −29 to +39 |
+| Both sides of negation, of 384 | 141 | 78 | −63 | −88 to −38 |
+| Both paraphrases, of 384 | 142 | 102 | −40 | −60 to −18 |
+| Both measurements, of 384 | 149 | 144 | −5 | −22 to +16 |
+| Both record orders, of 384 | 158 | 151 | −7 | −25 to +14 |
+
+The intervals resample 24 subjects within two topics. The same examples contribute to multiple rows. These exploratory comparisons help locate a failure. On 70 of the 80 answers lost, the smaller student missed the opening verdict. The remaining ten kept the verdict but failed on the supporting values or termination. **The clearest problems involve negation and equivalent wording.** Both models got 152 of 384 idiomatic questions right. Pairing “north of” with “higher than” and “south of” with “lower than” exposed the loss of consistency. Neither model solved all 32 variations for any subject.
+
+The [measured deployments](reports/cognition.md#can-a-fixed-decision-module-survive-a-smaller-backbone) differ by 56,239,104 backbone and adapter parameters and 24,179,712 file bytes. Native generation with repeats took 43.94 and 39.82 seconds. Peak process memory was 820.3 and 797.1 MiB, excluding separate device allocations. These are single runs.
+
 ### Did the student handle negation on new evidence?
 
 **Preliminary results from the 515 MB export show two different gains.** Teaching separate decisions for the comparison and its negation raised complete answers from 384 to 576 on 768 new questions. Using the 120B teacher’s confidence during training gave 547. That second version kept 375 of the original 384 successes, compared with 324 for the highest scoring version.
@@ -3277,7 +3297,7 @@ On the unfamiliar wordings alone, Operator kept 154 of 319 teacher successes, up
 
 The two local readers tied on the earlier [development comparison](#can-a-smaller-local-readout-fix-the-comparison-direction). Here they finished 54 replies apart. Neither solved any four-response group on above or below. Operator completed 34 of 48 such groups on familiar wording. Changing the measurement in evidence and changing the phrasing exposed different weaknesses.
 
-This is the first comparison of three frozen files on a [sealed panel](reports/cognition.md#does-the-comparison-direction-transfer-to-unseen-wording). Initial comparison traces agreed and matching first tokens had identical continuations. Further controls and rollback are queued. The teacher had 24 tokens and answered directly. These are offline supplied-evidence questions, separate from independent tool sessions or an unrestricted reasoning test.
+**Three readouts that tied on the development test completed 427, 373 and 330 replies on fresh questions.** The third was trained at the first digit. Keeping the operator weights but moving them one position later completed 294 replies. Negating the operator weights completed 173. The [sealed panel and rollback checks](reports/cognition.md#does-the-comparison-direction-transfer-to-unseen-wording) are complete. Initial comparison traces agreed and matching first tokens had identical continuations. The teacher had 24 tokens and answered directly. Each model received all the evidence.
 
 ### Can a smaller local readout fix the comparison direction?
 
@@ -3300,7 +3320,7 @@ This is the first comparison of three frozen files on a [sealed panel](reports/c
 
 The file shrank from 515,121,740 to 515,088,064 bytes. The new run took 32.99 seconds, including repeats. Peak host process memory was 818.5 MiB. This does not establish a speedup. The student gave 503 complete replies to the teacher’s 510 but missed 184 of the teacher’s successes. The close totals hide different behavior.
 
-This is a pilot on familiar instructions, including repeated observations under two orderings, with two recurring ways to ask for the comparison. The results do not establish transfer to new language, autonomous tool use or general intelligence. Further controls include shifting and reversing the readout, restoring the original model, changing how the inequality is worded and evaluating unaided tasks.
+**Moving the same weights by one position wiped out the improvement on the cutoff reversals.** Reading one position later without refitting dropped complete pairs from 61 of 96 to 33, the baseline count. Reversing the sign dropped that to zero. Fitting a new reader at the later position restored 61. A reader trained at the first digit also solved 61. The original replies returned after rollback. The gain depends on matching the weights to the position. Several positions can support it on familiar instructions.
 
 ### Did locating the supporting numbers improve complete answers?
 
