@@ -89,8 +89,38 @@ def precision_workers():
             )
 
 
+def native_worker():
+    """Resume the frozen CPU comparison from the first unmeasured wording."""
+    root = ROOT / "dense-reasoning/gguf"
+    if not file_time(root / "inputs.json"):
+        return
+    from dense_reasoning_cpu import b, source, test
+
+    for kind in source.FORMATS:
+        for panel in test.PANELS:
+            for form in b.FORMS:
+                dest = root / "cpu" / kind / panel / form / "measured.json"
+                if file_time(dest) is None:
+                    yield (
+                        "native-cpu",
+                        [
+                            "--property=MemoryMax=13G",
+                            "--property=MemorySwapMax=0",
+                            "--property=Nice=8",
+                            "/usr/bin/taskset",
+                            "-c",
+                            "5-8,15-16",
+                            "/bin/bash",
+                            "run-reasoning-gguf",
+                        ],
+                        dest,
+                    )
+                    return
+
+
 def jobs():
     # Only restart the established workflows. The marker is each workflow's final result.
+    yield from native_worker()
     yield from precision_workers()
     cpu = ROOT / "cognition/relay/compact_1917_joint/wording"
     evidence = ROOT / "policy/condition/cpu-edits"
@@ -242,6 +272,10 @@ def inspect(now, state):
     for job, command, marker in jobs():
         if active(job):
             running.append(job)
+            if job == "native-cpu":
+                progress = marker.with_name("direct.progress")
+                if now - recent_time([progress], default=now) >= 1200:
+                    review.append("native CPU comparison has no recent responses")
             if job.startswith("cpu-"):
                 last = recent_time(
                     (marker.with_suffix(".partial"), marker.with_suffix(".log")),
@@ -268,6 +302,11 @@ def inspect(now, state):
                 waiting.append((job, command))
     launched = []
     for job, command in waiting:
+        if job == "native-cpu":
+            from memory_watch import FLOOR, GIB, available
+
+            if available() < FLOOR + 12 * GIB:
+                continue
         if job.startswith("cpu-"):
             from memory_watch import GIB, available
 

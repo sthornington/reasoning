@@ -692,7 +692,9 @@ def sequence_jobs():
                             import dense_reasoning_budget as reasoning_budget
                             import dense_reasoning_close as close_reasoning
                             import dense_reasoning_components as precision_components
+                            import dense_reasoning_drift as matrix_effects
                             import dense_reasoning_live as live_reserve_policy
+                            import dense_reasoning_matrix as matrix_files
                             import dense_reasoning_mixed as adaptive_precision
                             import dense_reasoning_native as native_format
                             import dense_reasoning_noise as projection_noise
@@ -2847,6 +2849,8 @@ def sequence_jobs():
                                             yield complete_reply_fit.job()
                                             yield separate_projections.job()
                                             yield response_change.job()
+                                            yield matrix_effects.job()
+                                            yield from matrix_files.jobs()
                                             yield from repeat_packed.jobs()
                                             yield from device_trials.jobs()
                                             yield live_reserve_policy.job()

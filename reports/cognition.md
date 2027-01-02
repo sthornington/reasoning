@@ -107463,12 +107463,19 @@ The weight trials compare changed down-projection columns with the unmodified 3B
 | random | verify | 1.23805 | 0.27715 | 24 | 24 |
 | random | repeat | 1.23805 | 0.28483 | 24 | 24 |
 
+| Live reserve form | Opening matches | Mismatches |
+|---|---:|---:|
+| replication | 285 | 3 |
+| rephrased | 287 | 1 |
+| third | 288 | 0 |
+
 | Treatment | Forms | Calls | Tokens | Limit | Seconds | Right | Teacher right | Kept | Lost | Pairs | Teacher pairs | Kept | Lost |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | aligned | 3 | 1034 | 3924 | 19 | 23.1 | 129 | 268 | 105 | 163 | 14 | 134 | 14 | 120 |
 | reverse | 3 | 1040 | 4011 | 25 | 23.4 | 103 | 268 | 80 | 188 | 7 | 134 | 7 | 127 |
 | signs | 3 | 1040 | 4184 | 21 | 23.9 | 120 | 268 | 96 | 172 | 9 | 134 | 9 | 125 |
 | random | 3 | 1036 | 4004 | 20 | 23.2 | 121 | 268 | 97 | 171 | 10 | 134 | 10 | 124 |
+| Live reserve | 3 | 1042 | 647354 | 19 | 1369.6 | 139 | 268 | 115 | 153 | 24 | 134 | 24 | 110 |
 
 | Compared with own baseline | Both | Gained | Lost | Net | Low | High |
 |---|---:|---:|---:|---:|---:|---:|
@@ -107476,6 +107483,7 @@ The weight trials compare changed down-projection columns with the unmodified 3B
 | reverse | 6 | 1 | 3 | -2 | -6 | 2 |
 | signs | 6 | 3 | 3 | 0 | -5 | 5 |
 | random | 8 | 2 | 1 | 1 | -2 | 4 |
+| Live reserve | 10 | 14 | 0 | 14 | 9 | 18 |
 
 | Treatment | Forms | Skill | Teacher pairs | Kept | Wrong move | Wrong answer | Limit | Other format |
 |---|---|---|---:|---:|---:|---:|---:|---:|
@@ -107511,6 +107519,14 @@ The weight trials compare changed down-projection columns with the unmodified 3B
 | random | 3 | lookup | 18 | 0 | 8 | 7 | 0 | 3 |
 | random | 3 | game | 20 | 0 | 0 | 0 | 5 | 15 |
 | random | 3 | all | 134 | 10 | 8 | 92 | 6 | 18 |
+| Live reserve | 3 | arithmetic | 24 | 8 | 0 | 16 | 0 | 0 |
+| Live reserve | 3 | order | 24 | 15 | 0 | 9 | 0 | 0 |
+| Live reserve | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| Live reserve | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| Live reserve | 3 | reading | 24 | 1 | 0 | 20 | 3 | 0 |
+| Live reserve | 3 | lookup | 18 | 0 | 8 | 8 | 0 | 2 |
+| Live reserve | 3 | game | 20 | 0 | 0 | 0 | 8 | 12 |
+| Live reserve | 3 | all | 134 | 24 | 8 | 77 | 11 | 14 |
 
 | Treatment | Forms | Skill | Right | Pairs | Extra | Versions at limit across forms |
 |---|---|---|---:|---:|---:|---:|
@@ -107542,6 +107558,13 @@ The weight trials compare changed down-projection columns with the unmodified 3B
 | random | 3 | reading | 15 | 0 | 0 | 14 |
 | random | 3 | lookup | 0 | 0 | 0 | 2 |
 | random | 3 | game | 0 | 0 | 0 | 9 |
+| Live reserve | 3 | arithmetic | 32 | 8 | 0 | 0 |
+| Live reserve | 3 | order | 39 | 15 | 0 | 0 |
+| Live reserve | 3 | riddle | 24 | 0 | 0 | 0 |
+| Live reserve | 3 | grid | 24 | 0 | 0 | 0 |
+| Live reserve | 3 | reading | 20 | 1 | 0 | 9 |
+| Live reserve | 3 | lookup | 0 | 0 | 0 | 4 |
+| Live reserve | 3 | game | 0 | 0 | 0 | 12 |
 
 **Can we move bits to the columns that need them?** [Protocol](ACTIVATIONS.md#can-we-move-bits-to-the-columns-that-need-them).
 
@@ -107770,6 +107793,30 @@ Both, gained and lost compare the same teacher successes with the original 3B un
 | Repeat | original | 17 | 17 | 0 | 0 | 13 | 10 | 11 | 7 | 180 |
 | Repeat | layer 18 | 15 | 15 | 0 | 2 | 13 | 9 | 11 | 6 | 180 |
 
+Single-wording follow-up with the original embeddings and attention. One means four bits in that projection across every feed-forward block. Zero preserves BF16. Both endpoints reproduced the earlier generation and margin results. The originals had to return after all interventions. Margins average 24 pairs per diagnostic set.
+
+| Model | Forms | Calls | Tokens | Limit | Seconds | Right | Teacher right | Kept | Lost | Pairs | Teacher pairs | Kept | Lost |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| gate0-up0-down0 | 1 | 352 | 1405 | 8 | 9.4 | 154 | 284 | 130 | 154 | 26 | 142 | 26 | 116 |
+| gate0-up0-down1 | 1 | 288 | 2965 | 88 | 7.9 | 58 | 284 | 34 | 250 | 0 | 142 | 0 | 142 |
+| gate0-up1-down0 | 1 | 356 | 1340 | 5 | 7.0 | 149 | 284 | 125 | 159 | 26 | 142 | 26 | 116 |
+| gate0-up1-down1 | 1 | 288 | 3884 | 134 | 11.8 | 52 | 284 | 28 | 256 | 0 | 142 | 0 | 142 |
+| gate1-up0-down0 | 1 | 360 | 1177 | 1 | 6.4 | 162 | 284 | 138 | 146 | 29 | 142 | 29 | 113 |
+| gate1-up0-down1 | 1 | 288 | 3209 | 113 | 10.8 | 85 | 284 | 61 | 223 | 1 | 142 | 1 | 141 |
+| gate1-up1-down0 | 1 | 366 | 1290 | 2 | 7.2 | 153 | 284 | 129 | 155 | 25 | 142 | 25 | 117 |
+| gate1-up1-down1 | 1 | 288 | 3644 | 135 | 10.8 | 72 | 284 | 48 | 236 | 0 | 142 | 0 | 142 |
+
+| Model | Both | Gained | Lost | Earned calls | First margin | Second margin |
+|---|---:|---:|---:|---:|---:|---:|
+| gate0-up0-down0 | 26 | 0 | 0 | 64 | 0.7828 | 0.8128 |
+| gate0-up0-down1 | 0 | 0 | 26 | 0 | 0.5063 | 0.3998 |
+| gate0-up1-down0 | 22 | 4 | 4 | 68 | 0.7525 | 0.7598 |
+| gate0-up1-down1 | 0 | 0 | 26 | 0 | 0.4460 | 0.3627 |
+| gate1-up0-down0 | 24 | 5 | 2 | 72 | 0.7498 | 0.8089 |
+| gate1-up0-down1 | 0 | 1 | 26 | 0 | 0.5454 | 0.4185 |
+| gate1-up1-down0 | 21 | 4 | 5 | 78 | 0.7029 | 0.7328 |
+| gate1-up1-down1 | 0 | 0 | 26 | 0 | 0.4807 | 0.3815 |
+
 **Live fallback with earned observations.** [Protocol](ACTIVATIONS.md#can-a-short-reply-rescue-an-unfinished-decision).
 
 Only completed wordings appear here. Totals and strict pair losses are cumulative. The first pass allows 744 tokens and the optional direct retry 24. Calls count logical turns, tokens include both passes and elapsed time includes the extra prompt work. Compare each opening with the replay on text, token count and stop flag.
@@ -107777,10 +107824,14 @@ Only completed wordings appear here. Totals and strict pair losses are cumulativ
 | Form | Opening turns | Any difference | Different text | Earned follow-ups |
 |---|---:|---:|---:|---:|
 | replication | 288 | 3 | 3 | 68 |
+| rephrased | 288 | 1 | 1 | 62 |
+| third | 288 | 0 | 0 | 48 |
 
 | Model | Forms | Calls | Tokens | Limit | Seconds | Right | Teacher right | Kept | Lost | Pairs | Teacher pairs | Kept | Lost |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | live reserve | 1 | 356 | 218194 | 9 | 473.3 | 192 | 284 | 168 | 116 | 61 | 142 | 61 | 81 |
+| live reserve | 2 | 706 | 431740 | 18 | 938.6 | 174 | 282 | 150 | 132 | 52 | 141 | 52 | 89 |
+| live reserve | 3 | 1042 | 647354 | 19 | 1369.6 | 139 | 268 | 115 | 153 | 24 | 134 | 24 | 110 |
 
 | Model | Forms | Skill | Teacher pairs | Kept | Wrong move | Wrong answer | Limit | Other format |
 |---|---|---|---:|---:|---:|---:|---:|---:|
@@ -107792,6 +107843,22 @@ Only completed wordings appear here. Totals and strict pair losses are cumulativ
 | live reserve | 1 | lookup | 23 | 1 | 2 | 9 | 2 | 9 |
 | live reserve | 1 | game | 23 | 0 | 0 | 0 | 3 | 20 |
 | live reserve | 1 | all | 142 | 61 | 2 | 41 | 9 | 29 |
+| live reserve | 2 | arithmetic | 24 | 19 | 0 | 5 | 0 | 0 |
+| live reserve | 2 | order | 24 | 23 | 0 | 1 | 0 | 0 |
+| live reserve | 2 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| live reserve | 2 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| live reserve | 2 | reading | 24 | 9 | 0 | 10 | 5 | 0 |
+| live reserve | 2 | lookup | 22 | 1 | 11 | 8 | 0 | 2 |
+| live reserve | 2 | game | 23 | 0 | 0 | 0 | 7 | 16 |
+| live reserve | 2 | all | 141 | 52 | 11 | 48 | 12 | 18 |
+| live reserve | 3 | arithmetic | 24 | 8 | 0 | 16 | 0 | 0 |
+| live reserve | 3 | order | 24 | 15 | 0 | 9 | 0 | 0 |
+| live reserve | 3 | riddle | 24 | 0 | 0 | 24 | 0 | 0 |
+| live reserve | 3 | grid | 0 | 0 | 0 | 0 | 0 | 0 |
+| live reserve | 3 | reading | 24 | 1 | 0 | 20 | 3 | 0 |
+| live reserve | 3 | lookup | 18 | 0 | 8 | 8 | 0 | 2 |
+| live reserve | 3 | game | 20 | 0 | 0 | 0 | 8 | 12 |
+| live reserve | 3 | all | 134 | 24 | 8 | 77 | 11 | 14 |
 
 **Can a tool read the decision the model already made?** [Protocol](ACTIVATIONS.md#can-a-tool-read-the-decision-the-model-already-made).
 
@@ -107812,6 +107879,8 @@ All skills. Kept and lost compare the same interface on both models. Pairs requi
 | Initial | live | 3 | 9 | 9 | 134 | 134 | 9 | 9 | 125 |
 | Initial | signal | 3 | 8 | 8 | 134 | 134 | 8 | 8 | 126 |
 | Initial | live reserve | 1 | 61 | 79 | 142 | 142 | 61 | 78 | 64 |
+| Initial | live reserve | 2 | 52 | 65 | 141 | 141 | 52 | 65 | 76 |
+| Initial | live reserve | 3 | 24 | 34 | 134 | 134 | 24 | 33 | 101 |
 | Repeat | 120B | 3 | 136 | 136 | 136 | 136 | 136 | 136 | 0 |
 | Repeat | original | 3 | 18 | 28 | 136 | 136 | 17 | 26 | 110 |
 | Repeat | layer 18 | 3 | 15 | 23 | 136 | 136 | 15 | 22 | 114 |
@@ -107838,12 +107907,37 @@ Earned, changed, correct changes and wrong changes count individual follow-up tu
 | Initial | signal | 3 | game | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
 | Initial | live reserve | 1 | lookup | 20 | 0 | 0 | 0 | 10 | 10 | 1 | 1 | 23 | 1 |
 | Initial | live reserve | 1 | game | 48 | 40 | 40 | 0 | 2 | 42 | 0 | 18 | 23 | 17 |
+| Initial | live reserve | 2 | lookup | 42 | 0 | 0 | 0 | 7 | 7 | 1 | 1 | 22 | 1 |
+| Initial | live reserve | 2 | game | 88 | 74 | 74 | 0 | 0 | 33 | 0 | 13 | 23 | 13 |
+| Initial | live reserve | 3 | lookup | 42 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 0 |
+| Initial | live reserve | 3 | game | 136 | 112 | 112 | 0 | 0 | 29 | 0 | 10 | 20 | 9 |
 | Repeat | 120B | 3 | lookup | 136 | 0 | 0 | 0 | 40 | 40 | 20 | 20 | 20 | 20 |
 | Repeat | 120B | 3 | game | 138 | 0 | 0 | 0 | 42 | 42 | 21 | 21 | 21 | 21 |
 | Repeat | original | 3 | lookup | 44 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
 | Repeat | original | 3 | game | 136 | 110 | 110 | 0 | 0 | 30 | 0 | 10 | 21 | 9 |
 | Repeat | layer 18 | 3 | lookup | 42 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 0 |
 | Repeat | layer 18 | 3 | game | 138 | 98 | 98 | 0 | 0 | 29 | 0 | 8 | 21 | 7 |
+
+**Can the last projection learn complete teacher replies?** [Protocol](ACTIVATIONS.md#can-the-last-projection-learn-complete-teacher-replies).
+
+<a id="can-the-last-projection-learn-complete-teacher-replies"></a>
+
+On the teacher training prefixes, before editing the student had 263 of 408 desired content tokens and 316 of 336 desired stops above all rivals. Predictions replay the estimated final residual with updated weights. Actual uses another full pass after installing the saved columns. Both provide the preceding teacher tokens. Only free generation below measures decisions.
+
+| Fit | Change norm | Predicted content | Predicted stops | Actual content | Actual stops |
+|---|---:|---:|---:|---:|---:|
+| complete | 1.03607 | 321 | 331 | pending | pending |
+| shuffled | 1.03607 | 273 | 330 | pending | pending |
+| random | 1.03608 | 278 | 326 | pending | pending |
+| content | 1.03609 | 321 | 315 | pending | pending |
+
+**What does the compressed model retain on CPU?** [Protocol](ACTIVATIONS.md#what-does-the-compressed-model-retain-on-cpu).
+
+<a id="what-does-the-compressed-model-retain-on-cpu"></a>
+
+Verified 2,304 direct requests and the unedited 3,429,006,336-parameter text export against the original source. Each CPU worker verifies the embedded tokenizer on all possible observations before the first request. Only complete wordings with a verified resource measurement enter the tables. Scores are cumulative within each panel. The GPU comparison includes a change in runtime. The CPU BF16 control uses the same runtime as Q4_K_M.
+
+Peak is the server process’s resident high-water mark. Startup measures time to server readiness, before tokenizer verification. Generation includes the first inference, prompt processing, local requests and decoding with prompt caching disabled. The CPU shares physical memory with the GPU campaign.
 
 **Can a correction survive a further physical cut?** [Protocol](ACTIVATIONS.md#does-a-learned-correction-survive-another-physical-cut). The new files use 348,366,848 fewer parameters than Guide and 12.02% fewer bytes. The four output directions are unchanged. The smaller file retains 13 of Guide's 21 channel groups at layer 22.
 

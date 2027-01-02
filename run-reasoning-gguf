@@ -1,0 +1,10 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+export CUDA_VISIBLE_DEVICES=""
+if [ "$#" -eq 0 ]; then
+    set -- Q4_K_M BF16
+fi
+for kind in "$@"; do
+    flock .local/reasoning-gguf.lock python3 -Bu dense_reasoning_cpu.py "$kind"
+done

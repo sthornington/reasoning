@@ -3,7 +3,7 @@
 set -eu
 cd "$(dirname "$0")"
 mkdir -p .local/kernel-cache .local/triton-cache
-exec flock .local/gpu.lock docker run -i --rm --gpus all --network=none --shm-size=2g --memory=64g --memory-swap=64g \
+exec flock .local/gpu.lock docker run -i --rm --gpus all --network=none --shm-size="${REASONING_SHM:-2g}" --memory=64g --memory-swap=64g \
   --user "$(id -u):$(id -g)" -e HOME=/tmp -e HF_HUB_OFFLINE=1 \
   -e PYTORCH_ALLOC_CONF=per_process_memory_fraction:0.4,throw_on_cudamalloc_oom:True \
   -e PYTHONPATH=/work/.local/extra -e PYTHONDONTWRITEBYTECODE=1 \

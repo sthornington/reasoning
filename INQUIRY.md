@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**[Rounding the down projections erased all 26 original successes.](#which-decisions-survive-compression)** Each of four settings with four-bit down projections lost every original pair and earned zero follow-up calls. With the same precision on the gate and up projections alone the student kept 21 original pairs and earned 78 calls. This first-wording result points to a specific part of the model to protect.
+
+**[A live fallback retained 24 of the teacher’s 134 successes.](#can-a-short-reply-rescue-an-unfinished-decision)** Across three wordings the original 3B kept all ten pairs it solved with ordinary deliberation and added 14. Twelve gains came from ordering. The fallback took 21% longer overall and still missed every complete lookup and game pair under strict scoring. Reading a final game command separately raised retention to 33. These gains used unchanged weights.
+
 **[An interface change recovered ten teacher game pairs, then nine on separate problems.](#can-a-tool-read-the-decision-the-model-already-made)** The original 3B often wrote the right exit after extra text. The strict score stayed at zero. The same parser gave the balanced 2.03 GB model no gain because it never reached the exit decision.
 
 **[The layer 18 gain failed to repeat.](#can-the-layer-18-signal-guide-a-useful-weight-edit)** Editing 576 columns raised the 3B model from nine teacher pairs to 14 on the initial problems. On separate problems it fell from 17 to 15. The edit gained no teacher pair there and lost two.
@@ -3225,7 +3229,9 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 The same rule applied to the teacher changed neither score. Parsing did nothing for lookup on either set. It could not help the balanced compressed file on the initial panel because the model earned no second game turns. We chose the rule after inspecting the initial responses and held it fixed for the repeat. This is evidence about a closed game interface. Single symbols in natural prose can be ambiguous. No command left the simulation.
 
-**Live fallback, first wording only.** The 3B model reserved 24 of 768 tokens for a direct retry. It earned 68 second turns, 48 in the game and 20 in lookup. It kept 61 of the teacher's 142 pairs under strict scoring, including one lookup pair and zero game pairs. Parsing raised that to 78, including 17 teacher game pairs. Three of 288 opening replies differed from replay, all in lookup. Generation took 473.3 seconds. This single wording does not establish that the improvements survive rephrasing.
+**With the live fallback across all three wordings**, the 3B earned 136 second game turns. The parser accepted 112 additional correct commands and no additional wrong ones. The student solved ten complete game pairs, including nine solved by the teacher. Across all skills this raised retention from 24 to 33 of 134. Compared with direct generation under the same parser, the fallback gained 15 teacher pairs and lost one. It retained no lookup pairs under either scoring rule.
+
+**Live fallback, first wording only.** The 3B model reserved 24 of 768 tokens for a direct retry. It earned 68 second turns, 48 in the game and 20 in lookup. It kept 61 of the teacher's 142 pairs under strict scoring, including one lookup pair and zero game pairs. Parsing raised that to 78, including 17 teacher game pairs. Three of 288 opening replies differed from replay, all in lookup. Generation took 473.3 seconds. The single-wording result overstated how often the improvement survived rephrasing.
 
 **Next weight test.** The earlier edit used the relative preference between two final answers. The [complete-response experiment](ACTIVATIONS.md#can-the-last-projection-learn-complete-teacher-replies) also trains opening actions and stops, comparing each desired token with its strongest rival in the vocabulary. The shuffled control keeps the same distribution of commands and teaches the same response format. If it works as well as the teacher fit, that weakens the case for reasoning transfer.
 
@@ -3263,7 +3269,30 @@ We had seen the unedited model’s baseline results on this panel. The repeat us
 
 [Edit and replication protocol](ACTIVATIONS.md#can-the-layer-18-signal-guide-a-useful-weight-edit) · [Detailed scores](reports/cognition.md#can-the-layer-18-signal-guide-a-useful-weight-edit) · [Equal-size compression tests](#can-we-move-bits-to-the-columns-that-need-them)
 
+### What does the compressed model retain on CPU?
+
+The unedited 3B text model fits in a 2.15 GB Q4_K_M file, down from 6.87 GB in BF16. Both contain 3.43 billion parameters. We verified the original token sequences for all 2,304 possible requests across two panels. The [CPU test](ACTIVATIONS.md#what-does-the-compressed-model-retain-on-cpu) compares both files in the same runtime on the GB10 and records resident memory and generation time. Only finished wordings enter the [aggregate tables](reports/cognition.md#what-does-the-compressed-model-retain-on-cpu).
+
+### Can isolated rounding predict which matrices need precision?
+
+We can now test whether a measurement on one matrix predicts how to spend a fixed file budget. The [intervention protocol](ACTIVATIONS.md#can-isolated-rounding-predict-which-matrices-need-precision) measures 234 changes one by one. One allocation protects the original student's predictions, another favors tokens the teacher wrote. We compare both against uniform and shuffled precision in four 2.30 GB files. The decisive measure is which teacher successes survive after independent reload and generation.
+
 ### Which decisions survive compression?
+
+**The four-bit down projection was enough to reproduce the collapse.** In each of the 26 feed-forward blocks the gate controls which channels contribute, the up projection supplies their values and the down projection writes the result back into the model. We changed one, two or all three projection types at a time while keeping attention and the token table intact. This diagnostic uses the first wording only.
+
+| Projections rounded to four bits | Original pairs kept out of 26 | New teacher pairs | Earned follow-ups |
+|---|---:|---:|---:|
+| None | 26 | 0 | 64 |
+| Gate | 24 | 5 | 72 |
+| Up | 22 | 4 | 68 |
+| Gate and up | 21 | 4 | 78 |
+| Down | 0 | 0 | 0 |
+| Gate and down | 0 | 1 | 0 |
+| Up and down | 0 | 0 | 0 |
+| Gate, up and down | 0 | 0 | 0 |
+
+Both extremes reproduced the earlier generations and margin measurements. With the down projections rounded, the mean preference for the teacher’s choice weakened in both diagnostic sets but remained positive. This shows how much a two-answer preference can miss. The finding is specific to the current rounding method, which groups 64 output weights of one down-projection channel under a common scale. The [matrix tests](#can-isolated-rounding-predict-which-matrices-need-precision) check how much extra precision buys back.
 
 **Getting the same score hid a complete change of solved problems.** The original direct 3B model solved nine of 134 teacher pairs across all three wordings. Two independent files reached nine apiece. Both lost all nine of the original successes. The net change against the original has a descriptive 95% interval of −8 to +9 for each file. The balanced file beat the matched random and uniform allocations by nine pairs, with an interval of +4 to +14. That is a difference between compression schemes on this panel.
 
@@ -3313,6 +3342,18 @@ With the original feed-forward weights, the student earned 64 to 94 follow-up re
 
 ### Can a short reply rescue an unfinished decision?
 
+**We ran the fallback live, including the interactions.** The 120B teacher solved 134 of 168 pairs across all three wordings. For each pair, both sides of a change had to be correct on all three attempts. The original 3B reserved 24 of its 768 tokens to start over with a direct answer if the first attempt produced no finished, nonempty reply.
+
+| Policy on the original 3B | Teacher pairs kept | Teacher pairs lost | Earned follow-ups | Tokens generated | Seconds |
+|---|---:|---:|---:|---:|---:|
+| Direct, 24 tokens | 9 | 125 | 172 | 4,101 | 24.3 |
+| Deliberate, 768 tokens | 10 | 124 | 0 | 540,122 | 1,129.7 |
+| Deliberate, then retry if needed | 24 | 110 | 178 | 647,354 | 1,369.6 |
+
+The fallback kept every strict teacher success of both other policies on this panel. It gained 14 over deliberation, with a descriptive paired 95% interval of 9 to 18. Of the 24 successes, 15 were ordering, eight arithmetic and one reading. It missed all 24 riddles, 18 lookups and 20 games solved by the teacher. Neither model solved a grid pair across all wordings. The [game parser](#can-a-tool-read-the-decision-the-model-already-made) recovered nine additional teacher pairs under a separate scoring rule.
+
+The live score fell from 61 of 142 for one wording to 52 of 141 for two and 24 of 134 for three. Four of 864 opening replies differed from replay. The new run includes actual observations and the extra prompts for retries. Differences in total time include changes in the number of interactions. This policy was developed on some of these problems. Testing new problems and transferring the gain into smaller weights remain open.
+
 **The first wording gave too optimistic a picture.** A useful decision has to survive changes in phrasing. To count a family here the model must answer both versions correctly on all three wordings. Each cell below counts the same 24 families per skill. The teacher solved 96 of the 120 families, including every family outside grid reasoning.
 
 | Complete pairs across all three wordings | Direct | Deliberating | Reserve replay | 120B deliberating |
@@ -3347,7 +3388,7 @@ Compared with deliberating, the replay gained 23 complete pairs and lost none. T
 
 **Including interactions changes the interpretation.** The actual 768-token 3B run finished 103 of 288 opening requests on the first wording. Every finished answer was right, but every lookup and game opening hit the cap. Without a successful move, the student never received the observation. It retained 37 of the teacher’s 142 complete pairs across all seven skills in that wording, compared with 26 in direct mode. The 60 of 96 result covers only the five single-turn skills in replay.
 
-The fallback is a generation policy. These results provide no evidence yet that a weight edit transfers the improvement. We chose the rule after seeing the first arithmetic and order results. The [live test](ACTIVATIONS.md#can-a-short-reply-rescue-an-unfinished-decision) checks actual generation and interactive behavior. The [aggregate report](reports/cognition.md#can-an-uncut-student-keep-more-reasoning-with-the-same-token-allowance) adds new wordings as each group finishes.
+The fallback is a generation policy. These results provide no evidence yet that a weight edit transfers the improvement. We chose the rule after seeing the first arithmetic and order results. See the [live protocol](ACTIVATIONS.md#can-a-short-reply-rescue-an-unfinished-decision) and the [aggregate scores](reports/cognition.md#can-an-uncut-student-keep-more-reasoning-with-the-same-token-allowance).
 
 The separate [layer 18 weight experiment](ACTIVATIONS.md#can-the-layer-18-signal-guide-a-useful-weight-edit) uses the teacher’s changing decisions to fit 576 columns in one projection. It tests those columns against the reversed edit, a randomized training signal and a fit on random channels. Each edit must restore the original measurements after removal.
 
