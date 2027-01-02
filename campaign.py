@@ -694,8 +694,12 @@ def sequence_jobs():
                             import dense_reasoning_components as precision_components
                             import dense_reasoning_drift as matrix_effects
                             import dense_reasoning_group as grouped_projections
+                            import dense_reasoning_lattice as rounded_edit_pack
+                            import dense_reasoning_lattice_eval as rounded_edit_eval
+                            import dense_reasoning_lattice_trace as rounded_edit_inputs
                             import dense_reasoning_live as live_reserve_policy
                             import dense_reasoning_matrix as matrix_files
+                            import dense_reasoning_matrix_repeat as repeat_matrices
                             import dense_reasoning_mixed as adaptive_precision
                             import dense_reasoning_native as native_format
                             import dense_reasoning_noise as projection_noise
@@ -2851,9 +2855,18 @@ def sequence_jobs():
                                             yield separate_projections.job()
                                             yield response_change.job()
                                             yield matrix_effects.job()
+                                            yield rounded_edit_inputs.job()
                                             yield from matrix_files.jobs()
+                                            yield rounded_edit_pack.job()
+                                            integer_edits = list(rounded_edit_eval.jobs())
+                                            yield from integer_edits[:4]
+                                            reconstructed = list(repeat_matrices.jobs())
+                                            yield from reconstructed[:1]
                                             grouping_experiments = list(grouped_projections.jobs())
                                             yield from grouping_experiments[:len(grouped_projections.ARMS)]
+                                            yield from reconstructed[1:4]
+                                            yield from integer_edits[4:]
+                                            yield from reconstructed[4:]
                                             yield from repeat_packed.jobs()
                                             yield from grouping_experiments[len(grouped_projections.ARMS):]
                                             yield from device_trials.jobs()

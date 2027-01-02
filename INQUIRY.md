@@ -1,5 +1,9 @@
 # Can the student conserve reasoning and tool use?
 
+**[The 2.15 GB model finished more replies but kept the same number of teacher successes.](#can-an-activation-guided-edit-survive-the-gguf-file)** An activation-guided edit reduced the number of replies that ran out of tokens by about 80% on both panels. It kept 13 of 134 teacher pairs on one and nine of 136 on the other, all in ordering. With the game parser the edited model lost two net successes on each panel.
+
+**[Changing how four-bit weights share a scale recovered nine teacher pairs.](#can-sorting-the-down-projection-preserve-decisions-at-four-bits)** A change in the grouping direction alone let the 2.03 GB file earn 218 follow-ups, up from zero. Three original successes were lost. [Using the teacher to assign precision](#does-the-teacher-allocation-repeat-on-separate-problems) kept 11 pairs at 2.30 GB on each set, losing six original successes on the repeat. Every strict success in both files was an ordering problem.
+
 **[One weight edit helped the 3B play a game when a parser read its final move.](#can-the-last-projection-learn-complete-teacher-replies)** With both models using the same parser, the edit lifted retention across all skills from 19 to 31 teacher pairs and from 26 to 34 on separate problems. Under strict scoring the repeat stayed at 17 of 136. The edit changed no file size.
 
 **[Rounding the down projections erased all 26 original successes.](#which-decisions-survive-compression)** Each of four settings with four-bit down projections lost every original pair and earned zero follow-up calls. With the same precision on the gate and up projections alone the student kept 21 original pairs and earned 78 calls. This first-wording result points to a specific part of the model to protect.
@@ -3214,6 +3218,32 @@ Correct replies can start with whitespace. Short lost 61 of 62 correct starts an
 
 **Intervening on the decision signal.** For 157 weak signals, increasing their magnitude to 1/16 made 155 complete replies follow the original sign. Reversing the sign at the same magnitude reduced that count to zero. Both treatments left the other 227 responses unchanged. Correct totals were 262 and 243 respectively. Following the comparison alone cannot fix incorrect comparisons. The [next repair](ACTIVATIONS.md#can-seven-unused-ranks-recover-the-missing-four-blocks) uses the missing late activations to train seven vacant ranks at the same size.
 
+### Can an activation-guided edit survive the GGUF file?
+
+**The compressed weights reproduced the edit closely. The game improvement disappeared.** We took the 576 columns changed in the [last-layer experiment](#can-the-last-projection-learn-complete-teacher-replies). The standard 2.15 GB Q4_K_M file uses six bits for that matrix. We changed selected integer codes to reproduce the original edit's effect when the same inputs reach that layer. We then loaded the standalone file in llama.cpp and let it answer on its own.
+
+| Method for the same edit | Relative error on check one | Relative error on check two | Other coefficients changed |
+|---|---:|---:|---:|
+| Repack the whole projection | 36.1% | 36.5% | 6,737,073 |
+| Round each change independently | 64.9% | 66.5% | 0 |
+| Choose changes using training activations | 8.3% | 8.2% | 0 |
+| Randomize the signs of channel correlations | 92.0% | 94.2% | 0 |
+
+Error compares the intended and realized changes in the projection's output on fixed inputs. The guided method changed 1,219,576 coefficients in the selected columns. Each check used 48 activations held out from rounding. The strongest result here is a way to preserve a specific intervention. Other layers can still change which signals reach it.
+
+| Standalone GPU model | Strict teacher pairs kept | With parser | Follow-ups earned | Replies at limit | Generation seconds |
+|---|---:|---:|---:|---:|---:|
+| Initial, original | 13 of 134 | 22 | 178 | 62 | 37.6 |
+| Initial, guided | 13 of 134 | 20 | 210 | 12 | 31.4 |
+| Repeat, original | 9 of 136 | 16 | 176 | 68 | 39.0 |
+| Repeat, guided | 9 of 136 | 14 | 212 | 14 | 31.9 |
+
+The edited file gained two strict teacher pairs and lost two on the initial panel. On the repeat it gained one and lost one. All these successes were in ordering. On each panel the final command parser yielded two gains and four losses relative to the original with the same parser. The edited file still missed every strict lookup and game pair. The [uncompressed edit](#can-the-last-projection-learn-complete-teacher-replies) used a different runtime, so this test cannot separate rounding from the change in engine.
+
+Both files contain 3,429,006,336 parameters in 2,146,507,680 bytes. The original file digest returned after reversal. Each server reserved 2,039.54 MiB for CUDA model buffers, 624 MiB for the attention cache and 54.94 MiB for computation. Resident peaks ranged from 5.44 to 5.89 GB on the shared-memory GB10. One pass per panel gives a timing observation with different numbers of generated tokens.
+
+[Protocol](ACTIVATIONS.md#can-an-activation-guided-edit-survive-the-gguf-file) · [Measurements and controls](reports/cognition.md#can-an-activation-guided-edit-survive-the-gguf-file)
+
 ### Can the last projection learn complete teacher replies?
 
 **The gain depended on how the game accepted a move.** We changed 576 columns in the 3B model’s last feed-forward layer using 336 replies from the 120B teacher. The fit covered both actions and when to stop. We installed each saved edit, generated responses on two separate problem sets and verified restoration of the original model. Each pair required both versions to succeed across three phrasings.
@@ -3293,7 +3323,9 @@ We had seen the unedited model’s baseline results on this panel. The repeat us
 
 ### What does the compressed model retain on CPU?
 
-**First wording only.** The 2.15 GB Q4_K_M file retained 30 of 142 teacher pairs. Of those, 21 were ordering, six reading and three lookup. It kept 24 of the 26 successes of the original GPU run and gained six. The paired interval for net change spans −1 to +10. Changing runtime and precision together prevents attributing the difference to compression. The matched CPU BF16 reference and remaining wordings are pending.
+**Across two wordings** the CPU file retained 21 of 141 teacher pairs under strict scoring and 29 with the parser. A full three-wording comparison and the BF16 CPU control are pending.
+
+**First wording only.** The 2.15 GB Q4_K_M file retained 30 of 142 teacher pairs. Of those, 21 were ordering, six reading and three lookup. It kept 24 of the 26 successes of the original GPU run and gained six. The paired interval for net change spans −1 to +10. Changing runtime and precision together prevents attributing the difference to compression. The matched CPU reference will isolate precision under the same runtime.
 
 The server peaked at 5.49 GB resident memory and took 758.9 seconds for 356 calls, including 68 earned follow-ups. Startup took another 1.78 seconds. The GB10 CPU shared the machine with the GPU experiment.
 
@@ -3301,11 +3333,38 @@ The unedited 3B text model fits in a 2.15 GB Q4_K_M file, down from 6.87 GB in B
 
 ### Can sorting the down projection preserve decisions at four bits?
 
+**The direction of grouping alone changed the result.** The four-bit down projection originally shared a scale across 64 outputs of one input channel. Sharing it across 64 inputs of one output recovered nine teacher pairs and 218 follow-up calls from zero at the exact same size. Six original pairs survived. The file gained three and lost three. An equal score still allowed a change in which problems it could solve. With the separate final-action parser the input grouping kept 17 of 134 teacher pairs, compared with 19 in the original 3B.
+
+[Scores by grouping](reports/cognition.md#can-sorting-the-down-projection-preserve-decisions-at-four-bits)
+
 The four-bit collapse may depend on which weights have to share a scale. We switched from grouping outputs to grouping inputs. Within the new groups we compare natural and random order with sorting by column magnitude, activation energy or sensitivity to a changed answer. The [grouping test](ACTIVATIONS.md#can-sorting-the-down-projection-preserve-decisions-at-four-bits) restores the original channel order on load and repeats all five files on independent problems. Every file has the same 2.03 GB weight budget.
 
 ### Can isolated rounding predict which matrices need precision?
 
-We can now test whether a measurement on one matrix predicts how to spend a fixed file budget. The [intervention protocol](ACTIVATIONS.md#can-isolated-rounding-predict-which-matrices-need-precision) measures 234 changes one by one. One allocation protects the original student's predictions, another favors tokens the teacher wrote. We compare both against uniform and shuffled precision in four 2.30 GB files. The decisive measure is which teacher successes survive after independent reload and generation.
+**The teacher’s replies gave a useful signal for where to spend bits.** We changed one matrix at a time, restoring it after each trial. We then chose four, five or six bits for each gate, up and down projection under a fixed total size. The calibration used 56 teacher replies. A separate set of 56 checked the final plan on 124 next-token choices. The last three columns below come from independent generation with no teacher answers supplied.
+
+| Allocation in 2.30 GB | Top choices changed on check | Teacher pairs kept out of 134 | Shared with original nine | Follow-ups earned |
+|---|---:|---:|---:|---:|
+| Uniform five bits | 52 | 0 | 0 | 0 |
+| Preserve student probabilities | 29 | 6 | 5 | 8 |
+| Shuffle that allocation across layers | 34 | 7 | 2 | 2 |
+| Favor tokens written by the teacher | 6 | 11 | 7 | 218 |
+
+The teacher-guided file gained four strict pairs and lost two relative to the uncompressed 3B, with a descriptive 95% interval of −3 to +7 for the net change. Its 11 complete pairs were all ordering problems. It earned every game observation, yet solved no strict game pair. With the separate parser it kept 17 teacher pairs overall and the parser accepted one additional incorrect game command. The original kept 19 under this rule.
+
+The 2,300,835,927 weight bytes and 2,317,950,956 total package bytes were identical across plans. The reader expanded them into BF16. Peak CUDA allocation was 7,663,320,064 bytes. The teacher-guided run took 19.5 seconds for generation, compared with 33.4 for uniform where 423 turns reached the limit. These are different workloads.
+
+[Intervention protocol](ACTIVATIONS.md#can-isolated-rounding-predict-which-matrices-need-precision) · [Allocation and generation tables](reports/cognition.md#can-isolated-rounding-predict-which-matrices-need-precision)
+
+### Does the teacher allocation repeat on separate problems?
+
+**The initial gain failed to repeat.** The same 2.30 GB file kept 11 of 136 teacher pairs on the repeat. The original 3B kept 17. All 11 were previous successes, leaving six losses with no gains. The descriptive paired 95% interval for the change was −11 to −2. With the parser the file retained 17 compared with the original’s 26, gaining two and losing eleven.
+
+The student earned 214 follow-ups, including every game observation. Its 11 strict successes were all ordering problems. The ability to reach the second turn again survived better than the ability to finish the task.
+
+The teacher plan put six bits on eleven down projections, seven gate projections and ten up projections. Three controls keep exactly those counts while shuffling which layers receive them. The repeat rebuilds every file from its original recipe and checks the digest before comparing scores. Both panels have known baselines.
+
+[Replication protocol](ACTIVATIONS.md#does-the-teacher-allocation-repeat-on-separate-problems) · [All completed files](reports/cognition.md#does-the-teacher-allocation-repeat-on-separate-problems)
 
 ### Which decisions survive compression?
 
