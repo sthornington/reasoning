@@ -1089,6 +1089,7 @@ def sequence_jobs():
                             import dense_three_phase_trial as phase_trial
                             import dense_three_plane_capture as readout_capture
                             import dense_three_plane_trial as residual_repair
+                            import dense_three_policy_trial as policy_trial
                             import dense_three_port_trial as ported
                             import dense_three_preference_trial as preference_trial
                             import dense_three_prefix_fit as selector_prefix_fit
@@ -2732,9 +2733,14 @@ def sequence_jobs():
                                             yield blind_reference.job()
                                             yield blind_source.job()
                                             branch_controls = list(branch_swap.jobs())
-                                            yield from branch_controls[:7]
+                                            distilled_actions = list(policy_trial.jobs())
+                                            yield from branch_controls[:4]
+                                            yield from distilled_actions[:8]
+                                            yield from branch_controls[4:7]
+                                            yield from distilled_actions[8:-1]
                                             yield from challenge[11:]
                                             yield from branch_controls[7:]
+                                            yield distilled_actions[-1]
                                             yield request_direct
                                             close_direct, close_long = calendar_panel.jobs()
                                             yield close_direct

@@ -162,6 +162,7 @@ class RefreshTests(TestCase):
             schema_results=SimpleNamespace(milestones=list, report=list),
             independent_skills=SimpleNamespace(milestones=list, report=list),
             branch_swaps=SimpleNamespace(milestones=list, report=list),
+            action_policy=SimpleNamespace(milestones=list, report=list),
             transfer=SimpleNamespace(milestones=list, report=list),
             coverage=self.items[0],
             inventory=self.items[1],

@@ -101,6 +101,7 @@ import dense_three_order_report as record_order
 import dense_three_pair_report as coupled
 import dense_three_phase_report as phase_study
 import dense_three_plane_report as plane_study
+import dense_three_policy_report as action_policy
 import dense_three_port_report as transfers_between_cuts
 import dense_three_preference_report as preference_study
 import dense_three_prefix_report as prefixes
@@ -319,6 +320,7 @@ def milestones():
     yield from schema_results.milestones()
     yield from independent_skills.milestones()
     yield from branch_swaps.milestones()
+    yield from action_policy.milestones()
     for mode in t.MODES:
         yield t.marker(mode, w.RESET)
         yield gate.stage().marker(mode, gate.g.RESET)
@@ -715,4 +717,5 @@ def report():
         *schema_results.report(),
         *independent_skills.report(),
         *branch_swaps.report(),
+        *action_policy.report(),
     ]

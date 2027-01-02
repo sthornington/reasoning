@@ -93790,6 +93790,8 @@ Each skill has 48 decisions. An exact answer must stop within budget. Intact is 
 | Model | Condition | arithmetic | order | riddle | grid | reading | lookup | game |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | direct | teacher | 24 | 43 | 24 | 24 | 34 | 45 | 47 |
+| deliberating | teacher | 48 | 48 | 48 | 0 | 48 | 48 | 48 |
+| 3B | original | 24 | 44 | 24 | 24 | 28 | 11 | 4 |
 | intact | replay | 0 | 25 | 0 | 0 | 5 | 0 | 0 |
 | intact | both | 0 | 27 | 0 | 0 | 0 | 0 | 0 |
 | intact | weight | 0 | 27 | 0 | 0 | 1 | 0 | 0 |
@@ -93804,6 +93806,8 @@ Complete pairs out of 24. Both answers must be correct. For lookup and game the 
 | Model | Condition | arithmetic | order | riddle | grid | reading | lookup | game |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | direct | teacher | 0 | 19 | 0 | 0 | 12 | 21 | 23 |
+| deliberating | teacher | 24 | 24 | 24 | 0 | 24 | 24 | 24 |
+| 3B | original | 0 | 20 | 0 | 0 | 6 | 1 | 0 |
 | intact | replay | 0 | 9 | 0 | 0 | 0 | 0 | 0 |
 | intact | both | 0 | 11 | 0 | 0 | 0 | 0 | 0 |
 | intact | weight | 0 | 11 | 0 | 0 | 0 | 0 | 0 |
@@ -93824,6 +93828,20 @@ First replies only. Stopped counts replies that ended within budget. Valid requi
 | direct | teacher | reading | 48 | 48 | 36 | 34 |
 | direct | teacher | lookup | 24 | 24 | 24 | 24 |
 | direct | teacher | game | 24 | 24 | 24 | 24 |
+| deliberating | teacher | arithmetic | 48 | 48 | 48 | 48 |
+| deliberating | teacher | order | 48 | 48 | 48 | 48 |
+| deliberating | teacher | riddle | 48 | 48 | 48 | 48 |
+| deliberating | teacher | grid | 48 | 0 | 0 | 0 |
+| deliberating | teacher | reading | 48 | 48 | 48 | 48 |
+| deliberating | teacher | lookup | 24 | 24 | 24 | 24 |
+| deliberating | teacher | game | 24 | 24 | 24 | 24 |
+| 3B | original | arithmetic | 48 | 48 | 48 | 24 |
+| 3B | original | order | 48 | 48 | 48 | 44 |
+| 3B | original | riddle | 48 | 48 | 48 | 24 |
+| 3B | original | grid | 48 | 48 | 48 | 24 |
+| 3B | original | reading | 48 | 40 | 40 | 28 |
+| 3B | original | lookup | 24 | 22 | 15 | 10 |
+| 3B | original | game | 24 | 24 | 24 | 24 |
 | intact | replay | arithmetic | 48 | 48 | 0 | 0 |
 | intact | replay | order | 48 | 48 | 38 | 25 |
 | intact | replay | riddle | 48 | 47 | 0 | 0 |
@@ -93888,6 +93906,12 @@ Available counts branches reached with a correct action, or the 48 supplied read
 | direct | teacher | reading | 48 | 34 | 20 | 14 | 12 |
 | direct | teacher | lookup | 48 | 45 | 32 | 13 | 21 |
 | direct | teacher | game | 48 | 47 | 47 | – | 23 |
+| deliberating | teacher | reading | 48 | 48 | 32 | 16 | 24 |
+| deliberating | teacher | lookup | 48 | 48 | 32 | 16 | 24 |
+| deliberating | teacher | game | 48 | 48 | 48 | – | 24 |
+| 3B | original | reading | 48 | 28 | 27 | 1 | 6 |
+| 3B | original | lookup | 20 | 11 | 11 | 0 | 1 |
+| 3B | original | game | 48 | 4 | 4 | – | 0 |
 | intact | replay | reading | 48 | 5 | 5 | 0 | 0 |
 | intact | replay | lookup | 0 | 0 | 0 | 0 | 0 |
 | intact | replay | game | 0 | 0 | 0 | – | 0 |
@@ -93917,67 +93941,144 @@ Teacher overlap by skill and budget. Missed counts correct teacher answers the s
 
 | Model | Condition | Skill | Teacher | Teacher right | Kept | Missed | Extra | Teacher pairs | Pairs kept |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|
+| 3B | original | arithmetic | direct | 24 | 24 | 0 | 0 | 0 | 0 |
+| 3B | original | arithmetic | deliberating | 48 | 24 | 24 | 0 | 24 | 0 |
+| 3B | original | order | direct | 43 | 40 | 3 | 4 | 19 | 16 |
+| 3B | original | order | deliberating | 48 | 44 | 4 | 0 | 24 | 20 |
+| 3B | original | riddle | direct | 24 | 24 | 0 | 0 | 0 | 0 |
+| 3B | original | riddle | deliberating | 48 | 24 | 24 | 0 | 24 | 0 |
+| 3B | original | grid | direct | 24 | 24 | 0 | 0 | 0 | 0 |
+| 3B | original | grid | deliberating | 0 | 0 | 0 | 24 | 0 | 0 |
+| 3B | original | reading | direct | 34 | 19 | 15 | 9 | 12 | 1 |
+| 3B | original | reading | deliberating | 48 | 28 | 20 | 0 | 24 | 6 |
+| 3B | original | lookup | direct | 45 | 11 | 34 | 0 | 21 | 1 |
+| 3B | original | lookup | deliberating | 48 | 11 | 37 | 0 | 24 | 1 |
+| 3B | original | game | direct | 47 | 4 | 43 | 0 | 23 | 0 |
+| 3B | original | game | deliberating | 48 | 4 | 44 | 0 | 24 | 0 |
 | intact | replay | arithmetic | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| intact | replay | arithmetic | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | intact | replay | order | direct | 43 | 23 | 20 | 2 | 19 | 7 |
+| intact | replay | order | deliberating | 48 | 25 | 23 | 0 | 24 | 9 |
 | intact | replay | riddle | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| intact | replay | riddle | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | intact | replay | grid | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| intact | replay | grid | deliberating | 0 | 0 | 0 | 0 | 0 | 0 |
 | intact | replay | reading | direct | 34 | 5 | 29 | 0 | 12 | 0 |
+| intact | replay | reading | deliberating | 48 | 5 | 43 | 0 | 24 | 0 |
 | intact | replay | lookup | direct | 45 | 0 | 45 | 0 | 21 | 0 |
+| intact | replay | lookup | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | intact | replay | game | direct | 47 | 0 | 47 | 0 | 23 | 0 |
+| intact | replay | game | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | intact | both | arithmetic | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| intact | both | arithmetic | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | intact | both | order | direct | 43 | 24 | 19 | 3 | 19 | 8 |
+| intact | both | order | deliberating | 48 | 27 | 21 | 0 | 24 | 11 |
 | intact | both | riddle | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| intact | both | riddle | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | intact | both | grid | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| intact | both | grid | deliberating | 0 | 0 | 0 | 0 | 0 | 0 |
 | intact | both | reading | direct | 34 | 0 | 34 | 0 | 12 | 0 |
+| intact | both | reading | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | intact | both | lookup | direct | 45 | 0 | 45 | 0 | 21 | 0 |
+| intact | both | lookup | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | intact | both | game | direct | 47 | 0 | 47 | 0 | 23 | 0 |
+| intact | both | game | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | intact | weight | arithmetic | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| intact | weight | arithmetic | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | intact | weight | order | direct | 43 | 24 | 19 | 3 | 19 | 8 |
+| intact | weight | order | deliberating | 48 | 27 | 21 | 0 | 24 | 11 |
 | intact | weight | riddle | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| intact | weight | riddle | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | intact | weight | grid | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| intact | weight | grid | deliberating | 0 | 0 | 0 | 0 | 0 | 0 |
 | intact | weight | reading | direct | 34 | 1 | 33 | 0 | 12 | 0 |
+| intact | weight | reading | deliberating | 48 | 1 | 47 | 0 | 24 | 0 |
 | intact | weight | lookup | direct | 45 | 0 | 45 | 0 | 21 | 0 |
+| intact | weight | lookup | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | intact | weight | game | direct | 47 | 0 | 47 | 0 | 23 | 0 |
+| intact | weight | game | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | intact | disabled | arithmetic | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| intact | disabled | arithmetic | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | intact | disabled | order | direct | 43 | 23 | 20 | 2 | 19 | 7 |
+| intact | disabled | order | deliberating | 48 | 25 | 23 | 0 | 24 | 9 |
 | intact | disabled | riddle | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| intact | disabled | riddle | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | intact | disabled | grid | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| intact | disabled | grid | deliberating | 0 | 0 | 0 | 0 | 0 | 0 |
 | intact | disabled | reading | direct | 34 | 5 | 29 | 0 | 12 | 0 |
+| intact | disabled | reading | deliberating | 48 | 5 | 43 | 0 | 24 | 0 |
 | intact | disabled | lookup | direct | 45 | 0 | 45 | 0 | 21 | 0 |
+| intact | disabled | lookup | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | intact | disabled | game | direct | 47 | 0 | 47 | 0 | 23 | 0 |
+| intact | disabled | game | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | joint64 | replay | arithmetic | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| joint64 | replay | arithmetic | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | joint64 | replay | order | direct | 43 | 0 | 43 | 0 | 19 | 0 |
+| joint64 | replay | order | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | joint64 | replay | riddle | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| joint64 | replay | riddle | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | joint64 | replay | grid | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| joint64 | replay | grid | deliberating | 0 | 0 | 0 | 0 | 0 | 0 |
 | joint64 | replay | reading | direct | 34 | 0 | 34 | 0 | 12 | 0 |
+| joint64 | replay | reading | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | joint64 | replay | lookup | direct | 45 | 0 | 45 | 0 | 21 | 0 |
+| joint64 | replay | lookup | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | joint64 | replay | game | direct | 47 | 0 | 47 | 0 | 23 | 0 |
+| joint64 | replay | game | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | joint64 | both | arithmetic | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| joint64 | both | arithmetic | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | joint64 | both | order | direct | 43 | 0 | 43 | 0 | 19 | 0 |
+| joint64 | both | order | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | joint64 | both | riddle | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| joint64 | both | riddle | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | joint64 | both | grid | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| joint64 | both | grid | deliberating | 0 | 0 | 0 | 0 | 0 | 0 |
 | joint64 | both | reading | direct | 34 | 0 | 34 | 0 | 12 | 0 |
+| joint64 | both | reading | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | joint64 | both | lookup | direct | 45 | 0 | 45 | 0 | 21 | 0 |
+| joint64 | both | lookup | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | joint64 | both | game | direct | 47 | 0 | 47 | 0 | 23 | 0 |
+| joint64 | both | game | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | joint64 | weight | arithmetic | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| joint64 | weight | arithmetic | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | joint64 | weight | order | direct | 43 | 0 | 43 | 0 | 19 | 0 |
+| joint64 | weight | order | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | joint64 | weight | riddle | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| joint64 | weight | riddle | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | joint64 | weight | grid | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| joint64 | weight | grid | deliberating | 0 | 0 | 0 | 0 | 0 | 0 |
 | joint64 | weight | reading | direct | 34 | 0 | 34 | 0 | 12 | 0 |
+| joint64 | weight | reading | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | joint64 | weight | lookup | direct | 45 | 0 | 45 | 0 | 21 | 0 |
+| joint64 | weight | lookup | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | joint64 | weight | game | direct | 47 | 0 | 47 | 0 | 23 | 0 |
+| joint64 | weight | game | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | joint64 | disabled | arithmetic | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| joint64 | disabled | arithmetic | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | joint64 | disabled | order | direct | 43 | 0 | 43 | 0 | 19 | 0 |
+| joint64 | disabled | order | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | joint64 | disabled | riddle | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| joint64 | disabled | riddle | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | joint64 | disabled | grid | direct | 24 | 0 | 24 | 0 | 0 | 0 |
+| joint64 | disabled | grid | deliberating | 0 | 0 | 0 | 0 | 0 | 0 |
 | joint64 | disabled | reading | direct | 34 | 0 | 34 | 0 | 12 | 0 |
+| joint64 | disabled | reading | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | joint64 | disabled | lookup | direct | 45 | 0 | 45 | 0 | 21 | 0 |
+| joint64 | disabled | lookup | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 | joint64 | disabled | game | direct | 47 | 0 | 47 | 0 | 23 | 0 |
+| joint64 | disabled | game | deliberating | 48 | 0 | 48 | 0 | 24 | 0 |
 
 Changes relative to each stated control. Low and High show 95% intervals from 2,000 draws of whole pairs within a skill. They do not establish equivalence.
 
 | Model | Condition | Skill | Against | Lost | Gained | Change | Low | High |
 |---|---|---|---|---:|---:|---:|---:|---:|
+| 3B | original | arithmetic | intact replay | 0 | 24 | 24 | 24 | 24 |
+| 3B | original | order | intact replay | 0 | 19 | 19 | 12 | 26 |
+| 3B | original | riddle | intact replay | 0 | 24 | 24 | 24 | 24 |
+| 3B | original | grid | intact replay | 0 | 24 | 24 | 24 | 24 |
+| 3B | original | reading | intact replay | 0 | 23 | 23 | 18 | 28 |
+| 3B | original | lookup | intact replay | 0 | 11 | 11 | 6 | 17 |
+| 3B | original | game | intact replay | 0 | 4 | 4 | 1 | 8 |
 | intact | replay | arithmetic | intact disabled | 0 | 0 | 0 | 0 | 0 |
 | intact | replay | order | intact disabled | 0 | 0 | 0 | 0 | 0 |
 | intact | replay | riddle | intact disabled | 0 | 0 | 0 | 0 | 0 |
@@ -94096,6 +94197,8 @@ Each model received the same 288 distinct initial requests. The number of follow
 | Model | Condition | Initial | Follow-ups | Tokens | Seconds | RSS MiB |
 |---|---|---:|---:|---:|---:|---:|
 | direct | teacher | 288 | 96 | 852 | 33.10 | – |
+| deliberating | teacher | 288 | 96 | 98348 | 852.51 | – |
+| 3B | original | 288 | 68 | 1443 | 9.67 | – |
 | intact | replay | 288 | 0 | 998 | 5.83 | 795.7 |
 | intact | both | 288 | 0 | 1281 | 6.99 | 795.8 |
 | intact | weight | 288 | 0 | 996 | 5.84 | 795.7 |
